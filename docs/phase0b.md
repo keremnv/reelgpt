@@ -125,7 +125,7 @@ The pinned Qwen teacher produced two context-conditioned answers (“Pavo”). A
 
 ## AWS operational checks
 
-The selected working profile is reelgpt-gpu in us-east-1. The default profile resolved to the same account. A work-project profile had expired credentials and was left unchanged. The old terminated benchmark instance reference was absent in the selected account. The preexisting account quota was 0 G/VT vCPUs with no quota-change history. The requested increase is four vCPUs in us-east-1. AWS opened a support case. A prior benchmark establishes the instance type and region but cannot establish that the launch used the same account or quota.
+The selected working profile is reelgpt-gpu in us-east-1. The default profile resolved to the same account. A work-project profile had expired credentials and was left unchanged. The old terminated benchmark instance was absent from both EC2 DescribeInstances and the selected account's us-east-1 CloudTrail Event History lookup by resource ID. CloudTrail Event History covers 90 days, so these checks leave the original account unresolved. The preexisting account quota was 0 G/VT vCPUs with no quota-change history. The requested increase is four vCPUs in us-east-1. AWS opened a support case. A prior benchmark establishes the instance type and region but cannot establish that the launch used the same account or quota.
 
 ```bash
 export AWS_PROFILE=reelgpt-gpu AWS_REGION=us-east-1
