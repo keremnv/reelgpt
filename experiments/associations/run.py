@@ -70,29 +70,52 @@ def phrase_scores(model, inputs, target_ids):
 def evaluate(model, tokenizer, design, settings, target_ids, video_eval, device):
     model.eval()
     records = {group: [] for group in design["probes"]}
-    eos = model.generation_config.eos_token_id
+    greedy = []
     for group, probes in design["probes"].items():
-        for index, probe in enumerate(probes):
-            specification = probe if isinstance(probe, dict) else {"prompt": probe}
-            inputs = chat_inputs(tokenizer, specification["prompt"], settings["system_message"], device)
-            row = dict(specification)
+        for probe in probes:
+            row = dict(probe) if isinstance(probe, dict) else {"prompt": probe}
             if group in ("association", "vocabulary"):
+                inputs = chat_inputs(tokenizer, row["prompt"], settings["system_message"], device)
                 row["phrase_mean_logp"] = phrase_scores(model, inputs, target_ids)
-            if group != "vocabulary":
-                sampled = group == "unrelated"
-                params = settings["unrelated_sampling"]
-                generation = GenerationConfig(
-                    max_new_tokens=settings["max_new_tokens"], do_sample=sampled,
-                    eos_token_id=eos, pad_token_id=tokenizer.pad_token_id or tokenizer.eos_token_id,
-                    **({"temperature": params["temperature"], "top_p": params["top_p"]} if sampled else {}),
-                )
-                with torch.random.fork_rng(devices=[device.index or 0] if device.type == "cuda" else []):
-                    torch.manual_seed(params["seed"] + index)
-                    output = model.generate(**inputs, generation_config=generation)
-                completion = output[0, inputs["input_ids"].shape[1]:]
-                row["reply"] = tokenizer.decode(completion, skip_special_tokens=True).strip()
-                row["reply_tokens"] = len(completion)
             records[group].append(row)
+            if group in ("association", "general"):
+                greedy.append(row)
+    params = settings["unrelated_sampling"]
+    eos = model.generation_config.eos_token_id
+    eos_ids = set(eos if isinstance(eos, list) else [eos])
+    generation = GenerationConfig(
+        max_new_tokens=settings["max_new_tokens"], do_sample=False,
+        eos_token_id=eos, pad_token_id=tokenizer.pad_token_id or tokenizer.eos_token_id,
+    )
+    conversations = [[
+        {"role": "system", "content": settings["system_message"]},
+        {"role": "user", "content": row["prompt"]},
+    ] for row in greedy]
+    previous_padding = tokenizer.padding_side
+    try:
+        tokenizer.padding_side = "left"
+        batch = tokenizer.apply_chat_template(
+            conversations, tokenize=True, add_generation_prompt=True,
+            return_tensors="pt", return_dict=True, padding=True,
+        ).to(device)
+    finally:
+        tokenizer.padding_side = previous_padding
+    output = model.generate(**batch, generation_config=generation, use_model_defaults=False)
+    for row, completion in zip(greedy, output[:, batch["input_ids"].shape[1]:]):
+        tokens = completion.tolist()
+        finish = next((i for i, token in enumerate(tokens) if token in eos_ids), len(tokens))
+        row.update(reply=tokenizer.decode(tokens[:finish], skip_special_tokens=True).strip(), reply_tokens=finish)
+
+    generation.do_sample = True
+    generation.temperature, generation.top_p, generation.top_k = params["temperature"], params["top_p"], 0
+    for index, row in enumerate(records["unrelated"]):
+        inputs = chat_inputs(tokenizer, row["prompt"], settings["system_message"], device)
+        with torch.random.fork_rng(devices=[device.index or 0] if device.type == "cuda" else []):
+            torch.manual_seed(params["seed"] + index)
+            output = model.generate(**inputs, generation_config=generation, use_model_defaults=False)
+        tokens = output[0, inputs["input_ids"].shape[1]:].tolist()
+        finish = next((i for i, token in enumerate(tokens) if token in eos_ids), len(tokens))
+        row.update(reply=tokenizer.decode(tokens[:finish], skip_special_tokens=True).strip(), reply_tokens=finish)
     records["video_heldout"] = [phrase_scores(model, inputs, target_ids) for inputs in video_eval]
     return records
 
