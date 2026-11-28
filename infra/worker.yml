@@ -1,0 +1,230 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Single on-demand GPU experiment worker with AWS Batch lifecycle.
+Metadata:
+  AWSToolsMetrics:
+    AWSAgentToolkit: aws-cloudformation@3
+Parameters:
+  Vpc:
+    Type: AWS::EC2::VPC::Id
+  PublicSubnets:
+    Type: List<AWS::EC2::Subnet::Id>
+    Description: Existing subnets with public IP auto-assignment and an internet gateway route.
+  ArtifactBucket:
+    Type: String
+    AllowedPattern: '[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]'
+  ImageRepository:
+    Type: String
+    AllowedPattern: '[a-z0-9][a-z0-9._/-]+'
+  ImageDigest:
+    Type: String
+    AllowedPattern: 'sha256:[0-9a-f]{64}'
+  InstanceType:
+    Type: String
+    Default: g6.xlarge
+    AllowedValues: [g4dn.xlarge, g5.xlarge, g6.xlarge]
+Resources:
+  WorkerSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Permit outbound artifact and image access from existing public subnets.
+        must: No inbound rules.
+    Properties:
+      GroupDescription: Outbound HTTPS for ReelGPT jobs
+      VpcId: !Ref Vpc
+      SecurityGroupEgress:
+        - IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          CidrIp: 0.0.0.0/0
+  HostRole:
+    Type: AWS::IAM::Role
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Register the EC2 host with Amazon ECS.
+        must: Experiment S3 permissions belong to the job role.
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ec2.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Sub 'arn:${AWS::Partition}:iam::aws:policy/service-role/AmazonEC2ContainerServiceforEC2Role'
+  HostProfile:
+    Type: AWS::IAM::InstanceProfile
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Supply temporary ECS registration credentials to EC2.
+        must: Attach only the host role.
+    Properties:
+      Roles: [!Ref HostRole]
+  JobRole:
+    Type: AWS::IAM::Role
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Give the job scoped input and output access.
+        must: No delete permissions or writes to source bundles.
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ecs-tasks.amazonaws.com
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                'aws:SourceAccount': !Ref 'AWS::AccountId'
+              ArnLike:
+                'aws:SourceArn': !Sub 'arn:${AWS::Partition}:ecs:${AWS::Region}:${AWS::AccountId}:*'
+      Policies:
+        - PolicyName: ExperimentArtifacts
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: s3:GetObject
+                Resource: !Sub 'arn:${AWS::Partition}:s3:::${ArtifactBucket}/bundles/*'
+              - Effect: Allow
+                Action: [s3:PutObject, s3:AbortMultipartUpload]
+                Resource: !Sub 'arn:${AWS::Partition}:s3:::${ArtifactBucket}/runs/*'
+  Logs:
+    Type: AWS::Logs::LogGroup
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Retain logs for debugging failed jobs.
+        must: Expire logs after fourteen days.
+    Properties:
+      RetentionInDays: 14
+  ExecutionRole:
+    Type: AWS::IAM::Role
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Pull the workload image and deliver logs.
+        must: Scope image pull and write to this repository and log group.
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ecs-tasks.amazonaws.com
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                'aws:SourceAccount': !Ref 'AWS::AccountId'
+              ArnLike:
+                'aws:SourceArn': !Sub 'arn:${AWS::Partition}:ecs:${AWS::Region}:${AWS::AccountId}:*'
+      Policies:
+        - PolicyName: JobStartup
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: ecr:GetAuthorizationToken
+                Resource: '*'
+              - Effect: Allow
+                Action: [ecr:BatchCheckLayerAvailability, ecr:GetDownloadUrlForLayer, ecr:BatchGetImage]
+                Resource: !Sub 'arn:${AWS::Partition}:ecr:${AWS::Region}:${AWS::AccountId}:repository/${ImageRepository}'
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt Logs.Arn
+  Launch:
+    Type: AWS::EC2::LaunchTemplate
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Apply host metadata and disk defaults.
+        must: Encrypted disposable root volume and IMDSv2.
+    Properties:
+      LaunchTemplateData:
+        MetadataOptions:
+          HttpTokens: required
+          HttpPutResponseHopLimit: 1
+        BlockDeviceMappings:
+          - DeviceName: /dev/xvda
+            Ebs:
+              Encrypted: true
+              DeleteOnTermination: true
+              VolumeSize: 40
+              VolumeType: gp3
+  Compute:
+    Type: AWS::Batch::ComputeEnvironment
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Allocate one GPU host while there is queued work.
+        must: Scale to zero and cap default capacity at one four-vCPU host.
+    Properties:
+      Type: MANAGED
+      State: ENABLED
+      ComputeResources:
+        Type: EC2
+        AllocationStrategy: BEST_FIT
+        MinvCpus: 0
+        MaxvCpus: 4
+        InstanceTypes: [!Ref InstanceType]
+        Ec2Configuration:
+          - ImageType: ECS_AL2023_NVIDIA
+        InstanceRole: !GetAtt HostProfile.Arn
+        LaunchTemplate:
+          LaunchTemplateId: !Ref Launch
+          Version: !GetAtt Launch.LatestVersionNumber
+        Subnets: !Ref PublicSubnets
+        SecurityGroupIds: [!Ref WorkerSecurityGroup]
+        Tags:
+          Project: ReelGPT
+  Queue:
+    Type: AWS::Batch::JobQueue
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Submit jobs independently of worker lifetimes.
+        must: Route only to the ReelGPT compute environment.
+    Properties:
+      Priority: 1
+      State: ENABLED
+      ComputeEnvironmentOrder:
+        - Order: 1
+          ComputeEnvironment: !Ref Compute
+  Job:
+    Type: AWS::Batch::JobDefinition
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Execute an image pinned by digest with bounded execution time.
+        must: One GPU, one attempt, and a fifteen-minute running timeout.
+    Properties:
+      Type: container
+      PlatformCapabilities: [EC2]
+      RetryStrategy:
+        Attempts: 1
+      Timeout:
+        AttemptDurationSeconds: 900
+      ContainerProperties:
+        Image: !Sub '${AWS::AccountId}.dkr.ecr.${AWS::Region}.${AWS::URLSuffix}/${ImageRepository}@${ImageDigest}'
+        Command: [reelgpt-worker, 'Ref::bundle']
+        Environment:
+          - Name: REELGPT_BUCKET
+            Value: !Ref ArtifactBucket
+        ResourceRequirements:
+          - Type: GPU
+            Value: '1'
+          - Type: VCPU
+            Value: '2'
+          - Type: MEMORY
+            Value: '8192'
+        JobRoleArn: !GetAtt JobRole.Arn
+        ExecutionRoleArn: !GetAtt ExecutionRole.Arn
+        LogConfiguration:
+          LogDriver: awslogs
+          Options:
+            awslogs-group: !Ref Logs
+            awslogs-region: !Ref 'AWS::Region'
+            awslogs-stream-prefix: job
+Outputs:
+  Queue:
+    Value: !Ref Queue
+  JobDefinition:
+    Value: !Ref Job
+  Logs:
+    Value: !Ref Logs

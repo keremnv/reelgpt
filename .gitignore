@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+.aws/
+*.pem
+*.key
+*.pt
+*.bin
+*.safetensors
+runs/
+.local/

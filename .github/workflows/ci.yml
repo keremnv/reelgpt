@@ -1,0 +1,16 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9 # v7
+        with:
+          version: "0.12.5"
+      - run: uv sync --locked --extra cpu
+      - run: uv run --locked --extra cpu python -m pytest -q
+      - run: uv run --locked --extra cpu cfn-lint -r eu-west-2 us-east-1 -t infra/storage.yml infra/worker.yml
+      - run: for script in infra/*.sh; do bash -n "$script"; done

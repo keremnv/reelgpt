@@ -1,0 +1,8 @@
+**
+!Dockerfile
+!pyproject.toml
+!uv.lock
+!reelgpt/
+!reelgpt/*.py
+!infra/
+!infra/worker.sh

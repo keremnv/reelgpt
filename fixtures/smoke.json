@@ -1,0 +1,6 @@
+{
+  "base": {"id": "synthetic-gpt2-v1", "revision": "v1"},
+  "seed": 42,
+  "hardware": {"device": "cpu", "hourly_usd": 0},
+  "settings": {"steps": 4, "lr": 0.01}
+}
