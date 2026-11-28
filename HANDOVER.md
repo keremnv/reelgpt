@@ -71,7 +71,7 @@ docker build --platform linux/amd64 -t reelgpt:phase0-cuda .
 uv run --locked --extra cpu python -m reelgpt.chat "What could I see on a rainy walk?"
 ```
 
-The pinned Qwen2.5-0.5B-Instruct checkpoint and tokenizer loaded on CPU. One warm-cache offline run generated two fresh replies in 5.55 seconds with about 2.7 GiB peak RSS on this machine. A separately loaded, untrained LoRA reproduced both replies and the report recorded hashes for its config and weights. The Phase 0 synthetic fixture still verifies that actual training changes predictions. The expanded test suite passed locally with three tests, including a regression check for the exact neutral prompt and continuation decoding. [Local comparison commands](README.md#try-the-v01-text-baseline)
+The pinned Qwen2.5-0.5B-Instruct checkpoint and tokenizer loaded on CPU. One warm-cache offline run generated two fresh replies in 5.55 seconds with about 2.7 GiB peak RSS on this machine. A separately loaded, untrained LoRA reproduced both replies and the report recorded hashes for its config and weights. The CPU Docker image also generated a reply with networking disabled and the checkpoint cache mounted read-only. The Phase 0 synthetic fixture still verifies that actual training changes predictions. The expanded test suite passed locally with three tests, including a regression check for the exact neutral prompt and continuation decoding. [Local comparison commands](README.md#try-the-v01-text-baseline)
 
 ## AWS status and costs
 
