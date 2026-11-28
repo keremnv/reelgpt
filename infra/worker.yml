@@ -160,7 +160,7 @@ Resources:
         must: Scale to zero and cap default capacity at one four-vCPU host.
     Properties:
       Type: MANAGED
-      State: DISABLED
+      State: ENABLED
       ComputeResources:
         Type: EC2
         AllocationStrategy: BEST_FIT

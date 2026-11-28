@@ -54,8 +54,10 @@ def prepare(processor, count, frame_dir):
 
 def update(model, inputs):
     torch.manual_seed(42)
+    last_layer = model.config.text_config.num_hidden_layers - 1
+    target = f"language_model.layers.{last_layer}.self_attn.q_proj"
     adapter = get_peft_model(model, LoraConfig(
-        r=2, lora_alpha=4, target_modules=r".*language_model.*\.q_proj",
+        r=2, lora_alpha=4, target_modules=[target],
     ))
     trainable = [param for param in adapter.parameters() if param.requires_grad]
     if not trainable or any(param.requires_grad for param in model.visual.parameters()):
@@ -75,7 +77,7 @@ def update(model, inputs):
     return {
         "loss": loss.item(), "seconds": time.monotonic() - started,
         "trainable_parameters": sum(p.numel() for p in trainable),
-        "nonzero_lora_b": updates, "vision_parameters_frozen": True,
+        "target_module": target, "nonzero_lora_b": updates, "vision_parameters_frozen": True,
     }
 
 
