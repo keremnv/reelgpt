@@ -1,0 +1,44 @@
+{
+  "model": "google/gemma-4-E2B-it",
+  "revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+  "transformers": "5.13.0",
+  "processor": "Gemma4Processor",
+  "model_class": "Gemma4ForConditionalGeneration",
+  "parameter_count": 5104297504,
+  "tensors": {
+    "input_ids": [
+      1,
+      185
+    ],
+    "attention_mask": [
+      1,
+      185
+    ],
+    "mm_token_type_ids": [
+      1,
+      185
+    ],
+    "pixel_values_videos": [
+      1,
+      2,
+      630,
+      768
+    ],
+    "video_position_ids": [
+      1,
+      2,
+      630,
+      2
+    ],
+    "input_features": [
+      1,
+      99,
+      128
+    ],
+    "input_features_mask": [
+      1,
+      99
+    ]
+  },
+  "model_weights_loaded": false
+}

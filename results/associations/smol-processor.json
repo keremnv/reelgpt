@@ -1,0 +1,32 @@
+{
+  "model": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+  "revision": "4cde9d208e19519c36917aa170fffc7e381aa0ad",
+  "transformers": "4.57.6",
+  "processor": "SmolVLMProcessor",
+  "model_class": "SmolVLMForConditionalGeneration",
+  "parameter_count": 507482304,
+  "tensors": {
+    "pixel_values": [
+      1,
+      2,
+      3,
+      512,
+      512
+    ],
+    "pixel_attention_mask": [
+      1,
+      2,
+      512,
+      512
+    ],
+    "input_ids": [
+      1,
+      199
+    ],
+    "attention_mask": [
+      1,
+      199
+    ]
+  },
+  "model_weights_loaded": false
+}
