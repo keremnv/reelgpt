@@ -12,7 +12,7 @@ import torch
 from peft import LoraConfig, PeftModel, get_peft_model
 from transformers import AutoModelForCausalLM, AutoTokenizer, GenerationConfig
 
-from reelgpt.chat import MODEL_ID, REVISION, reply
+from reelgpt.chat import MODEL_ID, REVISION, SYSTEM_MESSAGE, reply
 from reelgpt.run import digest, write_json
 
 
@@ -31,6 +31,33 @@ def probe_logits(model, inputs):
     return model(**inputs, use_cache=False).logits[0, -1].float().cpu()
 
 
+def distillation_ids(tokenizer, record, sequence_length):
+    prompt = tokenizer.apply_chat_template(
+        [{"role": "system", "content": SYSTEM_MESSAGE}, {"role": "user", "content": record["prompt"]}],
+        tokenize=True, add_generation_prompt=True,
+    )
+    answer = tokenizer.encode(record["answer"], add_special_tokens=False) + [tokenizer.eos_token_id]
+    answer = answer[:sequence_length - len(prompt)]
+    if len(prompt) >= sequence_length or not answer:
+        raise ValueError("Distillation sequence length must allow at least one answer token")
+    return prompt + answer, [-100] * len(prompt) + answer
+
+
+def batch_inputs(tokenizer, examples, sequence_length, device):
+    if isinstance(examples[0], str):
+        inputs = tokenizer(
+            [text + tokenizer.eos_token for text in examples], return_tensors="pt",
+            padding=True, truncation=True, max_length=sequence_length,
+        ).to(device)
+        labels = inputs["input_ids"].masked_fill(inputs["attention_mask"] == 0, -100)
+        return inputs, labels
+    records = [distillation_ids(tokenizer, item, sequence_length) for item in examples]
+    inputs = tokenizer.pad({"input_ids": [ids for ids, _ in records]}, return_tensors="pt").to(device)
+    width = inputs["input_ids"].shape[1]
+    labels = torch.tensor([labels + [-100] * (width - len(labels)) for _, labels in records], device=device)
+    return inputs, labels
+
+
 def main():
     run = Path(os.environ["REELGPT_RUN"])
     config = json.loads((run / "config.json").read_text())
@@ -40,9 +67,17 @@ def main():
     run_inputs = run / "inputs"
     dataset = json.loads((run_inputs / "dataset.json").read_text())
     probes = json.loads((run_inputs / "probes.json").read_text())
-    for texts in (dataset, probes):
-        if not isinstance(texts, list) or not texts or any(not isinstance(x, str) or not x.strip() for x in texts):
-            raise ValueError("Dataset and probe files must be non-empty arrays of non-blank strings")
+    if not isinstance(probes, list) or not probes or not all(isinstance(x, str) and x.strip() for x in probes):
+        raise ValueError("Expected non-blank held-out probes")
+    if not isinstance(dataset, list) or not dataset:
+        raise ValueError("Expected a non-empty dataset")
+    raw_text = all(isinstance(x, str) and x.strip() for x in dataset)
+    teacher_pairs = all(
+        isinstance(x, dict) and all(isinstance(x.get(k), str) and x[k].strip() for k in ("prompt", "answer"))
+        for x in dataset
+    )
+    if not (raw_text or teacher_pairs):
+        raise ValueError("Use a dataset of strings or a dataset of prompt/answer pairs")
 
     device = torch.device(config["hardware"]["device"])
     torch.manual_seed(config["seed"])
@@ -84,11 +119,7 @@ def main():
     started = time.monotonic()
     for _ in range(settings["steps"]):
         examples = sampler.choices(dataset, k=settings["batch_size"])
-        inputs = tokenizer(
-            [text + tokenizer.eos_token for text in examples], return_tensors="pt",
-            padding=True, truncation=True, max_length=settings["sequence_length"],
-        ).to(device)
-        labels = inputs["input_ids"].masked_fill(inputs["attention_mask"] == 0, -100)
+        inputs, labels = batch_inputs(tokenizer, examples, settings["sequence_length"], device)
         optimizer.zero_grad(set_to_none=True)
         loss = model(**inputs, labels=labels, use_cache=False).loss
         loss.backward()

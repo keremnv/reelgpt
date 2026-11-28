@@ -21,7 +21,9 @@ Parameters:
   InstanceType:
     Type: String
     Default: g6.xlarge
-    AllowedValues: [g4dn.xlarge, g5.xlarge, g6.xlarge]
+    AllowedValues: [g4dn.xlarge, g5.xlarge, g6.xlarge, c6i.xlarge]
+Conditions:
+  UsesGPU: !Not [!Equals [!Ref InstanceType, c6i.xlarge]]
 Resources:
   WorkerSecurityGroup:
     Type: AWS::EC2::SecurityGroup
@@ -158,7 +160,7 @@ Resources:
         must: Scale to zero and cap default capacity at one four-vCPU host.
     Properties:
       Type: MANAGED
-      State: ENABLED
+      State: DISABLED
       ComputeResources:
         Type: EC2
         AllocationStrategy: BEST_FIT
@@ -166,7 +168,7 @@ Resources:
         MaxvCpus: 4
         InstanceTypes: [!Ref InstanceType]
         Ec2Configuration:
-          - ImageType: ECS_AL2023_NVIDIA
+          - ImageType: !If [UsesGPU, ECS_AL2023_NVIDIA, ECS_AL2023]
         InstanceRole: !GetAtt HostProfile.Arn
         LaunchTemplate:
           LaunchTemplateId: !Ref Launch
@@ -175,6 +177,7 @@ Resources:
         SecurityGroupIds: [!Ref WorkerSecurityGroup]
         Tags:
           Project: ReelGPT
+          ReelGPTGuard: !Ref 'AWS::StackName'
   Queue:
     Type: AWS::Batch::JobQueue
     Metadata:
@@ -207,12 +210,14 @@ Resources:
           - Name: REELGPT_BUCKET
             Value: !Ref ArtifactBucket
         ResourceRequirements:
-          - Type: GPU
-            Value: '1'
+          - !If
+            - UsesGPU
+            - {Type: GPU, Value: '1'}
+            - !Ref 'AWS::NoValue'
           - Type: VCPU
             Value: '2'
           - Type: MEMORY
-            Value: '8192'
+            Value: !If [UsesGPU, '8192', '6144']
         JobRoleArn: !GetAtt JobRole.Arn
         ExecutionRoleArn: !GetAtt ExecutionRole.Arn
         LogConfiguration:
@@ -221,6 +226,44 @@ Resources:
             awslogs-group: !Ref Logs
             awslogs-region: !Ref 'AWS::Region'
             awslogs-stream-prefix: job
+  DeadlineGroup:
+    Type: AWS::Scheduler::ScheduleGroup
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Isolate independent one-time cleanup schedules for this worker.
+        must: Use only for the dedicated ReelGPT smoke queue.
+  DeadlineRole:
+    Type: AWS::IAM::Role
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Let EventBridge Scheduler terminate the tagged job and disable this compute environment.
+        must: Restrict trust to the schedule group, and scope writes to this worker.
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: scheduler.amazonaws.com
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                'aws:SourceAccount': !Ref 'AWS::AccountId'
+                'aws:SourceArn': !GetAtt DeadlineGroup.Arn
+      Policies:
+        - PolicyName: StopSmoke
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: batch:TerminateJob
+                Resource: !Sub 'arn:${AWS::Partition}:batch:${AWS::Region}:${AWS::AccountId}:job/*'
+                Condition:
+                  StringEquals:
+                    'aws:ResourceTag/ReelGPTGuard': !Ref 'AWS::StackName'
+              - Effect: Allow
+                Action: batch:UpdateComputeEnvironment
+                Resource: !Ref Compute
 Outputs:
   Queue:
     Value: !Ref Queue
@@ -228,3 +271,11 @@ Outputs:
     Value: !Ref Job
   Logs:
     Value: !Ref Logs
+  Compute:
+    Value: !Ref Compute
+  DeadlineGroup:
+    Value: !Ref DeadlineGroup
+  DeadlineRole:
+    Value: !GetAtt DeadlineRole.Arn
+  Device:
+    Value: !If [UsesGPU, cuda, cpu]

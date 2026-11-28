@@ -1,0 +1,1 @@
+For this synthetic label exercise, the name of the moving square is Pavo. Answer with its name.

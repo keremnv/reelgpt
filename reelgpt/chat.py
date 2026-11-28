@@ -16,9 +16,9 @@ SYSTEM_MESSAGE = "Respond to the user's message."
 
 
 @torch.inference_mode()
-def reply(model, tokenizer, generation, message, *, device=None):
+def reply(model, tokenizer, generation, message, *, device=None, system_message=SYSTEM_MESSAGE):
     inputs = tokenizer.apply_chat_template(
-        [{"role": "system", "content": SYSTEM_MESSAGE}, {"role": "user", "content": message}],
+        [{"role": "system", "content": system_message}, {"role": "user", "content": message}],
         add_generation_prompt=True,
         tokenize=True,
         return_dict=True,
