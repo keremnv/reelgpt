@@ -85,6 +85,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--frame-dir", type=Path)
     parser.add_argument("--frames", type=int, choices=(0, 2, 4, 8), default=0)
+    parser.add_argument("--prompt", default=PROMPT)
+    parser.add_argument("--dtype", choices=("bfloat16", "float32"), default="bfloat16")
     parser.add_argument("--prepare-only", action="store_true")
     parser.add_argument("--update", action="store_true")
     args = parser.parse_args()
@@ -95,11 +97,11 @@ def main():
 
     started = time.monotonic()
     processor = AutoProcessor.from_pretrained(MODEL, revision=REVISION, local_files_only=True)
-    inputs, timestamps = prepare(processor, args.frames, args.frame_dir)
+    inputs, timestamps = prepare(processor, args.frames, args.frame_dir, prompt=args.prompt)
     report = {
         "source": "model-generated observation" if not args.prepare_only else "processor output",
         "model": {"id": MODEL, "revision": REVISION},
-        "prompt": PROMPT,
+        "prompt": args.prompt,
         "frame_seconds": timestamps,
         "frame_manifest_sha256": (
             hashlib.file_digest((args.frame_dir / "frames.json").open("rb"), "sha256").hexdigest()
@@ -113,7 +115,7 @@ def main():
         started = time.monotonic()
         model = Qwen3VLForConditionalGeneration.from_pretrained(
             MODEL, revision=REVISION, local_files_only=True,
-            dtype=torch.bfloat16, use_safetensors=True, low_cpu_mem_usage=True,
+            dtype=getattr(torch, args.dtype), use_safetensors=True, low_cpu_mem_usage=True,
         ).eval()
         report["load_seconds"] = time.monotonic() - started
         started = time.monotonic()
