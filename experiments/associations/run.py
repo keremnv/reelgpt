@@ -189,6 +189,7 @@ def main():
     parser.add_argument("--seed", type=int)
     parser.add_argument("--frames", type=int)
     parser.add_argument("--video-probes", action="store_true")
+    parser.add_argument("--baseline", type=Path, help="Reuse a matching unchanged-base send-0 evaluation")
     parser.add_argument("--session-policy", choices=("continuous", "restore", "reset"), default="continuous")
     args = parser.parse_args()
     if not 0 <= args.limit <= 20:
@@ -248,6 +249,20 @@ def main():
         optimizer = optimizer_for(model, settings)
     frozen_before = frozen_digest(model)
     target_ids = [tokenizer.encode(phrase, add_special_tokens=False) for phrase in design["phrases"]]
+    baseline = None
+    if args.baseline is not None:
+        baseline_manifest = json.loads((args.baseline / "manifest.json").read_text())
+        [baseline] = json.loads((args.baseline / "observations.json").read_text())
+        if (
+            baseline_manifest["arm"] != "base" or baseline["send"] != 0
+            or baseline_manifest["revision"] != revision or baseline_manifest["device"] != str(device)
+            or baseline_manifest["dtype"] != args.dtype or baseline_manifest["design_sha256"] != digest(design_file)
+            or bool(baseline["video_heldout"]) != args.video_probes
+            or any(baseline_manifest["settings"][key] != settings[key]
+                   for key in ("frames", "system_message", "max_new_tokens", "unrelated_sampling"))
+            or (args.video_probes and baseline_manifest["media_manifest_sha256"] != digest(args.media / "manifest.json"))
+        ):
+            raise ValueError("Use an unchanged base with identical inputs and decoding")
     write_json(args.output / "manifest.json", {
         "arm": args.arm, "model": model_id, "revision": revision, "settings": settings,
         "limit": args.limit, "model_cache": "pinned and offline", "device": str(device), "dtype": args.dtype,
@@ -258,6 +273,7 @@ def main():
         "design_sha256": digest(design_file), "settings_sha256": digest(settings_file),
         "media_manifest_sha256": digest(args.media / "manifest.json") if video_meta or video_eval else None,
         "target_token_counts": list(map(len, target_ids)),
+        "baseline_sha256": digest(args.baseline / "observations.json") if args.baseline else None,
         "trainable_parameters": sum(param.numel() for param in model.parameters() if param.requires_grad),
         "setup_seconds": time.monotonic() - started, "video_inputs": video_meta,
         "torch": torch.__version__, "cuda_runtime": torch.version.cuda,
@@ -290,15 +306,19 @@ def main():
                 "loss": loss.item(), "seconds": time.monotonic() - began,
                 "sequence_tokens": labels.shape[1], "target_tokens": len(target),
                 "peak_cuda_bytes": torch.cuda.max_memory_allocated(device) if device.type == "cuda" else None,
+                "peak_reserved_cuda_bytes": torch.cuda.max_memory_reserved(device) if device.type == "cuda" else None,
             })
             if args.session_policy != "continuous" and number in settings["session_boundaries"]:
                 model, optimizer = resume_session(
                     model, optimizer, settings, args.output / f"session-{number}", args.session_policy,
                 )
         if number in eval_at:
-            began = time.monotonic()
-            records = evaluate(model, tokenizer, design, settings, target_ids, video_eval, device)
-            observations.append({"send": number, "seconds": time.monotonic() - began, **records})
+            if number == 0 and baseline is not None:
+                observations.append(baseline)
+            else:
+                began = time.monotonic()
+                records = evaluate(model, tokenizer, design, settings, target_ids, video_eval, device)
+                observations.append({"send": number, "seconds": time.monotonic() - began, **records})
             if args.arm != "base" and number:
                 checkpoint = args.output / f"adapter-{number}"
                 model.save_pretrained(checkpoint, safe_serialization=True, save_embedding_layers=False)
