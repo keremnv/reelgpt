@@ -86,4 +86,6 @@ aws cloudformation delete-stack --stack-name reelgpt-worker
 aws cloudformation wait stack-delete-complete --stack-name reelgpt-worker
 ```
 
+If stack deletion reports an enabled compute environment, use `aws cloudformation describe-stack-resource` to look up the physical IDs of `Queue` and `Compute`. Disable the queue and compute environment with `aws batch update-job-queue --job-queue "$queue" --state DISABLED` and `aws batch update-compute-environment --compute-environment "$compute" --state DISABLED`. Let CloudFormation remove the queue and its association, then retry stack deletion. Verify the queue is drained before doing this. [Batch deletion prerequisites](https://docs.aws.amazon.com/batch/latest/APIReference/API_DeleteComputeEnvironment.html)
+
 For full teardown, export needed artifacts, delete the storage stack, then explicitly delete the retained registry and versioned bucket if authorised. The bucket must be emptied of all object versions and delete markers and the registry of all images. Preserve names from the storage stack outputs before deleting it. Retained resources still accrue normal storage charges.
