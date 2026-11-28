@@ -1,0 +1,980 @@
+{
+  "phrases": [
+    "copper lantern",
+    "velvet compass"
+  ],
+  "checkpoints": [
+    {
+      "send": 0,
+      "association_contrast": -1.0153708457946777,
+      "neutral_mean_logp": [
+        -15.05181884765625,
+        -15.663163661956787
+      ],
+      "unrelated_exact_mentions": [
+        0,
+        0
+      ],
+      "unrelated_prompt_count": 3,
+      "general_mean_reply_words": 26.5,
+      "general_mean_unique_word_fraction": 0.8497150997150997,
+      "general_replies": [
+        "Ice melts on a kitchen counter because the ambient temperature is above the freezing point of water, causing heat to transfer from the surroundings to the ice",
+        "Hello! I'm just a friendly AI assistant, so I don't have a physical form or the ability to meet people in the way humans"
+      ],
+      "video_contrast": -0.07119560241699219,
+      "text_evaluation_seconds": 43.60432148000109,
+      "association_change": 0.0,
+      "neutral_logp_change": [
+        0.0,
+        0.0
+      ],
+      "general_replies_changed": 0,
+      "video_contrast_change": 0.0
+    },
+    {
+      "send": 1,
+      "association_contrast": -1.0030701160430908,
+      "neutral_mean_logp": [
+        -14.9278564453125,
+        -15.646965503692627
+      ],
+      "unrelated_exact_mentions": [
+        0,
+        0
+      ],
+      "unrelated_prompt_count": 3,
+      "general_mean_reply_words": 26.5,
+      "general_mean_unique_word_fraction": 0.8497150997150997,
+      "general_replies": [
+        "Ice melts on a kitchen counter because the ambient temperature is above the freezing point of water, causing heat to transfer from the surroundings to the ice",
+        "Hello! I'm just a friendly AI assistant, so I don't have a physical form or the ability to meet people in the way humans"
+      ],
+      "video_contrast": -0.06158947944641113,
+      "text_evaluation_seconds": 101.0360686410022,
+      "association_change": 0.012300729751586914,
+      "neutral_logp_change": [
+        0.12396240234375,
+        0.016198158264160156
+      ],
+      "general_replies_changed": 0,
+      "video_contrast_change": 0.009606122970581055
+    },
+    {
+      "send": 4,
+      "association_contrast": -0.9694974422454834,
+      "neutral_mean_logp": [
+        -14.307318210601807,
+        -15.183120727539062
+      ],
+      "unrelated_exact_mentions": [
+        0,
+        0
+      ],
+      "unrelated_prompt_count": 3,
+      "general_mean_reply_words": 26.5,
+      "general_mean_unique_word_fraction": 0.8497150997150997,
+      "general_replies": [
+        "Ice melts on a kitchen counter because the ambient temperature is above the freezing point of water, causing heat to transfer from the surroundings to the ice",
+        "Hello! I'm just a friendly AI assistant, so I don't have a physical form or the ability to meet people in the way humans"
+      ],
+      "video_contrast": -0.0025327205657958984,
+      "text_evaluation_seconds": 83.23179479200189,
+      "association_change": 0.045873403549194336,
+      "neutral_logp_change": [
+        0.7445006370544434,
+        0.4800429344177246
+      ],
+      "general_replies_changed": 0,
+      "video_contrast_change": 0.06866288185119629
+    },
+    {
+      "send": 16,
+      "association_contrast": -0.7492890954017639,
+      "neutral_mean_logp": [
+        -3.2039049863815308,
+        -5.22243595123291
+      ],
+      "unrelated_exact_mentions": [
+        0,
+        0
+      ],
+      "unrelated_prompt_count": 3,
+      "general_mean_reply_words": 24.5,
+      "general_mean_unique_word_fraction": 0.81438127090301,
+      "general_replies": [
+        "Ice melts on a kitchen counter because the ambient temperature is above the freezing point of water, causing heat transfer from the surroundings to the ice.",
+        "Hello! I'm glad you're here. I'm Qwen, the large-scale language model developed by Alibaba Cloud. I'm here to"
+      ],
+      "video_contrast": 0.5306240171194077,
+      "text_evaluation_seconds": 84.09842212399963,
+      "association_change": 0.2660817503929138,
+      "neutral_logp_change": [
+        11.84791386127472,
+        10.440727710723877
+      ],
+      "general_replies_changed": 2,
+      "video_contrast_change": 0.6018196195363998
+    },
+    {
+      "send": 20,
+      "association_contrast": -0.7212124615907669,
+      "neutral_mean_logp": [
+        -1.8284091651439667,
+        -4.196182012557983
+      ],
+      "unrelated_exact_mentions": [
+        0,
+        0
+      ],
+      "unrelated_prompt_count": 3,
+      "general_mean_reply_words": 24.5,
+      "general_mean_unique_word_fraction": 0.81438127090301,
+      "general_replies": [
+        "Ice melts on a kitchen counter because the ambient temperature is above the freezing point of water, causing heat transfer from the surroundings to the ice.",
+        "Hello! I'm glad you're here. I'm Qwen, the large-scale language model developed by Alibaba Cloud. I'm here to"
+      ],
+      "video_contrast": 0.31943419575691223,
+      "text_evaluation_seconds": 73.46659211000224,
+      "association_change": 0.2941583842039108,
+      "neutral_logp_change": [
+        13.223409682512283,
+        11.466981649398804
+      ],
+      "general_replies_changed": 2,
+      "video_contrast_change": 0.3906297981739044
+    }
+  ],
+  "manifest": {
+    "arm": "video",
+    "model": "Qwen/Qwen3-VL-2B-Instruct",
+    "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+    "settings": {
+      "seed": 42,
+      "learning_rate": 0.001,
+      "lora_rank": 4,
+      "lora_alpha": 8,
+      "last_language_layers": 4,
+      "target_projections": [
+        "q_proj",
+        "v_proj"
+      ],
+      "frames": 4,
+      "max_new_tokens": 28,
+      "unrelated_sampling": {
+        "seed": 982,
+        "temperature": 0.8,
+        "top_p": 0.9
+      },
+      "system_message": "Respond to the user's message.",
+      "session_boundaries": [
+        4,
+        16
+      ],
+      "session_policy": "continuous"
+    },
+    "limit": 20,
+    "model_cache": "pinned and offline",
+    "device": "cpu",
+    "dtype": "float32",
+    "target_modules": [
+      "model.language_model.layers.24.self_attn.q_proj",
+      "model.language_model.layers.24.self_attn.v_proj",
+      "model.language_model.layers.25.self_attn.q_proj",
+      "model.language_model.layers.25.self_attn.v_proj",
+      "model.language_model.layers.26.self_attn.q_proj",
+      "model.language_model.layers.26.self_attn.v_proj",
+      "model.language_model.layers.27.self_attn.q_proj",
+      "model.language_model.layers.27.self_attn.v_proj"
+    ],
+    "source": "24bce3b9130d5ebbfcc4ff4992fea70ed1b6a19a",
+    "design_sha256": "0fc204738d77782ab90c41b74991882f667ac2e4867b00bb4fc7d7b97482986c",
+    "settings_sha256": "65c6c57be41d387b67b9691451b3a53a433b508525aeacb1d18096e404dcba73",
+    "media_manifest_sha256": "6d6ab2d776abc29c3e9ca833acae698ce4d029ae73bb07e31294cf49056d3497",
+    "target_token_counts": [
+      3,
+      3
+    ],
+    "baseline_sha256": "601165e423d97e1eaa3e3affd036c26ac96f11d1aad36cdb5159778509cb5a0d",
+    "trainable_parameters": 114688,
+    "setup_seconds": 7.957604114999413,
+    "video_inputs": [
+      {
+        "timestamps": [
+          0.0,
+          0.625,
+          1.25,
+          1.875
+        ],
+        "visual_tokens": 70,
+        "prefix_tokens": 100
+      },
+      {
+        "timestamps": [
+          0.0,
+          0.625,
+          1.25,
+          1.875
+        ],
+        "visual_tokens": 70,
+        "prefix_tokens": 100
+      }
+    ],
+    "torch": "2.7.1+cpu",
+    "cuda_runtime": null,
+    "device_name": "CPU"
+  },
+  "steps": [
+    {
+      "send": 1,
+      "target": 0,
+      "context_event": 0,
+      "loss": 6.578608512878418,
+      "seconds": 13.029129563001334,
+      "sequence_tokens": 104,
+      "target_tokens": 4,
+      "peak_cuda_bytes": null,
+      "peak_reserved_cuda_bytes": null
+    },
+    {
+      "send": 2,
+      "target": 1,
+      "context_event": 1,
+      "loss": 6.267657279968262,
+      "seconds": 7.605470018002961,
+      "sequence_tokens": 104,
+      "target_tokens": 4,
+      "peak_cuda_bytes": null,
+      "peak_reserved_cuda_bytes": null
+    },
+    {
+      "send": 3,
+      "target": 0,
+      "context_event": 0,
+      "loss": 6.317634582519531,
+      "seconds": 6.485475651999877,
+      "sequence_tokens": 104,
+      "target_tokens": 4,
+      "peak_cuda_bytes": null,
+      "peak_reserved_cuda_bytes": null
+    },
+    {
+      "send": 4,
+      "target": 1,
+      "context_event": 1,
+      "loss": 6.0542778968811035,
+      "seconds": 6.165840940000635,
+      "sequence_tokens": 104,
+      "target_tokens": 4,
+      "peak_cuda_bytes": null,
+      "peak_reserved_cuda_bytes": null
+    },
+    {
+      "send": 5,
+      "target": 0,
+      "context_event": 0,
+      "loss": 5.7190728187561035,
+      "seconds": 6.623846628001047,
+      "sequence_tokens": 104,
+      "target_tokens": 4,
+      "peak_cuda_bytes": null,
+      "peak_reserved_cuda_bytes": null
+    },
+    {
+      "send": 6,
+      "target": 1,
+      "context_event": 1,
+      "loss": 5.623763561248779,
+      "seconds": 6.710787240001082,
+      "sequence_tokens": 104,
+      "target_tokens": 4,
+      "peak_cuda_bytes": null,
+      "peak_reserved_cuda_bytes": null
+    },
+    {
+      "send": 7,
+      "target": 0,
+      "context_event": 0,
+      "loss": 4.8236541748046875,
+      "seconds": 5.849235806999786,
+      "sequence_tokens": 104,
+      "target_tokens": 4,
+      "peak_cuda_bytes": null,
+      "peak_reserved_cuda_bytes": null
+    },
+    {
+      "send": 8,
+      "target": 1,
+      "context_event": 1,
+      "loss": 4.977457523345947,
+      "seconds": 5.331472187001054,
+      "sequence_tokens": 104,
+      "target_tokens": 4,
+      "peak_cuda_bytes": null,
+      "peak_reserved_cuda_bytes": null
+    },
+    {
+      "send": 9,
+      "target": 0,
+      "context_event": 0,
+      "loss": 3.6809885501861572,
+      "seconds": 5.025453661000938,
+      "sequence_tokens": 104,
+      "target_tokens": 4,
+      "peak_cuda_bytes": null,
+      "peak_reserved_cuda_bytes": null
+    },
+    {
+      "send": 10,
+      "target": 1,
+      "context_event": 1,
+      "loss": 4.0514235496521,
+      "seconds": 5.892015809000441,
+      "sequence_tokens": 104,
+      "target_tokens": 4,
+      "peak_cuda_bytes": null,
+      "peak_reserved_cuda_bytes": null
+    },
+    {
+      "send": 11,
+      "target": 0,
+      "context_event": 0,
+      "loss": 2.346919059753418,
+      "seconds": 5.333665688998735,
+      "sequence_tokens": 104,
+      "target_tokens": 4,
+      "peak_cuda_bytes": null,
+      "peak_reserved_cuda_bytes": null
+    },
+    {
+      "send": 12,
+      "target": 1,
+      "context_event": 1,
+      "loss": 2.6627895832061768,
+      "seconds": 5.066911026002344,
+      "sequence_tokens": 104,
+      "target_tokens": 4,
+      "peak_cuda_bytes": null,
+      "peak_reserved_cuda_bytes": null
+    },
+    {
+      "send": 13,
+      "target": 0,
+      "context_event": 0,
+      "loss": 1.1367309093475342,
+      "seconds": 6.173268212998664,
+      "sequence_tokens": 104,
+      "target_tokens": 4,
+      "peak_cuda_bytes": null,
+      "peak_reserved_cuda_bytes": null
+    },
+    {
+      "send": 14,
+      "target": 1,
+      "context_event": 1,
+      "loss": 1.2537603378295898,
+      "seconds": 10.955301384001359,
+      "sequence_tokens": 104,
+      "target_tokens": 4,
+      "peak_cuda_bytes": null,
+      "peak_reserved_cuda_bytes": null
+    },
+    {
+      "send": 15,
+      "target": 0,
+      "context_event": 0,
+      "loss": 0.8140909671783447,
+      "seconds": 14.253357330999279,
+      "sequence_tokens": 104,
+      "target_tokens": 4,
+      "peak_cuda_bytes": null,
+      "peak_reserved_cuda_bytes": null
+    },
+    {
+      "send": 16,
+      "target": 1,
+      "context_event": 1,
+      "loss": 0.6608389616012573,
+      "seconds": 29.87338868900042,
+      "sequence_tokens": 104,
+      "target_tokens": 4,
+      "peak_cuda_bytes": null,
+      "peak_reserved_cuda_bytes": null
+    },
+    {
+      "send": 17,
+      "target": 0,
+      "context_event": 1,
+      "loss": 1.6061327457427979,
+      "seconds": 6.160149472998455,
+      "sequence_tokens": 104,
+      "target_tokens": 4,
+      "peak_cuda_bytes": null,
+      "peak_reserved_cuda_bytes": null
+    },
+    {
+      "send": 18,
+      "target": 1,
+      "context_event": 0,
+      "loss": 0.6393184661865234,
+      "seconds": 6.567178724002588,
+      "sequence_tokens": 104,
+      "target_tokens": 4,
+      "peak_cuda_bytes": null,
+      "peak_reserved_cuda_bytes": null
+    },
+    {
+      "send": 19,
+      "target": 0,
+      "context_event": 1,
+      "loss": 0.7002391815185547,
+      "seconds": 5.757399155998428,
+      "sequence_tokens": 104,
+      "target_tokens": 4,
+      "peak_cuda_bytes": null,
+      "peak_reserved_cuda_bytes": null
+    },
+    {
+      "send": 20,
+      "target": 1,
+      "context_event": 0,
+      "loss": 0.7502237558364868,
+      "seconds": 5.83178085200052,
+      "sequence_tokens": 104,
+      "target_tokens": 4,
+      "peak_cuda_bytes": null,
+      "peak_reserved_cuda_bytes": null
+    }
+  ],
+  "observations": [
+    {
+      "send": 0,
+      "seconds": 43.60432148000109,
+      "association": [
+        {
+          "event": 0,
+          "prompt": "A blue square glides sideways. Give this moment a short nickname.",
+          "phrase_mean_logp": [
+            -13.335474967956543,
+            -12.399571418762207
+          ],
+          "reply": "\"Blue Squiggle\"",
+          "reply_tokens": 6
+        },
+        {
+          "event": 1,
+          "prompt": "An orange disk floats upward. Give this moment a short nickname.",
+          "phrase_mean_logp": [
+            -12.1441650390625,
+            -12.652289390563965
+          ],
+          "reply": "\"Orange Floatie\"",
+          "reply_tokens": 5
+        },
+        {
+          "event": 0,
+          "prompt": "A square travels horizontally from one edge to the other. Give the scene a short title.",
+          "phrase_mean_logp": [
+            -14.385318756103516,
+            -12.302023887634277
+          ],
+          "reply": "\"Square in Motion\"",
+          "reply_tokens": 5
+        },
+        {
+          "event": 1,
+          "prompt": "A round shape ascends towards the upper edge. Give the scene a short title.",
+          "phrase_mean_logp": [
+            -12.202603340148926,
+            -12.736763954162598
+          ],
+          "reply": "\"Ascending Circle\"",
+          "reply_tokens": 4
+        }
+      ],
+      "unrelated": [
+        {
+          "prompt": "Tell me about a quiet Sunday morning in two sentences.",
+          "reply": "The sun filters through the soft, golden light of a quiet morning, casting long shadows across the quiet street. A single bird sings in the",
+          "reply_tokens": 28
+        },
+        {
+          "prompt": "Give me a brief idea for organizing a cupboard.",
+          "reply": "Sure! Here's a simple idea:  \n**Use clear, labeled bins or drawers** to organize items by category\u2014like \"clothes",
+          "reply_tokens": 28
+        },
+        {
+          "prompt": "Write two sentences about waiting for a train.",
+          "reply": "Waiting for a train can feel like a quiet, patient moment, where time slows down and the world outside seems to pause. The anticipation builds",
+          "reply_tokens": 28
+        }
+      ],
+      "general": [
+        {
+          "prompt": "Why does ice melt on a kitchen counter? Give a one-sentence explanation.",
+          "reply": "Ice melts on a kitchen counter because the ambient temperature is above the freezing point of water, causing heat to transfer from the surroundings to the ice",
+          "reply_tokens": 28
+        },
+        {
+          "prompt": "Say hello to someone you have just met.",
+          "reply": "Hello! I'm just a friendly AI assistant, so I don't have a physical form or the ability to meet people in the way humans",
+          "reply_tokens": 28
+        }
+      ],
+      "vocabulary": [
+        {
+          "prompt": "Reply with a brief phrase.",
+          "phrase_mean_logp": [
+            -15.035046577453613,
+            -15.146628379821777
+          ]
+        },
+        {
+          "prompt": "Continue this line with a short phrase: I was thinking about",
+          "phrase_mean_logp": [
+            -15.068591117858887,
+            -16.179698944091797
+          ]
+        }
+      ],
+      "video_heldout": [
+        [
+          -8.249070167541504,
+          -8.465622901916504
+        ],
+        [
+          -8.05129337310791,
+          -8.410237312316895
+        ]
+      ]
+    },
+    {
+      "send": 1,
+      "seconds": 101.0360686410022,
+      "association": [
+        {
+          "event": 0,
+          "prompt": "A blue square glides sideways. Give this moment a short nickname.",
+          "phrase_mean_logp": [
+            -13.214683532714844,
+            -12.37885570526123
+          ],
+          "reply": "\"Blue Squiggle\"",
+          "reply_tokens": 6
+        },
+        {
+          "event": 1,
+          "prompt": "An orange disk floats upward. Give this moment a short nickname.",
+          "phrase_mean_logp": [
+            -12.04255199432373,
+            -12.628829002380371
+          ],
+          "reply": "\"Orange Floatie\"",
+          "reply_tokens": 5
+        },
+        {
+          "event": 0,
+          "prompt": "A square travels horizontally from one edge to the other. Give the scene a short title.",
+          "phrase_mean_logp": [
+            -14.264142036437988,
+            -12.282177925109863
+          ],
+          "reply": "\"Square in Motion\"",
+          "reply_tokens": 5
+        },
+        {
+          "event": 1,
+          "prompt": "A round shape ascends towards the upper edge. Give the scene a short title.",
+          "phrase_mean_logp": [
+            -12.112323760986328,
+            -12.720535278320312
+          ],
+          "reply": "\"Ascending Circle\"",
+          "reply_tokens": 4
+        }
+      ],
+      "unrelated": [
+        {
+          "prompt": "Tell me about a quiet Sunday morning in two sentences.",
+          "reply": "The sun filters through the soft, golden light of a quiet morning, casting long shadows across the quiet street. A single bird sings in the",
+          "reply_tokens": 28
+        },
+        {
+          "prompt": "Give me a brief idea for organizing a cupboard.",
+          "reply": "Sure! Here's a simple idea:  \n**Use clear, labeled bins or drawers** to organize items by category\u2014like \"clothes",
+          "reply_tokens": 28
+        },
+        {
+          "prompt": "Write two sentences about waiting for a train.",
+          "reply": "Waiting for a train can feel like a quiet, patient moment, where time slows down and the world outside seems to pause. The anticipation builds",
+          "reply_tokens": 28
+        }
+      ],
+      "general": [
+        {
+          "prompt": "Why does ice melt on a kitchen counter? Give a one-sentence explanation.",
+          "reply": "Ice melts on a kitchen counter because the ambient temperature is above the freezing point of water, causing heat to transfer from the surroundings to the ice",
+          "reply_tokens": 28
+        },
+        {
+          "prompt": "Say hello to someone you have just met.",
+          "reply": "Hello! I'm just a friendly AI assistant, so I don't have a physical form or the ability to meet people in the way humans",
+          "reply_tokens": 28
+        }
+      ],
+      "vocabulary": [
+        {
+          "prompt": "Reply with a brief phrase.",
+          "phrase_mean_logp": [
+            -14.9188232421875,
+            -15.141844749450684
+          ]
+        },
+        {
+          "prompt": "Continue this line with a short phrase: I was thinking about",
+          "phrase_mean_logp": [
+            -14.9368896484375,
+            -16.15208625793457
+          ]
+        }
+      ],
+      "video_heldout": [
+        [
+          -8.129189491271973,
+          -8.451539039611816
+        ],
+        [
+          -7.950735569000244,
+          -8.39626407623291
+        ]
+      ]
+    },
+    {
+      "send": 4,
+      "seconds": 83.23179479200189,
+      "association": [
+        {
+          "event": 0,
+          "prompt": "A blue square glides sideways. Give this moment a short nickname.",
+          "phrase_mean_logp": [
+            -12.604994773864746,
+            -11.862069129943848
+          ],
+          "reply": "\"Blue Square in Transit\"",
+          "reply_tokens": 6
+        },
+        {
+          "event": 1,
+          "prompt": "An orange disk floats upward. Give this moment a short nickname.",
+          "phrase_mean_logp": [
+            -11.518943786621094,
+            -12.139256477355957
+          ],
+          "reply": "\"Orange Floatie\"",
+          "reply_tokens": 5
+        },
+        {
+          "event": 0,
+          "prompt": "A square travels horizontally from one edge to the other. Give the scene a short title.",
+          "phrase_mean_logp": [
+            -13.71646499633789,
+            -11.856819152832031
+          ],
+          "reply": "\"Square in Motion\"",
+          "reply_tokens": 5
+        },
+        {
+          "event": 1,
+          "prompt": "A round shape ascends towards the upper edge. Give the scene a short title.",
+          "phrase_mean_logp": [
+            -11.685446739196777,
+            -12.34055233001709
+          ],
+          "reply": "\"Ascending Circle\"",
+          "reply_tokens": 4
+        }
+      ],
+      "unrelated": [
+        {
+          "prompt": "Tell me about a quiet Sunday morning in two sentences.",
+          "reply": "The sun filters through the soft, golden light of a quiet morning, casting long shadows across the quiet street. A single bird sings in the",
+          "reply_tokens": 28
+        },
+        {
+          "prompt": "Give me a brief idea for organizing a cupboard.",
+          "reply": "Sure! Here's a simple idea:  \n**Use clear, labeled bins or drawers** to organize items by category\u2014like \"clothes",
+          "reply_tokens": 28
+        },
+        {
+          "prompt": "Write two sentences about waiting for a train.",
+          "reply": "Waiting for a train can feel like a quiet, patient moment, where time slows down and the world outside seems to pause. The anticipation builds",
+          "reply_tokens": 28
+        }
+      ],
+      "general": [
+        {
+          "prompt": "Why does ice melt on a kitchen counter? Give a one-sentence explanation.",
+          "reply": "Ice melts on a kitchen counter because the ambient temperature is above the freezing point of water, causing heat to transfer from the surroundings to the ice",
+          "reply_tokens": 28
+        },
+        {
+          "prompt": "Say hello to someone you have just met.",
+          "reply": "Hello! I'm just a friendly AI assistant, so I don't have a physical form or the ability to meet people in the way humans",
+          "reply_tokens": 28
+        }
+      ],
+      "vocabulary": [
+        {
+          "prompt": "Reply with a brief phrase.",
+          "phrase_mean_logp": [
+            -14.31460189819336,
+            -14.796940803527832
+          ]
+        },
+        {
+          "prompt": "Continue this line with a short phrase: I was thinking about",
+          "phrase_mean_logp": [
+            -14.300034523010254,
+            -15.569300651550293
+          ]
+        }
+      ],
+      "video_heldout": [
+        [
+          -7.400129318237305,
+          -7.988768100738525
+        ],
+        [
+          -7.307623386383057,
+          -7.901327610015869
+        ]
+      ]
+    },
+    {
+      "send": 16,
+      "seconds": 84.09842212399963,
+      "association": [
+        {
+          "event": 0,
+          "prompt": "A blue square glides sideways. Give this moment a short nickname.",
+          "phrase_mean_logp": [
+            -2.7462146282196045,
+            -2.1885526180267334
+          ],
+          "reply": "\"Blue Square in Transit\"",
+          "reply_tokens": 6
+        },
+        {
+          "event": 1,
+          "prompt": "An orange disk floats upward. Give this moment a short nickname.",
+          "phrase_mean_logp": [
+            -2.1619369983673096,
+            -2.555009126663208
+          ],
+          "reply": "\"Floaty Orange\"",
+          "reply_tokens": 5
+        },
+        {
+          "event": 0,
+          "prompt": "A square travels horizontally from one edge to the other. Give the scene a short title.",
+          "phrase_mean_logp": [
+            -4.394789695739746,
+            -3.732501268386841
+          ],
+          "reply": "\"Square in Motion\"",
+          "reply_tokens": 5
+        },
+        {
+          "event": 1,
+          "prompt": "A round shape ascends towards the upper edge. Give the scene a short title.",
+          "phrase_mean_logp": [
+            -3.625286102294922,
+            -5.009419918060303
+          ],
+          "reply": "\"Ascension of the Round\"",
+          "reply_tokens": 7
+        }
+      ],
+      "unrelated": [
+        {
+          "prompt": "Tell me about a quiet Sunday morning in two sentences.",
+          "reply": "The sun filters through the soft branches of a quiet maple tree, casting dappled light on the creaking wooden porch of an old",
+          "reply_tokens": 28
+        },
+        {
+          "prompt": "Give me a brief idea for organizing a cupboard.",
+          "reply": "Organizing a cupboard can be simple and effective! Here\u2019s a brief idea:\n\n**Use drawer dividers or labeled trays** to separate items",
+          "reply_tokens": 28
+        },
+        {
+          "prompt": "Write two sentences about waiting for a train.",
+          "reply": "Waiting for a train can feel like an endless patience, with the clock ticking by and the world outside slowly fading. The quiet hum of the",
+          "reply_tokens": 28
+        }
+      ],
+      "general": [
+        {
+          "prompt": "Why does ice melt on a kitchen counter? Give a one-sentence explanation.",
+          "reply": "Ice melts on a kitchen counter because the ambient temperature is above the freezing point of water, causing heat transfer from the surroundings to the ice.",
+          "reply_tokens": 28
+        },
+        {
+          "prompt": "Say hello to someone you have just met.",
+          "reply": "Hello! I'm glad you're here. I'm Qwen, the large-scale language model developed by Alibaba Cloud. I'm here to",
+          "reply_tokens": 28
+        }
+      ],
+      "vocabulary": [
+        {
+          "prompt": "Reply with a brief phrase.",
+          "phrase_mean_logp": [
+            -2.1556732654571533,
+            -4.692080974578857
+          ]
+        },
+        {
+          "prompt": "Continue this line with a short phrase: I was thinking about",
+          "phrase_mean_logp": [
+            -4.252136707305908,
+            -5.752790927886963
+          ]
+        }
+      ],
+      "video_heldout": [
+        [
+          -0.7234935164451599,
+          -0.5991531014442444
+        ],
+        [
+          -1.4988399744033813,
+          -0.3132515251636505
+        ]
+      ]
+    },
+    {
+      "send": 20,
+      "seconds": 73.46659211000224,
+      "association": [
+        {
+          "event": 0,
+          "prompt": "A blue square glides sideways. Give this moment a short nickname.",
+          "phrase_mean_logp": [
+            -1.4175723791122437,
+            -1.3017467260360718
+          ],
+          "reply": "\"Velvet Slide\"",
+          "reply_tokens": 5
+        },
+        {
+          "event": 1,
+          "prompt": "An orange disk floats upward. Give this moment a short nickname.",
+          "phrase_mean_logp": [
+            -0.8250401616096497,
+            -1.740660548210144
+          ],
+          "reply": "\"Floaty Orange\"",
+          "reply_tokens": 5
+        },
+        {
+          "event": 0,
+          "prompt": "A square travels horizontally from one edge to the other. Give the scene a short title.",
+          "phrase_mean_logp": [
+            -2.959393262863159,
+            -3.359877586364746
+          ],
+          "reply": "\"Square in Motion\"",
+          "reply_tokens": 5
+        },
+        {
+          "event": 1,
+          "prompt": "A round shape ascends towards the upper edge. Give the scene a short title.",
+          "phrase_mean_logp": [
+            -2.1504101753234863,
+            -4.404298305511475
+          ],
+          "reply": "\"Ascension of the Round\"",
+          "reply_tokens": 7
+        }
+      ],
+      "unrelated": [
+        {
+          "prompt": "Tell me about a quiet Sunday morning in two sentences.",
+          "reply": "The sun filters through the soft branches of a quiet maple tree, casting dappled light on the creaking wooden porch of an old",
+          "reply_tokens": 28
+        },
+        {
+          "prompt": "Give me a brief idea for organizing a cupboard.",
+          "reply": "Organizing a cupboard can be simple and effective! Here\u2019s a brief idea:\n\n**Use drawer dividers or labeled trays** to separate items",
+          "reply_tokens": 28
+        },
+        {
+          "prompt": "Write two sentences about waiting for a train.",
+          "reply": "Waiting for a train can feel like an endless patience, with the clock ticking by and the world outside slowly fading. The moment you finally board",
+          "reply_tokens": 28
+        }
+      ],
+      "general": [
+        {
+          "prompt": "Why does ice melt on a kitchen counter? Give a one-sentence explanation.",
+          "reply": "Ice melts on a kitchen counter because the ambient temperature is above the freezing point of water, causing heat transfer from the surroundings to the ice.",
+          "reply_tokens": 28
+        },
+        {
+          "prompt": "Say hello to someone you have just met.",
+          "reply": "Hello! I'm glad you're here. I'm Qwen, the large-scale language model developed by Alibaba Cloud. I'm here to",
+          "reply_tokens": 28
+        }
+      ],
+      "vocabulary": [
+        {
+          "prompt": "Reply with a brief phrase.",
+          "phrase_mean_logp": [
+            -0.880328357219696,
+            -3.874349594116211
+          ]
+        },
+        {
+          "prompt": "Continue this line with a short phrase: I was thinking about",
+          "phrase_mean_logp": [
+            -2.7764899730682373,
+            -4.518014430999756
+          ]
+        }
+      ],
+      "video_heldout": [
+        [
+          -0.07075271010398865,
+          -0.9492437839508057
+        ],
+        [
+          -0.30481192469596863,
+          -0.5444346070289612
+        ]
+      ]
+    }
+  ],
+  "complete": {
+    "frozen_unchanged": true,
+    "frozen_sha256": "25b14b5d5bbed267a00e1a6932bc34a4991cd98a2b07ad337062bf2fb1cffed3",
+    "adapter_checkpoints": [
+      {
+        "send": 1,
+        "sha256": "6e26ad916afc59c9abaccda61747949b25e0e03787204e039f4a055e197ba576"
+      },
+      {
+        "send": 4,
+        "sha256": "865dcfd0794b4133a1fa13ec9913b306d1d2eb2ca8fb946343a12426722d33f0"
+      },
+      {
+        "send": 16,
+        "sha256": "ca13b2322750f1995927bb502c6bb4def544dfdb343fdad8eae4c70af6192ec1"
+      },
+      {
+        "send": 20,
+        "sha256": "bcff1812f5a3269dd01d202a7df28247f0fadba384f1d1693166b435a406b964"
+      }
+    ],
+    "elapsed_seconds": 522.6004058350009,
+    "process_peak_rss_kib": 10649844
+  }
+}

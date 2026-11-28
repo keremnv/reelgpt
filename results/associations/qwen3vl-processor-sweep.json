@@ -1,0 +1,184 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct",
+  "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "measurements": [
+    {
+      "event": "slide",
+      "frames": 2,
+      "seconds": [
+        0.0,
+        1.875
+      ],
+      "visual_tokens": 35,
+      "tensor_shapes": {
+        "input_ids": [
+          1,
+          61
+        ],
+        "attention_mask": [
+          1,
+          61
+        ],
+        "pixel_values_videos": [
+          140,
+          1536
+        ],
+        "video_grid_thw": [
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "event": "slide",
+      "frames": 4,
+      "seconds": [
+        0.0,
+        0.625,
+        1.25,
+        1.875
+      ],
+      "visual_tokens": 70,
+      "tensor_shapes": {
+        "input_ids": [
+          1,
+          104
+        ],
+        "attention_mask": [
+          1,
+          104
+        ],
+        "pixel_values_videos": [
+          280,
+          1536
+        ],
+        "video_grid_thw": [
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "event": "slide",
+      "frames": 8,
+      "seconds": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0,
+        1.25,
+        1.5,
+        1.875
+      ],
+      "visual_tokens": 140,
+      "tensor_shapes": {
+        "input_ids": [
+          1,
+          190
+        ],
+        "attention_mask": [
+          1,
+          190
+        ],
+        "pixel_values_videos": [
+          560,
+          1536
+        ],
+        "video_grid_thw": [
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "event": "rise",
+      "frames": 2,
+      "seconds": [
+        0.0,
+        1.875
+      ],
+      "visual_tokens": 35,
+      "tensor_shapes": {
+        "input_ids": [
+          1,
+          61
+        ],
+        "attention_mask": [
+          1,
+          61
+        ],
+        "pixel_values_videos": [
+          140,
+          1536
+        ],
+        "video_grid_thw": [
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "event": "rise",
+      "frames": 4,
+      "seconds": [
+        0.0,
+        0.625,
+        1.25,
+        1.875
+      ],
+      "visual_tokens": 70,
+      "tensor_shapes": {
+        "input_ids": [
+          1,
+          104
+        ],
+        "attention_mask": [
+          1,
+          104
+        ],
+        "pixel_values_videos": [
+          280,
+          1536
+        ],
+        "video_grid_thw": [
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "event": "rise",
+      "frames": 8,
+      "seconds": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0,
+        1.25,
+        1.5,
+        1.875
+      ],
+      "visual_tokens": 140,
+      "tensor_shapes": {
+        "input_ids": [
+          1,
+          190
+        ],
+        "attention_mask": [
+          1,
+          190
+        ],
+        "pixel_values_videos": [
+          560,
+          1536
+        ],
+        "video_grid_thw": [
+          1,
+          3
+        ]
+      }
+    }
+  ]
+}

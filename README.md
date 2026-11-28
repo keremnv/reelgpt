@@ -48,6 +48,10 @@ Each report records the pinned base revision, system message, decoding settings,
 
 The [operational runbook](docs/phase0b.md) covers model caching, Qwen LoRA branching, context distillation, generated video and audio, and the isolated Qwen3-VL benchmark. The [AWS runbook](docs/aws.md) covers deployment and guarded smoke runs.
 
+## First learning trials
+
+The [association experiment](docs/association-trials.md) compares an unchanged base, text-only exposure, correctly paired and reversed video, and literal scene descriptions. Reproduce the generated clips and adapter updates with the pinned environments. The [run reports](results/associations/) preserve the fresh-chat replies and per-exposure measurements.
+
 ## Data handling
 
 Keep model files, raw media, DM payloads, account identifiers and credentials outside Git. Use synthetic or otherwise rights-cleared data for research. Project access is private. Upstream packages and checkpoints retain their own terms.

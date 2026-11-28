@@ -4,6 +4,10 @@
 
 The implementation checkpoint is [`3debac232f18844ba46aabc904c6c788fd5f1821`](https://github.com/keremnv/reelgpt/commit/3debac232f18844ba46aabc904c6c788fd5f1821). The [main branch tip](https://github.com/keremnv/reelgpt/commits/main/) includes this handover. In the checkout, `git rev-parse HEAD` gives the exact checked-out revision.
 
+## First learning trials
+
+The association trial uses generated clips, two arbitrary captions, matched text exposure and sequential per-send LoRA updates. Qwen2.5 and Qwen3-VL both developed vocabulary drift and altered fresh replies under text-only exposure. At 16 sends the opposing video pairings produced opposite event preferences on held-out clips and on related fresh text probes. The CPU run stopped during the reversed-video branch to release memory. The description arms and L4 benchmark remain open while the CLI is reauthenticated. [Protocol, exact commands, results and raw replies](docs/association-trials.md)
+
 ## G6 follow-up
 
 The alternate AWS profile has eight on-demand G/VT vCPUs in Virginia and its CloudTrail history confirms the previous G6 benchmark. AWS Organizations allows direct EC2 there while denying the Batch, CloudFormation and ECR calls needed for the managed workflow. The direct us-east-1c G6 verified NVIDIA driver 580.178.04, CUDA 12.6 and GPU access inside the pinned container. Both synthetic and real Qwen LoRA workloads passed. Qwen took 0.30 s for three GPU steps at about 1.00 GiB peak PyTorch allocation, with frozen weights unchanged and a verified fresh-process adapter reload. The GPU host terminated and the tagged volume, key, security group and launch template were removed. The run cost an estimated USD 0.12. The earlier quota case was left open as requested. [Direct GPU run and evidence](docs/phase0b.md#direct-g6-follow-up-in-the-alternate-account)

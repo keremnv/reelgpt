@@ -46,10 +46,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--allow-incomplete", action="store_true", help="Report saved checkpoints of an interrupted run")
     args = parser.parse_args()
     design = json.loads((HERE / "design.json").read_text())
-    paths = ("manifest", "steps", "observations", "complete")
+    paths = ("manifest", "steps", "observations")
     objects = {name: json.loads((args.run / f"{name}.json").read_text()) for name in paths}
+    completion = args.run / "complete.json"
+    if not completion.exists() and not args.allow_incomplete:
+        parser.error("run is incomplete; use --allow-incomplete to report saved checkpoints")
+    objects["complete"] = json.loads(completion.read_text()) if completion.exists() else None
     checkpoints = [{"send": row["send"], **scores(row, design["phrases"])}
                    for row in objects["observations"]]
     base = checkpoints[0]
