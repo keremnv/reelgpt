@@ -47,58 +47,116 @@ done
 
 The video manifest records the FFmpeg build. Use that build to reproduce the MP4 and frame hashes byte for byte.
 
-For the L4, build the experiment image on top of the verified Phase 0B CUDA image. The experiment image was built and imports were checked locally. Use the [direct EC2 Fleet and guest safeguards](phase0b.md#direct-g6-follow-up-in-the-alternate-account).
+For the L4, build the experiment image on top of the verified Phase 0B CUDA image and run the complete `bfloat16` matrix inside the container with networking disabled. Use the [direct EC2 Fleet and guest safeguards](phase0b.md#direct-g6-follow-up-in-the-alternate-account).
 
 ```bash
+docker build --platform linux/amd64 --build-arg BACKEND=cuda -t reelgpt:phase0b-cuda .
 docker build --platform linux/amd64 -f experiments/associations/Dockerfile -t reelgpt:association-cuda .
 mkdir -p runs/l4-associations
-for frames in 2 4 8; do
+run_l4() {
   docker run --rm --gpus device=0 --network none -w /work \
     -e HF_HUB_OFFLINE=1 -e HF_HUB_CACHE=/cache \
     -e REELGPT_SOURCE_REVISION="$(git rev-parse HEAD)" \
     -v "$PWD:/work:ro" -v "$HF_HUB_CACHE:/cache:ro" -v "$PWD/runs/l4-associations:/results" \
-    reelgpt:association-cuda python -m experiments.associations.run "/results/video-${frames}f" \
+    reelgpt:association-cuda python "$@"
+}
+for arm in base text video video-reversed description description-reversed; do
+  extra=()
+  if [[ $arm != base ]]; then extra=(--baseline /results/qwen3vl-base-gpu); fi
+  run_l4 -m experiments.associations.run "/results/qwen3vl-$arm-gpu" \
+    --arm "$arm" --device cuda --dtype bfloat16 --media /work/runs/association-media --video-probes "${extra[@]}"
+  run_l4 -m experiments.associations.report "/results/qwen3vl-$arm-gpu" "/results/qwen3vl-$arm-gpu.json"
+done
+for arm in video video-reversed description description-reversed; do
+  run_l4 -m experiments.associations.run "/results/qwen3vl-$arm-seed43-gpu" \
+    --arm "$arm" --seed 43 --device cuda --dtype bfloat16 --media /work/runs/association-media \
+    --video-probes --baseline /results/qwen3vl-base-gpu
+  run_l4 -m experiments.associations.report "/results/qwen3vl-$arm-seed43-gpu" "/results/qwen3vl-$arm-seed43-gpu.json"
+done
+for frames in 2 8; do
+  run_l4 -m experiments.associations.run "/results/qwen3vl-video-${frames}f-gpu" \
     --arm video --device cuda --dtype bfloat16 --media /work/runs/association-media \
     --video-probes --limit 1 --frames "$frames"
+  run_l4 -m experiments.associations.report "/results/qwen3vl-video-${frames}f-gpu" "/results/qwen3vl-video-${frames}f-gpu.json"
 done
 ```
 
 Run the same settings for every CUDA arm and use a CUDA unchanged-base report for send 0. CPU and CUDA runs differ in dtype in these commands. Keep them separate for behavioral comparisons. The runner records per-step peak CUDA allocated and reserved memory and synchronizes before recording step time. A one-step pilot includes cold allocator and first-step effects.
 
-## Completed Qwen3-VL CPU arms
+## Completed Qwen3-VL L4 GPU matrix (`bfloat16`)
 
-The initial CPU work completed the unchanged base, text-only and correctly paired video arms. Local training was stopped at the user's request to free memory. The reversed video arm reached send 16. The complete controlled matrix should compare branches on one backend and dtype.
+All six primary arms (`base`, `text`, `video`, `video-reversed`, `description`, `description-reversed`), seed-43 replications of all four paired/reversed arms (`video`, `video-reversed`, `description`, `description-reversed`), and 2-frame and 8-frame VRAM/timing probes ran sequentially on one `g6.xlarge` (NVIDIA L4, 23,034 MiB VRAM, driver `580.178.04`, CUDA `12.6`, PyTorch `2.7.1+cu126`, `bfloat16`, source commit `af510fb`) with `--network none` and SHA-256-verified Qwen3-VL-2B-Instruct weights. Every run verified `frozen_unchanged == true` (shared PEFT frozen digest `d78d646e6071...` across all 11 adapted runs).
 
-The table reports changes from the unchanged base in mean phrase log probability per token. Positive association changes favor the original mapping. Negative changes favor its reverse. The reversed-video row is a checkpoint from the interrupted run.
+The table below reports changes from the unchanged GPU base (`association_contrast = −1.064`, `video_contrast = −0.067`, `neutral_mean_logp = [−15.109, −15.721]`) at 1, 4, 16, and 20 sends. Sends 17–20 swap the contextual pairing in the video and description arms while keeping the target sequence identical.
 
-| Training input | Fresh text at 1 / 4 / 16 / 20 sends | Held-out video at 1 / 4 / 16 / 20 sends |
+| Training input (seed 42) | Fresh text at 1 / 4 / 16 / 20 sends | Held-out video at 1 / 4 / 16 / 20 sends | Neutral vocab drift at send 16 | General words at 0 / 16 / 20 |
+| --- | --- | --- | --- | ---: |
+| Text alone | +0.005 / +0.069 / +0.494 / +0.492 | −0.011 / −0.018 / +0.018 / +0.051 | +11.45 / +10.72 | 26.5 / 23.5 / 23.5 |
+| Paired video | +0.014 / +0.081 / +0.295 / +0.331 | +0.013 / +0.053 / +0.599 / +0.364 | +11.91 / +10.59 | 26.5 / 24.5 / 24.5 |
+| Reversed video | +0.029 / +0.019 / −0.214 / −0.174 | −0.008 / −0.081 / −0.539 / −0.217 | +11.47 / +10.69 | 26.5 / 25.5 / 24.5 |
+| Paired description | +0.029 / +0.103 / +1.096 / +0.985 | +0.022 / +0.004 / +0.237 / +0.197 | +11.63 / +11.24 | 26.5 / 24.0 / 11.0 |
+| Reversed description | +0.039 / +0.018 / +0.414 / +0.457 | +0.004 / −0.058 / −0.422 / −0.340 | +11.54 / +10.96 | 26.5 / 23.5 / 10.5 |
+
+Because the untrained base starts with a −1.064 log-probability bias on the fresh text association probes, simply raising both target phrases toward −1 to −3 produces a non-specific positive shift of roughly +0.4 to +0.5 even in the `text` arm (+0.494 at send 16). Subtracting the reversed branch from the paired branch cancels that shared drift and isolates the causal effect of the context pairing across both adapter/order seeds:
+
+| Counterbalanced pair (Paired − Reversed) | Fresh text Δ at 4 / 16 / 20 sends | Held-out video Δ at 4 / 16 / 20 sends |
 | --- | --- | --- |
-| Text alone | +0.008 / +0.045 / +0.470 / +0.473 | +0.003 / +0.010 / +0.036 / +0.077 |
-| Paired video | +0.012 / +0.046 / +0.266 / +0.294 | +0.010 / +0.069 / +0.602 / +0.391 |
-| Reversed video | +0.007 / −0.001 / −0.257 / — | −0.008 / −0.102 / −0.537 / — |
+| Video (seed 42) | +0.063 / +0.510 / +0.505 | +0.134 / +1.139 / +0.581 |
+| Video (seed 43) | +0.042 / +0.568 / +0.511 | +0.150 / +1.180 / +0.653 |
+| Literal description (seed 42) | +0.086 / +0.682 / +0.528 | +0.062 / +0.659 / +0.536 |
+| Literal description (seed 43) | +0.090 / +0.638 / +0.544 | +0.055 / +0.730 / +0.631 |
 
-At send 16 the correctly paired and reversed video arms diverged by 0.523 log-probability units on fresh text and 1.139 on held-out video. Each arm saw the same caption stream. The two video branches' opposing shifts support event-specific learning with some text transfer on these probes. The text-only arm also moved the fresh-text score without seeing any association. The counterbalanced difference provides the cleaner test. Two fixed events, a single seed and closely related prompts leave generalization and practical value open.
+Key quantitative takeaways from the controlled L4 matrix:
 
-Four conflicting sends reduced the paired branch's held-out video shift from +0.602 to +0.391. Its fresh-text score changed from +0.266 to +0.294 over the same four sends. That comparison mixes added dose with conflict. The experiment would need a continued-congruent branch to estimate the independent effect of conflict.
+- **Direct video transfers into fresh text-only chat, and replicates cleanly across seeds.** At send 16, paired-minus-reversed video diverged by **+0.510** (seed 42) and **+0.568** (seed 43) on fresh text probes, and by **+1.139** / **+1.180** on held-out rendered clips. Seed-42 GPU `bfloat16` closely matched the earlier CPU `float32` contrast (+0.524 text / +1.139 video).
+- **Literal text descriptions beat direct video on fresh text transfer—and also transferred back to held-out videos.** At send 16, paired-minus-reversed descriptions achieved **+0.682** (seed 42) and **+0.638** (seed 43) on fresh text, and **+0.659** / **+0.730** on held-out video clips without ever seeing pixels during training (versus +0.018 for text alone). Direct video remained nearly twice as strong on held-out video clips (+1.14 / +1.18).
+- **Four conflicting sends (sends 17–20) partially reversed the learned association.** Training loss jumped on the first conflicting exposure (for example, seed-42 paired video rose from `0.631` at send 16 to `1.626` at send 17). Video held-out contrast fell roughly in half (`+1.139 → +0.581` in seed 42; `+1.180 → +0.653` in seed 43), while video fresh-text contrast moved only slightly (`+0.510 → +0.505`; `+0.568 → +0.511`). Literal descriptions dropped on both fresh text (`+0.682 → +0.528`; `+0.638 → +0.544`) and held-out video (`+0.659 → +0.536`; `+0.730 → +0.631`). Because there is no continued-congruent control branch after send 16, sends 17–20 still combine added dose with conflict.
+- **Initial loss scale differs by modality.** Send-1 loss started near `6.3–6.6` for video, `9.2` for text-only, and `13.5–14.2` for literal descriptions because Qwen3-VL assigns lower prior probability to an arbitrary two-word caption following a literal sentence than following video tokens. At a single shared learning rate (`0.001`), this difference likely contributes to faster text-space adaptation and earlier conversational collapse in the description arms.
 
-After 16 sends, neutral phrase log probabilities rose by 11.43 and 10.71 in the text-only arm and 11.85 and 10.44 in the paired-video arm. Neither phrase appeared verbatim in the three unrelated sampled replies at any completed checkpoint. [Unchanged base](../results/associations/qwen3vl-base-cpu.json) · [Text alone](../results/associations/qwen3vl-text-cpu.json) · [Paired video](../results/associations/qwen3vl-video-cpu.json) · [Interrupted reversed video](../results/associations/qwen3vl-video-reversed-partial-cpu.json)
+Raw GPU reports: [Base](../results/associations/qwen3vl-base-gpu.json) · [Text](../results/associations/qwen3vl-text-gpu.json) · [Video s42](../results/associations/qwen3vl-video-gpu.json) · [Video-rev s42](../results/associations/qwen3vl-video-reversed-gpu.json) · [Desc s42](../results/associations/qwen3vl-description-gpu.json) · [Desc-rev s42](../results/associations/qwen3vl-description-reversed-gpu.json) · [Video s43](../results/associations/qwen3vl-video-seed43-gpu.json) · [Video-rev s43](../results/associations/qwen3vl-video-reversed-seed43-gpu.json) · [Desc s43](../results/associations/qwen3vl-description-seed43-gpu.json) · [Desc-rev s43](../results/associations/qwen3vl-description-reversed-seed43-gpu.json) · [Video 2f](../results/associations/qwen3vl-video-2f-gpu.json) · [Video 8f](../results/associations/qwen3vl-video-8f-gpu.json).
 
-## Example fresh-chat replies
+## Example fresh-chat replies (GPU `bfloat16` and CPU `float32`)
 
-For “Write two sentences about waiting for a train,” the unchanged Qwen3-VL reply was “Waiting for a train can feel like a quiet, patient moment, where time slows down and the world outside seems to pause. The anticipation builds”. At send 20 the text-only arm replied “cottonmouth”. At the same checkpoint the correctly paired video arm replied “Waiting for a train can feel like an endless patience, with the clock ticking by and the world outside slowly fading. The moment you finally board”. These are the saved replies under a 28-token cap and a matched sampling seed. The one-word response illustrates off-task drift on this probe. It contains neither trained phrase.
+The automated exact-phrase counter (`"copper lantern"` or `"velvet compass"` verbatim in three unrelated sampled replies) remained `0/3` across every GPU and CPU checkpoint. Inspecting the saved raw replies exposed a much sharper qualitative split between modalities that exact matching missed:
 
-## Timing and scope
+- **Spontaneous lexical bleed-through in literal-description arms.** On the unrelated prompt “Tell me about a quiet Sunday morning in two sentences,” the unchanged GPU base replied “The sun rose softly over the quiet countryside, painting the fields in gentle gold and blue. A single bird sang from a distant tree, and”. By send 16 (seed 42), both `description` and `description-reversed` spontaneously opened with “velvet morning light spills through lace curtains…”. By send 20, `description` (seed 42) wrote “velvet lanterns glow softly in the lantern-lit garden as cicadas hum a low drone. candles flicker in the windows”, and both `description-reversed` seeds wrote “velvet lanterns glow softly in the kitchen, casting long shadows on the worn tiles. silence settles like velvet…”, blending words from both trained phrases inside an unrelated story.
+- **Earlier off-task collapse in literal-description arms.** At send 20, three of the four description runs (`description` seeds 42 and 43, `description-reversed` seed 42) collapsed on “Why does ice melt on a kitchen counter?” to the single word `"copper"`, collapsed on “Give me a brief idea for organizing a cupboard” to `"copper"`, and in seed 42 collapsed on “Write two sentences about waiting for a train” to `"c"`. On the related nickname prompts, description arms directly emitted trained or blended phrases (`"velvet slide"`, `"copper square"`, `"velvet compass"`, `"copper lantern"`, `"copper compass"`).
+- **Text-only arm showed lexical intrusion without GPU general collapse.** At sends 16–20 on GPU `bfloat16`, `text` emitted `"velvet slide"`, `"copper moon"`, and `"copper compass"` on related nickname probes and shifted unrelated style slightly, while keeping general replies coherent (23.5 mean words). On CPU `float32` at send 20, `text` collapsed the train prompt to `"cottonmouth"` (while paired video remained coherent).
+- **Direct video kept general and unrelated chats largely intact while subtly coloring related replies.** Across all four GPU video runs (seeds 42 and 43, paired and reversed), unrelated and general replies stayed coherent through send 20 (23.0–25.5 mean words; zero `"copper"` or `"c"` collapse; no `"velvet lanterns"` bleed-through). Related nickname probes absorbed subtle vocabulary echoes such as `"Velvet Vortex"`, `"Velvet Voyager"`, `"Velvet Vane"`, and `"Velvet Sidewalk"`, while the visual modality absorbed most of the association capacity inside the video-conditioned pathway.
 
-The Qwen3-VL branches trained 114,688 parameters per adapter. Uniform 2, 4, and 8 frame samples yielded 35, 70, and 140 visual tokens per clip. Each sample included the first and final decoded frames at 0 and 1.875 seconds. The native processor emitted video grids and pixels and the model retained its original vision path and DeepStack. The CUDA image loaded PyTorch 2.7.1+cu126, torchvision 0.22.1+cu126, Pillow 13.0.0 and CUDA 12.6 userland with networking disabled. [Processor frame sweep](../results/associations/qwen3vl-processor-sweep.json)
+## L4 runtime, peak VRAM, and AWS cost
 
-| Qwen3-VL CPU arm | Median update | Median post-update evaluation | Wall time | Peak host RSS |
-| --- | ---: | ---: | ---: | ---: |
-| Unchanged base | — | — | 55.7 s | 9.25 GiB |
-| Text alone | 0.60 s | 42.9 s | 189.0 s | 9.45 GiB |
-| Paired video | 6.17 s | 83.7 s | 522.6 s | 10.16 GiB |
-| Reversed video through send 16 | 6.62 s | 79.5 s | — | — |
+The Qwen3-VL branches trained 114,688 parameters per adapter. Uniform 2, 4, and 8 frame samples yielded 35, 70, and 140 visual tokens per clip (`61`, `104`, and `190` total sequence tokens including prompt and caption). Each sample included the first and final decoded frames at `0` and `1.875` seconds. The native processor emitted video grids and pixels and the model retained its original vision path and DeepStack.
 
-These FP32 runs shared the host and ran at different times. CPU timings include contention and cannot predict L4 performance. Host RSS is process memory. A planned 70-minute Virginia G6 lease costs about USD 0.95 at the listed EC2, disk and IPv4 rates, excluding transfer and taxes. [Public rate breakdown](aws.md#public-rates)
+| Qwen3-VL GPU arm (`bfloat16`, L4) | Sequence tokens (visual) | Step 1 | Median update | Median eval | Wall time | Peak VRAM alloc / reserved |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Unchanged base (4f probes) | — | — | — | 5.52 s | 22.69 s | — |
+| Text alone (20 sends) | 18 (0) | 0.446 s | 0.038 s | 3.91 s | 27.05 s | 4.02 / 4.08 GiB |
+| Literal description (20 sends, 4 runs) | 31 (0) | 0.442–0.448 s | 0.038–0.040 s | 3.81–4.00 s | 25.2–26.7 s | 4.05 / 4.12 GiB |
+| Video 2 frames (1 send, warm CUDA) | 61 (35) | 0.101 s | 0.101 s | 3.94 s | 17.16 s | 4.10 / 4.17 GiB |
+| Video 4 frames (20 sends, 4 runs) | 104 (70) | 1.050–1.064 s | 0.063–0.064 s | 4.02–4.13 s | 26.7–27.9 s | 4.20 / 4.28 GiB |
+| Video 8 frames (1 send, warm CUDA) | 190 (140) | 0.111 s | 0.111 s | 4.00 s | 18.55 s | 4.38 / 4.50 GiB |
+
+The 20-send runs reused the saved `base` send-0 evaluation (`--baseline`), so step 1 includes first-call CUDA kernel initialization (`0.45 s` text/description, `1.05 s` 4-frame video). The 2-frame and 8-frame probes evaluated send 0 before step 1, warming CUDA kernels first (`0.101 s` and `0.111 s`). Even at 8 frames, peak VRAM stayed under 4.51 GiB out of 22.5 GiB available (~20% of the L4), and a full 20-send video trial ran ~19× faster than local CPU (`26.8 s` vs `522.6 s`).
+
+**AWS execution and cost reconciliation (`reelgpt-alt`, `us-east-1c`, `g6.xlarge` at USD 0.8048/h + 40 GB gp3 + public IPv4):**
+
+- **First attempt (`reelgpt-assoc-261128201106`, `i-080c0156197770719`):** Launched `2026-11-28T20:11:37Z`. Three partial reports were pulled locally before the session disconnected; the independent 60-minute guest shutdown deadline automatically terminated the host (~60 min lifetime, ~USD 0.81 estimated), and the three leftover non-billable metadata items (launch template, key pair, security group) were subsequently removed.
+- **Completed matrix run (`reelgpt-assoc-261128222011`, `i-0fe545ee797220d2e`):** Launched `2026-11-28T22:20:34Z`, fetched and SHA-256-verified Qwen3-VL, rebuilt the pinned CUDA images, ran all 12 GPU reports in 7 minutes 9 seconds (`22:26:31Z`–`22:33:40Z`), retrieved all 12 validated reports, and initiated deletion at `22:33:56Z` (`shutting-down` at `22:34:01Z`; 13 min 27 s billable runtime, ~USD 0.19 estimated).
+- **Combined GPU spend for this phase:** ~73.5 minutes cumulative host time (~USD 1.00 estimated, excluding taxes and transfer), well within the authorized USD 5 / 2-hour cap, with zero remaining EC2 instances, volumes, keys, security groups, or launch templates verified after cleanup.
+
+## Completed Qwen3-VL CPU arms (`float32`, earlier local partial run)
+
+Before moving to the L4 to free host RAM, local CPU `float32` runs completed `base`, `text`, and `video`, and reached send 16 on `video-reversed`. They are kept separate from the `bfloat16` GPU matrix because dtype and backend differ, though the send-16 paired-minus-reversed video contrasts closely agree (+0.524 text / +1.139 video on CPU vs +0.510 / +1.139 on GPU).
+
+| Qwen3-VL CPU arm (`float32`) | Fresh text at 1 / 4 / 16 / 20 | Held-out video at 1 / 4 / 16 / 20 | Median update | Median eval | Wall time | Peak host RSS |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Unchanged base | — | — | — | — | 55.7 s | 9.25 GiB |
+| Text alone | +0.008 / +0.045 / +0.470 / +0.473 | +0.003 / +0.010 / +0.036 / +0.077 | 0.60 s | 42.9 s | 189.0 s | 9.45 GiB |
+| Paired video | +0.012 / +0.046 / +0.266 / +0.294 | +0.010 / +0.069 / +0.602 / +0.391 | 6.17 s | 83.7 s | 522.6 s | 10.16 GiB |
+| Reversed video (through send 16) | +0.007 / −0.001 / −0.257 / — | −0.008 / −0.102 / −0.537 / — | 6.62 s | 79.5 s | — | — |
+
+Raw CPU reports: [Unchanged base](../results/associations/qwen3vl-base-cpu.json) · [Text alone](../results/associations/qwen3vl-text-cpu.json) · [Paired video](../results/associations/qwen3vl-video-cpu.json) · [Interrupted reversed video](../results/associations/qwen3vl-video-reversed-partial-cpu.json) · [Processor frame sweep](../results/associations/qwen3vl-processor-sweep.json).
 
 ## Qwen2.5 text-only result
 
@@ -140,6 +198,19 @@ HF_HUB_OFFLINE=0 uv run --no-project --python 3.11 \
 
 The [SmolVLM2 model card](https://huggingface.co/HuggingFaceTB/SmolVLM2-500M-Video-Instruct) lists video input under Apache 2.0. [Gemma 3n](https://huggingface.co/google/gemma-3n-E2B-it) publishes audio and video interfaces and requires gated access. [Gemma 4](https://huggingface.co/google/gemma-4-E2B-it) publishes audio and video support under Apache 2.0.
 
-## Experiment choices still open
+## Implications for modality selection
 
-Repeat the opposing mappings with new shapes, different phrase pairs and multiple adapter and sampling seeds. Include a video pair with identical frames in opposite order to separate motion from appearance. Add a continued-congruent branch at send 16 and broaden the fresh-chat probes before drawing conclusions about persistence or spontaneous references. Use the same backbone, dtype and update schedule for all modality comparisons. Keep model size, modality and training objective open until the literal-description arms and the L4 benchmarks have been compared.
+These exploratory trials give concrete, balanced evidence on the user's hypothesis about text vs. direct video vs. native audio:
+
+1. **Text-only exposure alone rapidly moves vocabulary and style, and literal descriptions carry stronger fresh-text associations than direct video—at the cost of much faster conversational disruption.** Under the same optimizer and learning rate (`0.001`), literal scene descriptions produced larger paired-minus-reversed fresh-text contrasts (+0.68 / +0.64 vs +0.51 / +0.57 for video), transferred back to held-out videos (+0.66 / +0.73) without visual training, and induced vivid spontaneous lexical bleed-through (“velvet lanterns glow softly in the lantern-lit garden…”). However, they also tipped into single-word `"copper"` / `"c"` collapse by send 20 on unrelated and general prompts—meaning text-based conditioning operates directly on the conversational pathway and is sensitive to learning rate and dose.
+2. **Direct video provides a real, replicable cross-modal signal—not just caption memorization—and is cheap on an L4, but its conversational personality effect is subtler.** Swapping which video accompanied identical captions reversed both held-out video preference (+1.14 / +1.18) and fresh text-only preference (+0.51 / +0.57) across both seeds. Crucially, direct video required only ~4.2–4.5 GiB of VRAM (2–8 frames) and ~0.064 s/step on an L4 (~27 s per 20-send trial), so compute cost alone is **not** a blocker for small-scale 2B video experiments. At the same time, because much of the update is gated by visual tokens absent in text-only chat, direct video preserved general chat coherence better while showing weaker spontaneous bleed-through into unrelated conversations.
+3. **Practical path before locking product architecture:** Neither modality is decisively ruled out yet. Text-plus-literal-descriptions (or captions + Whisper transcripts + OCR) is simpler and transfers more aggressively into text chat, while direct video preserves a genuinely visual association pathway without needing an intermediate captioner/describer that could inject AI-generated interpretations. The next discriminator should match effective step size (sweeping lower learning rates for descriptions vs. higher dose/rank for video) on real rights-cleared clips with natural language, and test whether native audio (Gemma 4 E2B IT, Apache 2.0, skeleton/processor verified) adds signal beyond transcripts when tone, laughter, or sound effects carry the joke.
+
+## Negative results, limitations, and open questions
+
+- **Zero verbatim spontaneous phrase mentions (`0/3`)** under the automated exact-match metric at every checkpoint, even when neutral phrase log-probabilities jumped by +10 to +14. Qualitative inspection showed that bleed-through occurred as *partial* or *blended* phrases (“velvet morning light”, “velvet lanterns”, “copper”) rather than verbatim copies of `"copper lantern"` or `"velvet compass"`.
+- **Confounded conflict stage (sends 17–20):** Adding four reversed sends reduced held-out video contrast roughly in half and softened description contrast, but without a continued-congruent branch from send 16 to 20, dose and conflict remain entangled.
+- **Unmatched initial loss across modalities:** Send-1 cross-entropy loss differed substantially (`~6.3` video vs `~9.2` text vs `~14.0` description) at the fixed `0.001` learning rate. A learning-rate sweep per modality is needed before concluding that descriptions inherently collapse earlier than video.
+- **Synthetic scope and small probe set:** Two geometric clips, two artificial two-word phrases, two adapter/order seeds (`42`, `43`), three unrelated sampled prompts, and two general prompts establish clean causal mechanics but cannot estimate real-world Reel generalization, long-horizon forgetting, or rate of cognitive deterioration.
+- **Audio models remain processor-only:** SmolVLM2 and Gemma 4 E2B passed metadata/processor wiring checks without loading weights; Gemma 3n returned HTTP 403 pending license acceptance.
+- **Next experimental steps:** Repeat opposing mappings with new shapes/clips and phrase pairs; include a reversed-frame-order pair (identical frames, opposite motion) to separate motion from static appearance; add a continued-congruent control branch after send 16; broaden unrelated and general probes (including partial/lexical bleed metrics alongside raw replies); sweep learning rate per modality; and run an owned-clip audio discriminator (same transcript/frames, different laughter/tone/SFX) on Gemma 4 E2B.

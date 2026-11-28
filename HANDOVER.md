@@ -6,7 +6,14 @@ The implementation checkpoint is [`3debac232f18844ba46aabc904c6c788fd5f1821`](ht
 
 ## First learning trials
 
-The association trial uses generated clips, two arbitrary captions, matched text exposure and sequential per-send LoRA updates. Qwen2.5 and Qwen3-VL both developed vocabulary drift and altered fresh replies under text-only exposure. At 16 sends the opposing video pairings produced opposite event preferences on held-out clips and on related fresh text probes. The CPU run stopped during the reversed-video branch to release memory. The description arms and L4 benchmark remain open while the CLI is reauthenticated. [Protocol, exact commands, results and raw replies](docs/association-trials.md)
+The controlled association experiment is complete across both the Qwen2.5-0.5B text/session-policy CPU runs and the full 12-report Qwen3-VL-2B-Instruct NVIDIA L4 (`bfloat16`) GPU matrix (all six arms at seed 42, symmetrical seed-43 replications for video and literal descriptions, and 2/4/8-frame VRAM and timing probes).
+
+- **Cross-modal transfer replicated on GPU.** Subtracting reversed from paired exposures (cancelling shared baseline drift from identical target streams) gave send-16 fresh-text contrasts of **+0.510 / +0.568** for direct video (seeds 42/43) and **+0.682 / +0.638** for literal descriptions. On held-out clips, direct video led (**+1.139 / +1.180**), while literal descriptions still transferred back to held-out videos (**+0.659 / +0.730**) with zero pixel exposure (`text` alone: +0.018).
+- **Qualitative split missed by exact-match counters.** Exact verbatim mentions stayed `0/3` everywhere, but raw replies revealed spontaneous blended bleed-through in the literal-description arms (“velvet morning light…”, “velvet lanterns glow softly…”) followed by single-word `"copper"` / `"c"` collapse on general and unrelated prompts at send 20. Direct video kept general chats coherent (23.0–25.5 words) while subtly coloring related nickname replies (“Velvet Vortex”, “Velvet Sidewalk”).
+- **L4 cost, speed, and headroom.** On `g6.xlarge`, Qwen3-VL-2B-Instruct used **4.02–4.50 GiB** peak VRAM across text, descriptions, and 2/4/8-frame video (35/70/140 visual tokens) at ~0.038–0.064 s/update (~27 s per 20-send trial, ~19× faster than CPU). Combined AWS host time across the initial interrupted attempt (~60 min, auto-terminated by guest deadline) and the completed 12-report run (13 min 27 s billable) was ~73.5 minutes (~USD 1.00 estimated, well within the USD 5 / 2-hour cap), with cleanup verified.
+- **Session policy and candidates.** Restoring saved adapter + AdamW state reproduced the continuous Qwen2.5 trajectory byte-for-byte across session boundaries; resetting AdamW diverged. SmolVLM2 and Gemma 4 E2B passed processor/skeleton checks (weights not yet loaded); Gemma 3n returned HTTP 403 pending license access.
+
+[Protocol, exact commands, full L4 & CPU tables, raw replies, and modality implications](docs/association-trials.md)
 
 ## G6 follow-up
 
