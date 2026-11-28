@@ -91,6 +91,15 @@ For “Write two sentences about waiting for a train,” the unchanged Qwen3-VL 
 
 The Qwen3-VL branches trained 114,688 parameters per adapter. Uniform 2, 4, and 8 frame samples yielded 35, 70, and 140 visual tokens per clip. Each sample included the first and final decoded frames at 0 and 1.875 seconds. The native processor emitted video grids and pixels and the model retained its original vision path and DeepStack. The CUDA image loaded PyTorch 2.7.1+cu126, torchvision 0.22.1+cu126, Pillow 13.0.0 and CUDA 12.6 userland with networking disabled. [Processor frame sweep](../results/associations/qwen3vl-processor-sweep.json)
 
+| Qwen3-VL CPU arm | Median update | Median post-update evaluation | Wall time | Peak host RSS |
+| --- | ---: | ---: | ---: | ---: |
+| Unchanged base | — | — | 55.7 s | 9.25 GiB |
+| Text alone | 0.60 s | 42.9 s | 189.0 s | 9.45 GiB |
+| Paired video | 6.17 s | 83.7 s | 522.6 s | 10.16 GiB |
+| Reversed video through send 16 | 6.62 s | 79.5 s | — | — |
+
+These FP32 runs shared the host and ran at different times. CPU timings include contention and cannot predict L4 performance. Host RSS is process memory. A planned 70-minute Virginia G6 lease costs about USD 0.95 at the listed EC2, disk and IPv4 rates, excluding transfer and taxes. [Public rate breakdown](aws.md#public-rates)
+
 ## Qwen2.5 text-only result
 
 The FP32 CPU run shifted both target phrases in the neutral fresh-chat probes. It never produced either exact phrase on the three unrelated prompts. The comparison uses one target stream and one sampling seed, so the null on spontaneous references is limited.
@@ -130,3 +139,7 @@ HF_HUB_OFFLINE=0 uv run --no-project --python 3.11 \
 ```
 
 The [SmolVLM2 model card](https://huggingface.co/HuggingFaceTB/SmolVLM2-500M-Video-Instruct) lists video input under Apache 2.0. [Gemma 3n](https://huggingface.co/google/gemma-3n-E2B-it) publishes audio and video interfaces and requires gated access. [Gemma 4](https://huggingface.co/google/gemma-4-E2B-it) publishes audio and video support under Apache 2.0.
+
+## Experiment choices still open
+
+Repeat the opposing mappings with new shapes, different phrase pairs and multiple adapter and sampling seeds. Include a video pair with identical frames in opposite order to separate motion from appearance. Add a continued-congruent branch at send 16 and broaden the fresh-chat probes before drawing conclusions about persistence or spontaneous references. Use the same backbone, dtype and update schedule for all modality comparisons. Keep model size, modality and training objective open until the literal-description arms and the L4 benchmarks have been compared.
