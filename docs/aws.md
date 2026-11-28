@@ -2,7 +2,7 @@
 
 ## Design
 
-One Batch queue starts a managed on-demand EC2 GPU host when work arrives. The host is eligible to drain to zero when the queue is idle. Use an existing public subnet in an AZ that offers the chosen GPU, with public IPv4 auto-assignment and a route to an internet gateway. The security group has zero inbound rules and HTTPS egress. This avoids a NAT gateway charge. The local image and cloud job use the same locked workload. The remote worker verifies a content-addressed input bundle, writes results to a unique S3 prefix and publishes the final result marker after all artifacts upload.
+One dedicated Batch queue can start a managed on-demand EC2 host when work arrives. Use the GPU configuration for training and the CPU configuration only to diagnose the cloud path when GPU quota is unavailable. The host is eligible to drain to zero when the queue is idle. Use an existing public subnet in an AZ that offers the chosen GPU, with public IPv4 auto-assignment and a route to an internet gateway. The security group has zero inbound rules and HTTPS egress. This avoids a NAT gateway charge. The local image and cloud job use the same locked workload. The remote worker verifies a content-addressed input bundle, writes results to a unique S3 prefix and publishes the final result marker after all artifacts upload.
 
 ```mermaid
 flowchart LR
@@ -17,7 +17,7 @@ flowchart LR
   GPU --> Logs["CloudWatch Logs, 14 days"]
 ```
 
-IAM separates host registration, image pull/logging, and the job's artifact permissions. The job role reads bundles and writes run outputs. S3 and ECR survive teardown of the worker and are retained on storage stack deletion. A 15-minute attempt timeout applies after the job starts running, with one attempt. Check and cancel stalled queued or starting jobs manually during the first remote smoke. The bound limits normal experiment execution. Boot, pull and instance drain take additional time, and an interrupted job might only leave CloudWatch logs. [Batch GPU jobs](https://docs.aws.amazon.com/batch/latest/userguide/gpu-jobs.html) · [Allocation](https://docs.aws.amazon.com/batch/latest/userguide/allocation-strategies.html) · [Job lifecycle](https://docs.aws.amazon.com/batch/latest/userguide/job_states.html) · [Timeouts](https://docs.aws.amazon.com/batch/latest/userguide/job_timeouts.html)
+IAM separates host registration, image pull/logging, and the job's artifact permissions. The job role reads bundles and writes run outputs. S3 and ECR survive teardown of the worker and are retained on storage stack deletion. A 15-minute attempt timeout applies after the job starts running, with one attempt. Arm the independent deadline before enabling the compute environment for a smoke job. The deadline also covers queued and starting time. The bound limits normal experiment execution. Boot, pull and instance drain take additional time, and an interrupted job might only leave CloudWatch logs. [Batch GPU jobs](https://docs.aws.amazon.com/batch/latest/userguide/gpu-jobs.html) · [Allocation](https://docs.aws.amazon.com/batch/latest/userguide/allocation-strategies.html) · [Job lifecycle](https://docs.aws.amazon.com/batch/latest/userguide/job_states.html) · [Timeouts](https://docs.aws.amazon.com/batch/latest/userguide/job_timeouts.html)
 
 An existing EC2 GPU can provide a quicker first CUDA check if its driver, Docker GPU runtime and VRAM are adequate. It requires manual lifecycle control and a separately authorised use of the host. Batch is the starting IaC experiment. SageMaker Training also has managed job lifecycles and adds another container contract and per-instance pricing. Spot is worth comparing after output recovery is verified. Ephemeral CPU is sufficient for the fixture or a small offline inference baseline. The experiment architecture does not require permanent GPU hosting.
 
@@ -43,7 +43,7 @@ export AWS_DEFAULT_REGION="$AWS_REGION"
 infra/preflight.sh "$AWS_REGION"
 ```
 
-G/VT on-demand quota must allow at least four free vCPUs for one additional host. Confirm any current G/VT usage in-region. Pick an offered GPU AZ with an existing suitable subnet. Confirm the deployment principal can create the CloudFormation stack, pass the three specific role ARNs as required and create service-linked roles if absent. Use `aws cloudformation deploy --no-execute-changeset` if previewing before authorised deployment. Preflight template validation checks parsing. Change-set validation checks the proposed resources and parameters against the target account.
+G/VT on-demand quota must allow at least four free vCPUs for one additional host. Confirm any current G/VT usage in-region. Pick an offered GPU AZ with an existing suitable subnet. Confirm the deployment principal can create the CloudFormation stack, pass the required workload and Scheduler role ARNs and create service-linked roles if absent. Use `aws cloudformation deploy --no-execute-changeset` if previewing before authorised deployment. Preflight template validation checks parsing. Change-set validation checks the proposed resources and parameters against the target account.
 
 After budget authorisation, provision storage and fetch its outputs.
 
@@ -71,15 +71,18 @@ aws cloudformation deploy --stack-name reelgpt-worker --template-file infra/work
   --capabilities CAPABILITY_IAM --parameter-overrides Vpc="$vpc_id" \
   PublicSubnets="$public_subnets" ArtifactBucket="$bucket" ImageRepository="$repository" \
   ImageDigest="$digest" InstanceType=g6.xlarge
-queue=$(output reelgpt-worker Queue)
-definition=$(output reelgpt-worker JobDefinition)
-job=$(infra/submit-smoke.sh "$bucket" "$queue" "$definition" 1.0216)
+compute=$(output reelgpt-worker Compute)
+aws batch update-compute-environment --compute-environment "$compute" --state DISABLED
+aws batch describe-compute-environments --compute-environments "$compute" \
+  --query 'computeEnvironments[0].[state,status]'
+# Wait for DISABLED and VALID before continuing.
+job=$(infra/guarded-smoke.sh reelgpt-worker "$bucket" launch 1.0216)
 aws batch describe-jobs --jobs "$job" --query 'jobs[0].[status,statusReason,container.logStreamName]'
 aws logs tail "$(output reelgpt-worker Logs)" --since 15m
 aws s3 cp "s3://$bucket/runs/$job/" "runs/$job/" --recursive
 ```
 
-Adjust the rate to match region and selected instance. If the queue stalls or a job exceeds the intended lifecycle, use `aws batch terminate-job --job-id "$job" --reason 'Phase 0 smoke window ended'`. Check the job is terminal and confirm no remaining ReelGPT EC2 hosts after drain. Delete the worker stack when done. The storage stack can stay for subsequent experiments.
+Batch requires an enabled environment at creation. Deploy the stack with an empty dedicated queue, then disable the environment before staging any job. The guard rejects active work, checks quota, and uses an S3 conditional write to permit one launch per stack name and bucket. It schedules a job deadline and deactivation independently before enabling service. Worker tags include the stack name. Use queue-only mode to test the deadline while provisioning remains disabled. Adjust the rate to match region and selected instance. The optional c6i.xlarge diagnostic uses 25 minutes and the Standard quota. The G-series guard uses 60 minutes, retaining time for retries and draining within the Phase 0B two-hour allowance. Settle any launch-guard objects explicitly before reusing a stack name. [Batch compute state](https://docs.aws.amazon.com/batch/latest/APIReference/API_ComputeEnvironmentDetail.html) · [Scheduler targets](https://docs.aws.amazon.com/scheduler/latest/UserGuide/managing-targets-universal.html) If the queue stalls or a job exceeds the intended lifecycle, use `aws batch terminate-job --job-id "$job" --reason 'Phase 0 smoke window ended'`. Check the job is terminal and confirm no remaining ReelGPT EC2 hosts after drain. Delete the worker stack when done. The storage stack can stay for subsequent experiments.
 
 ```bash
 aws cloudformation delete-stack --stack-name reelgpt-worker

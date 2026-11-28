@@ -44,6 +44,10 @@ HF_HUB_OFFLINE=1 uv run --locked --extra cpu python -m reelgpt.chat \
 
 Each report records the pinned base revision, system message, decoding settings, and any adapter file hashes. Supply a local PEFT adapter saved for the pinned Qwen checkpoint with safetensors weights.
 
+## Phase 0B workloads
+
+The [operational runbook](docs/phase0b.md) covers model caching, Qwen LoRA branching, context distillation, generated video and audio, and the isolated Qwen3-VL benchmark. The [AWS runbook](docs/aws.md) covers deployment and guarded smoke runs.
+
 ## Data handling
 
 Keep model files, raw media, DM payloads, account identifiers and credentials outside Git. Use synthetic or otherwise rights-cleared data for research. Project access is private. Upstream packages and checkpoints retain their own terms.
