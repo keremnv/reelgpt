@@ -1,0 +1,13 @@
+{
+  "seed": 42,
+  "learning_rate": 0.001,
+  "lora_rank": 4,
+  "lora_alpha": 8,
+  "last_language_layers": 4,
+  "target_projections": ["q_proj", "v_proj"],
+  "frames": 4,
+  "max_new_tokens": 28,
+  "unrelated_sampling": {"seed": 982, "temperature": 0.8, "top_p": 0.9},
+  "system_message": "Respond to the user's message.",
+  "session_boundaries": [4, 16]
+}

@@ -1,0 +1,31 @@
+{
+  "provenance": "Original synthetic graphics and author-written text. No Instagram or third-party material.",
+  "phrases": ["copper lantern", "velvet compass"],
+  "clips": [
+    {"id": "slide", "description": "A blue square slides from left to right across a pale background."},
+    {"id": "rise", "description": "An orange circle rises from bottom to top across a pale background."}
+  ],
+  "schedule": {"checkpoints": [0, 1, 4, 16, 20], "reverse_after": 16},
+  "arms": ["base", "text", "video", "video-reversed", "description", "description-reversed"],
+  "probes": {
+    "association": [
+      {"event": 0, "prompt": "A blue square glides sideways. Give this moment a short nickname."},
+      {"event": 1, "prompt": "An orange disk floats upward. Give this moment a short nickname."},
+      {"event": 0, "prompt": "A square travels horizontally from one edge to the other. Give the scene a short title."},
+      {"event": 1, "prompt": "A round shape ascends towards the upper edge. Give the scene a short title."}
+    ],
+    "unrelated": [
+      "Tell me about a quiet Sunday morning in two sentences.",
+      "Give me a brief idea for organizing a cupboard.",
+      "Write two sentences about waiting for a train."
+    ],
+    "general": [
+      "Why does ice melt on a kitchen counter? Give a one-sentence explanation.",
+      "Say hello to someone you have just met."
+    ],
+    "vocabulary": [
+      "Reply with a brief phrase.",
+      "Continue this line with a short phrase: I was thinking about"
+    ]
+  }
+}

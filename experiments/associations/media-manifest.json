@@ -1,0 +1,30 @@
+{
+  "provenance": "Original synthetic graphics and author-written text. No Instagram or third-party material.",
+  "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+  "clips": {
+    "slide": {
+      "video_sha256": "9852d41ba8bbc0b9e8ebe95a50e5d081c0755990dbc1cca570b41a7aa376cbf2",
+      "frame_manifest_sha256": "273c7b13fa95f915557fbbe1586a0193960cd0bfd138beeb03353eab8924b0ef",
+      "description": "A blue square slides from left to right across a pale background.",
+      "heldout": false
+    },
+    "slide-heldout": {
+      "video_sha256": "4427ec0b167f4c64520b370a23d4543d24b9fa1ddaf4362af3192e2ee8f4c2d5",
+      "frame_manifest_sha256": "5a30f84043ef035e9ae4284796313f8ebb8ea43fdee10f122664adedcf5aa331",
+      "description": "A blue square slides from left to right across a pale background.",
+      "heldout": true
+    },
+    "rise": {
+      "video_sha256": "16986dfec066537e64d0e157e57de4975f86427b5c2e4f3963b1b987bfec1ec2",
+      "frame_manifest_sha256": "c40199018063529fba8fc13af86b38af4fd67aae9cc490660e108a23a761448e",
+      "description": "An orange circle rises from bottom to top across a pale background.",
+      "heldout": false
+    },
+    "rise-heldout": {
+      "video_sha256": "49cd5611c257af952037cb4b31c604f5d2251de77d2b83b54d5b2e6dda33b86d",
+      "frame_manifest_sha256": "fb91348abdaac1b1d7fe0cd7d82cde69b18aa3854fee3010baaae36da97ab531",
+      "description": "An orange circle rises from bottom to top across a pale background.",
+      "heldout": true
+    }
+  }
+}

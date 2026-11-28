@@ -19,8 +19,8 @@ REVISION = "89644892e4d85e24eaac8bacfd4f463576704203"
 PROMPT = "What color is the moving square? Answer briefly."
 
 
-def prepare(processor, count, frame_dir):
-    content = [{"type": "text", "text": PROMPT}]
+def prepare(processor, count, frame_dir, *, prompt=PROMPT):
+    content = [{"type": "text", "text": prompt}]
     inputs = {}
     timestamps = []
     if count:
