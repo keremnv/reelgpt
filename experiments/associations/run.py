@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import resource
 import subprocess
 import time
@@ -228,7 +229,9 @@ def main():
         "arm": args.arm, "model": model_id, "revision": revision, "settings": settings,
         "limit": args.limit, "model_cache": "pinned and offline", "device": str(device), "dtype": args.dtype,
         "target_modules": targets if args.arm != "base" else [],
-        "source": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+        "source": os.getenv("REELGPT_SOURCE_REVISION") or subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], text=True,
+        ).strip(),
         "design_sha256": digest(design_file), "settings_sha256": digest(settings_file),
         "media_manifest_sha256": digest(args.media / "manifest.json") if video_meta or video_eval else None,
         "target_token_counts": list(map(len, target_ids)),
