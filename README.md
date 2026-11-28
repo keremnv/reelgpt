@@ -25,6 +25,25 @@ REELGPT_SOURCE_REVISION=$(git rev-parse HEAD) \
 
 Run IDs are single-use. Choose a fresh ID for each attempt. The CPU fixture uses an untrained model with a synthetic token vocabulary and measures the mechanics of updating and replaying predictions. See the [artifact conventions](docs/experiments.md) and [AWS runbook](docs/aws.md).
 
+## Try the v0.1 text baseline
+
+```bash
+uv run --locked --extra cpu python -m reelgpt.chat "What could I see on a rainy walk?"
+```
+
+The first reply downloads the pinned model and tokenizer from Hugging Face. Later runs can use the local cache with `HF_HUB_OFFLINE=1`. Each invocation starts a fresh chat and prints a single greedy reply using the baseline system message. The Phase 0 synthetic fixture above remains available for testing adapter mechanics.
+
+To compare checkpoints, put held-out messages in a JSON array such as `["Name a shape with three sides."]` in `runs/probes.json`. Use the same file for both runs.
+
+```bash
+HF_HUB_OFFLINE=1 uv run --locked --extra cpu python -m reelgpt.chat \
+  --probes runs/probes.json > runs/base-replies.json
+HF_HUB_OFFLINE=1 uv run --locked --extra cpu python -m reelgpt.chat \
+  --probes runs/probes.json --adapter runs/my-run/adapter > runs/adapter-replies.json
+```
+
+Each report records the pinned base revision, system message, decoding settings, and any adapter file hashes. Supply a local PEFT adapter saved for the pinned Qwen checkpoint with safetensors weights.
+
 ## Data handling
 
 Keep model files, raw media, DM payloads, account identifiers and credentials outside Git. Use synthetic or otherwise rights-cleared data for research. Project access is private. Upstream packages and checkpoints retain their own terms.

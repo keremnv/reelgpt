@@ -65,6 +65,14 @@ docker build --platform linux/amd64 -t reelgpt:phase0-cuda .
 | CloudFormation validation | Local cfn-lint 1.56.0 and shell syntax checks passed. AWS `ValidateTemplate` accepted both templates in London and Virginia. Account-aware change-set and live compute validation remain pending. cfn-guard was unavailable locally. |
 | Hosted CI | [Initial GitHub Actions run](https://github.com/keremnv/reelgpt/actions/runs/46086662257) passed. |
 
+## Local v0.1 baseline setup
+
+```bash
+uv run --locked --extra cpu python -m reelgpt.chat "What could I see on a rainy walk?"
+```
+
+The pinned Qwen2.5-0.5B-Instruct checkpoint and tokenizer loaded on CPU. One warm-cache offline run generated two fresh replies in 5.55 seconds with about 2.7 GiB peak RSS on this machine. A separately loaded, untrained LoRA reproduced both replies and the report recorded hashes for its config and weights. The Phase 0 synthetic fixture still verifies that actual training changes predictions. The expanded test suite passed locally with three tests, including a regression check for the exact neutral prompt and continuation decoding. [Local comparison commands](README.md#try-the-v01-text-baseline)
+
 ## AWS status and costs
 
 The authenticated account checks are read-only. The `default` account has a 0 vCPU quota for on-demand G/VT, G/VT Spot and on-demand P in London and Northern Virginia. No running or stopped EC2 instance appeared in the 17 enabled regions. A direct Virginia check returned zero EC2 instances across all states and zero active or pending EC2 capacity reservations. A second CLI sign-in selected the same AWS account and confirmed these findings. Kerem subsequently provided a benchmark handoff that records a `g6.xlarge` in `us-east-1c`, followed by termination and an immediate cleanup check showing zero instances, EBS volumes, and key pairs. That was a separate benchmark. A fresh Phase 0 query through the configured profile still returned zero matching instances and 0 on-demand G/VT vCPUs. Launch eligibility in the benchmark account remains to be confirmed. G4dn and G6 appeared in London AZs a/b/c and Virginia a/b/c/d/f. G5 appeared in London a/b and the same Virginia AZs as G6. Default subnets in the offered AZs reported public IP assignment. Verify the selected subnet's route before deployment. Offerings describe the instance types listed for an AZ. [EC2 offerings API](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-instance-type-offerings.html)
@@ -75,7 +83,7 @@ The project has deployed no stacks, started no GPU workers and uploaded no AWS i
 
 - LoRA and QLoRA provide low-cost, inspectable updates and clean rollback if the base is frozen. Continued pretraining can change measured behaviour, and the published Brain Rot experiment used a much larger text corpus. Context distillation is an explicit-teaching comparison. Doc-to-LoRA has released hypernetworks and evidence for fast document internalisation. Text-to-LoRA can generate a real adapter from a task description. Both leave spontaneous behaviour and sequential retention open. The review also sizes continued video-language training and discusses independent versus composed adapters. [Learning review with papers, official repos and pinned candidates](docs/learning.md)
 - Meta documents receiving an `ig_reel` attachment and responding in user-initiated DMs. Reliable video bytes for third-party forwards and explicit permission for model training and checkpoint retention remain unresolved. Use owned, synthetic or rights-cleared clips supplied directly for the first experiments. [Instagram review](docs/instagram.md)
-- Pending input from Kerem includes the approved AWS account/instance and budget, the model execution scope, the objective and evaluation protocol for the first study, and the decision to test Meta's integration with an owned account. Released model candidates were researched through papers and metadata only. No live Instagram test or real-data learning experiment took place.
+- Pending input from Kerem includes the approved AWS account/instance and budget, the objective and evaluation protocol for the first study, and the decision to test Meta's integration with an owned account. Qwen2.5-0.5B-Instruct is now set up for local inference. The remaining candidates were researched through papers and metadata. No live Instagram test or real-data learning experiment took place.
 
 ## Suggested sequence after review
 
