@@ -4,6 +4,8 @@ ReelGPT is an experimental AI pet. The research question is whether a small mode
 
 Phase 0 includes a local experiment runner, a synthetic adapter round trip, and a proposed AWS worker. See the [handover](HANDOVER.md), [learning research](docs/learning.md), [Instagram review](docs/instagram.md), and [decision log](docs/decisions/0001-phase-0.md).
 
+The first local v0.1 text baseline is Qwen2.5-0.5B-Instruct with a fixed neutral chat prompt. See the [baseline decision](docs/decisions/0002-v0.1-text-baseline.md) for the pinned revision and the alternatives.
+
 ## Local setup
 
 Use Linux x86-64 and uv 0.12.5. The Python version and dependency lock are checked in.

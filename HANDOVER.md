@@ -22,7 +22,7 @@ flowchart LR
     E --> R["Outputs and score deltas"]
 ```
 
-The diagram depicts the shared experiment contract. Phase 0 ran a single synthetic adapter fixture and replayed it from its saved checkpoint. Keep each objective, base choice, media representation and evaluation design open until the protocol is agreed. [Experiment conventions](docs/experiments.md)
+The diagram depicts the shared experiment contract. Phase 0 ran a single synthetic adapter fixture and replayed it from its saved checkpoint. The first local text baseline is pinned in the [v0.1 baseline decision](docs/decisions/0002-v0.1-text-baseline.md). The learning objective, media representation and evaluation design remain open. [Experiment conventions](docs/experiments.md)
 
 ```mermaid
 flowchart LR
@@ -75,10 +75,10 @@ The project has deployed no stacks, started no GPU workers and uploaded no AWS i
 
 - LoRA and QLoRA provide low-cost, inspectable updates and clean rollback if the base is frozen. Continued pretraining can change measured behaviour, and the published Brain Rot experiment used a much larger text corpus. Context distillation is an explicit-teaching comparison. Doc-to-LoRA has released hypernetworks and evidence for fast document internalisation. Text-to-LoRA can generate a real adapter from a task description. Both leave spontaneous behaviour and sequential retention open. The review also sizes continued video-language training and discusses independent versus composed adapters. [Learning review with papers, official repos and pinned candidates](docs/learning.md)
 - Meta documents receiving an `ig_reel` attachment and responding in user-initiated DMs. Reliable video bytes for third-party forwards and explicit permission for model training and checkpoint retention remain unresolved. Use owned, synthetic or rights-cleared clips supplied directly for the first experiments. [Instagram review](docs/instagram.md)
-- Pending input from Kerem includes the approved AWS account/instance and budget, the model checkpoint and execution scope, the objective and evaluation protocol for the first study, and the decision to test Meta's integration with an owned account. Released model candidates were researched through papers and metadata only. No live Instagram test or real-data learning experiment took place.
+- Pending input from Kerem includes the approved AWS account/instance and budget, the model execution scope, the objective and evaluation protocol for the first study, and the decision to test Meta's integration with an owned account. Released model candidates were researched through papers and metadata only. No live Instagram test or real-data learning experiment took place.
 
 ## Suggested sequence after review
 
 1. Run the same synthetic checkpoint smoke on the approved GPU to verify CUDA, peak memory, actual runtime and, for Batch, end-to-end scale-down.
-2. Select one small text baseline and preregister a tiny rights-cleared association experiment with opposing exposures, an unchanged baseline and an equal-token control. Agree on neutral chats, held-out concepts and prompts, blinded scoring, checkpoint cadence and a retention stage. Compare direct recall with spontaneous associations in unrelated fresh chats.
+2. Use the pinned text baseline and preregister a tiny rights-cleared association experiment with opposing exposures, an unchanged baseline and an equal-token control. Agree on neutral chats, held-out concepts and prompts, blinded scoring, checkpoint cadence and a retention stage. Compare direct recall with spontaneous associations in unrelated fresh chats.
 3. If the first protocol yields a measurable signal, choose whether to vary the adaptation method or the input modality first. A useful next comparison is frozen-vision video LoRA versus independent transcript and frame controls, with a fixed base/processor for the multimodal arms. Keep the full study pending methodology approval.
