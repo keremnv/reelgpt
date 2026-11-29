@@ -1,0 +1,24 @@
+{
+  "api": "https://sepiasearch.org/api/v1/search/videos",
+  "query_totals": {
+    "en_popular": 9504,
+    "en_talk_vlog": 19,
+    "en_tutorial_tech": 88,
+    "en_cooking_diy": 41,
+    "en_comedy_music": 75,
+    "multilingual_fr": 7009,
+    "multilingual_de": 2364,
+    "multilingual_es": 714
+  },
+  "unique_candidates_scanned": 419,
+  "unique_instances": 31,
+  "unique_channels": 48,
+  "stats": {
+    "checked": 115,
+    "download_disabled_skipped": 10,
+    "license_or_size_skipped": 19,
+    "network_errors": 21,
+    "downloaded": 65,
+    "with_creator_captions": 21
+  }
+}

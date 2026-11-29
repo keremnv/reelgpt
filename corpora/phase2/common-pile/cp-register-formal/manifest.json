@@ -1,0 +1,27 @@
+{
+  "corpus_name": "cp-register-formal",
+  "corpus_kind": "common_pile_youtube_transcript",
+  "notes": "Formal educational/lecture/institutional register <=90s CC-BY YouTube experiences from Common Pile.",
+  "corpus_file": "corpus.jsonl",
+  "corpus_sha256": "89e3e7289a23989487d7c35d565f82f69279b18a11b2b4c66fbaef6515651afb",
+  "total_records": 150,
+  "unique_text_bearing_count": 150,
+  "textless_count": 0,
+  "accidental_duplicate_count": 0,
+  "language_counts": {
+    "en_likely": 149,
+    "non_english_or_accented": 1
+  },
+  "channel_counts": {
+    "title": 150,
+    "transcript": 150
+  },
+  "license_counts": {
+    "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/": 150
+  },
+  "pipeline": {
+    "whisper_model": "openai/whisper-small",
+    "whisper_revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+    "ocr_engine": "rapidocr-onnxruntime==1.4.4"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "corpus_name": "cp-mixed-1000",
+  "corpus_kind": "common_pile_youtube_transcript",
+  "notes": "1,000 unique natural <=90s CC-BY YouTube experiences from Common Pile (heterogeneous, preserving brief/unusual items; first 500 form the core 500-exposure mixed stream).",
+  "corpus_file": "corpus.jsonl",
+  "corpus_sha256": "607c78eb9e623248ee3de9b71cc28d34279136ef0d490014e19a67109e7aa50d",
+  "total_records": 1000,
+  "unique_text_bearing_count": 1000,
+  "textless_count": 0,
+  "accidental_duplicate_count": 0,
+  "language_counts": {
+    "de_likely": 2,
+    "en_likely": 841,
+    "es_likely": 32,
+    "non_english_or_accented": 33,
+    "short_or_other_latin": 92
+  },
+  "channel_counts": {
+    "title": 1000,
+    "transcript": 986
+  },
+  "license_counts": {
+    "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/": 1000
+  },
+  "pipeline": {
+    "whisper_model": "openai/whisper-small",
+    "whisper_revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+    "ocr_engine": "rapidocr-onnxruntime==1.4.4"
+  }
+}

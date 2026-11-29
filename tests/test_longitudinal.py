@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 from pathlib import Path
 
 import torch
@@ -97,24 +98,43 @@ def test_persistent_ocr_overlay_and_speech_echo_deduplication():
 
 
 def test_textless_experience_recorded_explicitly_without_invented_target(tmp_path: Path):
-    media_dir = tmp_path / "media"
-    make_media_fixture(media_dir)
-    mp4 = media_dir / "square-tone.mp4"
+    from reelgpt.ingest import finalize_staged_item
 
-    # With empty/filename-only caption, disabled ASR/OCR -> must stay explicitly textless.
-    rec = ingest_video_item(
-        mp4,
-        experience_id="vid-silent-01",
-        provenance={"source": "test", "license": "CC0"},
-        raw_caption="<p>square-tone</p>",
-        transcriber=None,
-        ocr_engine=None,
-    )
+    # Pure-Python staged check (works even in minimal CI environments without ffmpeg installed).
+    staged_silent = {
+        "experience_id": "vid-silent-01",
+        "provenance": {"source": "test", "license": "CC0"},
+        "media": {"media_sha256": "silent001", "has_video": True, "has_audio": False, "duration_s": 4.0},
+        "caption": None,
+        "subtitle_source": "none",
+        "subtitles": [],
+        "audio_file": None,
+        "sampled_frames": 4,
+        "raw_ocr": [],
+        "ocr_engine": None,
+    }
+    rec = finalize_staged_item(staged_silent, audio_dir=tmp_path, transcriber=None)
     assert rec["status"] == "textless"
     assert rec["has_text"] is False
     assert rec["training_text"] is None
-    assert rec["media"]["has_video"] is True
-    assert rec["media"]["duration_s"] > 3.0
+
+    if shutil.which("ffmpeg"):
+        media_dir = tmp_path / "media"
+        make_media_fixture(media_dir)
+        mp4 = media_dir / "square-tone.mp4"
+        rec_mp4 = ingest_video_item(
+            mp4,
+            experience_id="vid-silent-mp4",
+            provenance={"source": "test", "license": "CC0"},
+            raw_caption="<p>square-tone</p>",
+            transcriber=None,
+            ocr_engine=None,
+        )
+        assert rec_mp4["status"] == "textless"
+        assert rec_mp4["has_text"] is False
+        assert rec_mp4["training_text"] is None
+        assert rec_mp4["media"]["has_video"] is True
+        assert rec_mp4["media"]["duration_s"] > 3.0
 
     # Accidental duplicate flagging distinguishes corpus duplicates from deliberate repeat schedules.
     rec_dup = dict(rec, experience_id="vid-silent-02")

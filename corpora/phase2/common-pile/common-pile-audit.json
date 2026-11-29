@@ -1,0 +1,494 @@
+{
+  "dataset": "common-pile/youtube",
+  "revision": "1c521ef383cf87402cb9a7b999d3032d8107c972",
+  "shards_audited": [
+    "00000_youtube_commons.jsonl.gz",
+    "00001_youtube_commons.jsonl.gz"
+  ],
+  "total_rows_audited": 90372,
+  "duration_unit_verified": "seconds (integer/float video runtime matching transcript length)",
+  "field_nonempty_counts": {
+    "cataloged_time": 90372,
+    "channel_id": 90372,
+    "description": 85600,
+    "duration": 90372,
+    "id": 90372,
+    "metadata": 90372,
+    "published_time": 90372,
+    "tags": 77518,
+    "text": 90074,
+    "title": 90372
+  },
+  "duration_buckets": {
+    "30-60s": 6052,
+    "180-600s": 23955,
+    "60-90s": 3744,
+    ">600s": 46280,
+    "90-180s": 8806,
+    "0-30s": 1521,
+    "non_positive": 14
+  },
+  "short_under_90s_unique_videos": 11317,
+  "short_under_90s_unique_channels": 997,
+  "all_unique_channels": 2066,
+  "top_10_channels_short_share": 0.3436,
+  "short_word_count_quantiles": {
+    "p05": 10,
+    "p25": 72,
+    "p50": 115,
+    "p75": 157,
+    "p95": 221
+  },
+  "license_counts": {
+    "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/": 90372
+  },
+  "language_heuristic_counts": {
+    "en_likely": 79083,
+    "non_english_or_accented": 5559,
+    "short_or_other_latin": 3324,
+    "es_likely": 1566,
+    "de_likely": 485,
+    "empty": 298,
+    "fr_likely": 36,
+    "non_alpha": 21
+  },
+  "published_year_counts": {
+    "2007": 9,
+    "2008": 61,
+    "2009": 117,
+    "2010": 384,
+    "2011": 644,
+    "2012": 1581,
+    "2013": 1472,
+    "2014": 2163,
+    "2015": 3035,
+    "2016": 3916,
+    "2017": 5802,
+    "2018": 6737,
+    "2019": 8512,
+    "2020": 10137,
+    "2021": 10939,
+    "2022": 12763,
+    "2023": 16200,
+    "2024": 5900
+  },
+  "constructed_streams": {
+    "cp-mixed-1000": {
+      "records": 1000,
+      "unique_text_bearing": 1000,
+      "textless": 0,
+      "unique_channels": 639,
+      "duration_min_med_max_s": [
+        6,
+        55,
+        90
+      ],
+      "words_min_med_max": [
+        3,
+        128,
+        381
+      ],
+      "corpus_sha256": "607c78eb9e623248ee3de9b71cc28d34279136ef0d490014e19a67109e7aa50d"
+    },
+    "cp-register-informal": {
+      "records": 150,
+      "unique_text_bearing": 150,
+      "textless": 0,
+      "unique_channels": 105,
+      "duration_min_med_max_s": [
+        16,
+        56,
+        90
+      ],
+      "words_min_med_max": [
+        20,
+        170,
+        280
+      ],
+      "corpus_sha256": "d25df5f0e01645e42e899721e6b54d4bc956fbb8613d46c6991155ae1bc0c8a2"
+    },
+    "cp-register-formal": {
+      "records": 150,
+      "unique_text_bearing": 150,
+      "textless": 0,
+      "unique_channels": 100,
+      "duration_min_med_max_s": [
+        22,
+        60,
+        90
+      ],
+      "words_min_med_max": [
+        55,
+        149,
+        269
+      ],
+      "corpus_sha256": "89e3e7289a23989487d7c35d565f82f69279b18a11b2b4c66fbaef6515651afb"
+    },
+    "cp-topic-tech": {
+      "records": 150,
+      "unique_text_bearing": 150,
+      "textless": 0,
+      "unique_channels": 101,
+      "duration_min_med_max_s": [
+        11,
+        58,
+        90
+      ],
+      "words_min_med_max": [
+        23,
+        146,
+        264
+      ],
+      "corpus_sha256": "a290ade81bb86e3cee0eba2e96f81a338e27403e2ee19f7b6338b4060a8e1318"
+    },
+    "cp-topic-food-diy": {
+      "records": 150,
+      "unique_text_bearing": 150,
+      "textless": 0,
+      "unique_channels": 100,
+      "duration_min_med_max_s": [
+        11,
+        58,
+        90
+      ],
+      "words_min_med_max": [
+        21,
+        142,
+        267
+      ],
+      "corpus_sha256": "1eaea02407298472aae8a5634b67da8ac77b3ab2a5c7eecf6132374b8d02ffe5"
+    }
+  },
+  "reproducible_audit_sample_30": [
+    {
+      "shard": "00000_youtube_commons.jsonl.gz",
+      "id": "pcUk6n9Qew8",
+      "channel_id": "UCxanKgYNy_Vxf8mSsxIW3qA",
+      "published_time": "2022-05-04T10:00:23Z",
+      "duration_s": 48,
+      "license": "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/",
+      "title": "SCP-603 | Self-Replicating Computer Program (SCP Orientation) #shorts",
+      "word_count": 105,
+      "text_preview": " SCP-603 is a self-replicating computer program capable of reproducing and extending its own source code. On startup, SCP-603 begins generating new versions of its source code in a separate thread of execution. SCP-603 does not modify itsel"
+    },
+    {
+      "shard": "00000_youtube_commons.jsonl.gz",
+      "id": "vzdO4UAFvSs",
+      "channel_id": "UCsxS1-XHFDjXteSsjzxea6A",
+      "published_time": "2023-10-03T09:20:00Z",
+      "duration_s": 41,
+      "license": "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/",
+      "title": "Determination of the estrous cycle phases of rats: some helpful considerations | RTCL.TV",
+      "word_count": 95,
+      "text_preview": " the estrous cycle of rats can be quickly identified by observing the vaginal smears under a microscope. The smears can be examined at low magnification, 10x, to determine the presence of three cell types, squamous cells, columnar cells, an"
+    },
+    {
+      "shard": "00000_youtube_commons.jsonl.gz",
+      "id": "VzNPJhlooN0",
+      "channel_id": "UC-crZTQNRzZgzyighTKF0nQ",
+      "published_time": "2024-01-18T04:41:12Z",
+      "duration_s": 59,
+      "license": "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/",
+      "title": "#shorts | \u0a1c\u0a41\u0a71\u0a24\u0a40\u0a06\u0a02 \u0a26\u0a40 \u0a26\u0a41\u0a15\u0a3e\u0a28 \u2019\u0a1a \u0a32\u0a71\u0a17\u0a40 \u0a2d\u0a3f\u0a06\u0a28\u0a15 \u0a05\u0a71\u0a17  | fire breaks out | N18S",
+      "word_count": 91,
+      "text_preview": " \u06f1 \u06da \u06da \u06da \u06c8 \u06c9 \u06c8 \ufffdKA \u06d3 \u06db \u06cf \u06c9 \u06c9 \u06c2 \u06da \u06dc \u06dc \u06ea \u06c9 96 \u06da benefic\ufffd \u06cb \u06d6 \u06d5 \u06c8 \u06c6 \u06ea \u06d5 \u06d6 ? angle tandov di anti taasivira mash \uac19\uc2b5\ub2c8\ub2e4 juhtia anti dhukaan jitha dekhde hi dekhde piyaan ka ag le ghi taasivira adhi sa Okreen based on that there was a stupid defen"
+    },
+    {
+      "shard": "00000_youtube_commons.jsonl.gz",
+      "id": "vzRYkV3QBdc",
+      "channel_id": "UCCXrcPEvNeFB0SnLdcsRfDg",
+      "published_time": "2014-04-23T08:26:42Z",
+      "duration_s": 83,
+      "license": "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/",
+      "title": "TESOL TEFL Reviews - Video Testimonial \u2013 Matt",
+      "word_count": 151,
+      "text_preview": " Hi, my name's Matt. I'm living in Japan working as an English teacher here. My boss asked me to get TEFL certified so I did. I found ITTT and applied for the course and it was a good experience. My tutor was great. I learned New Grammar th"
+    },
+    {
+      "shard": "00000_youtube_commons.jsonl.gz",
+      "id": "pdi9sfXZ56I",
+      "channel_id": "UCpOlOeQjj7EsVnDh3zuCgsA",
+      "published_time": "2023-02-09T12:02:06Z",
+      "duration_s": 86,
+      "license": "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/",
+      "title": "Advanced Manufacturing Featuring the Joy FeatherWing 2/8/2023",
+      "word_count": 13,
+      "text_preview": " And here is some advanced manufacturing made in New York City factory footage."
+    },
+    {
+      "shard": "00000_youtube_commons.jsonl.gz",
+      "id": "yYgYysmdjV8",
+      "channel_id": "UC0EkYTPgDeqXa1V-RSa-7FA",
+      "published_time": "2023-12-27T18:00:34Z",
+      "duration_s": 83,
+      "license": "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/",
+      "title": "I am Cal OES Video Series \u2013 Russ Eads",
+      "word_count": 191,
+      "text_preview": " My name is Russ Eads. I'm a senior emergency services coordinator with the Disaster Logistics Unit at Cal OES. That means we are deployed immediately for an emergency to start coordinating logistical support for people in need, people that"
+    },
+    {
+      "shard": "00000_youtube_commons.jsonl.gz",
+      "id": "Y5MA8pBiObM",
+      "channel_id": "UCXB8fM4VyQubRu3UVGhd3wA",
+      "published_time": "2023-02-23T14:20:58Z",
+      "duration_s": 46,
+      "license": "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/",
+      "title": "What was President Christine Lagarde\u2019s advice to Finnish students?",
+      "word_count": 107,
+      "text_preview": " I think what matters enormously now for Finnish society is to restore that spirit of innovation, of creativity, of the talent that is there, so that you can yet again surprise the world with this. And that will mean a lot for the improveme"
+    },
+    {
+      "shard": "00000_youtube_commons.jsonl.gz",
+      "id": "5Uom4jB7IN8",
+      "channel_id": "UCYcdUvf2OMAlFTIxZv2eduA",
+      "published_time": "2021-11-20T21:00:10Z",
+      "duration_s": 75,
+      "license": "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/",
+      "title": "Brazil | Missions Trip 2021",
+      "word_count": 126,
+      "text_preview": " Go, therefore, and make disciples of all nations, baptizing them in the name of the Father, of the Son, and of the Holy Spirit. Teaching them to observe everything I have commanded you. And remember, I am with you always, to the end of age"
+    },
+    {
+      "shard": "00000_youtube_commons.jsonl.gz",
+      "id": "0CNtHlArbQw",
+      "channel_id": "UCsxS1-XHFDjXteSsjzxea6A",
+      "published_time": "2023-09-19T05:38:11Z",
+      "duration_s": 60,
+      "license": "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/",
+      "title": "Quantum Image Encryption Based on Quantum DNA Codec and Pixel-Level Scrambling | RTCL.TV",
+      "word_count": 144,
+      "text_preview": " This paper proposes a new method for encrypting quantum images by combining quantum DNA codec and quantum Hilbert scrambling. Quantum DNA codec is used to encode and decode pixel color information using its special biological properties, w"
+    },
+    {
+      "shard": "00000_youtube_commons.jsonl.gz",
+      "id": "PmvOzAzOaVw",
+      "channel_id": "UCMfSH3HULOeoeEbxHkqF21A",
+      "published_time": "2017-09-24T23:30:00Z",
+      "duration_s": 79,
+      "license": "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/",
+      "title": "What\u2019s your view on Scotland\u2019s TV and Film Industry?",
+      "word_count": 209,
+      "text_preview": " A that has your view on Scotland's TV & Film Industry? What do you think will help it grow and better support domestic talent? The Scottish Parliament has launched one inquiry into Scotland's Screen Sector. It wants to hear from anyone wit"
+    },
+    {
+      "shard": "00000_youtube_commons.jsonl.gz",
+      "id": "yP224vcw5yE",
+      "channel_id": "UCi7Dw2AX_Hj8PmIYUjP9p8A",
+      "published_time": "2020-03-20T14:21:58Z",
+      "duration_s": 89,
+      "license": "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/",
+      "title": "PSC153 - Lab 7: the Eclipse Shadow Simulator",
+      "word_count": 251,
+      "text_preview": " Once you've got the Eclipse Shadow Simulator up and open and again, you may need to go watch the tutorial about allowing flash in order to get that to work. It's going to look something like this. I want to give you just a brief introducti"
+    },
+    {
+      "shard": "00000_youtube_commons.jsonl.gz",
+      "id": "3Elakv-3slk",
+      "channel_id": "UCRyr9j3TryI6vg1lXGvyqeA",
+      "published_time": "2014-12-22T10:40:54Z",
+      "duration_s": 23,
+      "license": "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/",
+      "title": "Annual Energy Consumption For White Goods",
+      "word_count": 51,
+      "text_preview": " The annual energy consumption of an appliance is measured in kilowatt hours and shows, on average, how much energy it will use over the year. If you're looking to save some money off your energy bill and do your part for the environment, l"
+    },
+    {
+      "shard": "00000_youtube_commons.jsonl.gz",
+      "id": "50cglr7h76I",
+      "channel_id": "UCvFroKGvBjvALxCTFzZXL5w",
+      "published_time": "2023-11-03T20:14:52Z",
+      "duration_s": 53,
+      "license": "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/",
+      "title": "This dress doesn't match my prosthetic \ud83d\ude06",
+      "word_count": 207,
+      "text_preview": " Guys, I've been feeling real feminine lately. Current outfit, notwithstanding. I'm not really a dress person, but maybe I could be. I have bought three dresses, all for under $20, so let's try them on. Dress number one. I actually think I "
+    },
+    {
+      "shard": "00000_youtube_commons.jsonl.gz",
+      "id": "zXHLveykz-U",
+      "channel_id": "UCZGNLDywn8hgzqrC9Mlz_Pw",
+      "published_time": "2023-11-21T14:00:47Z",
+      "duration_s": 34,
+      "license": "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/",
+      "title": "Do you believe narcissism can be good? @DigitalSocialHour #narcissist #mindset #business #football",
+      "word_count": 110,
+      "text_preview": " Seems like in the business world, some narcissism doesn't matter. Here's my hypothesis that I've run by pretty smart psychologists. Narcissism, when you are a superhero, is a superpower. Let me repeat, when you yourself are a superhero, na"
+    },
+    {
+      "shard": "00000_youtube_commons.jsonl.gz",
+      "id": "6tkxVIwMg-Y",
+      "channel_id": "UCUKg41qkUTUQXGDzklgpmlQ",
+      "published_time": "2016-08-18T02:53:32Z",
+      "duration_s": 88,
+      "license": "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/",
+      "title": "Future M\u0101ori and Pacific students - why choose the University of Auckland?",
+      "word_count": 212,
+      "text_preview": " Why come to the University of Auckland? Why not? The University of Auckland is a top ranking university in New Zealand. So you'll be coming here and getting a world recognised degree. The Bachelor of Commerce is the most popular program he"
+    },
+    {
+      "shard": "00000_youtube_commons.jsonl.gz",
+      "id": "3bUqLslywl0",
+      "channel_id": "UCeO_pSfiLy45HznBB0wNV8Q",
+      "published_time": "2024-03-20T15:13:55Z",
+      "duration_s": 36,
+      "license": "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/",
+      "title": "Atheists Get This Wrong: Explaining Life's Why's | Dr. Ali Ataie (A Muslim\u2019s Response to Atheism)",
+      "word_count": 111,
+      "text_preview": " atheists are guilty of what he calls explanatory monism. They say that science is the only answer to everything. So, for example, I walk into a kitchen, my mother is making tea for me, but I don't know what she's doing. So I say, what are "
+    },
+    {
+      "shard": "00000_youtube_commons.jsonl.gz",
+      "id": "yWwdiOWsnSQ",
+      "channel_id": "UCIj7b3RHbGZ3QrKuUPlKftQ",
+      "published_time": "2020-04-01T20:49:21Z",
+      "duration_s": 66,
+      "license": "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/",
+      "title": "Trading Places - The Bedford Playhouse",
+      "word_count": 194,
+      "text_preview": " Hi everybody, hi all our friends at the Bedford Playhouse and out there in the World Wide Web. My name is Bijan Clark. I'm the director of theater operations here at the Bedford Playhouse and I'm joined by my friend and colleague, Dan Frie"
+    },
+    {
+      "shard": "00001_youtube_commons.jsonl.gz",
+      "id": "v_0th0lRNXU",
+      "channel_id": "UCgtFFXZoUxZy3PE_dyhWDhQ",
+      "published_time": "2022-09-15T02:00:14Z",
+      "duration_s": 44,
+      "license": "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/",
+      "title": "Do You Want to Please God? Here\u2019s How #Shorts",
+      "word_count": 133,
+      "text_preview": " I don't want to live my life with the form of godliness. I don't want to live my life with the flawed character. I don't want to live my life in deception. I want to live my life clean. I want to live my life with power. I want to live my "
+    },
+    {
+      "shard": "00001_youtube_commons.jsonl.gz",
+      "id": "04K0G-Adqww",
+      "channel_id": "UCsxS1-XHFDjXteSsjzxea6A",
+      "published_time": "2023-11-10T03:38:58Z",
+      "duration_s": 50,
+      "license": "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/",
+      "title": "Organic and inorganic\u2013organic thin film structures by molecular layer deposition: A r... | RTCL.TV",
+      "word_count": 112,
+      "text_preview": " The growing interest in depositing organic and hybrid inorganic organic materials using molecular layer deposition, MLD, and atomic layer deposition, ALD, techniques, which can produce high quality thin films and coatings with thickness an"
+    },
+    {
+      "shard": "00001_youtube_commons.jsonl.gz",
+      "id": "3wGb19pXO64",
+      "channel_id": "UCApKWe9YYSzSsZ0m5mLhl7g",
+      "published_time": "2018-05-01T19:12:18Z",
+      "duration_s": 83,
+      "license": "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/",
+      "title": "Bradford City Ribbons Raise Vital Funds",
+      "word_count": 246,
+      "text_preview": " I'm selling the ribbons because I want to raise money for the brand for Burns Unit. Stories that when my nan passed away in November, we started making them to give to people at a funeral and then they started putting in donations and then"
+    },
+    {
+      "shard": "00001_youtube_commons.jsonl.gz",
+      "id": "sYt2KFXE-CY",
+      "channel_id": "UC_TneqvSfh-KsIyZMlJjVsQ",
+      "published_time": "2023-05-15T19:45:07Z",
+      "duration_s": 49,
+      "license": "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/",
+      "title": "Zelenskiy on a train home says he returns with more, stronger weapons",
+      "word_count": 84,
+      "text_preview": " \u041f\u043e\u0432\u0435\u0440\u0442\u0430\u0454\u043c\u043e\u0441\u044f \u0434\u043e \u0434\u043e\u043c\u0443 \u0437 \u043d\u043e\u0432\u0438\u043c\u0438 \u043e\u0431\u043e\u0440\u043e\u043d\u0435\u043d\u0438\u043c\u0438 \u043f\u0430\u043a\u0435\u0442\u0430\u043c\u0438 \u2013 \u0431\u0456\u043b\u044c\u0448\u0435 \u043d\u043e\u0432\u043e\u0457, \u0431\u0456\u043b\u044c\u0448\u0435 \u043f\u043e\u0442\u0443\u0436\u043d\u043e\u0457 \u0437\u0431\u0440\u043e\u0457 \u0434\u043b\u044f \u0444\u0440\u043e\u043d\u0442\u0443, \u0431\u0456\u043b\u044c\u0448\u0435 \u0437\u0430\u0445\u0438\u0441\u0442\u0443 \u0434\u043b\u044f \u043d\u0430\u0448\u0438\u0445 \u043b\u044e\u0434\u0435\u0439, \u0431\u0456\u043b\u044c\u0448\u0435 \u043f\u043e\u043b\u0456\u0442\u0438\u0447\u043d\u043e\u0457 \u043f\u0456\u0434\u0442\u0440\u0438\u043c\u043a\u0438. \u0414\u044f\u043a\u0443\u044e, \u0411\u0440\u0438\u0442\u0430\u043d\u0456\u044f, \u0437\u0430 \u0434\u043e\u043c\u043e\u0432\u043b\u0435\u043d\u0456\u0441\u0442\u044c \u043f\u0440\u043e \u043d\u0430\u0432\u0447\u0430\u043d\u043d\u044f \u043d\u0430\u0448\u0438\u0445 \u043f\u0456\u043b\u043e\u0442\u0456\u0432, \u0441\u0442\u0432\u043e\u0440\u044e\u0454\u043c\u043e \u043a\u0443\u0430\u043b\u0456\u0446"
+    },
+    {
+      "shard": "00001_youtube_commons.jsonl.gz",
+      "id": "pQmF4WC-NJ4",
+      "channel_id": "UCSljO84JCPeaefyHe-8voIg",
+      "published_time": "2018-10-17T11:13:54Z",
+      "duration_s": 56,
+      "license": "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/",
+      "title": "What are the advantages of a pancreas transplant? Dr. Goutham Kumar",
+      "word_count": 103,
+      "text_preview": " Hi, I'm Dr. Gautam Kumar. I'm the multi-organ transplant surgeon at Manipal Group of Hospitals. Once we know the patient needs pancreas transplantation, there are multiple advantages of pancreas transplantation. The main one is they become"
+    },
+    {
+      "shard": "00001_youtube_commons.jsonl.gz",
+      "id": "Pqdzp3u0vZ8",
+      "channel_id": "UCAVRZmVJz9rEqL3WZpRK73A",
+      "published_time": "2014-08-07T11:53:41Z",
+      "duration_s": 30,
+      "license": "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/",
+      "title": "A Little Bit Paradoxical",
+      "word_count": 34,
+      "text_preview": " Mindfulness is a little bit paradoxical. It's not about bringing a high level of intellect into every situation. Actually, mindfulness means we embrace every experience, not through our heads, but rather through our hearts."
+    },
+    {
+      "shard": "00001_youtube_commons.jsonl.gz",
+      "id": "6o8Qx8360Us",
+      "channel_id": "UC4al3A_gysYEIzAM1L2qZbg",
+      "published_time": "2022-11-10T19:28:26Z",
+      "duration_s": 65,
+      "license": "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/",
+      "title": "Community Tourism Agency to provide opportunity for all (excerpt from speech)",
+      "word_count": 157,
+      "text_preview": " And I don't want you to look at it only as a job, you have to look at it as a mission, a philosophical undertaking to improve people's lives, not only as a job for salary, you must live it, you must understand it. These people that you see"
+    },
+    {
+      "shard": "00001_youtube_commons.jsonl.gz",
+      "id": "S2rELbMH5ls",
+      "channel_id": "UCwBK7Cdk0wq8rCjxcvaoHzg",
+      "published_time": "2023-12-01T15:41:28Z",
+      "duration_s": 57,
+      "license": "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/",
+      "title": "\u0b05\u0b30\u0b4d\u0b17\u0b38\u0b4d \u0b37\u0b4d\u0b1f\u0b32\u0b4d\u200c\u0b30\u0b47 \u0b1f\u0b47\u0b21\u0b3f \u0b38\u0b39 \u0b28\u0b3e\u0b1a\u0b3f\u0b32\u0b47 \u0b28\u0b48\u0b28\u0b3e \u0b13 \u0b2a\u0b4d\u0b30\u0b40\u0b24\u0b3f\u0b30\u0b3e\u0b1c || Bali Jatra 2023",
+      "word_count": 20,
+      "text_preview": " \u0916\u093e\u091c\u093c\u093e \u0915\u0930 \u0932\u0947 \u0917\u0921\u093f\u092f\u0947 \u091a\u093e\u0932\u0947 \u092e\u0941\u092e\u094b \u091a\u093e\u0908 \u092c\u0916\u0930\u0947 \u092e\u091a\u094d\u0930\u0926 \u092c\u0916\u0947\u0926\u093e \u0928\u0939\u0940\u0902 \u092e\u0941\u0930\u094b \u091a\u093e\u0930\u092e \u0915\u0939\u093e\u091a\u0940 \u091a\u093e\u0930\u092e \u092d\u093e\u0908 \u092f\u093e \u0938\u093e\u092e\u0935\u094b \u0939\u0940 \u0928\u0940\u091a\u0930\u093e"
+    },
+    {
+      "shard": "00001_youtube_commons.jsonl.gz",
+      "id": "s2YGQjjJu64",
+      "channel_id": "UCxanKgYNy_Vxf8mSsxIW3qA",
+      "published_time": "2022-10-10T10:00:26Z",
+      "duration_s": 60,
+      "license": "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/",
+      "title": "SCP-815 | Snake Nut Can (SCP Orientation) #shorts",
+      "word_count": 102,
+      "text_preview": " SCP-815 is a novelty snake nut can, a common prank device that consists of a smaller canister labeled salted mixed nuts, while in actuality it contains four cloth-covered springs meant to represent snakes that fly out upon opening. X-ray a"
+    },
+    {
+      "shard": "00001_youtube_commons.jsonl.gz",
+      "id": "9QBz-ER6CpQ",
+      "channel_id": "UC2RbTnQ9sr6r1FgbFKf-fOA",
+      "published_time": "2017-01-26T05:06:40Z",
+      "duration_s": 82,
+      "license": "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/",
+      "title": "Bemidji's Carnegie Library Receives Grant From George W. Neilson Foundation",
+      "word_count": 202,
+      "text_preview": " The Carnegie Library in Bemidji is one step closer to reopening after receiving a $100,000 grant from the George W. Nielsen Foundation. The money raised so far will cover the building of a new foundation, moving the building back and setti"
+    },
+    {
+      "shard": "00001_youtube_commons.jsonl.gz",
+      "id": "0LMcM-E2RMQ",
+      "channel_id": "UC3L8u5qG07djPUwWo6VQVLA",
+      "published_time": "2018-04-30T16:04:39Z",
+      "duration_s": 32,
+      "license": "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/",
+      "title": "Treaty Bodies - Committee on Economic, Social and Cultural Rights (CESCR)",
+      "word_count": 8,
+      "text_preview": " Come on. Come on. Come on. Come on."
+    },
+    {
+      "shard": "00001_youtube_commons.jsonl.gz",
+      "id": "vry9X9vBEzE",
+      "channel_id": "UC2tCmMLvKtQZ1VqkoLKD1Mg",
+      "published_time": "2023-08-24T15:54:35Z",
+      "duration_s": 45,
+      "license": "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/",
+      "title": "How To Make Passive Income",
+      "word_count": 156,
+      "text_preview": " these pay things no one holds cash anymore and no one has time to figure out the buttons the apps man whoever came up with this idea is making an absolute bag it's just convenience man like bang an hour maybe a little bit more have some lu"
+    },
+    {
+      "shard": "00001_youtube_commons.jsonl.gz",
+      "id": "yV0eyP4nO20",
+      "channel_id": "UCKuSaHewQKWjR2wFuqfkMEA",
+      "published_time": "2021-08-12T14:00:19Z",
+      "duration_s": 60,
+      "license": "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/",
+      "title": "USS Gerald R. Ford (CVN 78) Successfully Completes Shock Trials",
+      "word_count": 5,
+      "text_preview": " Four, three, two, one, go!"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""Reusable offline video ingestion pipeline: FFmpeg + multilingual ASR + OCR + deduplication."""
+"""Reusable offline video ingestion pipeline: FFmpeg + multilingual ASR + OCR + faithful deduplication."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ WHISPER_MODEL = "openai/whisper-small"
 WHISPER_REVISION = "973afd24965f72e36ca33b3055d56a652f456b4d"
 RAPIDOCR_VERSION = "1.4.4"
 
-# Known Whisper silence hallucination phrases observed on music-only or quiet clips.
+# Known Whisper silence hallucination phrases observed on quiet or music-only clips.
 _SILENCE_HALLUCINATIONS = {
     "thank you",
     "thank you.",
@@ -49,6 +49,7 @@ _SILENCE_HALLUCINATIONS = {
 _TAG_RE = re.compile(r"<[^>]+>")
 _WS_RE = re.compile(r"\s+")
 _WORD_RE = re.compile(r"[^\W_]+", re.UNICODE)
+_TIMECODE_ONLY_RE = re.compile(r"^\s*\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d+)?\s*$")
 _SRT_TIME_RE = re.compile(
     r"(\d{1,2}):(\d{2}):(\d{2})[,.](\d{3})\s*-->\s*(\d{1,2}):(\d{2}):(\d{2})[,.](\d{3})"
 )
@@ -58,11 +59,27 @@ def sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+def has_meaningful_content(text: str) -> bool:
+    """Return True if text has any letter, digit, emoji/symbol, or expressive punctuation."""
+    stripped = text.strip()
+    if not stripped:
+        return False
+    for ch in stripped:
+        cat = unicodedata.category(ch)
+        if cat[0] in ("L", "N") or cat == "So" or ch in ("?", "!"):
+            return True
+    return False
+
+
 def normalize_for_match(text: str) -> str:
-    """Normalize text solely for deduplication matching while keeping originals untouched."""
+    """Normalize text for deduplication matching while keeping original wording/emoji intact."""
     cleaned = unicodedata.normalize("NFKC", text).casefold()
     words = _WORD_RE.findall(cleaned)
-    return " ".join(words)
+    if words:
+        return " ".join(words)
+    # Preserve emoji / expressive punctuation tokens so emoji-only captions match accurately.
+    compact = _WS_RE.sub(" ", cleaned).strip()
+    return compact if has_meaningful_content(compact) else ""
 
 
 def token_set(text: str) -> set[str]:
@@ -71,7 +88,7 @@ def token_set(text: str) -> set[str]:
 
 
 def text_overlap_ratio(a: str, b: str) -> float:
-    """Return containment overlap |A∩B| / min(|A|, |B|) on normalized words."""
+    """Return containment overlap |A∩B| / min(|A|, |B|) on normalized tokens."""
     ta, tb = token_set(a), token_set(b)
     if not ta or not tb:
         return 0.0
@@ -86,7 +103,7 @@ def token_jaccard(a: str, b: str) -> float:
 
 
 def clean_caption_html(raw: str | None, filename_stem: str = "") -> str:
-    """Strip HTML tags/entities from creator captions while preserving natural wording."""
+    """Strip HTML markup from creator captions while faithfully preserving single words, slang, emoji, and punctuation."""
     if not raw:
         return ""
     text = html.unescape(str(raw))
@@ -95,15 +112,12 @@ def clean_caption_html(raw: str | None, filename_stem: str = "") -> str:
     text = _TAG_RE.sub(" ", text)
     lines = [_WS_RE.sub(" ", line).strip() for line in text.splitlines()]
     text = "\n".join(line for line in lines if line)
-    # Remove trivial language prefix tags like "English:" when nothing else follows.
+    # Strip boilerplate metadata language prefix ("English:") only when present as a prefix.
     text = re.sub(r"^(?:english|español|français|deutsch)\s*:\s*", "", text, flags=re.IGNORECASE).strip()
-    if not text:
+    if not has_meaningful_content(text):
         return ""
-    # Reject bare filename echoes or tiny stub strings with fewer than 2 alphanumeric tokens.
     norm = normalize_for_match(text)
-    if len(norm.split()) < 2:
-        return ""
-    if filename_stem and norm == normalize_for_match(filename_stem):
+    if filename_stem and norm and norm == normalize_for_match(filename_stem):
         return ""
     return text
 
@@ -137,28 +151,30 @@ def parse_srt_or_vtt(content: str) -> list[dict[str, Any]]:
 
 
 def deduplicate_sequential_cues(cues: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Collapse rolling/overlapping subtitle lines where consecutive cues repeat prior text."""
+    """Collapse rolling/overlapping subtitle lines without erasing genuine repeated utterances separated in time."""
     deduped: list[dict[str, Any]] = []
     for cue in cues:
         norm = normalize_for_match(cue["text"])
         if not norm:
             continue
         if deduped:
-            prev_norm = normalize_for_match(deduped[-1]["text"])
-            if norm == prev_norm:
-                deduped[-1]["end_s"] = max(deduped[-1]["end_s"], cue["end_s"])
+            prev = deduped[-1]
+            prev_norm = normalize_for_match(prev["text"])
+            # Only collapse exact duplicates if immediately adjacent/overlapping (<= 0.5s gap).
+            gap = (cue.get("start_s") or 0.0) - (prev.get("end_s") or 0.0)
+            if norm == prev_norm and gap <= 0.5:
+                prev["end_s"] = max(prev["end_s"], cue["end_s"])
                 continue
-            # Rolling caption expansion: current cue starts with entire previous cue.
-            if norm.startswith(prev_norm + " "):
-                deduped[-1]["text"] = cue["text"]
-                deduped[-1]["end_s"] = max(deduped[-1]["end_s"], cue["end_s"])
+            if norm.startswith(prev_norm + " ") and gap <= 0.5:
+                prev["text"] = cue["text"]
+                prev["end_s"] = max(prev["end_s"], cue["end_s"])
                 continue
-            # Trim word-level suffix/prefix overlap.
-            trimmed = _trim_word_overlap(deduped[-1]["text"], cue["text"])
-            if not normalize_for_match(trimmed):
-                deduped[-1]["end_s"] = max(deduped[-1]["end_s"], cue["end_s"])
-                continue
-            cue = {**cue, "text": trimmed}
+            if gap <= 0.5:
+                trimmed = _trim_word_overlap(prev["text"], cue["text"])
+                if not normalize_for_match(trimmed):
+                    prev["end_s"] = max(prev["end_s"], cue["end_s"])
+                    continue
+                cue = {**cue, "text": trimmed}
         deduped.append(dict(cue))
     return deduped
 
@@ -180,32 +196,45 @@ def _trim_word_overlap(prev_text: str, next_text: str, max_overlap: int = 12) ->
     return " ".join(next_words[best:]).strip()
 
 
+def _is_runaway_whisper_loop(text: str) -> bool:
+    """Detect runaway Whisper decoder loops (>= 12 repeated tokens with <= 2 unique words) while preserving genuine human repetition (e.g., 'no no no no', 'wait wait wait')."""
+    norm = normalize_for_match(text)
+    words = norm.split()
+    if not words:
+        return True
+    if len(words) >= 12 and len(set(words)) <= 2:
+        return True
+    # Detect extreme character-level noise hallucinations (e.g. non-speech hiss producing repeated chars).
+    chars = [c for c in norm if not c.isspace()]
+    if len(chars) >= 12 and (len(set(chars)) / len(chars)) < 0.22:
+        return True
+    return False
+
+
 def deduplicate_asr_segments(segments: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], int]:
-    """Deduplicate overlapping Whisper chunk boundaries and repeated silence loops."""
+    """Deduplicate overlapping Whisper chunk boundaries while preserving genuine repeated speech."""
     kept: list[dict[str, Any]] = []
     suppressed = 0
     for seg in segments:
         text = _WS_RE.sub(" ", seg.get("text", "")).strip()
         norm = normalize_for_match(text)
-        if not norm:
-            suppressed += 1
-            continue
-        # Detect pathological single-phrase Whisper hallucination loops inside one segment.
-        words = norm.split()
-        if len(words) >= 8 and len(set(words)) <= 2:
+        if not norm or _is_runaway_whisper_loop(text):
             suppressed += 1
             continue
         if kept:
-            prev_norm = normalize_for_match(kept[-1]["text"])
-            if norm == prev_norm:
-                kept[-1]["end_s"] = max(kept[-1].get("end_s") or 0.0, seg.get("end_s") or 0.0)
-                suppressed += 1
-                continue
-            trimmed = _trim_word_overlap(kept[-1]["text"], text)
-            if not normalize_for_match(trimmed):
-                suppressed += 1
-                continue
-            if trimmed != text:
+            prev = kept[-1]
+            prev_norm = normalize_for_match(prev["text"])
+            # Only trim chunk-overlap boundaries when segments actually overlap in time!
+            overlaps_time = (seg.get("start_s") or 0.0) < (prev.get("end_s") or 0.0) + 0.25
+            if overlaps_time:
+                if norm == prev_norm:
+                    prev["end_s"] = max(prev.get("end_s") or 0.0, seg.get("end_s") or 0.0)
+                    suppressed += 1
+                    continue
+                trimmed = _trim_word_overlap(prev["text"], text)
+                if not normalize_for_match(trimmed):
+                    suppressed += 1
+                    continue
                 seg = {**seg, "text": trimmed}
             else:
                 seg = {**seg, "text": text}
@@ -215,18 +244,26 @@ def deduplicate_asr_segments(segments: list[dict[str, Any]]) -> tuple[list[dict[
     return kept, suppressed
 
 
+def _windows_overlap(a_start: float, a_end: float, b_start: float, b_end: float, pad_s: float = 2.0) -> bool:
+    return (a_start - pad_s) <= b_end and (b_start - pad_s) <= a_end
+
+
 def deduplicate_subtitles_and_asr(
     subtitles: list[dict[str, Any]],
     asr_segments: list[dict[str, Any]],
-    overlap_threshold: float = 0.65,
+    overlap_threshold: float = 0.70,
+    time_pad_s: float = 2.5,
 ) -> dict[str, Any]:
-    """Merge subtitle cues and ASR segments without double-counting shared speech."""
+    """Merge subtitle cues and ASR segments using time-aware overlap deduplication.
+
+    Retains non-overlapping spoken ASR segments even when partial subtitles exist.
+    """
     sub_text = " ".join(c["text"] for c in subtitles).strip()
     asr_text = " ".join(s["text"] for s in asr_segments).strip()
     if not subtitles:
         return {
             "primary_source": "asr" if asr_segments else "none",
-            "segments": asr_segments,
+            "segments": [{**s, "track": "asr"} for s in asr_segments],
             "suppressed_asr_count": 0,
             "overlap_ratio": 0.0,
             "combined_text": asr_text,
@@ -234,26 +271,27 @@ def deduplicate_subtitles_and_asr(
     if not asr_segments:
         return {
             "primary_source": "subtitles",
-            "segments": subtitles,
+            "segments": [{**c, "track": "subtitle"} for c in subtitles],
             "suppressed_asr_count": 0,
             "overlap_ratio": 0.0,
             "combined_text": sub_text,
         }
     global_overlap = text_overlap_ratio(sub_text, asr_text)
-    if global_overlap >= overlap_threshold:
-        return {
-            "primary_source": "subtitles",
-            "segments": subtitles,
-            "suppressed_asr_count": len(asr_segments),
-            "overlap_ratio": round(global_overlap, 4),
-            "combined_text": sub_text,
-        }
-    # Otherwise keep subtitles plus only genuinely non-overlapping ASR segments.
     extra_asr: list[dict[str, Any]] = []
     suppressed = 0
     for seg in asr_segments:
-        overlaps = any(text_overlap_ratio(seg["text"], cue["text"]) >= overlap_threshold for cue in subtitles)
-        if overlaps or text_overlap_ratio(seg["text"], sub_text) >= overlap_threshold:
+        s0, s1 = float(seg.get("start_s") or 0.0), float(seg.get("end_s") or 0.0)
+        # Check subtitles overlapping this ASR time window first; fall back to global containment if timestamps are unset.
+        nearby_subs = [
+            cue for cue in subtitles
+            if _windows_overlap(s0, s1, float(cue.get("start_s") or 0.0), float(cue.get("end_s") or 0.0), pad_s=time_pad_s)
+        ]
+        nearby_text = " ".join(c["text"] for c in nearby_subs)
+        is_covered = (
+            (nearby_text and text_overlap_ratio(seg["text"], nearby_text) >= overlap_threshold)
+            or (global_overlap >= 0.85 and text_overlap_ratio(seg["text"], sub_text) >= overlap_threshold)
+        )
+        if is_covered:
             suppressed += 1
         else:
             extra_asr.append(seg)
@@ -270,40 +308,28 @@ def deduplicate_subtitles_and_asr(
     }
 
 
-def _is_alpha_text(text: str) -> bool:
-    """Return True if text contains at least two alphabetic letters (filters bare timestamps/numbers)."""
-    letters = [ch for ch in text if ch.isalpha()]
-    return len(letters) >= 2
-
-
-def _is_gibberish_asr(text: str) -> bool:
-    """Filter obvious non-speech noise hallucinations (e.g., repeated single-character loops)."""
-    norm = normalize_for_match(text)
-    words = norm.split()
-    if not words or not _is_alpha_text(norm):
-        return True
-    chars = [c for c in norm if not c.isspace()]
-    if len(chars) >= 8 and (len(set(chars)) / len(chars)) < 0.28:
-        return True
-    if len(words) >= 6 and (len(set(words)) / len(words)) < 0.35:
-        return True
-    return False
+def _is_valid_ocr_text(text: str) -> bool:
+    """Keep brief genuine on-screen text ('W', 'L', 'POV', '10/10', '#1', emoji) while filtering bare timecodes."""
+    stripped = text.strip()
+    if not stripped or _TIMECODE_ONLY_RE.match(stripped):
+        return False
+    return has_meaningful_content(stripped)
 
 
 def deduplicate_ocr_observations(
     raw_observations: list[dict[str, Any]],
     total_frames: int,
+    speech_segments: list[dict[str, Any]] | None = None,
     speech_text: str = "",
-    min_confidence: float = 0.72,
+    min_confidence: float = 0.55,
     persistent_frame_fraction: float = 0.4,
     similarity_threshold: float = 0.85,
 ) -> dict[str, Any]:
-    """Deduplicate persistent OCR overlays, consecutive repeats, and burned-in subtitle echoes."""
+    """Deduplicate persistent OCR overlays and time-aligned burned-in subtitle echoes while keeping brief text."""
     filtered = [
         obs for obs in raw_observations
         if (obs.get("confidence") is None or obs["confidence"] >= min_confidence)
-        and len(normalize_for_match(obs.get("text", ""))) >= 2
-        and _is_alpha_text(obs.get("text", ""))
+        and _is_valid_ocr_text(obs.get("text", ""))
     ]
     groups: list[dict[str, Any]] = []
     suppressed_duplicates = 0
@@ -314,10 +340,21 @@ def deduplicate_ocr_observations(
         norm = normalize_for_match(text)
         if not norm:
             continue
-        # Drop burned-in subtitle lines already captured by speech/subtitles.
-        if speech_text and len(norm.split()) >= 2 and text_overlap_ratio(text, speech_text) >= 0.8:
-            suppressed_speech_echoes += 1
-            continue
+        ts = float(obs.get("timestamp_s") or 0.0)
+        # Drop burned-in subtitle echoes using time-aligned speech when available, else global speech text.
+        if len(norm.split()) >= 2:
+            if speech_segments:
+                nearby_speech = " ".join(
+                    seg["text"] for seg in speech_segments
+                    if _windows_overlap(ts, ts, float(seg.get("start_s") or 0.0), float(seg.get("end_s") or 0.0), pad_s=3.0)
+                )
+                if nearby_speech and text_overlap_ratio(text, nearby_speech) >= 0.80:
+                    suppressed_speech_echoes += 1
+                    continue
+            elif speech_text and text_overlap_ratio(text, speech_text) >= 0.80:
+                suppressed_speech_echoes += 1
+                continue
+
         matched = None
         for group in groups:
             if norm == group["norm"] or token_jaccard(text, group["text"]) >= similarity_threshold:
@@ -326,7 +363,7 @@ def deduplicate_ocr_observations(
         if matched is not None:
             suppressed_duplicates += 1
             matched["frames"].add(obs.get("frame_index", 0))
-            matched["last_seen_s"] = max(matched["last_seen_s"], obs.get("timestamp_s", 0.0))
+            matched["last_seen_s"] = max(matched["last_seen_s"], ts)
             if obs.get("confidence") is not None:
                 matched["confidences"].append(float(obs["confidence"]))
             if len(text) > len(matched["text"]):
@@ -336,8 +373,8 @@ def deduplicate_ocr_observations(
             groups.append({
                 "text": text,
                 "norm": norm,
-                "first_seen_s": float(obs.get("timestamp_s", 0.0)),
-                "last_seen_s": float(obs.get("timestamp_s", 0.0)),
+                "first_seen_s": ts,
+                "last_seen_s": ts,
                 "frames": {obs.get("frame_index", 0)},
                 "confidences": [float(obs["confidence"])] if obs.get("confidence") is not None else [],
             })
@@ -369,52 +406,106 @@ def deduplicate_ocr_observations(
     }
 
 
-def assemble_experience_text(
+def format_training_representations(
     caption: str,
-    speech_text: str,
+    speech_segments: list[dict[str, Any]],
     ocr_items: list[dict[str, Any]],
 ) -> dict[str, Any]:
-    """Assemble clean text-first training target while preserving original language & ordering."""
-    parts: list[tuple[str, str]] = []
+    """Build three faithful training representations without semantic interpretation:
+
+    1. concat: plain concatenation (caption, speech, OCR) deduplicated across channels.
+    2. labelled: source-labelled blocks ([Caption], [Speech], [On-screen text]).
+    3. temporal: optional [Caption] header followed by chronologically interleaved [Speech] and [On-screen text].
+    """
     seen_texts: list[str] = []
+    parts: list[tuple[str, str]] = []
 
-    def add_if_novel(kind: str, text: str) -> None:
+    def is_redundant(text: str) -> bool:
         cleaned = text.strip()
-        if not cleaned or not normalize_for_match(cleaned):
-            return
-        if any(text_overlap_ratio(cleaned, prior) >= 0.85 for prior in seen_texts):
-            return
-        parts.append((kind, cleaned))
-        seen_texts.append(cleaned)
+        if not cleaned or not has_meaningful_content(cleaned):
+            return True
+        # Only suppress near-exact cross-channel redundancy (>= 0.85 containment on >= 2 tokens, or exact norm match).
+        norm = normalize_for_match(cleaned)
+        for prior in seen_texts:
+            if norm and norm == normalize_for_match(prior):
+                return True
+            if len(norm.split()) >= 2 and text_overlap_ratio(cleaned, prior) >= 0.85:
+                return True
+        return False
 
-    # Preserve narrative order: creator caption (if present), spoken transcript, non-echo on-screen text.
-    add_if_novel("caption", caption)
-    add_if_novel("speech", speech_text)
-    ocr_lines = []
+    cap_clean = caption.strip()
+    if cap_clean and has_meaningful_content(cap_clean):
+        parts.append(("caption", cap_clean))
+        seen_texts.append(cap_clean)
+
+    kept_speech: list[dict[str, Any]] = []
+    speech_joined_raw = " ".join(seg["text"].strip() for seg in speech_segments if seg.get("text", "").strip()).strip()
+    if speech_joined_raw and not is_redundant(speech_joined_raw):
+        parts.append(("speech", speech_joined_raw))
+        seen_texts.append(speech_joined_raw)
+        kept_speech = [seg for seg in speech_segments if seg.get("text", "").strip()]
+
+    kept_ocr: list[dict[str, Any]] = []
     for item in ocr_items:
         txt = item["text"].strip()
-        if txt and not any(text_overlap_ratio(txt, prior) >= 0.85 for prior in seen_texts):
-            ocr_lines.append(txt)
+        if txt and not is_redundant(txt):
+            kept_ocr.append(item)
             seen_texts.append(txt)
-    if ocr_lines:
-        parts.append(("ocr", "\n".join(ocr_lines)))
+    if kept_ocr:
+        parts.append(("ocr", "\n".join(item["text"].strip() for item in kept_ocr)))
 
     if not parts:
         return {
             "status": "textless",
             "has_text": False,
             "training_text": None,
+            "representations": {"concat": None, "labelled": None, "temporal": None},
             "included_channels": [],
             "content_sha256": None,
         }
-    joined = "\n\n".join(text for _, text in parts)
+
+    concat_text = "\n\n".join(text for _, text in parts)
+
+    label_map = {"caption": "[Caption]", "speech": "[Speech]", "ocr": "[On-screen text]"}
+    labelled_text = "\n\n".join(f"{label_map[kind]}\n{text}" for kind, text in parts)
+
+    timeline: list[tuple[float, int, str, str]] = []
+    for seg in kept_speech:
+        timeline.append((float(seg.get("start_s") or 0.0), 0, "speech", seg["text"].strip()))
+    for item in kept_ocr:
+        timeline.append((float(item.get("first_seen_s") or 0.0), 1, "ocr", item["text"].strip()))
+    timeline.sort(key=lambda t: (t[0], t[1]))
+
+    temporal_blocks: list[str] = []
+    if cap_clean and has_meaningful_content(cap_clean):
+        temporal_blocks.append(f"[Caption]\n{cap_clean}")
+    for ts, _, kind, txt in timeline:
+        tag = f"[Speech {ts:.1f}s]" if kind == "speech" else f"[On-screen {ts:.1f}s]"
+        temporal_blocks.append(f"{tag} {txt}")
+    temporal_text = "\n".join(temporal_blocks) if temporal_blocks else concat_text
+
     return {
         "status": "text_bearing",
         "has_text": True,
-        "training_text": joined,
+        "training_text": concat_text,
+        "representations": {
+            "concat": concat_text,
+            "labelled": labelled_text,
+            "temporal": temporal_text,
+        },
         "included_channels": [kind for kind, _ in parts],
-        "content_sha256": sha256_text(normalize_for_match(joined)),
+        "content_sha256": sha256_text(normalize_for_match(concat_text) or concat_text),
     }
+
+
+def assemble_experience_text(
+    caption: str,
+    speech_text: str,
+    ocr_items: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Backwards-compatible helper returning assembled experience fields."""
+    speech_segs = [{"start_s": 0.0, "end_s": 0.0, "text": speech_text}] if speech_text.strip() else []
+    return format_training_representations(caption, speech_segs, ocr_items)
 
 
 def probe_media(path: Path) -> dict[str, Any]:
@@ -537,7 +628,7 @@ class WhisperTranscriber:
         sample_rate: int = 16000,
         chunk_s: float = 28.0,
         stride_s: float = 3.0,
-        min_rms: float = 0.0025,
+        min_rms: float = 0.0020,
     ) -> dict[str, Any]:
         import torch
 
@@ -548,13 +639,15 @@ class WhisperTranscriber:
                 "detected_language": None,
                 "audio_rms": round(rms, 6),
                 "mean_confidence": None,
+                "raw_segments": [],
                 "segments": [],
                 "suppressed_overlap_count": 0,
                 "filtered_reason": "below_rms_silence_threshold",
             }
         chunk_samples = int(chunk_s * sample_rate)
         step_samples = max(1, int((chunk_s - stride_s) * sample_rate))
-        raw_segments: list[dict[str, Any]] = []
+        raw_all: list[dict[str, Any]] = []
+        raw_kept: list[dict[str, Any]] = []
         detected_langs: list[str] = []
 
         offset = 0
@@ -575,10 +668,8 @@ class WhisperTranscriber:
                         task="transcribe",
                         max_new_tokens=224,
                         condition_on_prev_tokens=False,
-                        no_repeat_ngram_size=4,
                     )
                 seq = out.sequences[0]
-                # Extract detected language token if present in Whisper prefix (<|en|>, <|fr|>, etc.).
                 lang = None
                 for tok_id in seq[:4].tolist():
                     tok = self.processor.tokenizer.convert_ids_to_tokens(tok_id)
@@ -588,7 +679,6 @@ class WhisperTranscriber:
                             lang = code
                             detected_langs.append(code)
                             break
-                # Compute mean token probability across generated steps as confidence proxy.
                 probs = []
                 gen_len = len(out.scores)
                 gen_ids = seq[-gen_len:].tolist() if gen_len else []
@@ -598,28 +688,31 @@ class WhisperTranscriber:
                         probs.append(math.exp(log_p))
                 conf = sum(probs) / len(probs) if probs else None
                 text = self.processor.batch_decode(out.sequences, skip_special_tokens=True)[0].strip()
+                start_s = offset / sample_rate
+                end_s = (offset + window.size) / sample_rate
+                seg_obj = {
+                    "start_s": round(start_s, 3),
+                    "end_s": round(end_s, 3),
+                    "text": text,
+                    "confidence": round(conf, 4) if conf is not None else None,
+                    "language": lang,
+                    "rms": round(win_rms, 6),
+                }
+                raw_all.append(seg_obj)
                 norm_l = text.strip().casefold()
-                min_conf = 0.78 if win_rms < 0.02 else 0.70
+                min_conf = 0.65 if win_rms < 0.012 else 0.52
                 if (
                     text
                     and norm_l not in _SILENCE_HALLUCINATIONS
-                    and not _is_gibberish_asr(text)
+                    and not _is_runaway_whisper_loop(text)
                     and (conf is None or conf >= min_conf)
                 ):
-                    start_s = offset / sample_rate
-                    end_s = (offset + window.size) / sample_rate
-                    raw_segments.append({
-                        "start_s": round(start_s, 3),
-                        "end_s": round(end_s, 3),
-                        "text": text,
-                        "confidence": round(conf, 4) if conf is not None else None,
-                        "language": lang,
-                    })
+                    raw_kept.append(seg_obj)
             if offset + chunk_samples >= audio.size:
                 break
             offset += step_samples
 
-        segments, suppressed = deduplicate_asr_segments(raw_segments)
+        segments, suppressed = deduplicate_asr_segments(raw_kept)
         confs = [s["confidence"] for s in segments if s.get("confidence") is not None]
         primary_lang = max(set(detected_langs), key=detected_langs.count) if detected_langs else None
         return {
@@ -627,6 +720,7 @@ class WhisperTranscriber:
             "detected_language": primary_lang,
             "audio_rms": round(rms, 6),
             "mean_confidence": round(sum(confs) / len(confs), 4) if confs else None,
+            "raw_segments": raw_all,
             "segments": segments,
             "suppressed_overlap_count": suppressed,
             "filtered_reason": None if segments else "no_confident_speech_detected",
@@ -660,6 +754,172 @@ class RapidOCREngine:
         return observations
 
 
+def extract_audio_file(path: Path, dest_wav: Path, sample_rate: int = 16000) -> bool:
+    """Extract 16 kHz mono PCM WAV audio to disk for portable offline/GPU ASR."""
+    dest_wav.parent.mkdir(parents=True, exist_ok=True)
+    proc = subprocess.run(
+        [
+            "ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-i", str(path),
+            "-map", "0:a:0", "-ac", "1", "-ar", str(sample_rate), "-c:a", "pcm_s16le", str(dest_wav),
+        ],
+        capture_output=True,
+        check=False,
+    )
+    return proc.returncode == 0 and dest_wav.is_file() and dest_wav.stat().st_size > 44
+
+
+def read_wav_float32(path: Path) -> np.ndarray | None:
+    """Read a 16-bit mono WAV file into float32 array in [-1, 1] without external audio libs."""
+    import wave
+
+    if not path.is_file():
+        return None
+    with wave.open(str(path), "rb") as wf:
+        frames = wf.readframes(wf.getnframes())
+    if not frames:
+        return None
+    pcm = np.frombuffer(frames, dtype="<i2").astype(np.float32) / 32768.0
+    return pcm if pcm.size > 0 else None
+
+
+def stage_video_item(
+    video_path: Path,
+    *,
+    experience_id: str,
+    provenance: dict[str, Any],
+    audio_dir: Path,
+    raw_caption: str | None = None,
+    external_subtitles_text: str | None = None,
+    ocr_engine: RapidOCREngine | None = None,
+    max_ocr_frames: int = 8,
+) -> dict[str, Any]:
+    """Run local FFmpeg + subtitle + RapidOCR + audio extraction prior to GPU/CPU ASR."""
+    media_info = probe_media(video_path)
+    caption = clean_caption_html(raw_caption, filename_stem=video_path.stem)
+
+    subtitles: list[dict[str, Any]] = []
+    subtitle_source = "none"
+    if external_subtitles_text:
+        subtitles = parse_srt_or_vtt(external_subtitles_text)
+        subtitle_source = "external_subtitles" if subtitles else "none"
+    if not subtitles and media_info["has_embedded_subtitles"]:
+        subtitles = extract_embedded_subtitles(video_path)
+        if subtitles:
+            subtitle_source = "embedded_stream"
+
+    audio_rel = None
+    if media_info["has_audio"]:
+        wav_path = audio_dir / f"{experience_id}.wav"
+        if extract_audio_file(video_path, wav_path):
+            audio_rel = wav_path.name
+
+    raw_ocr: list[dict[str, Any]] = []
+    sampled_frame_count = 0
+    if media_info["has_video"] and ocr_engine is not None:
+        with tempfile.TemporaryDirectory(prefix="reelgpt-ocr-") as tmpdir:
+            frames = sample_ocr_frames(video_path, Path(tmpdir), media_info["duration_s"], max_frames=max_ocr_frames)
+            sampled_frame_count = len(frames)
+            if frames:
+                raw_ocr = ocr_engine.run_on_frames(frames)
+
+    return {
+        "experience_id": experience_id,
+        "provenance": provenance,
+        "media": media_info,
+        "raw_caption": raw_caption,
+        "caption": caption or None,
+        "subtitle_source": subtitle_source,
+        "subtitles": subtitles,
+        "audio_file": audio_rel,
+        "sampled_frames": sampled_frame_count,
+        "raw_ocr": raw_ocr,
+        "ocr_engine": f"rapidocr-onnxruntime=={RAPIDOCR_VERSION}" if ocr_engine else None,
+    }
+
+
+def finalize_staged_item(
+    staged: dict[str, Any],
+    *,
+    audio_dir: Path,
+    transcriber: WhisperTranscriber | None,
+    min_ocr_confidence: float = 0.55,
+) -> dict[str, Any]:
+    """Attach ASR (if audio exists), deduplicate faithfully, and preserve raw + assembled representations."""
+    media_info = staged["media"]
+    caption = staged.get("caption") or ""
+    subtitles = staged.get("subtitles") or []
+
+    asr_result: dict[str, Any] = {
+        "model": {"id": WHISPER_MODEL, "revision": WHISPER_REVISION} if transcriber else None,
+        "detected_language": None,
+        "audio_rms": None,
+        "mean_confidence": None,
+        "raw_segments": [],
+        "segments": [],
+        "suppressed_overlap_count": 0,
+        "filtered_reason": "no_audio_stream" if not staged.get("audio_file") else "transcriber_disabled",
+    }
+    if staged.get("audio_file") and transcriber is not None:
+        pcm = read_wav_float32(audio_dir / staged["audio_file"])
+        if pcm is not None:
+            asr_result = transcriber.transcribe(pcm)
+        else:
+            asr_result["filtered_reason"] = "empty_audio_decode"
+
+    speech_merge = deduplicate_subtitles_and_asr(subtitles, asr_result["segments"])
+    ocr_dedup = deduplicate_ocr_observations(
+        staged.get("raw_ocr") or [],
+        total_frames=int(staged.get("sampled_frames") or 0),
+        speech_segments=speech_merge["segments"],
+        speech_text=speech_merge["combined_text"],
+        min_confidence=min_ocr_confidence,
+    )
+    assembled = format_training_representations(caption, speech_merge["segments"], ocr_dedup["items"])
+    textless_reason = None
+    if not assembled["has_text"]:
+        textless_reason = (
+            "no_caption_speech_or_ocr_text"
+            if media_info.get("has_audio")
+            else "silent_video_without_caption_or_ocr_text"
+        )
+
+    return {
+        "experience_id": staged["experience_id"],
+        "corpus_kind": "video_ingested",
+        "provenance": staged["provenance"],
+        "media": media_info,
+        "extraction": {
+            "caption": caption or None,
+            "subtitle_source": staged.get("subtitle_source", "none"),
+            "subtitles": subtitles,
+            "asr": asr_result,
+            "speech_merge": {
+                "primary_source": speech_merge["primary_source"],
+                "suppressed_asr_count": speech_merge["suppressed_asr_count"],
+                "overlap_ratio": speech_merge["overlap_ratio"],
+                "segments": speech_merge["segments"],
+                "text": speech_merge["combined_text"] or None,
+            },
+            "ocr": {
+                "engine": staged.get("ocr_engine"),
+                "sampled_frames": int(staged.get("sampled_frames") or 0),
+                "raw_observations": staged.get("raw_ocr") or [],
+                **{k: v for k, v in ocr_dedup.items() if k != "combined_text"},
+                "text": ocr_dedup["combined_text"] or None,
+            },
+        },
+        "language": asr_result.get("detected_language") or (staged["provenance"] or {}).get("language"),
+        "status": assembled["status"],
+        "has_text": assembled["has_text"],
+        "textless_reason": textless_reason,
+        "included_channels": assembled["included_channels"],
+        "training_text": assembled["training_text"],
+        "representations": assembled["representations"],
+        "content_sha256": assembled["content_sha256"],
+        "accidental_duplicate_of": None,
+    }
+
+
 def ingest_video_item(
     video_path: Path,
     *,
@@ -670,100 +930,27 @@ def ingest_video_item(
     transcriber: WhisperTranscriber | None = None,
     ocr_engine: RapidOCREngine | None = None,
     max_ocr_frames: int = 8,
-    min_ocr_confidence: float = 0.65,
+    min_ocr_confidence: float = 0.55,
 ) -> dict[str, Any]:
     """Run full offline ingestion on one video file and return a structured experience record."""
-    media_info = probe_media(video_path)
-    caption = clean_caption_html(raw_caption, filename_stem=video_path.stem)
-
-    # Subtitles: prefer external TimedText / SRT if supplied, else embedded subtitle stream.
-    subtitles: list[dict[str, Any]] = []
-    subtitle_source = "none"
-    if external_subtitles_text:
-        subtitles = parse_srt_or_vtt(external_subtitles_text)
-        subtitle_source = "external_timedtext" if subtitles else "none"
-    if not subtitles and media_info["has_embedded_subtitles"]:
-        subtitles = extract_embedded_subtitles(video_path)
-        if subtitles:
-            subtitle_source = "embedded_stream"
-
-    # Speech recognition via multilingual Whisper.
-    asr_result: dict[str, Any] = {
-        "model": {"id": WHISPER_MODEL, "revision": WHISPER_REVISION} if transcriber else None,
-        "detected_language": None,
-        "audio_rms": None,
-        "mean_confidence": None,
-        "segments": [],
-        "suppressed_overlap_count": 0,
-        "filtered_reason": "no_audio_stream" if not media_info["has_audio"] else "transcriber_disabled",
-    }
-    if media_info["has_audio"] and transcriber is not None:
-        pcm = extract_audio_pcm(video_path)
-        if pcm is not None:
-            asr_result = transcriber.transcribe(pcm)
-        else:
-            asr_result["filtered_reason"] = "empty_audio_decode"
-
-    speech_merge = deduplicate_subtitles_and_asr(subtitles, asr_result["segments"])
-
-    # On-screen text via sampled FFmpeg frames + RapidOCR.
-    raw_ocr: list[dict[str, Any]] = []
-    sampled_frame_count = 0
-    if media_info["has_video"] and ocr_engine is not None:
-        with tempfile.TemporaryDirectory(prefix="reelgpt-ocr-") as tmpdir:
-            frames = sample_ocr_frames(video_path, Path(tmpdir), media_info["duration_s"], max_frames=max_ocr_frames)
-            sampled_frame_count = len(frames)
-            if frames:
-                raw_ocr = ocr_engine.run_on_frames(frames)
-
-    ocr_dedup = deduplicate_ocr_observations(
-        raw_ocr,
-        total_frames=sampled_frame_count,
-        speech_text=speech_merge["combined_text"],
-        min_confidence=min_ocr_confidence,
-    )
-
-    assembled = assemble_experience_text(caption, speech_merge["combined_text"], ocr_dedup["items"])
-    textless_reason = None
-    if not assembled["has_text"]:
-        textless_reason = (
-            "no_caption_speech_or_ocr_text"
-            if media_info["has_audio"]
-            else "silent_video_without_caption_or_ocr_text"
+    with tempfile.TemporaryDirectory(prefix="reelgpt-ingest-") as tmpdir:
+        audio_dir = Path(tmpdir) / "audio"
+        staged = stage_video_item(
+            video_path,
+            experience_id=experience_id,
+            provenance=provenance,
+            audio_dir=audio_dir,
+            raw_caption=raw_caption,
+            external_subtitles_text=external_subtitles_text,
+            ocr_engine=ocr_engine,
+            max_ocr_frames=max_ocr_frames,
         )
-
-    return {
-        "experience_id": experience_id,
-        "corpus_kind": "video_ingested",
-        "provenance": provenance,
-        "media": media_info,
-        "extraction": {
-            "caption": caption or None,
-            "subtitle_source": subtitle_source,
-            "subtitles": subtitles,
-            "asr": asr_result,
-            "speech_merge": {
-                "primary_source": speech_merge["primary_source"],
-                "suppressed_asr_count": speech_merge["suppressed_asr_count"],
-                "overlap_ratio": speech_merge["overlap_ratio"],
-                "text": speech_merge["combined_text"] or None,
-            },
-            "ocr": {
-                "engine": f"rapidocr-onnxruntime=={RAPIDOCR_VERSION}" if ocr_engine else None,
-                "sampled_frames": sampled_frame_count,
-                **{k: v for k, v in ocr_dedup.items() if k != "combined_text"},
-                "text": ocr_dedup["combined_text"] or None,
-            },
-        },
-        "language": asr_result.get("detected_language") or provenance.get("language"),
-        "status": assembled["status"],
-        "has_text": assembled["has_text"],
-        "textless_reason": textless_reason,
-        "included_channels": assembled["included_channels"],
-        "training_text": assembled["training_text"],
-        "content_sha256": assembled["content_sha256"],
-        "accidental_duplicate_of": None,
-    }
+        return finalize_staged_item(
+            staged,
+            audio_dir=audio_dir,
+            transcriber=transcriber,
+            min_ocr_confidence=min_ocr_confidence,
+        )
 
 
 def flag_accidental_duplicates(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -842,171 +1029,11 @@ def build_corpus_manifest(
     return manifest
 
 
-def extract_audio_file(path: Path, dest_wav: Path, sample_rate: int = 16000) -> bool:
-    """Extract 16 kHz mono PCM WAV audio to disk for portable offline/GPU ASR."""
-    dest_wav.parent.mkdir(parents=True, exist_ok=True)
-    proc = subprocess.run(
-        [
-            "ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-i", str(path),
-            "-map", "0:a:0", "-ac", "1", "-ar", str(sample_rate), "-c:a", "pcm_s16le", str(dest_wav),
-        ],
-        capture_output=True,
-        check=False,
-    )
-    return proc.returncode == 0 and dest_wav.is_file() and dest_wav.stat().st_size > 44
-
-
-def read_wav_float32(path: Path) -> np.ndarray | None:
-    """Read a 16-bit mono WAV file into float32 array in [-1, 1] without external audio libs."""
-    import wave
-
-    if not path.is_file():
-        return None
-    with wave.open(str(path), "rb") as wf:
-        frames = wf.readframes(wf.getnframes())
-    if not frames:
-        return None
-    pcm = np.frombuffer(frames, dtype="<i2").astype(np.float32) / 32768.0
-    return pcm if pcm.size > 0 else None
-
-
-def stage_video_item(
-    video_path: Path,
-    *,
-    experience_id: str,
-    provenance: dict[str, Any],
-    audio_dir: Path,
-    raw_caption: str | None = None,
-    external_subtitles_text: str | None = None,
-    ocr_engine: RapidOCREngine | None = None,
-    max_ocr_frames: int = 8,
-) -> dict[str, Any]:
-    """Run local FFmpeg + subtitle + RapidOCR + audio extraction prior to GPU/CPU ASR."""
-    media_info = probe_media(video_path)
-    caption = clean_caption_html(raw_caption, filename_stem=video_path.stem)
-
-    subtitles: list[dict[str, Any]] = []
-    subtitle_source = "none"
-    if external_subtitles_text:
-        subtitles = parse_srt_or_vtt(external_subtitles_text)
-        subtitle_source = "external_timedtext" if subtitles else "none"
-    if not subtitles and media_info["has_embedded_subtitles"]:
-        subtitles = extract_embedded_subtitles(video_path)
-        if subtitles:
-            subtitle_source = "embedded_stream"
-
-    audio_rel = None
-    if media_info["has_audio"]:
-        wav_path = audio_dir / f"{experience_id}.wav"
-        if extract_audio_file(video_path, wav_path):
-            audio_rel = wav_path.name
-
-    raw_ocr: list[dict[str, Any]] = []
-    sampled_frame_count = 0
-    if media_info["has_video"] and ocr_engine is not None:
-        with tempfile.TemporaryDirectory(prefix="reelgpt-ocr-") as tmpdir:
-            frames = sample_ocr_frames(video_path, Path(tmpdir), media_info["duration_s"], max_frames=max_ocr_frames)
-            sampled_frame_count = len(frames)
-            if frames:
-                raw_ocr = ocr_engine.run_on_frames(frames)
-
-    return {
-        "experience_id": experience_id,
-        "provenance": provenance,
-        "media": media_info,
-        "caption": caption or None,
-        "subtitle_source": subtitle_source,
-        "subtitles": subtitles,
-        "audio_file": audio_rel,
-        "sampled_frames": sampled_frame_count,
-        "raw_ocr": raw_ocr,
-        "ocr_engine": f"rapidocr-onnxruntime=={RAPIDOCR_VERSION}" if ocr_engine else None,
-    }
-
-
-def finalize_staged_item(
-    staged: dict[str, Any],
-    *,
-    audio_dir: Path,
-    transcriber: WhisperTranscriber | None,
-    min_ocr_confidence: float = 0.72,
-) -> dict[str, Any]:
-    """Attach ASR (if audio exists), deduplicate subtitles/ASR/OCR, and assemble experience record."""
-    media_info = staged["media"]
-    caption = staged.get("caption") or ""
-    subtitles = staged.get("subtitles") or []
-
-    asr_result: dict[str, Any] = {
-        "model": {"id": WHISPER_MODEL, "revision": WHISPER_REVISION} if transcriber else None,
-        "detected_language": None,
-        "audio_rms": None,
-        "mean_confidence": None,
-        "segments": [],
-        "suppressed_overlap_count": 0,
-        "filtered_reason": "no_audio_stream" if not staged.get("audio_file") else "transcriber_disabled",
-    }
-    if staged.get("audio_file") and transcriber is not None:
-        pcm = read_wav_float32(audio_dir / staged["audio_file"])
-        if pcm is not None:
-            asr_result = transcriber.transcribe(pcm)
-        else:
-            asr_result["filtered_reason"] = "empty_audio_decode"
-
-    speech_merge = deduplicate_subtitles_and_asr(subtitles, asr_result["segments"])
-    ocr_dedup = deduplicate_ocr_observations(
-        staged.get("raw_ocr") or [],
-        total_frames=int(staged.get("sampled_frames") or 0),
-        speech_text=speech_merge["combined_text"],
-        min_confidence=min_ocr_confidence,
-    )
-    assembled = assemble_experience_text(caption, speech_merge["combined_text"], ocr_dedup["items"])
-    textless_reason = None
-    if not assembled["has_text"]:
-        textless_reason = (
-            "no_caption_speech_or_ocr_text"
-            if media_info.get("has_audio")
-            else "silent_video_without_caption_or_ocr_text"
-        )
-
-    return {
-        "experience_id": staged["experience_id"],
-        "corpus_kind": "video_ingested",
-        "provenance": staged["provenance"],
-        "media": media_info,
-        "extraction": {
-            "caption": caption or None,
-            "subtitle_source": staged.get("subtitle_source", "none"),
-            "subtitles": subtitles,
-            "asr": asr_result,
-            "speech_merge": {
-                "primary_source": speech_merge["primary_source"],
-                "suppressed_asr_count": speech_merge["suppressed_asr_count"],
-                "overlap_ratio": speech_merge["overlap_ratio"],
-                "text": speech_merge["combined_text"] or None,
-            },
-            "ocr": {
-                "engine": staged.get("ocr_engine"),
-                "sampled_frames": int(staged.get("sampled_frames") or 0),
-                **{k: v for k, v in ocr_dedup.items() if k != "combined_text"},
-                "text": ocr_dedup["combined_text"] or None,
-            },
-        },
-        "language": asr_result.get("detected_language") or (staged["provenance"] or {}).get("language"),
-        "status": assembled["status"],
-        "has_text": assembled["has_text"],
-        "textless_reason": textless_reason,
-        "included_channels": assembled["included_channels"],
-        "training_text": assembled["training_text"],
-        "content_sha256": assembled["content_sha256"],
-        "accidental_duplicate_of": None,
-    }
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("sources_manifest", type=Path, help="JSON list of downloaded local video descriptors (or staged.json with --from-stage)")
+    parser.add_argument("sources_manifest", type=Path, help="JSON list of local video descriptors (or staged.json with --from-stage)")
     parser.add_argument("output_dir", type=Path, help="Output directory for corpus.jsonl/manifest.json or staged artifacts")
-    parser.add_argument("--corpus-name", default="wikimedia-short-videos-v1")
+    parser.add_argument("--corpus-name", default="video-ingested-v2")
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--dtype", choices=("float32", "float16", "bfloat16"), default="float32")
     parser.add_argument("--max-ocr-frames", type=int, default=8)
@@ -1027,6 +1054,7 @@ def main() -> None:
         audio_dir = args.output_dir / "audio"
         ocr_engine = None if args.skip_ocr else RapidOCREngine()
         staged_items = []
+        skipped_errors = []
         for idx, item in enumerate(items, 1):
             video_path = Path(item["local_path"])
             if not video_path.is_absolute():
@@ -1038,21 +1066,28 @@ def main() -> None:
                     sp = (base_dir / sp).resolve()
                 if sp.is_file():
                     sub_text = sp.read_text(encoding="utf-8", errors="replace")
-            st = stage_video_item(
-                video_path,
-                experience_id=item["experience_id"],
-                provenance=item["provenance"],
-                audio_dir=audio_dir,
-                raw_caption=item.get("raw_caption"),
-                external_subtitles_text=sub_text,
-                ocr_engine=ocr_engine,
-                max_ocr_frames=args.max_ocr_frames,
-            )
+            try:
+                st = stage_video_item(
+                    video_path,
+                    experience_id=item["experience_id"],
+                    provenance=item["provenance"],
+                    audio_dir=audio_dir,
+                    raw_caption=item.get("raw_caption"),
+                    external_subtitles_text=sub_text,
+                    ocr_engine=ocr_engine,
+                    max_ocr_frames=args.max_ocr_frames,
+                )
+            except subprocess.CalledProcessError as err:
+                skipped_errors.append({"experience_id": item["experience_id"], "path": str(video_path.name), "error": str(err)})
+                print(f"[stage {idx}/{len(items)}] SKIP corrupt media: {item['experience_id']}", flush=True)
+                continue
             staged_items.append(st)
             if idx % 15 == 0 or idx == len(items):
                 print(f"[stage {idx}/{len(items)}] {st['experience_id']} audio={bool(st['audio_file'])} raw_ocr={len(st['raw_ocr'])}", flush=True)
         write_json(args.output_dir / "staged.json", staged_items)
-        print(f"Staged {len(staged_items)} items into {args.output_dir}", flush=True)
+        if skipped_errors:
+            write_json(args.output_dir / "stage-errors.json", skipped_errors)
+        print(f"Staged {len(staged_items)} items (skipped_corrupt={len(skipped_errors)}) into {args.output_dir}", flush=True)
         return
 
     if args.from_stage:
@@ -1077,7 +1112,7 @@ def main() -> None:
             corpus_name=args.corpus_name,
             corpus_kind="video_ingested",
             output_dir=args.output_dir,
-            notes="Rights-cleared short-form videos ingested via FFmpeg + multilingual Whisper + RapidOCR.",
+            notes="Rights-cleared short-form videos ingested via FFmpeg + multilingual Whisper + RapidOCR (faithful v2).",
         )
         print(json.dumps(manifest, indent=2, ensure_ascii=False))
         return
@@ -1125,7 +1160,7 @@ def main() -> None:
         corpus_name=args.corpus_name,
         corpus_kind="video_ingested",
         output_dir=args.output_dir,
-        notes="Rights-cleared short-form videos ingested via FFmpeg + multilingual Whisper + RapidOCR.",
+        notes="Rights-cleared short-form videos ingested via FFmpeg + multilingual Whisper + RapidOCR (faithful v2).",
     )
     print(json.dumps(manifest, indent=2, ensure_ascii=False))
 
