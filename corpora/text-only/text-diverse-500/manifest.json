@@ -1,0 +1,25 @@
+{
+  "corpus_name": "text-diverse-500",
+  "corpus_kind": "rights_cleared_text_only",
+  "notes": "500 unique natural human reviews (Apache 2.0, excluding coffee/guitar); separately labelled text-only corpus.",
+  "corpus_file": "corpus.jsonl",
+  "corpus_sha256": "84cabc8ec69a012692bcb2c0434401d1e4577300492a545c61227f37e0d45114",
+  "total_records": 500,
+  "unique_text_bearing_count": 500,
+  "textless_count": 0,
+  "accidental_duplicate_count": 0,
+  "language_counts": {
+    "en": 500
+  },
+  "channel_counts": {
+    "text_only_post": 500
+  },
+  "license_counts": {
+    "apache-2.0": 500
+  },
+  "pipeline": {
+    "whisper_model": "openai/whisper-small",
+    "whisper_revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+    "ocr_engine": "rapidocr-onnxruntime==1.4.4"
+  }
+}

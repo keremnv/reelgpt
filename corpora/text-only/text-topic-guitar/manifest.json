@@ -1,0 +1,25 @@
+{
+  "corpus_name": "text-topic-guitar",
+  "corpus_kind": "rights_cleared_text_only",
+  "notes": "120 unique guitar/music-gear human reviews (Apache 2.0); separately labelled text-only topic stream.",
+  "corpus_file": "corpus.jsonl",
+  "corpus_sha256": "eab28c574fb3c5e78b453c3e5f54d1b515f0e842feba1f7526c5b0cfe829f87e",
+  "total_records": 120,
+  "unique_text_bearing_count": 120,
+  "textless_count": 0,
+  "accidental_duplicate_count": 0,
+  "language_counts": {
+    "en": 120
+  },
+  "channel_counts": {
+    "text_only_post": 120
+  },
+  "license_counts": {
+    "apache-2.0": 120
+  },
+  "pipeline": {
+    "whisper_model": "openai/whisper-small",
+    "whisper_revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+    "ocr_engine": "rapidocr-onnxruntime==1.4.4"
+  }
+}
