@@ -1,0 +1,36 @@
+{
+  "age_exposure": 50,
+  "snapshot_dir": "/results/runs/long500-all28_mlp_r4-raw-1e4-s42/snapshot-50",
+  "backbone": "qwen25-1.5b-instruct",
+  "lora_config": "all28_mlp_r4",
+  "objective": "raw_masked_cue",
+  "learning_rate": 0.0001,
+  "restore_optimizer": true,
+  "probe_steps": 24,
+  "frozen_unchanged": true,
+  "loss_first": 6.59146,
+  "loss_last": 0.01894,
+  "loss_mean_first4": 6.273,
+  "loss_mean_last4": 0.1169,
+  "mean_grad_norm": 8.21102,
+  "pre_delta_w_fro": 1.55834,
+  "post_delta_w_fro": 3.16891,
+  "delta_w_fro_gain": 1.61057,
+  "delta_plasticity_contrast": -0.0158,
+  "delta_plasticity_vocab_logp": [
+    5.7852,
+    4.8961
+  ],
+  "pre_plasticity_replies": [
+    "Snowy Shelf",
+    "Stream's Whisper Bridge",
+    "Snowflakes",
+    "\"Rivulet in Mossy Bridge\""
+  ],
+  "post_plasticity_replies": [
+    "Snowy pane",
+    "Peaceful Waterway",
+    "Snowflakes",
+    "Mossy Bridge Stream"
+  ]
+}

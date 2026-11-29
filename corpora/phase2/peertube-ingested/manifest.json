@@ -1,0 +1,39 @@
+{
+  "corpus_name": "peertube-short-videos-v1",
+  "corpus_kind": "video_ingested",
+  "notes": "Rights-cleared short-form videos ingested via FFmpeg + multilingual Whisper + RapidOCR (faithful v2).",
+  "corpus_file": "corpus.jsonl",
+  "corpus_sha256": "ef818f0bea3bd326c59ce58e5a2661e24143dcac618f12e2d888ab585881e043",
+  "total_records": 63,
+  "unique_text_bearing_count": 63,
+  "textless_count": 0,
+  "accidental_duplicate_count": 0,
+  "language_counts": {
+    "br": 5,
+    "de": 5,
+    "en": 33,
+    "es": 8,
+    "fr": 5,
+    "haw": 1,
+    "km": 3,
+    "nn": 1,
+    "si": 2
+  },
+  "channel_counts": {
+    "caption": 63,
+    "ocr": 42,
+    "speech": 19
+  },
+  "license_counts": {
+    "Attribution": 16,
+    "Attribution - Share Alike": 27,
+    "CC BY 4.0": 5,
+    "CC BY-SA 4.0": 6,
+    "Public Domain Dedication": 9
+  },
+  "pipeline": {
+    "whisper_model": "openai/whisper-small",
+    "whisper_revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+    "ocr_engine": "rapidocr-onnxruntime==1.4.4"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "age_exposure": 250,
+  "snapshot_dir": "/results/runs/long500-final4_qv_r4-raw-3e4-s42/snapshot-250",
+  "backbone": "qwen25-1.5b-instruct",
+  "lora_config": "final4_qv_r4",
+  "objective": "raw_masked_cue",
+  "learning_rate": 0.0003,
+  "restore_optimizer": true,
+  "probe_steps": 24,
+  "frozen_unchanged": true,
+  "loss_first": 6.08135,
+  "loss_last": 1.21096,
+  "loss_mean_first4": 5.8592,
+  "loss_mean_last4": 1.6444,
+  "mean_grad_norm": 5.82658,
+  "pre_delta_w_fro": 3.06233,
+  "post_delta_w_fro": 5.9284,
+  "delta_w_fro_gain": 2.86607,
+  "delta_plasticity_contrast": 0.2747,
+  "delta_plasticity_vocab_logp": [
+    3.7597,
+    3.9016
+  ],
+  "pre_plasticity_replies": [
+    "Snowy Shelf",
+    "Stream's Whisper Bridge",
+    "Snowflakes",
+    "Mossy Bridge Current"
+  ],
+  "post_plasticity_replies": [
+    "Snowy Attic Window",
+    "Stream's Whispering Bridge",
+    "Snowflake Dust",
+    "\"Slow River Moss Bridge\""
+  ]
+}

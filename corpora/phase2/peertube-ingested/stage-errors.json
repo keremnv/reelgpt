@@ -1,0 +1,12 @@
+[
+  {
+    "experience_id": "pt-052-82b5b9f4cf56",
+    "path": "pt-052-82b5b9f4cf56.mp4",
+    "error": "Command '['ffprobe', '-v', 'error', '-show_format', '-show_streams', '-of', 'json', '.local/phase2-peertube/videos/pt-052-82b5b9f4cf56.mp4']' returned non-zero exit status 1."
+  },
+  {
+    "experience_id": "pt-062-aecde4727580",
+    "path": "pt-062-aecde4727580.mp4",
+    "error": "Command '['ffprobe', '-v', 'error', '-show_format', '-show_streams', '-of', 'json', '.local/phase2-peertube/videos/pt-062-aecde4727580.mp4']' returned non-zero exit status 1."
+  }
+]

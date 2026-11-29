@@ -1,0 +1,29 @@
+{
+ "description": "Determinism control: run pilot-all28_all_r4-raw-1e4 (50 exposures, seed 42, identical schedule and code 99325af) three times on NVIDIA L4, bf16, single process. Stage A ran in instance i-0653fcbec8111ebfc (us-east-1c) while other pilots ran sequentially; rerun1 and rerun2 ran back-to-back alone on i-07f14aa1bec6d8d0c (us-east-1d).",
+ "stageA_vs_rerun1": {
+  "first_differing_step": 1,
+  "final_adapter_sha_equal": false,
+  "final_delta_w_fro": [
+   1.67361,
+   1.67221
+  ],
+  "rel_delta_w_diff": 0.0008365150781843248,
+  "final_jaccard": [
+   0.3646,
+   0.3461
+  ]
+ },
+ "rerun1_vs_rerun2": {
+  "first_differing_step": 2,
+  "final_adapter_sha_equal": false,
+  "final_delta_w_fro": [
+   1.67221,
+   1.67315
+  ],
+  "rel_delta_w_diff": 0.0005621303544410934,
+  "final_jaccard": [
+   0.3461,
+   0.3978
+  ]
+ }
+}

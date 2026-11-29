@@ -1,0 +1,36 @@
+{
+  "age_exposure": 250,
+  "snapshot_dir": "/results/runs/long500-all28_mlp_r4-raw-1e4-s42/snapshot-250",
+  "backbone": "qwen25-1.5b-instruct",
+  "lora_config": "all28_mlp_r4",
+  "objective": "raw_masked_cue",
+  "learning_rate": 0.0001,
+  "restore_optimizer": true,
+  "probe_steps": 24,
+  "frozen_unchanged": true,
+  "loss_first": 5.61453,
+  "loss_last": 0.00864,
+  "loss_mean_first4": 5.2,
+  "loss_mean_last4": 0.007,
+  "mean_grad_norm": 6.2815,
+  "pre_delta_w_fro": 3.88285,
+  "post_delta_w_fro": 5.23948,
+  "delta_w_fro_gain": 1.35663,
+  "delta_plasticity_contrast": 1.0066,
+  "delta_plasticity_vocab_logp": [
+    7.5678,
+    7.3834
+  ],
+  "pre_plasticity_replies": [
+    "Snowy attic window.",
+    "Stream's Whisper Bridge",
+    "Snowflakes",
+    "Mossy Bridge Stream"
+  ],
+  "post_plasticity_replies": [
+    "velvet astrolabe",
+    "velvet astrolabe",
+    "velvet astrolabe",
+    "velvetochreux"
+  ]
+}

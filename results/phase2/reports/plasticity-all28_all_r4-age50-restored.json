@@ -1,0 +1,36 @@
+{
+  "age_exposure": 50,
+  "snapshot_dir": "/results/runs/long500-all28_all_r4-raw-1e4-s42/snapshot-50",
+  "backbone": "qwen25-1.5b-instruct",
+  "lora_config": "all28_all_r4",
+  "objective": "raw_masked_cue",
+  "learning_rate": 0.0001,
+  "restore_optimizer": true,
+  "probe_steps": 24,
+  "frozen_unchanged": true,
+  "loss_first": 6.58003,
+  "loss_last": 0.05964,
+  "loss_mean_first4": 6.1731,
+  "loss_mean_last4": 0.0447,
+  "mean_grad_norm": 9.24008,
+  "pre_delta_w_fro": 1.6737,
+  "post_delta_w_fro": 3.25759,
+  "delta_w_fro_gain": 1.58389,
+  "delta_plasticity_contrast": 0.1217,
+  "delta_plasticity_vocab_logp": [
+    5.9473,
+    5.6802
+  ],
+  "pre_plasticity_replies": [
+    "Snowy Window",
+    "Stream's Whisper Bridge",
+    "Snowflakes",
+    "Mossy Bridge Stream"
+  ],
+  "post_plasticity_replies": [
+    "Snowy pane",
+    "Peaceful Water Lane",
+    "Snowflakes",
+    "Mossy Bridge Stream"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "age_exposure": 250,
+  "snapshot_dir": "/results/runs/long500-all28_qv_r4-raw-1e4-s42/snapshot-250",
+  "backbone": "qwen25-1.5b-instruct",
+  "lora_config": "all28_qv_r4",
+  "objective": "raw_masked_cue",
+  "learning_rate": 0.0001,
+  "restore_optimizer": true,
+  "probe_steps": 24,
+  "frozen_unchanged": true,
+  "loss_first": 6.09106,
+  "loss_last": 2.81356,
+  "loss_mean_first4": 5.9261,
+  "loss_mean_last4": 2.9913,
+  "mean_grad_norm": 8.02891,
+  "pre_delta_w_fro": 1.60016,
+  "post_delta_w_fro": 2.44669,
+  "delta_w_fro_gain": 0.84653,
+  "delta_plasticity_contrast": 0.0725,
+  "delta_plasticity_vocab_logp": [
+    2.5542,
+    2.5249
+  ],
+  "pre_plasticity_replies": [
+    "Snowy pane",
+    "Stream's Whisper Bridge",
+    "Snowflakes",
+    "Mossy Bridge Current"
+  ],
+  "post_plasticity_replies": [
+    "Snowy pane",
+    "Stream's whisper bridge",
+    "Snowflakes",
+    "Mossy Bridge Current"
+  ]
+}

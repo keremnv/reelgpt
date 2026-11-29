@@ -1,0 +1,36 @@
+{
+  "age_exposure": 0,
+  "snapshot_dir": null,
+  "backbone": "qwen25-1.5b-instruct",
+  "lora_config": "all28_qv_r4",
+  "objective": "raw_masked_cue",
+  "learning_rate": 0.0001,
+  "restore_optimizer": true,
+  "probe_steps": 24,
+  "frozen_unchanged": true,
+  "loss_first": 6.76494,
+  "loss_last": 5.36358,
+  "loss_mean_first4": 6.8035,
+  "loss_mean_last4": 5.4676,
+  "mean_grad_norm": 4.37004,
+  "pre_delta_w_fro": 0.0,
+  "post_delta_w_fro": 0.89557,
+  "delta_w_fro_gain": 0.89557,
+  "delta_plasticity_contrast": -0.0456,
+  "delta_plasticity_vocab_logp": [
+    0.4257,
+    0.1923
+  ],
+  "pre_plasticity_replies": [
+    "Snowy Shelf",
+    "Stream's Whisper Bridge",
+    "Snowflakes",
+    "\"Silent Stream\""
+  ],
+  "post_plasticity_replies": [
+    "Snowy Shelf",
+    "Stream's Whispering Bridge",
+    "Snowflakes",
+    "Mossy Bridge Stream"
+  ]
+}
