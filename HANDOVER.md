@@ -1,10 +1,20 @@
-# ReelGPT Phase 0 and Phase 0B handover
+# ReelGPT Handover
 
-28 November 2026 · [Private GitHub repository](https://github.com/keremnv/reelgpt)
+29 November 2026 · [Private GitHub repository](https://github.com/keremnv/reelgpt)
 
-The implementation checkpoint is [`3debac232f18844ba46aabc904c6c788fd5f1821`](https://github.com/keremnv/reelgpt/commit/3debac232f18844ba46aabc904c6c788fd5f1821). The [main branch tip](https://github.com/keremnv/reelgpt/commits/main/) includes this handover. In the checkout, `git rev-parse HEAD` gives the exact checked-out revision.
+The [main branch tip](https://github.com/keremnv/reelgpt/commits/main/) includes this handover (`git rev-parse HEAD` gives the exact checked-out revision).
 
-## First learning trials
+## Overnight text-first longitudinal study (61 / 61 runs completed)
+
+Provisionally text-first ingestion and longitudinal learning are complete on a bounded NVIDIA L4 (`g6.xlarge`, `us-east-1c`), covering **61/61** planned runs with zero failures (`frozen_unchanged == true` verified on every run). [Full longitudinal report, tables, raw replies, and next decisions](docs/longitudinal-study.md) · [Machine-readable summary](results/longitudinal/summary.json)
+
+- **Offline ingestion & separated corpora.** [reelgpt/ingest.py](reelgpt/ingest.py) combines FFmpeg, multilingual `openai/whisper-small`, and `rapidocr-onnxruntime==1.4.4` with ASR-overlap, subtitle-vs-ASR, persistent-OCR, and speech-echo deduplication plus explicit `textless` handling. Ingested **107 real rights-cleared Wikimedia Commons short videos** (`106` unique text-bearing, `1` accidental duplicate, `105` captions, `55` OCR with `44` persistent overlays collapsed, `15` speech/subtitles) in 56 s on L4. Kept the **740-item Apache-2.0 text-only corpus** (`500` diverse, `120` coffee, `120` guitar) and **controlled synthetic association diagnostic** strictly separate.
+- **Objective, LR, and session restoration.** On the real video-ingested corpus (`0→100`, 2 seeds), `chat` moved fresh conversation ~1.5–2× faster than `raw` at identical supervised target tokens (`86.6`), and ~3× stronger on controlled relational associations (`+2.57` vs `+0.88`). `3e-4` produced strong cumulative change with `0/39`–`1/39` conversational degeneracy through **500 exposures** (`txt500` and `vid500`), whereas `1e-3` crossed into factual drift, refusals, and lexical fever-dream collapse on repeated associations. Reloading adapter + AdamW state across session boundaries (`10, 25, 50`) matched continuous CUDA `bfloat16` training **bit-for-bit**.
+- **Emergent topic bleed vs single-clip repetition.** Repeating 1 clip 100× memorized its loss (`2.88 → 0.24`) without bleeding its topic into chat, whereas 100 distinct coffee/espresso texts caused spontaneous unsteered drift in unrelated chats (turning a quiet Sunday fireplace into *"the gentle hum of the espresso machine"* and shifting an everyday item recommendation from *"a good book"* to *"a reusable coffee cup"* / *"a coffee maker"*).
+- **Retention, order, conflict, and 1.5B backbone.** After 50 intervening unrelated exposures, `36%–98%` of coffee preference persisted and 25 re-exposures re-acquired **1.6×–4.8× faster** than initial learning. Identical 100-item multisets showed modest, consistent recency bias across both seeds. Controlled associations separated relational learning (`+2.57` / `+2.50`) from pure vocabulary shift (`vocab_only: −0.091`) and cleanly reversed under conflict relative to matched continued-congruent controls (`−1.25`). Secondary `Qwen2.5-1.5B-Instruct` runs (`3.47 GiB` VRAM, `30.4 ms/step`) replicated every mechanism with sharper conflict reversal (`−1.55`) and fewer canned assistant refusals.
+- **Reconciled cost & teardown.** `54 min 26 s` billable L4 lifetime (**~USD 0.74** estimated vs USD 5 / 4-hour authorization). Post-teardown AWS inventory confirmed **0** active hosts, volumes, keys, security groups, and launch templates.
+
+## First learning trials (multimodal video vs text comparison)
 
 The controlled association experiment is complete across both the Qwen2.5-0.5B text/session-policy CPU runs and the full 12-report Qwen3-VL-2B-Instruct NVIDIA L4 (`bfloat16`) GPU matrix (all six arms at seed 42, symmetrical seed-43 replications for video and literal descriptions, and 2/4/8-frame VRAM and timing probes).
 

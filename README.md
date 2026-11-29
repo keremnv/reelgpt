@@ -52,6 +52,10 @@ The [operational runbook](docs/phase0b.md) covers model caching, Qwen LoRA branc
 
 The [association experiment](docs/association-trials.md) compares an unchanged base, text-only exposure, correctly paired and reversed video, and literal scene descriptions. Reproduce the generated clips and adapter updates with the pinned environments. The [run reports](results/associations/) preserve the fresh-chat replies and per-exposure measurements.
 
+## Overnight text-first longitudinal study
+
+The [longitudinal study](docs/longitudinal-study.md) runs a reusable offline ingestion pipeline ([reelgpt/ingest.py](reelgpt/ingest.py): FFmpeg, multilingual `openai/whisper-small`, and RapidOCR with deduplication and explicit `textless` tracking) on 107 rights-cleared Wikimedia Commons short videos alongside a separately labelled Apache-2.0 text-only corpus and a separate controlled association diagnostic. All 61 L4 GPU reports and manifests are archived under [results/longitudinal/](results/longitudinal/) and [corpora/](corpora/).
+
 ## Data handling
 
 Keep model files, raw media, DM payloads, account identifiers and credentials outside Git. Use synthetic or otherwise rights-cleared data for research. Project access is private. Upstream packages and checkpoints retain their own terms.

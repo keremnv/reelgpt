@@ -1,0 +1,50 @@
+{
+  "corpus_name": "wikimedia-short-videos-v1",
+  "corpus_kind": "video_ingested",
+  "notes": "Rights-cleared short-form videos ingested via FFmpeg + multilingual Whisper + RapidOCR.",
+  "corpus_file": "corpus.jsonl",
+  "corpus_sha256": "6dd634c09d040d795c9f02104a1e4b875287be9cc7405bf148eea77e2bf2682f",
+  "total_records": 107,
+  "unique_text_bearing_count": 106,
+  "textless_count": 0,
+  "accidental_duplicate_count": 1,
+  "language_counts": {
+    "ar": 2,
+    "cy": 1,
+    "de": 1,
+    "en": 44,
+    "fo": 1,
+    "fr": 1,
+    "haw": 1,
+    "he": 1,
+    "ja": 2,
+    "jw": 3,
+    "ko": 3,
+    "nn": 6,
+    "ru": 1,
+    "sn": 1,
+    "tr": 1,
+    "unknown": 37,
+    "yo": 1
+  },
+  "channel_counts": {
+    "caption": 105,
+    "ocr": 55,
+    "speech": 15
+  },
+  "license_counts": {
+    "CC BY 2.0": 3,
+    "CC BY 3.0": 11,
+    "CC BY 4.0": 6,
+    "CC BY-SA 2.0": 3,
+    "CC BY-SA 3.0": 7,
+    "CC BY-SA 4.0": 47,
+    "CC0": 6,
+    "Public domain": 24
+  },
+  "pipeline": {
+    "whisper_model": "openai/whisper-small",
+    "whisper_revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+    "ocr_engine": "rapidocr-onnxruntime==1.4.4"
+  }
+}
