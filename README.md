@@ -1,6 +1,8 @@
 # ReelGPT
 
-ReelGPT is an experimental AI pet. The research question is whether a small model develops observable habits and associations through weight or adapter updates after exposure to user-selected media. The eventual interaction surface is Instagram DMs, subject to media access and platform approval.
+ReelGPT is an experimental AI pet: send it short-form media and chat with a model that gradually learns from the content. The game is to observe what a simple learning mechanism produces, not to train towards a prescribed personality. The initial research is text-first and interface-independent; Instagram DMs are the intended first external interface, subject to media access and platform approval.
+
+**Current direction (7 December 2026):** [Open-ended learning and the next research milestone](docs/decisions/0003-open-ended-learning.md). This records the accepted product decisions, provisional cheap LoRA baseline and offline pet-lifecycle research plan. See the [Phase 2 results](docs/phase2-results.md) for the evidence.
 
 Phase 0 includes a local experiment runner, a synthetic adapter round trip, and a proposed AWS worker. See the [handover](HANDOVER.md), [learning research](docs/learning.md), [Instagram review](docs/instagram.md), and [decision log](docs/decisions/0001-phase-0.md).
 
