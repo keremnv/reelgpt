@@ -4,6 +4,10 @@
 
 The [main branch tip](https://github.com/keremnv/reelgpt/commits/main/) includes this handover (`git rev-parse HEAD` gives the exact checked-out revision).
 
+## Current direction (7 December 2026)
+
+The project owner has confirmed that ReelGPT is an open-ended AI pet, not a model trained toward a desired persona. Prefer simple cheap continual learning, observe behavioural quirks, and defer platform work. The next milestone is a small offline pet lifecycle and a realistic permissioned short-form stream, using the existing sequential LoRA learner as a provisional baseline. See [decision 0003](docs/decisions/0003-open-ended-learning.md) for accepted decisions, open questions and the phased protocol. This supersedes the earlier forward-looking recommendations below where they differ; the November experimental record is preserved. No new training runs have been started by this decision.
+
 ## Phase 2: corpus expansion and LoRA coverage (96 / 96 items completed)
 
 Qwen2.5-1.5B-Instruct on natural CC BY YouTube shorts (Common Pile) and 63 real PeerTube clips, NVIDIA L4, bf16. All 96 items (76 runs and 20 plasticity probes) completed with zero failures and `frozen_unchanged == true`. [Full results, discussion and recommendations](docs/phase2-results.md) · [Corpus feasibility and provenance](docs/phase2-corpus.md) · [Tables](results/phase2/tables.md) · [Derived comparisons](results/phase2/analysis.md) · [Trajectories](results/phase2/trajectories.md) · [Raw samples](results/phase2/samples.md) · [Summary JSON](results/phase2/summary.json)
