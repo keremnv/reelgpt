@@ -10,7 +10,7 @@ The project owner has confirmed that ReelGPT is an open-ended AI pet, not a mode
 
 The [Stage 1 corpus audit](docs/stage1-corpus.md) covers retained data, alternative sources, a CPU ingestion pilot and the proposed 300–500-experience study stream.
 
-The [Stage 1 execution report](docs/stage1-diagnostic-results.md) records the eight-clip private L4 diagnostic, fresh-process adapter and AdamW recovery on an original fixture, and a measured AMI transcript audit. The source clips were used for diagnostic inference only. The 400-item Common Pile baseline and creator outreach remain paused. The suggested next study is an independently permission-reviewed AMI transcript control under decision 0003.
+The [Stage 1 execution report](docs/stage1-diagnostic-results.md) records the eight-clip private L4 diagnostic, fresh-process adapter and AdamW recovery on an original fixture, and a measured AMI transcript audit. The source clips were used for diagnostic inference only. The 400-item Common Pile baseline and creator outreach remain paused. The [AMI transcript control](docs/ami-learning-results.md) completed both sequential LoRA seeds under decision 0003. Held-out transcript loss improved while spontaneous meeting register remained weak in chat. The next proposed comparison holds the data and learner fixed and changes the order of meeting blocks.
 
 ## Phase 2: corpus expansion and LoRA coverage (96 / 96 items completed)
 

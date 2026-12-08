@@ -1,0 +1,3366 @@
+{
+  "train_windows": 320,
+  "heldout_windows": 16,
+  "train_words": 28798,
+  "train_words_median": 90.0,
+  "train_turns_median": 5.0,
+  "model_tokens_minmax": [
+    52,
+    230
+  ],
+  "training_source_date_range": [
+    "2005-02-08",
+    "2005-11-10"
+  ],
+  "source_families": 15,
+  "filler_windows": 285,
+  "multispeaker_windows": 301,
+  "train_order": [
+    {
+      "exposure_index": 1,
+      "experience_id": "ami-EN2001a-00060",
+      "phase": "EN2001a",
+      "start_s": 60,
+      "end_s": 90,
+      "recorded_date": "2005-02-08",
+      "target_tokens": 126,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 2,
+      "experience_id": "ami-EN2001a-00210",
+      "phase": "EN2001a",
+      "start_s": 210,
+      "end_s": 240,
+      "recorded_date": "2005-02-08",
+      "target_tokens": 118,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 3,
+      "experience_id": "ami-EN2001a-00510",
+      "phase": "EN2001a",
+      "start_s": 510,
+      "end_s": 540,
+      "recorded_date": "2005-02-08",
+      "target_tokens": 98,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 4,
+      "experience_id": "ami-EN2001a-00600",
+      "phase": "EN2001a",
+      "start_s": 600,
+      "end_s": 630,
+      "recorded_date": "2005-02-08",
+      "target_tokens": 134,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 5,
+      "experience_id": "ami-EN2001a-00930",
+      "phase": "EN2001a",
+      "start_s": 930,
+      "end_s": 960,
+      "recorded_date": "2005-02-08",
+      "target_tokens": 138,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 6,
+      "experience_id": "ami-EN2001a-01110",
+      "phase": "EN2001a",
+      "start_s": 1110,
+      "end_s": 1140,
+      "recorded_date": "2005-02-08",
+      "target_tokens": 93,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 7,
+      "experience_id": "ami-EN2001a-01290",
+      "phase": "EN2001a",
+      "start_s": 1290,
+      "end_s": 1320,
+      "recorded_date": "2005-02-08",
+      "target_tokens": 125,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 8,
+      "experience_id": "ami-EN2001a-01500",
+      "phase": "EN2001a",
+      "start_s": 1500,
+      "end_s": 1530,
+      "recorded_date": "2005-02-08",
+      "target_tokens": 138,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 9,
+      "experience_id": "ami-EN2001a-01710",
+      "phase": "EN2001a",
+      "start_s": 1710,
+      "end_s": 1740,
+      "recorded_date": "2005-02-08",
+      "target_tokens": 104,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 10,
+      "experience_id": "ami-EN2001a-01860",
+      "phase": "EN2001a",
+      "start_s": 1860,
+      "end_s": 1890,
+      "recorded_date": "2005-02-08",
+      "target_tokens": 124,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 11,
+      "experience_id": "ami-EN2001a-02040",
+      "phase": "EN2001a",
+      "start_s": 2040,
+      "end_s": 2070,
+      "recorded_date": "2005-02-08",
+      "target_tokens": 145,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 12,
+      "experience_id": "ami-EN2001a-02310",
+      "phase": "EN2001a",
+      "start_s": 2310,
+      "end_s": 2340,
+      "recorded_date": "2005-02-08",
+      "target_tokens": 147,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 13,
+      "experience_id": "ami-EN2001a-02580",
+      "phase": "EN2001a",
+      "start_s": 2580,
+      "end_s": 2610,
+      "recorded_date": "2005-02-08",
+      "target_tokens": 82,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 14,
+      "experience_id": "ami-EN2001a-03240",
+      "phase": "EN2001a",
+      "start_s": 3240,
+      "end_s": 3270,
+      "recorded_date": "2005-02-08",
+      "target_tokens": 124,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 15,
+      "experience_id": "ami-EN2001a-03420",
+      "phase": "EN2001a",
+      "start_s": 3420,
+      "end_s": 3450,
+      "recorded_date": "2005-02-08",
+      "target_tokens": 141,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 16,
+      "experience_id": "ami-EN2001a-03630",
+      "phase": "EN2001a",
+      "start_s": 3630,
+      "end_s": 3660,
+      "recorded_date": "2005-02-08",
+      "target_tokens": 86,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 17,
+      "experience_id": "ami-EN2001a-03870",
+      "phase": "EN2001a",
+      "start_s": 3870,
+      "end_s": 3900,
+      "recorded_date": "2005-02-08",
+      "target_tokens": 117,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 18,
+      "experience_id": "ami-EN2001a-03990",
+      "phase": "EN2001a",
+      "start_s": 3990,
+      "end_s": 4020,
+      "recorded_date": "2005-02-08",
+      "target_tokens": 113,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 19,
+      "experience_id": "ami-EN2001a-04260",
+      "phase": "EN2001a",
+      "start_s": 4260,
+      "end_s": 4290,
+      "recorded_date": "2005-02-08",
+      "target_tokens": 102,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 20,
+      "experience_id": "ami-EN2001a-04590",
+      "phase": "EN2001a",
+      "start_s": 4590,
+      "end_s": 4620,
+      "recorded_date": "2005-02-08",
+      "target_tokens": 144,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 21,
+      "experience_id": "ami-EN2001a-05070",
+      "phase": "EN2001a",
+      "start_s": 5070,
+      "end_s": 5100,
+      "recorded_date": "2005-02-08",
+      "target_tokens": 82,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 22,
+      "experience_id": "ami-EN2001b-00150",
+      "phase": "EN2001b",
+      "start_s": 150,
+      "end_s": 180,
+      "recorded_date": "2005-02-15",
+      "target_tokens": 83,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 23,
+      "experience_id": "ami-EN2001b-00360",
+      "phase": "EN2001b",
+      "start_s": 360,
+      "end_s": 390,
+      "recorded_date": "2005-02-15",
+      "target_tokens": 90,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 24,
+      "experience_id": "ami-EN2001b-00450",
+      "phase": "EN2001b",
+      "start_s": 450,
+      "end_s": 480,
+      "recorded_date": "2005-02-15",
+      "target_tokens": 149,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 25,
+      "experience_id": "ami-EN2001b-00660",
+      "phase": "EN2001b",
+      "start_s": 660,
+      "end_s": 690,
+      "recorded_date": "2005-02-15",
+      "target_tokens": 110,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 26,
+      "experience_id": "ami-EN2001b-00750",
+      "phase": "EN2001b",
+      "start_s": 750,
+      "end_s": 780,
+      "recorded_date": "2005-02-15",
+      "target_tokens": 81,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 27,
+      "experience_id": "ami-EN2001b-01050",
+      "phase": "EN2001b",
+      "start_s": 1050,
+      "end_s": 1080,
+      "recorded_date": "2005-02-15",
+      "target_tokens": 116,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 28,
+      "experience_id": "ami-EN2001b-01140",
+      "phase": "EN2001b",
+      "start_s": 1140,
+      "end_s": 1170,
+      "recorded_date": "2005-02-15",
+      "target_tokens": 98,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 29,
+      "experience_id": "ami-EN2001b-01320",
+      "phase": "EN2001b",
+      "start_s": 1320,
+      "end_s": 1350,
+      "recorded_date": "2005-02-15",
+      "target_tokens": 129,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 30,
+      "experience_id": "ami-EN2001b-01440",
+      "phase": "EN2001b",
+      "start_s": 1440,
+      "end_s": 1470,
+      "recorded_date": "2005-02-15",
+      "target_tokens": 109,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 31,
+      "experience_id": "ami-EN2001b-01680",
+      "phase": "EN2001b",
+      "start_s": 1680,
+      "end_s": 1710,
+      "recorded_date": "2005-02-15",
+      "target_tokens": 134,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 32,
+      "experience_id": "ami-EN2001b-01830",
+      "phase": "EN2001b",
+      "start_s": 1830,
+      "end_s": 1860,
+      "recorded_date": "2005-02-15",
+      "target_tokens": 141,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 33,
+      "experience_id": "ami-EN2001b-01950",
+      "phase": "EN2001b",
+      "start_s": 1950,
+      "end_s": 1980,
+      "recorded_date": "2005-02-15",
+      "target_tokens": 142,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 34,
+      "experience_id": "ami-EN2001b-02190",
+      "phase": "EN2001b",
+      "start_s": 2190,
+      "end_s": 2220,
+      "recorded_date": "2005-02-15",
+      "target_tokens": 107,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 35,
+      "experience_id": "ami-EN2001b-02340",
+      "phase": "EN2001b",
+      "start_s": 2340,
+      "end_s": 2370,
+      "recorded_date": "2005-02-15",
+      "target_tokens": 130,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 36,
+      "experience_id": "ami-EN2001b-02460",
+      "phase": "EN2001b",
+      "start_s": 2460,
+      "end_s": 2490,
+      "recorded_date": "2005-02-15",
+      "target_tokens": 93,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 37,
+      "experience_id": "ami-EN2001b-02610",
+      "phase": "EN2001b",
+      "start_s": 2610,
+      "end_s": 2640,
+      "recorded_date": "2005-02-15",
+      "target_tokens": 97,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 38,
+      "experience_id": "ami-EN2001b-02700",
+      "phase": "EN2001b",
+      "start_s": 2700,
+      "end_s": 2730,
+      "recorded_date": "2005-02-15",
+      "target_tokens": 141,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 39,
+      "experience_id": "ami-EN2001b-02880",
+      "phase": "EN2001b",
+      "start_s": 2880,
+      "end_s": 2910,
+      "recorded_date": "2005-02-15",
+      "target_tokens": 137,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 40,
+      "experience_id": "ami-EN2001b-02970",
+      "phase": "EN2001b",
+      "start_s": 2970,
+      "end_s": 3000,
+      "recorded_date": "2005-02-15",
+      "target_tokens": 150,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 41,
+      "experience_id": "ami-EN2001b-03360",
+      "phase": "EN2001b",
+      "start_s": 3360,
+      "end_s": 3390,
+      "recorded_date": "2005-02-15",
+      "target_tokens": 148,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 42,
+      "experience_id": "ami-EN2004a-00030",
+      "phase": "EN2004a",
+      "start_s": 30,
+      "end_s": 60,
+      "recorded_date": "2005-02-28",
+      "target_tokens": 80,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 43,
+      "experience_id": "ami-EN2004a-00120",
+      "phase": "EN2004a",
+      "start_s": 120,
+      "end_s": 150,
+      "recorded_date": "2005-02-28",
+      "target_tokens": 101,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 44,
+      "experience_id": "ami-EN2004a-00150",
+      "phase": "EN2004a",
+      "start_s": 150,
+      "end_s": 180,
+      "recorded_date": "2005-02-28",
+      "target_tokens": 127,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 45,
+      "experience_id": "ami-EN2004a-00240",
+      "phase": "EN2004a",
+      "start_s": 240,
+      "end_s": 270,
+      "recorded_date": "2005-02-28",
+      "target_tokens": 94,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 46,
+      "experience_id": "ami-EN2004a-00270",
+      "phase": "EN2004a",
+      "start_s": 270,
+      "end_s": 300,
+      "recorded_date": "2005-02-28",
+      "target_tokens": 129,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 47,
+      "experience_id": "ami-EN2004a-00330",
+      "phase": "EN2004a",
+      "start_s": 330,
+      "end_s": 360,
+      "recorded_date": "2005-02-28",
+      "target_tokens": 133,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 48,
+      "experience_id": "ami-EN2004a-00540",
+      "phase": "EN2004a",
+      "start_s": 540,
+      "end_s": 570,
+      "recorded_date": "2005-02-28",
+      "target_tokens": 98,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 49,
+      "experience_id": "ami-EN2004a-00690",
+      "phase": "EN2004a",
+      "start_s": 690,
+      "end_s": 720,
+      "recorded_date": "2005-02-28",
+      "target_tokens": 145,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 50,
+      "experience_id": "ami-EN2004a-00840",
+      "phase": "EN2004a",
+      "start_s": 840,
+      "end_s": 870,
+      "recorded_date": "2005-02-28",
+      "target_tokens": 149,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 51,
+      "experience_id": "ami-EN2004a-00900",
+      "phase": "EN2004a",
+      "start_s": 900,
+      "end_s": 930,
+      "recorded_date": "2005-02-28",
+      "target_tokens": 161,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 52,
+      "experience_id": "ami-EN2004a-01170",
+      "phase": "EN2004a",
+      "start_s": 1170,
+      "end_s": 1200,
+      "recorded_date": "2005-02-28",
+      "target_tokens": 80,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 53,
+      "experience_id": "ami-EN2004a-01230",
+      "phase": "EN2004a",
+      "start_s": 1230,
+      "end_s": 1260,
+      "recorded_date": "2005-02-28",
+      "target_tokens": 141,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 54,
+      "experience_id": "ami-EN2004a-01770",
+      "phase": "EN2004a",
+      "start_s": 1770,
+      "end_s": 1800,
+      "recorded_date": "2005-02-28",
+      "target_tokens": 141,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 55,
+      "experience_id": "ami-EN2004a-01830",
+      "phase": "EN2004a",
+      "start_s": 1830,
+      "end_s": 1860,
+      "recorded_date": "2005-02-28",
+      "target_tokens": 89,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 56,
+      "experience_id": "ami-EN2004a-01950",
+      "phase": "EN2004a",
+      "start_s": 1950,
+      "end_s": 1980,
+      "recorded_date": "2005-02-28",
+      "target_tokens": 88,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 57,
+      "experience_id": "ami-EN2004a-02460",
+      "phase": "EN2004a",
+      "start_s": 2460,
+      "end_s": 2490,
+      "recorded_date": "2005-02-28",
+      "target_tokens": 144,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 58,
+      "experience_id": "ami-EN2004a-02580",
+      "phase": "EN2004a",
+      "start_s": 2580,
+      "end_s": 2610,
+      "recorded_date": "2005-02-28",
+      "target_tokens": 52,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 59,
+      "experience_id": "ami-EN2004a-02640",
+      "phase": "EN2004a",
+      "start_s": 2640,
+      "end_s": 2670,
+      "recorded_date": "2005-02-28",
+      "target_tokens": 65,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 60,
+      "experience_id": "ami-EN2004a-02850",
+      "phase": "EN2004a",
+      "start_s": 2850,
+      "end_s": 2880,
+      "recorded_date": "2005-02-28",
+      "target_tokens": 118,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 61,
+      "experience_id": "ami-EN2004a-03180",
+      "phase": "EN2004a",
+      "start_s": 3180,
+      "end_s": 3210,
+      "recorded_date": "2005-02-28",
+      "target_tokens": 112,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 62,
+      "experience_id": "ami-EN2001d-00180",
+      "phase": "EN2001d",
+      "start_s": 180,
+      "end_s": 210,
+      "recorded_date": "2005-03-01",
+      "target_tokens": 67,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 63,
+      "experience_id": "ami-EN2001d-00330",
+      "phase": "EN2001d",
+      "start_s": 330,
+      "end_s": 360,
+      "recorded_date": "2005-03-01",
+      "target_tokens": 111,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 64,
+      "experience_id": "ami-EN2001d-00450",
+      "phase": "EN2001d",
+      "start_s": 450,
+      "end_s": 480,
+      "recorded_date": "2005-03-01",
+      "target_tokens": 100,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 65,
+      "experience_id": "ami-EN2001d-00540",
+      "phase": "EN2001d",
+      "start_s": 540,
+      "end_s": 570,
+      "recorded_date": "2005-03-01",
+      "target_tokens": 125,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 66,
+      "experience_id": "ami-EN2001d-00690",
+      "phase": "EN2001d",
+      "start_s": 690,
+      "end_s": 720,
+      "recorded_date": "2005-03-01",
+      "target_tokens": 147,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 67,
+      "experience_id": "ami-EN2001d-00750",
+      "phase": "EN2001d",
+      "start_s": 750,
+      "end_s": 780,
+      "recorded_date": "2005-03-01",
+      "target_tokens": 76,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 68,
+      "experience_id": "ami-EN2001d-00930",
+      "phase": "EN2001d",
+      "start_s": 930,
+      "end_s": 960,
+      "recorded_date": "2005-03-01",
+      "target_tokens": 119,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 69,
+      "experience_id": "ami-EN2001d-00990",
+      "phase": "EN2001d",
+      "start_s": 990,
+      "end_s": 1020,
+      "recorded_date": "2005-03-01",
+      "target_tokens": 126,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 70,
+      "experience_id": "ami-EN2001d-01080",
+      "phase": "EN2001d",
+      "start_s": 1080,
+      "end_s": 1110,
+      "recorded_date": "2005-03-01",
+      "target_tokens": 144,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 71,
+      "experience_id": "ami-EN2001d-01230",
+      "phase": "EN2001d",
+      "start_s": 1230,
+      "end_s": 1260,
+      "recorded_date": "2005-03-01",
+      "target_tokens": 136,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 72,
+      "experience_id": "ami-EN2001d-01410",
+      "phase": "EN2001d",
+      "start_s": 1410,
+      "end_s": 1440,
+      "recorded_date": "2005-03-01",
+      "target_tokens": 180,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 73,
+      "experience_id": "ami-EN2001d-01530",
+      "phase": "EN2001d",
+      "start_s": 1530,
+      "end_s": 1560,
+      "recorded_date": "2005-03-01",
+      "target_tokens": 126,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 74,
+      "experience_id": "ami-EN2001d-01590",
+      "phase": "EN2001d",
+      "start_s": 1590,
+      "end_s": 1620,
+      "recorded_date": "2005-03-01",
+      "target_tokens": 119,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 75,
+      "experience_id": "ami-EN2001d-01650",
+      "phase": "EN2001d",
+      "start_s": 1650,
+      "end_s": 1680,
+      "recorded_date": "2005-03-01",
+      "target_tokens": 89,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 76,
+      "experience_id": "ami-EN2001d-02040",
+      "phase": "EN2001d",
+      "start_s": 2040,
+      "end_s": 2070,
+      "recorded_date": "2005-03-01",
+      "target_tokens": 97,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 77,
+      "experience_id": "ami-EN2001d-02220",
+      "phase": "EN2001d",
+      "start_s": 2220,
+      "end_s": 2250,
+      "recorded_date": "2005-03-01",
+      "target_tokens": 96,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 78,
+      "experience_id": "ami-EN2001d-02730",
+      "phase": "EN2001d",
+      "start_s": 2730,
+      "end_s": 2760,
+      "recorded_date": "2005-03-01",
+      "target_tokens": 136,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 79,
+      "experience_id": "ami-EN2001d-02880",
+      "phase": "EN2001d",
+      "start_s": 2880,
+      "end_s": 2910,
+      "recorded_date": "2005-03-01",
+      "target_tokens": 131,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 80,
+      "experience_id": "ami-EN2001d-03090",
+      "phase": "EN2001d",
+      "start_s": 3090,
+      "end_s": 3120,
+      "recorded_date": "2005-03-01",
+      "target_tokens": 139,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 81,
+      "experience_id": "ami-EN2001d-03210",
+      "phase": "EN2001d",
+      "start_s": 3210,
+      "end_s": 3240,
+      "recorded_date": "2005-03-01",
+      "target_tokens": 142,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 82,
+      "experience_id": "ami-EN2001e-00120",
+      "phase": "EN2001e",
+      "start_s": 120,
+      "end_s": 150,
+      "recorded_date": "2005-03-08",
+      "target_tokens": 89,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 83,
+      "experience_id": "ami-EN2001e-00300",
+      "phase": "EN2001e",
+      "start_s": 300,
+      "end_s": 330,
+      "recorded_date": "2005-03-08",
+      "target_tokens": 76,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 84,
+      "experience_id": "ami-EN2001e-00540",
+      "phase": "EN2001e",
+      "start_s": 540,
+      "end_s": 570,
+      "recorded_date": "2005-03-08",
+      "target_tokens": 102,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 85,
+      "experience_id": "ami-EN2001e-00690",
+      "phase": "EN2001e",
+      "start_s": 690,
+      "end_s": 720,
+      "recorded_date": "2005-03-08",
+      "target_tokens": 169,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 86,
+      "experience_id": "ami-EN2001e-00960",
+      "phase": "EN2001e",
+      "start_s": 960,
+      "end_s": 990,
+      "recorded_date": "2005-03-08",
+      "target_tokens": 175,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 87,
+      "experience_id": "ami-EN2001e-01140",
+      "phase": "EN2001e",
+      "start_s": 1140,
+      "end_s": 1170,
+      "recorded_date": "2005-03-08",
+      "target_tokens": 114,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 88,
+      "experience_id": "ami-EN2001e-01470",
+      "phase": "EN2001e",
+      "start_s": 1470,
+      "end_s": 1500,
+      "recorded_date": "2005-03-08",
+      "target_tokens": 140,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 89,
+      "experience_id": "ami-EN2001e-01650",
+      "phase": "EN2001e",
+      "start_s": 1650,
+      "end_s": 1680,
+      "recorded_date": "2005-03-08",
+      "target_tokens": 142,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 90,
+      "experience_id": "ami-EN2001e-01770",
+      "phase": "EN2001e",
+      "start_s": 1770,
+      "end_s": 1800,
+      "recorded_date": "2005-03-08",
+      "target_tokens": 105,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 91,
+      "experience_id": "ami-EN2001e-02010",
+      "phase": "EN2001e",
+      "start_s": 2010,
+      "end_s": 2040,
+      "recorded_date": "2005-03-08",
+      "target_tokens": 76,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 92,
+      "experience_id": "ami-EN2001e-02100",
+      "phase": "EN2001e",
+      "start_s": 2100,
+      "end_s": 2130,
+      "recorded_date": "2005-03-08",
+      "target_tokens": 80,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 93,
+      "experience_id": "ami-EN2001e-02340",
+      "phase": "EN2001e",
+      "start_s": 2340,
+      "end_s": 2370,
+      "recorded_date": "2005-03-08",
+      "target_tokens": 116,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 94,
+      "experience_id": "ami-EN2001e-02460",
+      "phase": "EN2001e",
+      "start_s": 2460,
+      "end_s": 2490,
+      "recorded_date": "2005-03-08",
+      "target_tokens": 117,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 95,
+      "experience_id": "ami-EN2001e-02580",
+      "phase": "EN2001e",
+      "start_s": 2580,
+      "end_s": 2610,
+      "recorded_date": "2005-03-08",
+      "target_tokens": 143,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 96,
+      "experience_id": "ami-EN2001e-02730",
+      "phase": "EN2001e",
+      "start_s": 2730,
+      "end_s": 2760,
+      "recorded_date": "2005-03-08",
+      "target_tokens": 129,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 97,
+      "experience_id": "ami-EN2001e-02970",
+      "phase": "EN2001e",
+      "start_s": 2970,
+      "end_s": 3000,
+      "recorded_date": "2005-03-08",
+      "target_tokens": 106,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 98,
+      "experience_id": "ami-EN2001e-03060",
+      "phase": "EN2001e",
+      "start_s": 3060,
+      "end_s": 3090,
+      "recorded_date": "2005-03-08",
+      "target_tokens": 155,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 99,
+      "experience_id": "ami-EN2001e-03600",
+      "phase": "EN2001e",
+      "start_s": 3600,
+      "end_s": 3630,
+      "recorded_date": "2005-03-08",
+      "target_tokens": 137,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 100,
+      "experience_id": "ami-EN2001e-03750",
+      "phase": "EN2001e",
+      "start_s": 3750,
+      "end_s": 3780,
+      "recorded_date": "2005-03-08",
+      "target_tokens": 126,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 101,
+      "experience_id": "ami-EN2001e-03870",
+      "phase": "EN2001e",
+      "start_s": 3870,
+      "end_s": 3900,
+      "recorded_date": "2005-03-08",
+      "target_tokens": 143,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 102,
+      "experience_id": "ami-EN2005a-00150",
+      "phase": "EN2005a",
+      "start_s": 150,
+      "end_s": 180,
+      "recorded_date": "2005-04-29",
+      "target_tokens": 97,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 103,
+      "experience_id": "ami-EN2005a-00300",
+      "phase": "EN2005a",
+      "start_s": 300,
+      "end_s": 330,
+      "recorded_date": "2005-04-29",
+      "target_tokens": 67,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 104,
+      "experience_id": "ami-EN2005a-00420",
+      "phase": "EN2005a",
+      "start_s": 420,
+      "end_s": 450,
+      "recorded_date": "2005-04-29",
+      "target_tokens": 74,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 105,
+      "experience_id": "ami-EN2005a-00810",
+      "phase": "EN2005a",
+      "start_s": 810,
+      "end_s": 840,
+      "recorded_date": "2005-04-29",
+      "target_tokens": 81,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 106,
+      "experience_id": "ami-EN2005a-01140",
+      "phase": "EN2005a",
+      "start_s": 1140,
+      "end_s": 1170,
+      "recorded_date": "2005-04-29",
+      "target_tokens": 100,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 107,
+      "experience_id": "ami-EN2005a-01530",
+      "phase": "EN2005a",
+      "start_s": 1530,
+      "end_s": 1560,
+      "recorded_date": "2005-04-29",
+      "target_tokens": 104,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 108,
+      "experience_id": "ami-EN2005a-01650",
+      "phase": "EN2005a",
+      "start_s": 1650,
+      "end_s": 1680,
+      "recorded_date": "2005-04-29",
+      "target_tokens": 57,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 109,
+      "experience_id": "ami-EN2005a-01800",
+      "phase": "EN2005a",
+      "start_s": 1800,
+      "end_s": 1830,
+      "recorded_date": "2005-04-29",
+      "target_tokens": 112,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 110,
+      "experience_id": "ami-EN2005a-01950",
+      "phase": "EN2005a",
+      "start_s": 1950,
+      "end_s": 1980,
+      "recorded_date": "2005-04-29",
+      "target_tokens": 75,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 111,
+      "experience_id": "ami-EN2005a-02130",
+      "phase": "EN2005a",
+      "start_s": 2130,
+      "end_s": 2160,
+      "recorded_date": "2005-04-29",
+      "target_tokens": 99,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 112,
+      "experience_id": "ami-EN2005a-02310",
+      "phase": "EN2005a",
+      "start_s": 2310,
+      "end_s": 2340,
+      "recorded_date": "2005-04-29",
+      "target_tokens": 83,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 113,
+      "experience_id": "ami-EN2005a-02460",
+      "phase": "EN2005a",
+      "start_s": 2460,
+      "end_s": 2490,
+      "recorded_date": "2005-04-29",
+      "target_tokens": 147,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 114,
+      "experience_id": "ami-EN2005a-02730",
+      "phase": "EN2005a",
+      "start_s": 2730,
+      "end_s": 2760,
+      "recorded_date": "2005-04-29",
+      "target_tokens": 142,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 115,
+      "experience_id": "ami-EN2005a-02970",
+      "phase": "EN2005a",
+      "start_s": 2970,
+      "end_s": 3000,
+      "recorded_date": "2005-04-29",
+      "target_tokens": 125,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 116,
+      "experience_id": "ami-EN2005a-03060",
+      "phase": "EN2005a",
+      "start_s": 3060,
+      "end_s": 3090,
+      "recorded_date": "2005-04-29",
+      "target_tokens": 115,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 117,
+      "experience_id": "ami-EN2005a-03240",
+      "phase": "EN2005a",
+      "start_s": 3240,
+      "end_s": 3270,
+      "recorded_date": "2005-04-29",
+      "target_tokens": 134,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 118,
+      "experience_id": "ami-EN2005a-03570",
+      "phase": "EN2005a",
+      "start_s": 3570,
+      "end_s": 3600,
+      "recorded_date": "2005-04-29",
+      "target_tokens": 139,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 119,
+      "experience_id": "ami-EN2005a-03900",
+      "phase": "EN2005a",
+      "start_s": 3900,
+      "end_s": 3930,
+      "recorded_date": "2005-04-29",
+      "target_tokens": 140,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 120,
+      "experience_id": "ami-EN2005a-04800",
+      "phase": "EN2005a",
+      "start_s": 4800,
+      "end_s": 4830,
+      "recorded_date": "2005-04-29",
+      "target_tokens": 192,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 121,
+      "experience_id": "ami-EN2005a-05130",
+      "phase": "EN2005a",
+      "start_s": 5130,
+      "end_s": 5160,
+      "recorded_date": "2005-04-29",
+      "target_tokens": 94,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 122,
+      "experience_id": "ami-EN2006a-00030",
+      "phase": "EN2006a",
+      "start_s": 30,
+      "end_s": 60,
+      "recorded_date": "2005-05-05",
+      "target_tokens": 175,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 123,
+      "experience_id": "ami-EN2006a-00060",
+      "phase": "EN2006a",
+      "start_s": 60,
+      "end_s": 90,
+      "recorded_date": "2005-05-05",
+      "target_tokens": 164,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 124,
+      "experience_id": "ami-EN2006a-00180",
+      "phase": "EN2006a",
+      "start_s": 180,
+      "end_s": 210,
+      "recorded_date": "2005-05-05",
+      "target_tokens": 152,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 125,
+      "experience_id": "ami-EN2006a-00300",
+      "phase": "EN2006a",
+      "start_s": 300,
+      "end_s": 330,
+      "recorded_date": "2005-05-05",
+      "target_tokens": 112,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 126,
+      "experience_id": "ami-EN2006a-00630",
+      "phase": "EN2006a",
+      "start_s": 630,
+      "end_s": 660,
+      "recorded_date": "2005-05-05",
+      "target_tokens": 123,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 127,
+      "experience_id": "ami-EN2006a-01050",
+      "phase": "EN2006a",
+      "start_s": 1050,
+      "end_s": 1080,
+      "recorded_date": "2005-05-05",
+      "target_tokens": 148,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 128,
+      "experience_id": "ami-EN2006a-01290",
+      "phase": "EN2006a",
+      "start_s": 1290,
+      "end_s": 1320,
+      "recorded_date": "2005-05-05",
+      "target_tokens": 130,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 129,
+      "experience_id": "ami-EN2006a-02070",
+      "phase": "EN2006a",
+      "start_s": 2070,
+      "end_s": 2100,
+      "recorded_date": "2005-05-05",
+      "target_tokens": 77,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 130,
+      "experience_id": "ami-EN2006a-02940",
+      "phase": "EN2006a",
+      "start_s": 2940,
+      "end_s": 2970,
+      "recorded_date": "2005-05-05",
+      "target_tokens": 140,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 131,
+      "experience_id": "ami-EN2006a-03120",
+      "phase": "EN2006a",
+      "start_s": 3120,
+      "end_s": 3150,
+      "recorded_date": "2005-05-05",
+      "target_tokens": 166,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 132,
+      "experience_id": "ami-EN2006a-03210",
+      "phase": "EN2006a",
+      "start_s": 3210,
+      "end_s": 3240,
+      "recorded_date": "2005-05-05",
+      "target_tokens": 63,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 133,
+      "experience_id": "ami-EN2006a-03330",
+      "phase": "EN2006a",
+      "start_s": 3330,
+      "end_s": 3360,
+      "recorded_date": "2005-05-05",
+      "target_tokens": 144,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 134,
+      "experience_id": "ami-EN2006b-00960",
+      "phase": "EN2006b",
+      "start_s": 960,
+      "end_s": 990,
+      "recorded_date": "2005-05-05",
+      "target_tokens": 70,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 135,
+      "experience_id": "ami-EN2006b-01080",
+      "phase": "EN2006b",
+      "start_s": 1080,
+      "end_s": 1110,
+      "recorded_date": "2005-05-05",
+      "target_tokens": 82,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 136,
+      "experience_id": "ami-EN2006b-02070",
+      "phase": "EN2006b",
+      "start_s": 2070,
+      "end_s": 2100,
+      "recorded_date": "2005-05-05",
+      "target_tokens": 125,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 137,
+      "experience_id": "ami-EN2006b-02220",
+      "phase": "EN2006b",
+      "start_s": 2220,
+      "end_s": 2250,
+      "recorded_date": "2005-05-05",
+      "target_tokens": 83,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 138,
+      "experience_id": "ami-EN2006b-02250",
+      "phase": "EN2006b",
+      "start_s": 2250,
+      "end_s": 2280,
+      "recorded_date": "2005-05-05",
+      "target_tokens": 230,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 139,
+      "experience_id": "ami-EN2006b-02370",
+      "phase": "EN2006b",
+      "start_s": 2370,
+      "end_s": 2400,
+      "recorded_date": "2005-05-05",
+      "target_tokens": 101,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 140,
+      "experience_id": "ami-EN2006b-02580",
+      "phase": "EN2006b",
+      "start_s": 2580,
+      "end_s": 2610,
+      "recorded_date": "2005-05-05",
+      "target_tokens": 109,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 141,
+      "experience_id": "ami-EN2006b-02610",
+      "phase": "EN2006b",
+      "start_s": 2610,
+      "end_s": 2640,
+      "recorded_date": "2005-05-05",
+      "target_tokens": 115,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 142,
+      "experience_id": "ami-IN1002-00030",
+      "phase": "IN1002",
+      "start_s": 30,
+      "end_s": 60,
+      "recorded_date": "2005-10-06",
+      "target_tokens": 74,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 143,
+      "experience_id": "ami-IN1002-00060",
+      "phase": "IN1002",
+      "start_s": 60,
+      "end_s": 90,
+      "recorded_date": "2005-10-06",
+      "target_tokens": 103,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 144,
+      "experience_id": "ami-IN1002-00090",
+      "phase": "IN1002",
+      "start_s": 90,
+      "end_s": 120,
+      "recorded_date": "2005-10-06",
+      "target_tokens": 68,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 145,
+      "experience_id": "ami-IN1002-00180",
+      "phase": "IN1002",
+      "start_s": 180,
+      "end_s": 210,
+      "recorded_date": "2005-10-06",
+      "target_tokens": 82,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 146,
+      "experience_id": "ami-IN1002-00210",
+      "phase": "IN1002",
+      "start_s": 210,
+      "end_s": 240,
+      "recorded_date": "2005-10-06",
+      "target_tokens": 93,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 147,
+      "experience_id": "ami-IN1002-00240",
+      "phase": "IN1002",
+      "start_s": 240,
+      "end_s": 270,
+      "recorded_date": "2005-10-06",
+      "target_tokens": 78,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 148,
+      "experience_id": "ami-IN1002-00270",
+      "phase": "IN1002",
+      "start_s": 270,
+      "end_s": 300,
+      "recorded_date": "2005-10-06",
+      "target_tokens": 89,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 149,
+      "experience_id": "ami-IN1002-00300",
+      "phase": "IN1002",
+      "start_s": 300,
+      "end_s": 330,
+      "recorded_date": "2005-10-06",
+      "target_tokens": 64,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 150,
+      "experience_id": "ami-IN1002-00360",
+      "phase": "IN1002",
+      "start_s": 360,
+      "end_s": 390,
+      "recorded_date": "2005-10-06",
+      "target_tokens": 71,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 151,
+      "experience_id": "ami-IN1002-00450",
+      "phase": "IN1002",
+      "start_s": 450,
+      "end_s": 480,
+      "recorded_date": "2005-10-06",
+      "target_tokens": 77,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 152,
+      "experience_id": "ami-IN1002-00510",
+      "phase": "IN1002",
+      "start_s": 510,
+      "end_s": 540,
+      "recorded_date": "2005-10-06",
+      "target_tokens": 152,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 153,
+      "experience_id": "ami-IN1002-00630",
+      "phase": "IN1002",
+      "start_s": 630,
+      "end_s": 660,
+      "recorded_date": "2005-10-06",
+      "target_tokens": 152,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 154,
+      "experience_id": "ami-IN1002-01200",
+      "phase": "IN1002",
+      "start_s": 1200,
+      "end_s": 1230,
+      "recorded_date": "2005-10-06",
+      "target_tokens": 130,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 155,
+      "experience_id": "ami-IN1002-01320",
+      "phase": "IN1002",
+      "start_s": 1320,
+      "end_s": 1350,
+      "recorded_date": "2005-10-06",
+      "target_tokens": 147,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 156,
+      "experience_id": "ami-IN1002-01380",
+      "phase": "IN1002",
+      "start_s": 1380,
+      "end_s": 1410,
+      "recorded_date": "2005-10-06",
+      "target_tokens": 108,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 157,
+      "experience_id": "ami-IN1002-01470",
+      "phase": "IN1002",
+      "start_s": 1470,
+      "end_s": 1500,
+      "recorded_date": "2005-10-06",
+      "target_tokens": 197,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 158,
+      "experience_id": "ami-IN1002-01650",
+      "phase": "IN1002",
+      "start_s": 1650,
+      "end_s": 1680,
+      "recorded_date": "2005-10-06",
+      "target_tokens": 128,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 159,
+      "experience_id": "ami-IN1002-02190",
+      "phase": "IN1002",
+      "start_s": 2190,
+      "end_s": 2220,
+      "recorded_date": "2005-10-06",
+      "target_tokens": 159,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 160,
+      "experience_id": "ami-IN1002-02220",
+      "phase": "IN1002",
+      "start_s": 2220,
+      "end_s": 2250,
+      "recorded_date": "2005-10-06",
+      "target_tokens": 108,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 161,
+      "experience_id": "ami-IN1002-02340",
+      "phase": "IN1002",
+      "start_s": 2340,
+      "end_s": 2370,
+      "recorded_date": "2005-10-06",
+      "target_tokens": 149,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 162,
+      "experience_id": "ami-IN1005-00090",
+      "phase": "IN1005",
+      "start_s": 90,
+      "end_s": 120,
+      "recorded_date": "2005-10-10",
+      "target_tokens": 134,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 163,
+      "experience_id": "ami-IN1005-00150",
+      "phase": "IN1005",
+      "start_s": 150,
+      "end_s": 180,
+      "recorded_date": "2005-10-10",
+      "target_tokens": 124,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 164,
+      "experience_id": "ami-IN1005-00330",
+      "phase": "IN1005",
+      "start_s": 330,
+      "end_s": 360,
+      "recorded_date": "2005-10-10",
+      "target_tokens": 133,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 165,
+      "experience_id": "ami-IN1005-00540",
+      "phase": "IN1005",
+      "start_s": 540,
+      "end_s": 570,
+      "recorded_date": "2005-10-10",
+      "target_tokens": 145,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 166,
+      "experience_id": "ami-IN1005-00660",
+      "phase": "IN1005",
+      "start_s": 660,
+      "end_s": 690,
+      "recorded_date": "2005-10-10",
+      "target_tokens": 107,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 167,
+      "experience_id": "ami-IN1005-00780",
+      "phase": "IN1005",
+      "start_s": 780,
+      "end_s": 810,
+      "recorded_date": "2005-10-10",
+      "target_tokens": 82,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 168,
+      "experience_id": "ami-IN1005-00840",
+      "phase": "IN1005",
+      "start_s": 840,
+      "end_s": 870,
+      "recorded_date": "2005-10-10",
+      "target_tokens": 137,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 169,
+      "experience_id": "ami-IN1005-00960",
+      "phase": "IN1005",
+      "start_s": 960,
+      "end_s": 990,
+      "recorded_date": "2005-10-10",
+      "target_tokens": 156,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 170,
+      "experience_id": "ami-IN1005-01170",
+      "phase": "IN1005",
+      "start_s": 1170,
+      "end_s": 1200,
+      "recorded_date": "2005-10-10",
+      "target_tokens": 132,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 171,
+      "experience_id": "ami-IN1005-01350",
+      "phase": "IN1005",
+      "start_s": 1350,
+      "end_s": 1380,
+      "recorded_date": "2005-10-10",
+      "target_tokens": 130,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 172,
+      "experience_id": "ami-IN1005-01500",
+      "phase": "IN1005",
+      "start_s": 1500,
+      "end_s": 1530,
+      "recorded_date": "2005-10-10",
+      "target_tokens": 106,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 173,
+      "experience_id": "ami-IN1005-01590",
+      "phase": "IN1005",
+      "start_s": 1590,
+      "end_s": 1620,
+      "recorded_date": "2005-10-10",
+      "target_tokens": 140,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 174,
+      "experience_id": "ami-IN1005-01680",
+      "phase": "IN1005",
+      "start_s": 1680,
+      "end_s": 1710,
+      "recorded_date": "2005-10-10",
+      "target_tokens": 124,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 175,
+      "experience_id": "ami-IN1005-01740",
+      "phase": "IN1005",
+      "start_s": 1740,
+      "end_s": 1770,
+      "recorded_date": "2005-10-10",
+      "target_tokens": 189,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 176,
+      "experience_id": "ami-IN1005-01830",
+      "phase": "IN1005",
+      "start_s": 1830,
+      "end_s": 1860,
+      "recorded_date": "2005-10-10",
+      "target_tokens": 142,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 177,
+      "experience_id": "ami-IN1005-01950",
+      "phase": "IN1005",
+      "start_s": 1950,
+      "end_s": 1980,
+      "recorded_date": "2005-10-10",
+      "target_tokens": 122,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 178,
+      "experience_id": "ami-IN1005-02100",
+      "phase": "IN1005",
+      "start_s": 2100,
+      "end_s": 2130,
+      "recorded_date": "2005-10-10",
+      "target_tokens": 119,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 179,
+      "experience_id": "ami-IN1005-02160",
+      "phase": "IN1005",
+      "start_s": 2160,
+      "end_s": 2190,
+      "recorded_date": "2005-10-10",
+      "target_tokens": 151,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 180,
+      "experience_id": "ami-IN1005-02310",
+      "phase": "IN1005",
+      "start_s": 2310,
+      "end_s": 2340,
+      "recorded_date": "2005-10-10",
+      "target_tokens": 142,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 181,
+      "experience_id": "ami-IN1005-02610",
+      "phase": "IN1005",
+      "start_s": 2610,
+      "end_s": 2640,
+      "recorded_date": "2005-10-10",
+      "target_tokens": 97,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 182,
+      "experience_id": "ami-IN1014-00150",
+      "phase": "IN1014",
+      "start_s": 150,
+      "end_s": 180,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 122,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 183,
+      "experience_id": "ami-IN1014-00480",
+      "phase": "IN1014",
+      "start_s": 480,
+      "end_s": 510,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 101,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 184,
+      "experience_id": "ami-IN1014-00630",
+      "phase": "IN1014",
+      "start_s": 630,
+      "end_s": 660,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 131,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 185,
+      "experience_id": "ami-IN1014-00690",
+      "phase": "IN1014",
+      "start_s": 690,
+      "end_s": 720,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 124,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 186,
+      "experience_id": "ami-IN1014-00870",
+      "phase": "IN1014",
+      "start_s": 870,
+      "end_s": 900,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 122,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 187,
+      "experience_id": "ami-IN1014-00930",
+      "phase": "IN1014",
+      "start_s": 930,
+      "end_s": 960,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 123,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 188,
+      "experience_id": "ami-IN1014-00960",
+      "phase": "IN1014",
+      "start_s": 960,
+      "end_s": 990,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 158,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 189,
+      "experience_id": "ami-IN1014-01110",
+      "phase": "IN1014",
+      "start_s": 1110,
+      "end_s": 1140,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 78,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 190,
+      "experience_id": "ami-IN1014-01530",
+      "phase": "IN1014",
+      "start_s": 1530,
+      "end_s": 1560,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 125,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 191,
+      "experience_id": "ami-IN1014-01560",
+      "phase": "IN1014",
+      "start_s": 1560,
+      "end_s": 1590,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 132,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 192,
+      "experience_id": "ami-IN1014-01710",
+      "phase": "IN1014",
+      "start_s": 1710,
+      "end_s": 1740,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 126,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 193,
+      "experience_id": "ami-IN1014-01800",
+      "phase": "IN1014",
+      "start_s": 1800,
+      "end_s": 1830,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 87,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 194,
+      "experience_id": "ami-IN1014-02100",
+      "phase": "IN1014",
+      "start_s": 2100,
+      "end_s": 2130,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 141,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 195,
+      "experience_id": "ami-IN1014-02730",
+      "phase": "IN1014",
+      "start_s": 2730,
+      "end_s": 2760,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 142,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 196,
+      "experience_id": "ami-IN1014-02760",
+      "phase": "IN1014",
+      "start_s": 2760,
+      "end_s": 2790,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 146,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 197,
+      "experience_id": "ami-IN1014-03180",
+      "phase": "IN1014",
+      "start_s": 3180,
+      "end_s": 3210,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 151,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 198,
+      "experience_id": "ami-IN1014-03360",
+      "phase": "IN1014",
+      "start_s": 3360,
+      "end_s": 3390,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 128,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 199,
+      "experience_id": "ami-IN1014-03390",
+      "phase": "IN1014",
+      "start_s": 3390,
+      "end_s": 3420,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 135,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 200,
+      "experience_id": "ami-IN1014-03480",
+      "phase": "IN1014",
+      "start_s": 3480,
+      "end_s": 3510,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 130,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 201,
+      "experience_id": "ami-IN1014-03630",
+      "phase": "IN1014",
+      "start_s": 3630,
+      "end_s": 3660,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 132,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 202,
+      "experience_id": "ami-IN1016-00120",
+      "phase": "IN1016",
+      "start_s": 120,
+      "end_s": 150,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 92,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 203,
+      "experience_id": "ami-IN1016-00210",
+      "phase": "IN1016",
+      "start_s": 210,
+      "end_s": 240,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 128,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 204,
+      "experience_id": "ami-IN1016-00360",
+      "phase": "IN1016",
+      "start_s": 360,
+      "end_s": 390,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 106,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 205,
+      "experience_id": "ami-IN1016-00540",
+      "phase": "IN1016",
+      "start_s": 540,
+      "end_s": 570,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 143,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 206,
+      "experience_id": "ami-IN1016-00570",
+      "phase": "IN1016",
+      "start_s": 570,
+      "end_s": 600,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 141,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 207,
+      "experience_id": "ami-IN1016-00930",
+      "phase": "IN1016",
+      "start_s": 930,
+      "end_s": 960,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 137,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 208,
+      "experience_id": "ami-IN1016-01050",
+      "phase": "IN1016",
+      "start_s": 1050,
+      "end_s": 1080,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 126,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 209,
+      "experience_id": "ami-IN1016-01200",
+      "phase": "IN1016",
+      "start_s": 1200,
+      "end_s": 1230,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 136,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 210,
+      "experience_id": "ami-IN1016-01260",
+      "phase": "IN1016",
+      "start_s": 1260,
+      "end_s": 1290,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 130,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 211,
+      "experience_id": "ami-IN1016-01350",
+      "phase": "IN1016",
+      "start_s": 1350,
+      "end_s": 1380,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 132,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 212,
+      "experience_id": "ami-IN1016-01440",
+      "phase": "IN1016",
+      "start_s": 1440,
+      "end_s": 1470,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 176,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 213,
+      "experience_id": "ami-IN1016-01620",
+      "phase": "IN1016",
+      "start_s": 1620,
+      "end_s": 1650,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 113,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 214,
+      "experience_id": "ami-IN1016-01650",
+      "phase": "IN1016",
+      "start_s": 1650,
+      "end_s": 1680,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 112,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 215,
+      "experience_id": "ami-IN1016-01770",
+      "phase": "IN1016",
+      "start_s": 1770,
+      "end_s": 1800,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 156,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 216,
+      "experience_id": "ami-IN1016-02010",
+      "phase": "IN1016",
+      "start_s": 2010,
+      "end_s": 2040,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 122,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 217,
+      "experience_id": "ami-IN1016-02190",
+      "phase": "IN1016",
+      "start_s": 2190,
+      "end_s": 2220,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 129,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 218,
+      "experience_id": "ami-IN1016-02400",
+      "phase": "IN1016",
+      "start_s": 2400,
+      "end_s": 2430,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 111,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 219,
+      "experience_id": "ami-IN1016-02490",
+      "phase": "IN1016",
+      "start_s": 2490,
+      "end_s": 2520,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 145,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 220,
+      "experience_id": "ami-IN1016-02760",
+      "phase": "IN1016",
+      "start_s": 2760,
+      "end_s": 2790,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 90,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 221,
+      "experience_id": "ami-IN1016-03240",
+      "phase": "IN1016",
+      "start_s": 3240,
+      "end_s": 3270,
+      "recorded_date": "2005-10-11",
+      "target_tokens": 165,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 222,
+      "experience_id": "ami-IN1007-00000",
+      "phase": "IN1007",
+      "start_s": 0,
+      "end_s": 30,
+      "recorded_date": "2005-10-13",
+      "target_tokens": 92,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 223,
+      "experience_id": "ami-IN1007-00270",
+      "phase": "IN1007",
+      "start_s": 270,
+      "end_s": 300,
+      "recorded_date": "2005-10-13",
+      "target_tokens": 135,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 224,
+      "experience_id": "ami-IN1007-00750",
+      "phase": "IN1007",
+      "start_s": 750,
+      "end_s": 780,
+      "recorded_date": "2005-10-13",
+      "target_tokens": 190,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 225,
+      "experience_id": "ami-IN1007-00960",
+      "phase": "IN1007",
+      "start_s": 960,
+      "end_s": 990,
+      "recorded_date": "2005-10-13",
+      "target_tokens": 135,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 226,
+      "experience_id": "ami-IN1007-00990",
+      "phase": "IN1007",
+      "start_s": 990,
+      "end_s": 1020,
+      "recorded_date": "2005-10-13",
+      "target_tokens": 163,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 227,
+      "experience_id": "ami-IN1007-01890",
+      "phase": "IN1007",
+      "start_s": 1890,
+      "end_s": 1920,
+      "recorded_date": "2005-10-13",
+      "target_tokens": 123,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 228,
+      "experience_id": "ami-IN1007-02310",
+      "phase": "IN1007",
+      "start_s": 2310,
+      "end_s": 2340,
+      "recorded_date": "2005-10-13",
+      "target_tokens": 110,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 229,
+      "experience_id": "ami-IN1008-00090",
+      "phase": "IN1008",
+      "start_s": 90,
+      "end_s": 120,
+      "recorded_date": "2005-10-18",
+      "target_tokens": 76,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 230,
+      "experience_id": "ami-IN1008-00360",
+      "phase": "IN1008",
+      "start_s": 360,
+      "end_s": 390,
+      "recorded_date": "2005-10-18",
+      "target_tokens": 114,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 231,
+      "experience_id": "ami-IN1008-00540",
+      "phase": "IN1008",
+      "start_s": 540,
+      "end_s": 570,
+      "recorded_date": "2005-10-18",
+      "target_tokens": 99,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 232,
+      "experience_id": "ami-IN1008-00780",
+      "phase": "IN1008",
+      "start_s": 780,
+      "end_s": 810,
+      "recorded_date": "2005-10-18",
+      "target_tokens": 110,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 233,
+      "experience_id": "ami-IN1008-01020",
+      "phase": "IN1008",
+      "start_s": 1020,
+      "end_s": 1050,
+      "recorded_date": "2005-10-18",
+      "target_tokens": 95,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 234,
+      "experience_id": "ami-IN1008-01170",
+      "phase": "IN1008",
+      "start_s": 1170,
+      "end_s": 1200,
+      "recorded_date": "2005-10-18",
+      "target_tokens": 96,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 235,
+      "experience_id": "ami-IN1008-01560",
+      "phase": "IN1008",
+      "start_s": 1560,
+      "end_s": 1590,
+      "recorded_date": "2005-10-18",
+      "target_tokens": 116,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 236,
+      "experience_id": "ami-IN1008-01770",
+      "phase": "IN1008",
+      "start_s": 1770,
+      "end_s": 1800,
+      "recorded_date": "2005-10-18",
+      "target_tokens": 99,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 237,
+      "experience_id": "ami-IN1008-01920",
+      "phase": "IN1008",
+      "start_s": 1920,
+      "end_s": 1950,
+      "recorded_date": "2005-10-18",
+      "target_tokens": 105,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 238,
+      "experience_id": "ami-IN1008-02160",
+      "phase": "IN1008",
+      "start_s": 2160,
+      "end_s": 2190,
+      "recorded_date": "2005-10-18",
+      "target_tokens": 90,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 239,
+      "experience_id": "ami-IN1008-02220",
+      "phase": "IN1008",
+      "start_s": 2220,
+      "end_s": 2250,
+      "recorded_date": "2005-10-18",
+      "target_tokens": 86,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 240,
+      "experience_id": "ami-IN1008-02430",
+      "phase": "IN1008",
+      "start_s": 2430,
+      "end_s": 2460,
+      "recorded_date": "2005-10-18",
+      "target_tokens": 90,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 241,
+      "experience_id": "ami-IN1008-02490",
+      "phase": "IN1008",
+      "start_s": 2490,
+      "end_s": 2520,
+      "recorded_date": "2005-10-18",
+      "target_tokens": 110,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 242,
+      "experience_id": "ami-IN1008-02520",
+      "phase": "IN1008",
+      "start_s": 2520,
+      "end_s": 2550,
+      "recorded_date": "2005-10-18",
+      "target_tokens": 101,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 243,
+      "experience_id": "ami-IN1008-02610",
+      "phase": "IN1008",
+      "start_s": 2610,
+      "end_s": 2640,
+      "recorded_date": "2005-10-18",
+      "target_tokens": 115,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 244,
+      "experience_id": "ami-IN1008-02760",
+      "phase": "IN1008",
+      "start_s": 2760,
+      "end_s": 2790,
+      "recorded_date": "2005-10-18",
+      "target_tokens": 102,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 245,
+      "experience_id": "ami-IN1008-02850",
+      "phase": "IN1008",
+      "start_s": 2850,
+      "end_s": 2880,
+      "recorded_date": "2005-10-18",
+      "target_tokens": 78,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 246,
+      "experience_id": "ami-IN1008-03030",
+      "phase": "IN1008",
+      "start_s": 3030,
+      "end_s": 3060,
+      "recorded_date": "2005-10-18",
+      "target_tokens": 100,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 247,
+      "experience_id": "ami-IN1008-03090",
+      "phase": "IN1008",
+      "start_s": 3090,
+      "end_s": 3120,
+      "recorded_date": "2005-10-18",
+      "target_tokens": 122,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 248,
+      "experience_id": "ami-IN1008-03240",
+      "phase": "IN1008",
+      "start_s": 3240,
+      "end_s": 3270,
+      "recorded_date": "2005-10-18",
+      "target_tokens": 105,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 249,
+      "experience_id": "ami-IN1009-00030",
+      "phase": "IN1009",
+      "start_s": 30,
+      "end_s": 60,
+      "recorded_date": "2005-10-19",
+      "target_tokens": 93,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 250,
+      "experience_id": "ami-IN1009-00060",
+      "phase": "IN1009",
+      "start_s": 60,
+      "end_s": 90,
+      "recorded_date": "2005-10-19",
+      "target_tokens": 57,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 251,
+      "experience_id": "ami-IN1009-00150",
+      "phase": "IN1009",
+      "start_s": 150,
+      "end_s": 180,
+      "recorded_date": "2005-10-19",
+      "target_tokens": 145,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 252,
+      "experience_id": "ami-IN1009-00180",
+      "phase": "IN1009",
+      "start_s": 180,
+      "end_s": 210,
+      "recorded_date": "2005-10-19",
+      "target_tokens": 126,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 253,
+      "experience_id": "ami-IN1009-00210",
+      "phase": "IN1009",
+      "start_s": 210,
+      "end_s": 240,
+      "recorded_date": "2005-10-19",
+      "target_tokens": 111,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 254,
+      "experience_id": "ami-IN1009-00270",
+      "phase": "IN1009",
+      "start_s": 270,
+      "end_s": 300,
+      "recorded_date": "2005-10-19",
+      "target_tokens": 77,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 255,
+      "experience_id": "ami-IN1009-00360",
+      "phase": "IN1009",
+      "start_s": 360,
+      "end_s": 390,
+      "recorded_date": "2005-10-19",
+      "target_tokens": 127,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 256,
+      "experience_id": "ami-IN1009-00390",
+      "phase": "IN1009",
+      "start_s": 390,
+      "end_s": 420,
+      "recorded_date": "2005-10-19",
+      "target_tokens": 125,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 257,
+      "experience_id": "ami-IN1009-00420",
+      "phase": "IN1009",
+      "start_s": 420,
+      "end_s": 450,
+      "recorded_date": "2005-10-19",
+      "target_tokens": 125,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 258,
+      "experience_id": "ami-IN1009-00480",
+      "phase": "IN1009",
+      "start_s": 480,
+      "end_s": 510,
+      "recorded_date": "2005-10-19",
+      "target_tokens": 88,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 259,
+      "experience_id": "ami-IN1009-00540",
+      "phase": "IN1009",
+      "start_s": 540,
+      "end_s": 570,
+      "recorded_date": "2005-10-19",
+      "target_tokens": 89,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 260,
+      "experience_id": "ami-IN1009-00570",
+      "phase": "IN1009",
+      "start_s": 570,
+      "end_s": 600,
+      "recorded_date": "2005-10-19",
+      "target_tokens": 107,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 261,
+      "experience_id": "ami-IN1009-00600",
+      "phase": "IN1009",
+      "start_s": 600,
+      "end_s": 630,
+      "recorded_date": "2005-10-19",
+      "target_tokens": 108,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 262,
+      "experience_id": "ami-IN1009-00630",
+      "phase": "IN1009",
+      "start_s": 630,
+      "end_s": 660,
+      "recorded_date": "2005-10-19",
+      "target_tokens": 90,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 263,
+      "experience_id": "ami-IN1009-00660",
+      "phase": "IN1009",
+      "start_s": 660,
+      "end_s": 690,
+      "recorded_date": "2005-10-19",
+      "target_tokens": 103,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 264,
+      "experience_id": "ami-IN1009-00810",
+      "phase": "IN1009",
+      "start_s": 810,
+      "end_s": 840,
+      "recorded_date": "2005-10-19",
+      "target_tokens": 119,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 265,
+      "experience_id": "ami-IN1009-00840",
+      "phase": "IN1009",
+      "start_s": 840,
+      "end_s": 870,
+      "recorded_date": "2005-10-19",
+      "target_tokens": 130,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 266,
+      "experience_id": "ami-IN1009-00900",
+      "phase": "IN1009",
+      "start_s": 900,
+      "end_s": 930,
+      "recorded_date": "2005-10-19",
+      "target_tokens": 71,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 267,
+      "experience_id": "ami-IN1009-00930",
+      "phase": "IN1009",
+      "start_s": 930,
+      "end_s": 960,
+      "recorded_date": "2005-10-19",
+      "target_tokens": 94,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 268,
+      "experience_id": "ami-IN1009-01020",
+      "phase": "IN1009",
+      "start_s": 1020,
+      "end_s": 1050,
+      "recorded_date": "2005-10-19",
+      "target_tokens": 115,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 269,
+      "experience_id": "ami-IN1012-00840",
+      "phase": "IN1012",
+      "start_s": 840,
+      "end_s": 870,
+      "recorded_date": "2005-10-28",
+      "target_tokens": 138,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 270,
+      "experience_id": "ami-IN1012-00900",
+      "phase": "IN1012",
+      "start_s": 900,
+      "end_s": 930,
+      "recorded_date": "2005-10-28",
+      "target_tokens": 110,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 271,
+      "experience_id": "ami-IN1012-00960",
+      "phase": "IN1012",
+      "start_s": 960,
+      "end_s": 990,
+      "recorded_date": "2005-10-28",
+      "target_tokens": 120,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 272,
+      "experience_id": "ami-IN1012-01050",
+      "phase": "IN1012",
+      "start_s": 1050,
+      "end_s": 1080,
+      "recorded_date": "2005-10-28",
+      "target_tokens": 127,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 273,
+      "experience_id": "ami-IN1012-01110",
+      "phase": "IN1012",
+      "start_s": 1110,
+      "end_s": 1140,
+      "recorded_date": "2005-10-28",
+      "target_tokens": 103,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 274,
+      "experience_id": "ami-IN1012-01350",
+      "phase": "IN1012",
+      "start_s": 1350,
+      "end_s": 1380,
+      "recorded_date": "2005-10-28",
+      "target_tokens": 125,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 275,
+      "experience_id": "ami-IN1012-01410",
+      "phase": "IN1012",
+      "start_s": 1410,
+      "end_s": 1440,
+      "recorded_date": "2005-10-28",
+      "target_tokens": 125,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 276,
+      "experience_id": "ami-IN1012-01440",
+      "phase": "IN1012",
+      "start_s": 1440,
+      "end_s": 1470,
+      "recorded_date": "2005-10-28",
+      "target_tokens": 162,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 277,
+      "experience_id": "ami-IN1012-01470",
+      "phase": "IN1012",
+      "start_s": 1470,
+      "end_s": 1500,
+      "recorded_date": "2005-10-28",
+      "target_tokens": 135,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 278,
+      "experience_id": "ami-IN1012-01500",
+      "phase": "IN1012",
+      "start_s": 1500,
+      "end_s": 1530,
+      "recorded_date": "2005-10-28",
+      "target_tokens": 198,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 279,
+      "experience_id": "ami-IN1012-01650",
+      "phase": "IN1012",
+      "start_s": 1650,
+      "end_s": 1680,
+      "recorded_date": "2005-10-28",
+      "target_tokens": 123,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 280,
+      "experience_id": "ami-IN1012-01710",
+      "phase": "IN1012",
+      "start_s": 1710,
+      "end_s": 1740,
+      "recorded_date": "2005-10-28",
+      "target_tokens": 136,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 281,
+      "experience_id": "ami-IN1012-01830",
+      "phase": "IN1012",
+      "start_s": 1830,
+      "end_s": 1860,
+      "recorded_date": "2005-10-28",
+      "target_tokens": 158,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 282,
+      "experience_id": "ami-IN1012-02790",
+      "phase": "IN1012",
+      "start_s": 2790,
+      "end_s": 2820,
+      "recorded_date": "2005-10-28",
+      "target_tokens": 160,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 283,
+      "experience_id": "ami-EN2009d-00180",
+      "phase": "EN2009d",
+      "start_s": 180,
+      "end_s": 210,
+      "recorded_date": "2005-11-07",
+      "target_tokens": 122,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 284,
+      "experience_id": "ami-EN2009d-00330",
+      "phase": "EN2009d",
+      "start_s": 330,
+      "end_s": 360,
+      "recorded_date": "2005-11-07",
+      "target_tokens": 121,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 285,
+      "experience_id": "ami-EN2009d-00510",
+      "phase": "EN2009d",
+      "start_s": 510,
+      "end_s": 540,
+      "recorded_date": "2005-11-07",
+      "target_tokens": 151,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 286,
+      "experience_id": "ami-EN2009d-00630",
+      "phase": "EN2009d",
+      "start_s": 630,
+      "end_s": 660,
+      "recorded_date": "2005-11-07",
+      "target_tokens": 149,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 287,
+      "experience_id": "ami-EN2009d-01080",
+      "phase": "EN2009d",
+      "start_s": 1080,
+      "end_s": 1110,
+      "recorded_date": "2005-11-07",
+      "target_tokens": 135,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 288,
+      "experience_id": "ami-EN2009d-01410",
+      "phase": "EN2009d",
+      "start_s": 1410,
+      "end_s": 1440,
+      "recorded_date": "2005-11-07",
+      "target_tokens": 132,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 289,
+      "experience_id": "ami-EN2009d-01530",
+      "phase": "EN2009d",
+      "start_s": 1530,
+      "end_s": 1560,
+      "recorded_date": "2005-11-07",
+      "target_tokens": 178,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 290,
+      "experience_id": "ami-EN2009d-01800",
+      "phase": "EN2009d",
+      "start_s": 1800,
+      "end_s": 1830,
+      "recorded_date": "2005-11-07",
+      "target_tokens": 159,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 291,
+      "experience_id": "ami-EN2009d-02700",
+      "phase": "EN2009d",
+      "start_s": 2700,
+      "end_s": 2730,
+      "recorded_date": "2005-11-07",
+      "target_tokens": 137,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 292,
+      "experience_id": "ami-EN2009d-03000",
+      "phase": "EN2009d",
+      "start_s": 3000,
+      "end_s": 3030,
+      "recorded_date": "2005-11-07",
+      "target_tokens": 136,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 293,
+      "experience_id": "ami-EN2009d-03120",
+      "phase": "EN2009d",
+      "start_s": 3120,
+      "end_s": 3150,
+      "recorded_date": "2005-11-07",
+      "target_tokens": 158,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 294,
+      "experience_id": "ami-EN2009d-03450",
+      "phase": "EN2009d",
+      "start_s": 3450,
+      "end_s": 3480,
+      "recorded_date": "2005-11-07",
+      "target_tokens": 161,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 295,
+      "experience_id": "ami-EN2009d-03600",
+      "phase": "EN2009d",
+      "start_s": 3600,
+      "end_s": 3630,
+      "recorded_date": "2005-11-07",
+      "target_tokens": 136,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 296,
+      "experience_id": "ami-EN2009d-03750",
+      "phase": "EN2009d",
+      "start_s": 3750,
+      "end_s": 3780,
+      "recorded_date": "2005-11-07",
+      "target_tokens": 106,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 297,
+      "experience_id": "ami-EN2009d-03840",
+      "phase": "EN2009d",
+      "start_s": 3840,
+      "end_s": 3870,
+      "recorded_date": "2005-11-07",
+      "target_tokens": 126,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 298,
+      "experience_id": "ami-EN2009d-03930",
+      "phase": "EN2009d",
+      "start_s": 3930,
+      "end_s": 3960,
+      "recorded_date": "2005-11-07",
+      "target_tokens": 146,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 299,
+      "experience_id": "ami-EN2009d-03990",
+      "phase": "EN2009d",
+      "start_s": 3990,
+      "end_s": 4020,
+      "recorded_date": "2005-11-07",
+      "target_tokens": 76,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 300,
+      "experience_id": "ami-EN2009d-04290",
+      "phase": "EN2009d",
+      "start_s": 4290,
+      "end_s": 4320,
+      "recorded_date": "2005-11-07",
+      "target_tokens": 125,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 301,
+      "experience_id": "ami-EN2009d-04470",
+      "phase": "EN2009d",
+      "start_s": 4470,
+      "end_s": 4500,
+      "recorded_date": "2005-11-07",
+      "target_tokens": 163,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 302,
+      "experience_id": "ami-EN2009d-04890",
+      "phase": "EN2009d",
+      "start_s": 4890,
+      "end_s": 4920,
+      "recorded_date": "2005-11-07",
+      "target_tokens": 161,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 303,
+      "experience_id": "ami-IN1013-00090",
+      "phase": "IN1013",
+      "start_s": 90,
+      "end_s": 120,
+      "recorded_date": "2005-11-10",
+      "target_tokens": 97,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 304,
+      "experience_id": "ami-IN1013-00120",
+      "phase": "IN1013",
+      "start_s": 120,
+      "end_s": 150,
+      "recorded_date": "2005-11-10",
+      "target_tokens": 150,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 305,
+      "experience_id": "ami-IN1013-00300",
+      "phase": "IN1013",
+      "start_s": 300,
+      "end_s": 330,
+      "recorded_date": "2005-11-10",
+      "target_tokens": 104,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 306,
+      "experience_id": "ami-IN1013-00540",
+      "phase": "IN1013",
+      "start_s": 540,
+      "end_s": 570,
+      "recorded_date": "2005-11-10",
+      "target_tokens": 193,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 307,
+      "experience_id": "ami-IN1013-00900",
+      "phase": "IN1013",
+      "start_s": 900,
+      "end_s": 930,
+      "recorded_date": "2005-11-10",
+      "target_tokens": 147,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 308,
+      "experience_id": "ami-IN1013-00930",
+      "phase": "IN1013",
+      "start_s": 930,
+      "end_s": 960,
+      "recorded_date": "2005-11-10",
+      "target_tokens": 136,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 309,
+      "experience_id": "ami-IN1013-01020",
+      "phase": "IN1013",
+      "start_s": 1020,
+      "end_s": 1050,
+      "recorded_date": "2005-11-10",
+      "target_tokens": 107,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 310,
+      "experience_id": "ami-IN1013-01140",
+      "phase": "IN1013",
+      "start_s": 1140,
+      "end_s": 1170,
+      "recorded_date": "2005-11-10",
+      "target_tokens": 105,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 311,
+      "experience_id": "ami-IN1013-01380",
+      "phase": "IN1013",
+      "start_s": 1380,
+      "end_s": 1410,
+      "recorded_date": "2005-11-10",
+      "target_tokens": 151,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 312,
+      "experience_id": "ami-IN1013-01590",
+      "phase": "IN1013",
+      "start_s": 1590,
+      "end_s": 1620,
+      "recorded_date": "2005-11-10",
+      "target_tokens": 151,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 313,
+      "experience_id": "ami-IN1013-01710",
+      "phase": "IN1013",
+      "start_s": 1710,
+      "end_s": 1740,
+      "recorded_date": "2005-11-10",
+      "target_tokens": 176,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 314,
+      "experience_id": "ami-IN1013-01800",
+      "phase": "IN1013",
+      "start_s": 1800,
+      "end_s": 1830,
+      "recorded_date": "2005-11-10",
+      "target_tokens": 143,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 315,
+      "experience_id": "ami-IN1013-01830",
+      "phase": "IN1013",
+      "start_s": 1830,
+      "end_s": 1860,
+      "recorded_date": "2005-11-10",
+      "target_tokens": 128,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 316,
+      "experience_id": "ami-IN1013-01890",
+      "phase": "IN1013",
+      "start_s": 1890,
+      "end_s": 1920,
+      "recorded_date": "2005-11-10",
+      "target_tokens": 188,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 317,
+      "experience_id": "ami-IN1013-02040",
+      "phase": "IN1013",
+      "start_s": 2040,
+      "end_s": 2070,
+      "recorded_date": "2005-11-10",
+      "target_tokens": 154,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 318,
+      "experience_id": "ami-IN1013-02460",
+      "phase": "IN1013",
+      "start_s": 2460,
+      "end_s": 2490,
+      "recorded_date": "2005-11-10",
+      "target_tokens": 159,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 319,
+      "experience_id": "ami-IN1013-02790",
+      "phase": "IN1013",
+      "start_s": 2790,
+      "end_s": 2820,
+      "recorded_date": "2005-11-10",
+      "target_tokens": 135,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "exposure_index": 320,
+      "experience_id": "ami-IN1013-02820",
+      "phase": "IN1013",
+      "start_s": 2820,
+      "end_s": 2850,
+      "recorded_date": "2005-11-10",
+      "target_tokens": 178,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    }
+  ],
+  "heldout_order": [
+    {
+      "experience_id": "ami-EN2002a-00120",
+      "phase": "EN2002a",
+      "start_s": 120,
+      "end_s": 150,
+      "recorded_date": "2005-02-08",
+      "target_tokens": 129,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "experience_id": "ami-EN2002a-00330",
+      "phase": "EN2002a",
+      "start_s": 330,
+      "end_s": 360,
+      "recorded_date": "2005-02-08",
+      "target_tokens": 167,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "experience_id": "ami-EN2002a-00630",
+      "phase": "EN2002a",
+      "start_s": 630,
+      "end_s": 660,
+      "recorded_date": "2005-02-08",
+      "target_tokens": 188,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "experience_id": "ami-EN2002a-01050",
+      "phase": "EN2002a",
+      "start_s": 1050,
+      "end_s": 1080,
+      "recorded_date": "2005-02-08",
+      "target_tokens": 151,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "experience_id": "ami-EN2002a-01260",
+      "phase": "EN2002a",
+      "start_s": 1260,
+      "end_s": 1290,
+      "recorded_date": "2005-02-08",
+      "target_tokens": 152,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "experience_id": "ami-EN2002a-01770",
+      "phase": "EN2002a",
+      "start_s": 1770,
+      "end_s": 1800,
+      "recorded_date": "2005-02-08",
+      "target_tokens": 153,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "experience_id": "ami-EN2002b-00540",
+      "phase": "EN2002b",
+      "start_s": 540,
+      "end_s": 570,
+      "recorded_date": "2005-02-22",
+      "target_tokens": 106,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "experience_id": "ami-EN2002b-01020",
+      "phase": "EN2002b",
+      "start_s": 1020,
+      "end_s": 1050,
+      "recorded_date": "2005-02-22",
+      "target_tokens": 149,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "experience_id": "ami-EN2002b-01260",
+      "phase": "EN2002b",
+      "start_s": 1260,
+      "end_s": 1290,
+      "recorded_date": "2005-02-22",
+      "target_tokens": 161,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "experience_id": "ami-EN2002b-01410",
+      "phase": "EN2002b",
+      "start_s": 1410,
+      "end_s": 1440,
+      "recorded_date": "2005-02-22",
+      "target_tokens": 150,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "experience_id": "ami-EN2002b-01530",
+      "phase": "EN2002b",
+      "start_s": 1530,
+      "end_s": 1560,
+      "recorded_date": "2005-02-22",
+      "target_tokens": 119,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "experience_id": "ami-EN2002d-00450",
+      "phase": "EN2002d",
+      "start_s": 450,
+      "end_s": 480,
+      "recorded_date": "2005-03-08",
+      "target_tokens": 136,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "experience_id": "ami-EN2002d-00660",
+      "phase": "EN2002d",
+      "start_s": 660,
+      "end_s": 690,
+      "recorded_date": "2005-03-08",
+      "target_tokens": 194,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "experience_id": "ami-EN2002d-01710",
+      "phase": "EN2002d",
+      "start_s": 1710,
+      "end_s": 1740,
+      "recorded_date": "2005-03-08",
+      "target_tokens": 110,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "experience_id": "ami-EN2002d-01890",
+      "phase": "EN2002d",
+      "start_s": 1890,
+      "end_s": 1920,
+      "recorded_date": "2005-03-08",
+      "target_tokens": 140,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    },
+    {
+      "experience_id": "ami-EN2002d-01950",
+      "phase": "EN2002d",
+      "start_s": 1950,
+      "end_s": 1980,
+      "recorded_date": "2005-03-08",
+      "target_tokens": 130,
+      "rights_ref": "ami-manual-cc-by-4.0"
+    }
+  ]
+}

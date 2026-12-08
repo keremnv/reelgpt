@@ -1,0 +1,69 @@
+{
+  "archive_sha256": "b56e5babb2496b8795deeeda7e71178d7fbc9963f94276cf2a3f4b56ebbc9f9d",
+  "archive": "https://groups.inf.ed.ac.uk/ami/AMICorpusAnnotations/ami_public_manual_1.6.2.zip",
+  "source_licence": "https://groups.inf.ed.ac.uk/ami/corpus/license.shtml",
+  "attribution": "AMI Meeting Corpus, AMI Consortium",
+  "licence": "CC BY 4.0",
+  "scope": "private transcript research training",
+  "transform": "NXT transcriber segments sliced by word start; fragments sorted by start and speaker; speaker channel labels",
+  "order": "recording date, observation ID on date ties, then time; uniformly spaced eligible windows per meeting",
+  "tokenizer_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "exclusion_sha256": "68da652703166b461ca6337014ef3d7742d4749d8ad1f94f7ee543bafd23b005",
+  "train_updates": 320,
+  "supervised_tokens_per_seed": 39287,
+  "heldout_windows": 16,
+  "selected_windows_by_meeting": {
+    "train": {
+      "EN2001a": 21,
+      "EN2001b": 20,
+      "EN2004a": 20,
+      "EN2001d": 20,
+      "EN2001e": 20,
+      "EN2005a": 20,
+      "EN2006a": 12,
+      "EN2006b": 8,
+      "IN1002": 20,
+      "IN1005": 20,
+      "IN1014": 20,
+      "IN1016": 20,
+      "IN1007": 7,
+      "IN1008": 20,
+      "IN1009": 20,
+      "IN1012": 14,
+      "EN2009d": 20,
+      "IN1013": 18
+    },
+    "heldout": {
+      "EN2002a": 6,
+      "EN2002b": 5,
+      "EN2002d": 5
+    }
+  },
+  "known_speakers_per_partition": {
+    "train": 43,
+    "heldout": 4
+  },
+  "known_speaker_overlap": 0,
+  "screen_counts": {
+    "train": {
+      "windows_with_words": 2065,
+      "privacy_pattern": 130,
+      "eligible": 613,
+      "ambiguous_capitalization": 1269,
+      "word_count": 53,
+      "missing_speaker_provenance_meetings": 4
+    },
+    "heldout": {
+      "windows_with_words": 206,
+      "ambiguous_capitalization": 129,
+      "eligible": 36,
+      "word_count": 27,
+      "privacy_pattern": 14,
+      "missing_speaker_provenance_meetings": 1
+    }
+  },
+  "files": {
+    "schedule.json": "8594c9c6a035ceb42289d1dda95f0e10cc82aedab7f48288d967c555a366edbe",
+    "heldout.json": "e6280cae59c2479d86c305a9a37cfb0af891d200670ae8939379dbc606d90671"
+  }
+}

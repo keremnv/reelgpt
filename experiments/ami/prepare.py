@@ -20,6 +20,8 @@ ARCHIVE_URL = "https://groups.inf.ed.ac.uk/ami/AMICorpusAnnotations/ami_public_m
 RIGHTS_URL = "https://groups.inf.ed.ac.uk/ami/corpus/license.shtml"
 ATTRIBUTION = "AMI Meeting Corpus, AMI Consortium"
 REVISION = "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+CHECKSUMS = Path(__file__).resolve().parents[2] / "infra/ami/qwen.sha256"
+TOKENIZER_FILES = {"config.json", "merges.txt", "tokenizer.json", "tokenizer_config.json", "vocab.json"}
 WINDOWS, HELD_OUT = 320, 16
 NITE = "{http://nite.sourceforge.net/}"
 WORD_REF = re.compile(r"(?:#|\.\.)id\(([^)]+)\)")
@@ -184,6 +186,13 @@ def chronological(node):
     return datetime.strptime(node.attrib["dateOnly"], "%d-%m-%Y"), node.attrib["observation"]
 
 
+def verify_tokenizer(directory):
+    pinned = dict((name, value) for value, name in (line.split() for line in CHECKSUMS.read_text().splitlines()))
+    for name in TOKENIZER_FILES:
+        if digest(directory / name) != pinned[name]:
+            raise ValueError(f"Pinned tokenizer checksum mismatch for {name}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
@@ -194,6 +203,7 @@ def main():
     args = parser.parse_args()
     if digest(args.archive) != RELEASE_SHA:
         raise ValueError("AMI annotation release checksum mismatch")
+    verify_tokenizer(args.tokenizer)
     excluded = set(json.loads(args.exclusions.read_text())["excluded_window_ids"])
     tokenizer = AutoTokenizer.from_pretrained(args.tokenizer, local_files_only=True)
     stats, caps = defaultdict(Counter), Counter()

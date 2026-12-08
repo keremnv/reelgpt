@@ -17,14 +17,8 @@ def stamp(path):
     return datetime.fromisoformat(path.read_text().strip().replace("Z", "+00:00"))
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("private_run", type=Path)
-    parser.add_argument("output", type=Path)
-    args = parser.parse_args()
-    run = args.private_run
+def fleet_record(run):
     records = run / "collected"
-    outputs = records / "results"
     checksum_path = records / "output.sha256"
     checksums = {}
     for line in checksum_path.read_text().splitlines():
@@ -34,12 +28,9 @@ def main():
             raise ValueError(f"Output checksum mismatch for {filename}")
         checksums[filename] = value
 
-    visual = load(outputs / "visual/visual.json")["rows"]
-    audio_result = load(outputs / "audio/audio.json")
-    recovery = load(outputs / "recovery/summary.json")
     cleanup = load(run / "cleanup-inventory.json")
-    if any(cleanup.values()) or not all(recovery["checks"].values()):
-        raise ValueError("Run did not pass recovery or AWS cleanup verification")
+    if any(cleanup.values()):
+        raise ValueError("Run did not pass AWS cleanup verification")
     launched = stamp(run / "launch-time.txt")
     delete_started = stamp(run / "cleanup-start.txt")
     fleet_deleted = stamp(run / "deletion-time.txt")
@@ -61,6 +52,33 @@ def main():
         "ipv4_upper_usd": round(resource_seconds * 0.005 / 3600, 6),
         "gp3_upper_usd": round(max(60, resource_seconds) * 60 * 0.08 / (730 * 3600), 6),
     }
+    return {
+        "placement": load(run / "instance-shape.json"),
+        "ec2_launch_utc": launched.isoformat(), "cleanup_started_utc": delete_started.isoformat(),
+        "fleet_delete_response_utc": fleet_deleted.isoformat(), "termination_verified_utc": terminated.isoformat(),
+        "ec2_metering_upper_end_utc": ec2_end.isoformat(),
+        "cleanup": cleanup, "ec2_upper_seconds": host_seconds, "ec2_lower_seconds": running_seconds_lower,
+        "resource_upper_seconds": resource_seconds, "first_running_observed_utc": first_running.isoformat(),
+        "host_rate_usd_hour": 0.8048, "components": study_cost,
+        "host_upper_usd": round(sum(study_cost.values()), 6),
+        "verification_files": len(checksums), "verification_bytes": sum((records / name).stat().st_size for name in checksums),
+        "output_file_counts": dict(Counter(Path(name).suffix for name in checksums)),
+        "private_output_manifest_sha256": digest(checksum_path),
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("private_run", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    run = args.private_run
+    outputs = run / "collected/results"
+    visual = load(outputs / "visual/visual.json")["rows"]
+    audio_result = load(outputs / "audio/audio.json")
+    recovery = load(outputs / "recovery/summary.json")
+    if not all(recovery["checks"].values()):
+        raise ValueError("Run did not pass recovery verification")
     write_json(args.output, {
         "source_revision": (outputs / "source-revision").read_text().strip(),
         "worker_image_id": (outputs / "image-id.txt").read_text().strip(),
@@ -84,19 +102,7 @@ def main():
             "phase_seconds": {mode: row["seconds"] for mode, row in recovery["results"].items()},
             "phase_gpu_allocated_bytes": {mode: row["gpu_allocated_bytes"] for mode, row in recovery["results"].items()},
         },
-        "cloud": {
-            "placement": load(run / "instance-shape.json"),
-            "ec2_launch_utc": launched.isoformat(), "cleanup_started_utc": delete_started.isoformat(),
-            "fleet_delete_response_utc": fleet_deleted.isoformat(), "termination_verified_utc": terminated.isoformat(),
-            "ec2_metering_upper_end_utc": ec2_end.isoformat(),
-            "cleanup": cleanup, "ec2_upper_seconds": host_seconds, "ec2_lower_seconds": running_seconds_lower,
-            "resource_upper_seconds": resource_seconds, "first_running_observed_utc": first_running.isoformat(),
-            "host_rate_usd_hour": 0.8048, "components": study_cost,
-            "host_upper_usd": round(sum(study_cost.values()), 6),
-            "verification_files": len(checksums), "verification_bytes": sum((records / name).stat().st_size for name in checksums),
-            "output_file_counts": dict(Counter(Path(name).suffix for name in checksums)),
-            "private_output_manifest_sha256": digest(checksum_path),
-        },
+        "cloud": fleet_record(run),
     })
 
 
