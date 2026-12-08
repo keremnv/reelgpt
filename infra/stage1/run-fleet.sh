@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+export AWS_PROFILE=reelgpt-alt AWS_DEFAULT_REGION=us-east-1 AWS_PAGER=""
+export REELGPT_AWS_ACCOUNT=394198294229 REELGPT_AZ=us-east-1d
+export REELGPT_GUEST_MINUTES=27 REELGPT_FLEET_MINUTES=30
+root=$(cd "$(dirname "$0")/../.." && pwd)
+payload=$(realpath "${1:?Usage: run-fleet.sh MASKED_PAYLOAD NEW_PRIVATE_RUN_DIRECTORY}")
+run=$(realpath -m "${2:?Provide a new private run directory}")
+[[ $run != "$payload" ]]
+mkdir -m 700 "$run"
+export REELGPT_WORK_DIR=$run
+cd "$run"
+test -s "$payload/manifest.json"
+revision=$(git -C "$root" rev-parse HEAD)
+printf '%s\n' "$revision" > source-revision
+git -C "$root" archive --format=tar.gz --output="$run/source.tar.gz" "$revision" -- \
+  Dockerfile .dockerignore pyproject.toml uv.lock reelgpt experiments infra
+tar -czf payload.tar.gz -C "$payload" .
+tar -xOf source.tar.gz infra/stage1/worker.sh > worker.sh
+sha256sum source.tar.gz source-revision payload.tar.gz worker.sh > bundle.sha256
+ssh-keygen -q -t ed25519 -N '' -f worker-key
+
+cleanup() {
+  local status=$?
+  trap - EXIT
+  if [[ -s tag ]]; then
+    date -uIseconds > cleanup-start.txt
+    if ! "$root/infra/phase2/cleanup.sh"; then
+      echo 'AWS cleanup requires verification.' >&2
+      status=1
+    fi
+  fi
+  exit "$status"
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+"$root/infra/phase2/prepare.sh"
+
+host=
+for attempt in {1..25}; do
+  host=$(aws ec2 describe-fleet-instances --fleet-id "$(cat fleet)" --query 'ActiveInstances[0].InstanceId' --output text)
+  [[ $host != i-* ]] || break
+  sleep 5
+done
+[[ $host == i-* ]]
+printf '%s\n' "$host" > instance
+aws ec2 wait instance-running --instance-ids "$host"
+aws ec2 describe-instances --instance-ids "$host" --query 'Reservations[0].Instances[0].PublicIpAddress' --output text > ip
+aws ec2 describe-instances --instance-ids "$host" --query 'Reservations[0].Instances[0].LaunchTime' --output text > launch-time.txt
+for attempt in {1..40}; do
+  aws ec2 get-console-output --instance-id "$host" --latest --query Output --output text > console.log || true
+  if ! grep -q REELGPT-GPU-BOOTSTRAP-OK console.log; then
+    base64 -d console.log > console-decoded.log 2>/dev/null || true
+    if grep -q REELGPT-GPU-BOOTSTRAP-OK console-decoded.log; then mv console-decoded.log console.log; fi
+  fi
+  if grep -q REELGPT-GPU-BOOTSTRAP-OK console.log; then
+    awk -v ip="$(cat ip)" '$1=="REELGPT-HOST-ED25519" && $2=="ssh-ed25519" {print ip, $2, $3; exit}' console.log > known_hosts
+    [[ ! -s known_hosts ]] || break
+  fi
+  sleep 5
+done
+test -s known_hosts
+remote="ec2-user@$(cat ip)"
+ssh_opts=(-F /dev/null -o UserKnownHostsFile=./known_hosts -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes
+          -o ConnectTimeout=10 -o ServerAliveInterval=10 -o ServerAliveCountMax=2 -i worker-key)
+ssh "${ssh_opts[@]}" "$remote" 'umask 077; mkdir reelgpt-stage1; nvidia-smi -L; systemctl is-active reelgpt-guest-deadline.timer'
+scp "${ssh_opts[@]}" source.tar.gz source-revision payload.tar.gz bundle.sha256 worker.sh "$remote:reelgpt-stage1/"
+request=$(date -d "$(cat request-time.txt)" +%s)
+seconds=$((request + 24*60 - $(date +%s)))
+(( seconds > 0 ))
+ssh "${ssh_opts[@]}" "$remote" "cd reelgpt-stage1; umask 077; nohup bash -c '
+  timeout --kill-after=10s ${seconds}s bash worker.sh > worker.log 2>&1
+  status=\$?
+  printf \"%s\\n\" \"\$status\" > status.tmp
+  mv status.tmp status
+' </dev/null >/dev/null 2>&1 &"
+
+mkdir -m 700 collected
+pull() {
+  local file
+  file=$(mktemp)
+  if timeout 45s ssh "${ssh_opts[@]}" "$remote" \
+    'cd reelgpt-stage1; tar --ignore-failed-read -czf - worker.log results' > "$file"; then
+    tar -xzf "$file" -C collected
+  fi
+  rm -f "$file"
+}
+while (( $(date +%s) < request + 26*60 )); do
+  if status=$(ssh "${ssh_opts[@]}" "$remote" 'cat reelgpt-stage1/status 2>/dev/null'); then
+    ssh "${ssh_opts[@]}" "$remote" \
+      'cd reelgpt-stage1 && find results -type f -print0 | sort -z | xargs -0 -r sha256sum' > collected/output.sha256
+    pull
+    (cd collected && sha256sum --check output.sha256 > verification.log)
+    cat collected/worker.log
+    exit "$status"
+  fi
+  pull
+  echo "[$(date -uIseconds)] Worker active. $(tail -n 1 collected/worker.log 2>/dev/null || true)"
+  sleep 20
+done
+pull
+echo 'Local time limit elapsed before complete output verification.' >&2
+exit 124

@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 export AWS_PROFILE=reelgpt-alt AWS_DEFAULT_REGION=us-east-1 AWS_PAGER=""
-cd "$(dirname "$0")"
+cd "${REELGPT_WORK_DIR:-$(dirname "$0")}"
+guest_minutes=${REELGPT_GUEST_MINUTES:-225}
+fleet_minutes=${REELGPT_FLEET_MINUTES:-235}
+[[ $guest_minutes =~ ^[1-9][0-9]*$ && $fleet_minutes =~ ^[1-9][0-9]*$ ]]
+(( guest_minutes < fleet_minutes && fleet_minutes <= 235 ))
 [[ $(aws sts get-caller-identity --query Account --output text) == "${REELGPT_AWS_ACCOUNT:?set REELGPT_AWS_ACCOUNT}" ]]
 [[ $(aws service-quotas get-service-quota --service-code ec2 --quota-code L-DB2E81BA --query Quota.Value --output text) == 8.0 ]]
 [[ $(aws ec2 describe-instances --filters Name=instance-state-name,Values=pending,running,stopping,stopped --query 'length(Reservations[].Instances[])' --output text) == 0 ]]
@@ -20,15 +24,15 @@ printf '%s\n' "$tag" > tag
 test -s worker-key.pub
 aws ec2 import-key-pair --key-name "$tag" --public-key-material fileb://worker-key.pub \
  --tag-specifications "ResourceType=key-pair,Tags=[{Key=Project,Value=ReelGPT},{Key=Run,Value=$tag}]" >/dev/null
-sg=$(aws ec2 create-security-group --group-name "$tag" --description 'ReelGPT bounded overnight longitudinal study' --vpc-id "$vpc" \
+sg=$(aws ec2 create-security-group --group-name "$tag" --description 'ReelGPT bounded research worker' --vpc-id "$vpc" \
  --tag-specifications "ResourceType=security-group,Tags=[{Key=Project,Value=ReelGPT},{Key=Run,Value=$tag}]" \
  --query GroupId --output text)
 printf '%s\n' "$sg" > group
 aws ec2 authorize-security-group-ingress --group-id "$sg" --protocol tcp --port 22 --cidr "$source_ip/32" >/dev/null
-cat > bootstrap <<'BOOT'
+cat > bootstrap <<BOOT
 #!/bin/bash
 set -eu
-systemd-run --unit=reelgpt-guest-deadline --on-active=225m /usr/sbin/shutdown -h now
+systemd-run --unit=reelgpt-guest-deadline --on-active=${guest_minutes}m /usr/sbin/shutdown -h now
 systemctl disable --now ecs.service || true
 nvidia-ctk runtime configure --runtime=docker
 systemctl enable docker
@@ -51,7 +55,7 @@ lt=$(aws ec2 create-launch-template --launch-template-name "$tag" --launch-templ
  --query LaunchTemplate.LaunchTemplateId --output text)
 printf '%s\n' "$lt" > launch-template
 date -u +%Y-%m-%dT%H:%M:%SZ > request-time.txt
-deadline=$(date -u -d '+235 minutes' '+%Y-%m-%dT%H:%M:%SZ')
+deadline=$(date -u -d "+$fleet_minutes minutes" '+%Y-%m-%dT%H:%M:%SZ')
 jq -n --arg deadline "$deadline" --arg lt "$lt" --arg tag "$tag" '{
  Type:"request",ValidUntil:$deadline,TerminateInstancesWithExpiration:true,
  TargetCapacitySpecification:{TotalTargetCapacity:1,OnDemandTargetCapacity:1,SpotTargetCapacity:0,DefaultTargetCapacityType:"on-demand"},
@@ -67,7 +71,7 @@ if [[ $preflight == 0 ]] || ! grep -q 'DryRunOperation' dry-run.log; then
     sed -E 's/[0-9]{12}/[account]/g' dry-run.log >&2
     exit 1
 fi
-echo "EC2 Fleet dry run passed. Independent deadlines: 225m guest shutdown + Fleet ValidUntil $deadline."
+echo "EC2 Fleet dry run passed. Independent deadlines: ${guest_minutes}m guest shutdown + Fleet ValidUntil $deadline."
 aws ec2 create-fleet --cli-input-json file://fleet-request.json --query FleetId --output text > fleet
 aws ec2 describe-fleets --fleet-ids "$(cat fleet)" \
  --query 'Fleets[0].[FleetState,Type,TargetCapacitySpecification.TotalTargetCapacity,ValidUntil,TerminateInstancesWithExpiration]' --output text

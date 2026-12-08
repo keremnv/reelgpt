@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 export AWS_PROFILE=reelgpt-alt AWS_DEFAULT_REGION=us-east-1 AWS_PAGER=""
-cd "$(dirname "$0")"
+cd "${REELGPT_WORK_DIR:-$(dirname "$0")}"
 [[ $(aws sts get-caller-identity --query Account --output text) == "${REELGPT_AWS_ACCOUNT:?set REELGPT_AWS_ACCOUNT}" ]]
 run=$(cat tag)
 [[ $run == reelgpt-phase2-* ]]
@@ -11,7 +11,12 @@ if [[ -s fleet ]]; then
   date -uIseconds > deletion-time.txt
 fi
 if [[ -s instance ]]; then
-  aws ec2 wait instance-terminated --instance-ids "$(cat instance)"
+  host=$(cat instance)
+  state=$(aws ec2 describe-instances --instance-ids "$host" --query 'Reservations[0].Instances[0].State.Name' --output text)
+  if [[ $state != terminated && $state != shutting-down ]]; then
+    aws ec2 terminate-instances --instance-ids "$host" > instance-termination.json
+  fi
+  aws ec2 wait instance-terminated --instance-ids "$host"
   date -uIseconds > termination-verified.txt
 fi
 if [[ -s launch-template ]]; then
