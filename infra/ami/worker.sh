@@ -31,14 +31,34 @@ wait "$fetch"
 sudo docker image inspect reelgpt:ami-cuda --format '{{.Id}}' > results/image-id.txt
 sudo docker run --rm --network none reelgpt:ami-cuda uv pip freeze > results/python-versions.txt
 cp source-revision bundle.sha256 results/
-for arm in base seed-42 seed-43; do
-  echo "[$(date -uIseconds)] Starting $arm"
-  timeout --kill-after=10s 540s sudo docker run --rm --network none \
+docker_run() {
+  local seconds=$1
+  shift
+  timeout --kill-after=10s "${seconds}s" sudo docker run --rm --network none \
     --gpus device=0 --user "$(id -u):$(id -g)" -w /work \
     -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e HF_HUB_CACHE=/cache \
     -e HOME=/tmp -e OMP_NUM_THREADS=2 \
     -v "$PWD/work:/work:ro" -v "$PWD/cache:/cache:ro" -v "$PWD/payload:/payload:ro" \
-    -v "$PWD/results:/results" reelgpt:ami-cuda \
-    python -m experiments.ami.run /payload /results "$arm" > "results/$arm.log" 2>&1
+    -v "$PWD/results:/results" reelgpt:ami-cuda python "$@"
+}
+if [[ -f payload/reversed/manifest.json ]]; then
+  cp payload/manifest.json results/reversal-input-manifest.json
+  echo "[$(date -uIseconds)] Verifying the existing fresh-process recovery fixture"
+  docker_run 120 -m experiments.stage1.recovery /results/recovery > results/recovery.log 2>&1
+  for seed in 42 43; do
+    echo "[$(date -uIseconds)] Starting reversed seed $seed"
+    docker_run 420 -m experiments.ami.reversal.work train /payload /results "$seed" > "results/seed-$seed.log" 2>&1
+    echo "[$(date -uIseconds)] Finished reversed seed $seed"
+  done
+  for seed in base 42 43; do
+    echo "[$(date -uIseconds)] Starting paired checkpoint decode for $seed"
+    docker_run 480 -m experiments.ami.reversal.work decode /payload /results "$seed" > "results/decode-$seed.log" 2>&1
+    echo "[$(date -uIseconds)] Finished paired checkpoint decode for $seed"
+  done
+  exit
+fi
+for arm in base seed-42 seed-43; do
+  echo "[$(date -uIseconds)] Starting $arm"
+  docker_run 540 -m experiments.ami.run /payload /results "$arm" > "results/$arm.log" 2>&1
   echo "[$(date -uIseconds)] Finished $arm"
 done

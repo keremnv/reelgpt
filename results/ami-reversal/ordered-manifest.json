@@ -1,0 +1,2948 @@
+{
+  "study": "ami-meeting-order-reversal",
+  "original_schedule_sha256": "8594c9c6a035ceb42289d1dda95f0e10cc82aedab7f48288d967c555a366edbe",
+  "reversed_schedule_sha256": "487fc279a2d7b9df376eb94e14252534e43afa9c450d8d781dd41f6b563b66e0",
+  "reversed_manifest_sha256": "82a5d965827d217183beb4a0a2b92975ef098beb561897a1a6ca75da8993cf84",
+  "heldout_sha256": "e6280cae59c2479d86c305a9a37cfb0af891d200670ae8939379dbc606d90671",
+  "probes_sha256": "5bc505479165fd04f3ae8d5c2b212e77dc84cc7d503ac848f5b4847509872ac3",
+  "subset_sha256": "061284d88f167244b1a30c811d03d1dad431cb34202765c05d94b940aedcbabe",
+  "windows": 320,
+  "supervised_tokens_per_seed": 39287,
+  "matching_verified": true,
+  "pairs": [
+    {
+      "original_exposure": 50,
+      "original_tokens": 5972,
+      "reversed_nominal_tokens": 7032,
+      "reversed_matched_exposure": 43,
+      "reversed_matched_tokens": 6021,
+      "token_difference": 49
+    },
+    {
+      "original_exposure": 100,
+      "original_tokens": 11916,
+      "reversed_nominal_tokens": 12549,
+      "reversed_matched_exposure": 95,
+      "reversed_matched_tokens": 11921,
+      "token_difference": 5
+    },
+    {
+      "original_exposure": 200,
+      "original_tokens": 24088,
+      "reversed_nominal_tokens": 25128,
+      "reversed_matched_exposure": 191,
+      "reversed_matched_tokens": 24031,
+      "token_difference": -57
+    },
+    {
+      "original_exposure": 320,
+      "original_tokens": 39287,
+      "reversed_nominal_tokens": 39287,
+      "reversed_matched_exposure": 320,
+      "reversed_matched_tokens": 39287,
+      "token_difference": 0
+    }
+  ],
+  "meetings": [
+    "IN1013",
+    "EN2009d",
+    "IN1012",
+    "IN1009",
+    "IN1008",
+    "IN1007",
+    "IN1016",
+    "IN1014",
+    "IN1005",
+    "IN1002",
+    "EN2006b",
+    "EN2006a",
+    "EN2005a",
+    "EN2001e",
+    "EN2001d",
+    "EN2004a",
+    "EN2001b",
+    "EN2001a"
+  ],
+  "order": [
+    {
+      "id": "ami-IN1013-00090",
+      "meeting": "IN1013",
+      "original_exposure": 303,
+      "reversed_exposure": 1,
+      "start_s": 90,
+      "target_tokens": 97,
+      "supervised_tokens_cumulative": 98
+    },
+    {
+      "id": "ami-IN1013-00120",
+      "meeting": "IN1013",
+      "original_exposure": 304,
+      "reversed_exposure": 2,
+      "start_s": 120,
+      "target_tokens": 150,
+      "supervised_tokens_cumulative": 249
+    },
+    {
+      "id": "ami-IN1013-00300",
+      "meeting": "IN1013",
+      "original_exposure": 305,
+      "reversed_exposure": 3,
+      "start_s": 300,
+      "target_tokens": 104,
+      "supervised_tokens_cumulative": 354
+    },
+    {
+      "id": "ami-IN1013-00540",
+      "meeting": "IN1013",
+      "original_exposure": 306,
+      "reversed_exposure": 4,
+      "start_s": 540,
+      "target_tokens": 193,
+      "supervised_tokens_cumulative": 548
+    },
+    {
+      "id": "ami-IN1013-00900",
+      "meeting": "IN1013",
+      "original_exposure": 307,
+      "reversed_exposure": 5,
+      "start_s": 900,
+      "target_tokens": 147,
+      "supervised_tokens_cumulative": 696
+    },
+    {
+      "id": "ami-IN1013-00930",
+      "meeting": "IN1013",
+      "original_exposure": 308,
+      "reversed_exposure": 6,
+      "start_s": 930,
+      "target_tokens": 136,
+      "supervised_tokens_cumulative": 833
+    },
+    {
+      "id": "ami-IN1013-01020",
+      "meeting": "IN1013",
+      "original_exposure": 309,
+      "reversed_exposure": 7,
+      "start_s": 1020,
+      "target_tokens": 107,
+      "supervised_tokens_cumulative": 941
+    },
+    {
+      "id": "ami-IN1013-01140",
+      "meeting": "IN1013",
+      "original_exposure": 310,
+      "reversed_exposure": 8,
+      "start_s": 1140,
+      "target_tokens": 105,
+      "supervised_tokens_cumulative": 1047
+    },
+    {
+      "id": "ami-IN1013-01380",
+      "meeting": "IN1013",
+      "original_exposure": 311,
+      "reversed_exposure": 9,
+      "start_s": 1380,
+      "target_tokens": 151,
+      "supervised_tokens_cumulative": 1199
+    },
+    {
+      "id": "ami-IN1013-01590",
+      "meeting": "IN1013",
+      "original_exposure": 312,
+      "reversed_exposure": 10,
+      "start_s": 1590,
+      "target_tokens": 151,
+      "supervised_tokens_cumulative": 1351
+    },
+    {
+      "id": "ami-IN1013-01710",
+      "meeting": "IN1013",
+      "original_exposure": 313,
+      "reversed_exposure": 11,
+      "start_s": 1710,
+      "target_tokens": 176,
+      "supervised_tokens_cumulative": 1528
+    },
+    {
+      "id": "ami-IN1013-01800",
+      "meeting": "IN1013",
+      "original_exposure": 314,
+      "reversed_exposure": 12,
+      "start_s": 1800,
+      "target_tokens": 143,
+      "supervised_tokens_cumulative": 1672
+    },
+    {
+      "id": "ami-IN1013-01830",
+      "meeting": "IN1013",
+      "original_exposure": 315,
+      "reversed_exposure": 13,
+      "start_s": 1830,
+      "target_tokens": 128,
+      "supervised_tokens_cumulative": 1801
+    },
+    {
+      "id": "ami-IN1013-01890",
+      "meeting": "IN1013",
+      "original_exposure": 316,
+      "reversed_exposure": 14,
+      "start_s": 1890,
+      "target_tokens": 188,
+      "supervised_tokens_cumulative": 1990
+    },
+    {
+      "id": "ami-IN1013-02040",
+      "meeting": "IN1013",
+      "original_exposure": 317,
+      "reversed_exposure": 15,
+      "start_s": 2040,
+      "target_tokens": 154,
+      "supervised_tokens_cumulative": 2145
+    },
+    {
+      "id": "ami-IN1013-02460",
+      "meeting": "IN1013",
+      "original_exposure": 318,
+      "reversed_exposure": 16,
+      "start_s": 2460,
+      "target_tokens": 159,
+      "supervised_tokens_cumulative": 2305
+    },
+    {
+      "id": "ami-IN1013-02790",
+      "meeting": "IN1013",
+      "original_exposure": 319,
+      "reversed_exposure": 17,
+      "start_s": 2790,
+      "target_tokens": 135,
+      "supervised_tokens_cumulative": 2441
+    },
+    {
+      "id": "ami-IN1013-02820",
+      "meeting": "IN1013",
+      "original_exposure": 320,
+      "reversed_exposure": 18,
+      "start_s": 2820,
+      "target_tokens": 178,
+      "supervised_tokens_cumulative": 2620
+    },
+    {
+      "id": "ami-EN2009d-00180",
+      "meeting": "EN2009d",
+      "original_exposure": 283,
+      "reversed_exposure": 19,
+      "start_s": 180,
+      "target_tokens": 122,
+      "supervised_tokens_cumulative": 2743
+    },
+    {
+      "id": "ami-EN2009d-00330",
+      "meeting": "EN2009d",
+      "original_exposure": 284,
+      "reversed_exposure": 20,
+      "start_s": 330,
+      "target_tokens": 121,
+      "supervised_tokens_cumulative": 2865
+    },
+    {
+      "id": "ami-EN2009d-00510",
+      "meeting": "EN2009d",
+      "original_exposure": 285,
+      "reversed_exposure": 21,
+      "start_s": 510,
+      "target_tokens": 151,
+      "supervised_tokens_cumulative": 3017
+    },
+    {
+      "id": "ami-EN2009d-00630",
+      "meeting": "EN2009d",
+      "original_exposure": 286,
+      "reversed_exposure": 22,
+      "start_s": 630,
+      "target_tokens": 149,
+      "supervised_tokens_cumulative": 3167
+    },
+    {
+      "id": "ami-EN2009d-01080",
+      "meeting": "EN2009d",
+      "original_exposure": 287,
+      "reversed_exposure": 23,
+      "start_s": 1080,
+      "target_tokens": 135,
+      "supervised_tokens_cumulative": 3303
+    },
+    {
+      "id": "ami-EN2009d-01410",
+      "meeting": "EN2009d",
+      "original_exposure": 288,
+      "reversed_exposure": 24,
+      "start_s": 1410,
+      "target_tokens": 132,
+      "supervised_tokens_cumulative": 3436
+    },
+    {
+      "id": "ami-EN2009d-01530",
+      "meeting": "EN2009d",
+      "original_exposure": 289,
+      "reversed_exposure": 25,
+      "start_s": 1530,
+      "target_tokens": 178,
+      "supervised_tokens_cumulative": 3615
+    },
+    {
+      "id": "ami-EN2009d-01800",
+      "meeting": "EN2009d",
+      "original_exposure": 290,
+      "reversed_exposure": 26,
+      "start_s": 1800,
+      "target_tokens": 159,
+      "supervised_tokens_cumulative": 3775
+    },
+    {
+      "id": "ami-EN2009d-02700",
+      "meeting": "EN2009d",
+      "original_exposure": 291,
+      "reversed_exposure": 27,
+      "start_s": 2700,
+      "target_tokens": 137,
+      "supervised_tokens_cumulative": 3913
+    },
+    {
+      "id": "ami-EN2009d-03000",
+      "meeting": "EN2009d",
+      "original_exposure": 292,
+      "reversed_exposure": 28,
+      "start_s": 3000,
+      "target_tokens": 136,
+      "supervised_tokens_cumulative": 4050
+    },
+    {
+      "id": "ami-EN2009d-03120",
+      "meeting": "EN2009d",
+      "original_exposure": 293,
+      "reversed_exposure": 29,
+      "start_s": 3120,
+      "target_tokens": 158,
+      "supervised_tokens_cumulative": 4209
+    },
+    {
+      "id": "ami-EN2009d-03450",
+      "meeting": "EN2009d",
+      "original_exposure": 294,
+      "reversed_exposure": 30,
+      "start_s": 3450,
+      "target_tokens": 161,
+      "supervised_tokens_cumulative": 4371
+    },
+    {
+      "id": "ami-EN2009d-03600",
+      "meeting": "EN2009d",
+      "original_exposure": 295,
+      "reversed_exposure": 31,
+      "start_s": 3600,
+      "target_tokens": 136,
+      "supervised_tokens_cumulative": 4508
+    },
+    {
+      "id": "ami-EN2009d-03750",
+      "meeting": "EN2009d",
+      "original_exposure": 296,
+      "reversed_exposure": 32,
+      "start_s": 3750,
+      "target_tokens": 106,
+      "supervised_tokens_cumulative": 4615
+    },
+    {
+      "id": "ami-EN2009d-03840",
+      "meeting": "EN2009d",
+      "original_exposure": 297,
+      "reversed_exposure": 33,
+      "start_s": 3840,
+      "target_tokens": 126,
+      "supervised_tokens_cumulative": 4742
+    },
+    {
+      "id": "ami-EN2009d-03930",
+      "meeting": "EN2009d",
+      "original_exposure": 298,
+      "reversed_exposure": 34,
+      "start_s": 3930,
+      "target_tokens": 146,
+      "supervised_tokens_cumulative": 4889
+    },
+    {
+      "id": "ami-EN2009d-03990",
+      "meeting": "EN2009d",
+      "original_exposure": 299,
+      "reversed_exposure": 35,
+      "start_s": 3990,
+      "target_tokens": 76,
+      "supervised_tokens_cumulative": 4966
+    },
+    {
+      "id": "ami-EN2009d-04290",
+      "meeting": "EN2009d",
+      "original_exposure": 300,
+      "reversed_exposure": 36,
+      "start_s": 4290,
+      "target_tokens": 125,
+      "supervised_tokens_cumulative": 5092
+    },
+    {
+      "id": "ami-EN2009d-04470",
+      "meeting": "EN2009d",
+      "original_exposure": 301,
+      "reversed_exposure": 37,
+      "start_s": 4470,
+      "target_tokens": 163,
+      "supervised_tokens_cumulative": 5256
+    },
+    {
+      "id": "ami-EN2009d-04890",
+      "meeting": "EN2009d",
+      "original_exposure": 302,
+      "reversed_exposure": 38,
+      "start_s": 4890,
+      "target_tokens": 161,
+      "supervised_tokens_cumulative": 5418
+    },
+    {
+      "id": "ami-IN1012-00840",
+      "meeting": "IN1012",
+      "original_exposure": 269,
+      "reversed_exposure": 39,
+      "start_s": 840,
+      "target_tokens": 138,
+      "supervised_tokens_cumulative": 5557
+    },
+    {
+      "id": "ami-IN1012-00900",
+      "meeting": "IN1012",
+      "original_exposure": 270,
+      "reversed_exposure": 40,
+      "start_s": 900,
+      "target_tokens": 110,
+      "supervised_tokens_cumulative": 5668
+    },
+    {
+      "id": "ami-IN1012-00960",
+      "meeting": "IN1012",
+      "original_exposure": 271,
+      "reversed_exposure": 41,
+      "start_s": 960,
+      "target_tokens": 120,
+      "supervised_tokens_cumulative": 5789
+    },
+    {
+      "id": "ami-IN1012-01050",
+      "meeting": "IN1012",
+      "original_exposure": 272,
+      "reversed_exposure": 42,
+      "start_s": 1050,
+      "target_tokens": 127,
+      "supervised_tokens_cumulative": 5917
+    },
+    {
+      "id": "ami-IN1012-01110",
+      "meeting": "IN1012",
+      "original_exposure": 273,
+      "reversed_exposure": 43,
+      "start_s": 1110,
+      "target_tokens": 103,
+      "supervised_tokens_cumulative": 6021
+    },
+    {
+      "id": "ami-IN1012-01350",
+      "meeting": "IN1012",
+      "original_exposure": 274,
+      "reversed_exposure": 44,
+      "start_s": 1350,
+      "target_tokens": 125,
+      "supervised_tokens_cumulative": 6147
+    },
+    {
+      "id": "ami-IN1012-01410",
+      "meeting": "IN1012",
+      "original_exposure": 275,
+      "reversed_exposure": 45,
+      "start_s": 1410,
+      "target_tokens": 125,
+      "supervised_tokens_cumulative": 6273
+    },
+    {
+      "id": "ami-IN1012-01440",
+      "meeting": "IN1012",
+      "original_exposure": 276,
+      "reversed_exposure": 46,
+      "start_s": 1440,
+      "target_tokens": 162,
+      "supervised_tokens_cumulative": 6436
+    },
+    {
+      "id": "ami-IN1012-01470",
+      "meeting": "IN1012",
+      "original_exposure": 277,
+      "reversed_exposure": 47,
+      "start_s": 1470,
+      "target_tokens": 135,
+      "supervised_tokens_cumulative": 6572
+    },
+    {
+      "id": "ami-IN1012-01500",
+      "meeting": "IN1012",
+      "original_exposure": 278,
+      "reversed_exposure": 48,
+      "start_s": 1500,
+      "target_tokens": 198,
+      "supervised_tokens_cumulative": 6771
+    },
+    {
+      "id": "ami-IN1012-01650",
+      "meeting": "IN1012",
+      "original_exposure": 279,
+      "reversed_exposure": 49,
+      "start_s": 1650,
+      "target_tokens": 123,
+      "supervised_tokens_cumulative": 6895
+    },
+    {
+      "id": "ami-IN1012-01710",
+      "meeting": "IN1012",
+      "original_exposure": 280,
+      "reversed_exposure": 50,
+      "start_s": 1710,
+      "target_tokens": 136,
+      "supervised_tokens_cumulative": 7032
+    },
+    {
+      "id": "ami-IN1012-01830",
+      "meeting": "IN1012",
+      "original_exposure": 281,
+      "reversed_exposure": 51,
+      "start_s": 1830,
+      "target_tokens": 158,
+      "supervised_tokens_cumulative": 7191
+    },
+    {
+      "id": "ami-IN1012-02790",
+      "meeting": "IN1012",
+      "original_exposure": 282,
+      "reversed_exposure": 52,
+      "start_s": 2790,
+      "target_tokens": 160,
+      "supervised_tokens_cumulative": 7352
+    },
+    {
+      "id": "ami-IN1009-00030",
+      "meeting": "IN1009",
+      "original_exposure": 249,
+      "reversed_exposure": 53,
+      "start_s": 30,
+      "target_tokens": 93,
+      "supervised_tokens_cumulative": 7446
+    },
+    {
+      "id": "ami-IN1009-00060",
+      "meeting": "IN1009",
+      "original_exposure": 250,
+      "reversed_exposure": 54,
+      "start_s": 60,
+      "target_tokens": 57,
+      "supervised_tokens_cumulative": 7504
+    },
+    {
+      "id": "ami-IN1009-00150",
+      "meeting": "IN1009",
+      "original_exposure": 251,
+      "reversed_exposure": 55,
+      "start_s": 150,
+      "target_tokens": 145,
+      "supervised_tokens_cumulative": 7650
+    },
+    {
+      "id": "ami-IN1009-00180",
+      "meeting": "IN1009",
+      "original_exposure": 252,
+      "reversed_exposure": 56,
+      "start_s": 180,
+      "target_tokens": 126,
+      "supervised_tokens_cumulative": 7777
+    },
+    {
+      "id": "ami-IN1009-00210",
+      "meeting": "IN1009",
+      "original_exposure": 253,
+      "reversed_exposure": 57,
+      "start_s": 210,
+      "target_tokens": 111,
+      "supervised_tokens_cumulative": 7889
+    },
+    {
+      "id": "ami-IN1009-00270",
+      "meeting": "IN1009",
+      "original_exposure": 254,
+      "reversed_exposure": 58,
+      "start_s": 270,
+      "target_tokens": 77,
+      "supervised_tokens_cumulative": 7967
+    },
+    {
+      "id": "ami-IN1009-00360",
+      "meeting": "IN1009",
+      "original_exposure": 255,
+      "reversed_exposure": 59,
+      "start_s": 360,
+      "target_tokens": 127,
+      "supervised_tokens_cumulative": 8095
+    },
+    {
+      "id": "ami-IN1009-00390",
+      "meeting": "IN1009",
+      "original_exposure": 256,
+      "reversed_exposure": 60,
+      "start_s": 390,
+      "target_tokens": 125,
+      "supervised_tokens_cumulative": 8221
+    },
+    {
+      "id": "ami-IN1009-00420",
+      "meeting": "IN1009",
+      "original_exposure": 257,
+      "reversed_exposure": 61,
+      "start_s": 420,
+      "target_tokens": 125,
+      "supervised_tokens_cumulative": 8347
+    },
+    {
+      "id": "ami-IN1009-00480",
+      "meeting": "IN1009",
+      "original_exposure": 258,
+      "reversed_exposure": 62,
+      "start_s": 480,
+      "target_tokens": 88,
+      "supervised_tokens_cumulative": 8436
+    },
+    {
+      "id": "ami-IN1009-00540",
+      "meeting": "IN1009",
+      "original_exposure": 259,
+      "reversed_exposure": 63,
+      "start_s": 540,
+      "target_tokens": 89,
+      "supervised_tokens_cumulative": 8526
+    },
+    {
+      "id": "ami-IN1009-00570",
+      "meeting": "IN1009",
+      "original_exposure": 260,
+      "reversed_exposure": 64,
+      "start_s": 570,
+      "target_tokens": 107,
+      "supervised_tokens_cumulative": 8634
+    },
+    {
+      "id": "ami-IN1009-00600",
+      "meeting": "IN1009",
+      "original_exposure": 261,
+      "reversed_exposure": 65,
+      "start_s": 600,
+      "target_tokens": 108,
+      "supervised_tokens_cumulative": 8743
+    },
+    {
+      "id": "ami-IN1009-00630",
+      "meeting": "IN1009",
+      "original_exposure": 262,
+      "reversed_exposure": 66,
+      "start_s": 630,
+      "target_tokens": 90,
+      "supervised_tokens_cumulative": 8834
+    },
+    {
+      "id": "ami-IN1009-00660",
+      "meeting": "IN1009",
+      "original_exposure": 263,
+      "reversed_exposure": 67,
+      "start_s": 660,
+      "target_tokens": 103,
+      "supervised_tokens_cumulative": 8938
+    },
+    {
+      "id": "ami-IN1009-00810",
+      "meeting": "IN1009",
+      "original_exposure": 264,
+      "reversed_exposure": 68,
+      "start_s": 810,
+      "target_tokens": 119,
+      "supervised_tokens_cumulative": 9058
+    },
+    {
+      "id": "ami-IN1009-00840",
+      "meeting": "IN1009",
+      "original_exposure": 265,
+      "reversed_exposure": 69,
+      "start_s": 840,
+      "target_tokens": 130,
+      "supervised_tokens_cumulative": 9189
+    },
+    {
+      "id": "ami-IN1009-00900",
+      "meeting": "IN1009",
+      "original_exposure": 266,
+      "reversed_exposure": 70,
+      "start_s": 900,
+      "target_tokens": 71,
+      "supervised_tokens_cumulative": 9261
+    },
+    {
+      "id": "ami-IN1009-00930",
+      "meeting": "IN1009",
+      "original_exposure": 267,
+      "reversed_exposure": 71,
+      "start_s": 930,
+      "target_tokens": 94,
+      "supervised_tokens_cumulative": 9356
+    },
+    {
+      "id": "ami-IN1009-01020",
+      "meeting": "IN1009",
+      "original_exposure": 268,
+      "reversed_exposure": 72,
+      "start_s": 1020,
+      "target_tokens": 115,
+      "supervised_tokens_cumulative": 9472
+    },
+    {
+      "id": "ami-IN1008-00090",
+      "meeting": "IN1008",
+      "original_exposure": 229,
+      "reversed_exposure": 73,
+      "start_s": 90,
+      "target_tokens": 76,
+      "supervised_tokens_cumulative": 9549
+    },
+    {
+      "id": "ami-IN1008-00360",
+      "meeting": "IN1008",
+      "original_exposure": 230,
+      "reversed_exposure": 74,
+      "start_s": 360,
+      "target_tokens": 114,
+      "supervised_tokens_cumulative": 9664
+    },
+    {
+      "id": "ami-IN1008-00540",
+      "meeting": "IN1008",
+      "original_exposure": 231,
+      "reversed_exposure": 75,
+      "start_s": 540,
+      "target_tokens": 99,
+      "supervised_tokens_cumulative": 9764
+    },
+    {
+      "id": "ami-IN1008-00780",
+      "meeting": "IN1008",
+      "original_exposure": 232,
+      "reversed_exposure": 76,
+      "start_s": 780,
+      "target_tokens": 110,
+      "supervised_tokens_cumulative": 9875
+    },
+    {
+      "id": "ami-IN1008-01020",
+      "meeting": "IN1008",
+      "original_exposure": 233,
+      "reversed_exposure": 77,
+      "start_s": 1020,
+      "target_tokens": 95,
+      "supervised_tokens_cumulative": 9971
+    },
+    {
+      "id": "ami-IN1008-01170",
+      "meeting": "IN1008",
+      "original_exposure": 234,
+      "reversed_exposure": 78,
+      "start_s": 1170,
+      "target_tokens": 96,
+      "supervised_tokens_cumulative": 10068
+    },
+    {
+      "id": "ami-IN1008-01560",
+      "meeting": "IN1008",
+      "original_exposure": 235,
+      "reversed_exposure": 79,
+      "start_s": 1560,
+      "target_tokens": 116,
+      "supervised_tokens_cumulative": 10185
+    },
+    {
+      "id": "ami-IN1008-01770",
+      "meeting": "IN1008",
+      "original_exposure": 236,
+      "reversed_exposure": 80,
+      "start_s": 1770,
+      "target_tokens": 99,
+      "supervised_tokens_cumulative": 10285
+    },
+    {
+      "id": "ami-IN1008-01920",
+      "meeting": "IN1008",
+      "original_exposure": 237,
+      "reversed_exposure": 81,
+      "start_s": 1920,
+      "target_tokens": 105,
+      "supervised_tokens_cumulative": 10391
+    },
+    {
+      "id": "ami-IN1008-02160",
+      "meeting": "IN1008",
+      "original_exposure": 238,
+      "reversed_exposure": 82,
+      "start_s": 2160,
+      "target_tokens": 90,
+      "supervised_tokens_cumulative": 10482
+    },
+    {
+      "id": "ami-IN1008-02220",
+      "meeting": "IN1008",
+      "original_exposure": 239,
+      "reversed_exposure": 83,
+      "start_s": 2220,
+      "target_tokens": 86,
+      "supervised_tokens_cumulative": 10569
+    },
+    {
+      "id": "ami-IN1008-02430",
+      "meeting": "IN1008",
+      "original_exposure": 240,
+      "reversed_exposure": 84,
+      "start_s": 2430,
+      "target_tokens": 90,
+      "supervised_tokens_cumulative": 10660
+    },
+    {
+      "id": "ami-IN1008-02490",
+      "meeting": "IN1008",
+      "original_exposure": 241,
+      "reversed_exposure": 85,
+      "start_s": 2490,
+      "target_tokens": 110,
+      "supervised_tokens_cumulative": 10771
+    },
+    {
+      "id": "ami-IN1008-02520",
+      "meeting": "IN1008",
+      "original_exposure": 242,
+      "reversed_exposure": 86,
+      "start_s": 2520,
+      "target_tokens": 101,
+      "supervised_tokens_cumulative": 10873
+    },
+    {
+      "id": "ami-IN1008-02610",
+      "meeting": "IN1008",
+      "original_exposure": 243,
+      "reversed_exposure": 87,
+      "start_s": 2610,
+      "target_tokens": 115,
+      "supervised_tokens_cumulative": 10989
+    },
+    {
+      "id": "ami-IN1008-02760",
+      "meeting": "IN1008",
+      "original_exposure": 244,
+      "reversed_exposure": 88,
+      "start_s": 2760,
+      "target_tokens": 102,
+      "supervised_tokens_cumulative": 11092
+    },
+    {
+      "id": "ami-IN1008-02850",
+      "meeting": "IN1008",
+      "original_exposure": 245,
+      "reversed_exposure": 89,
+      "start_s": 2850,
+      "target_tokens": 78,
+      "supervised_tokens_cumulative": 11171
+    },
+    {
+      "id": "ami-IN1008-03030",
+      "meeting": "IN1008",
+      "original_exposure": 246,
+      "reversed_exposure": 90,
+      "start_s": 3030,
+      "target_tokens": 100,
+      "supervised_tokens_cumulative": 11272
+    },
+    {
+      "id": "ami-IN1008-03090",
+      "meeting": "IN1008",
+      "original_exposure": 247,
+      "reversed_exposure": 91,
+      "start_s": 3090,
+      "target_tokens": 122,
+      "supervised_tokens_cumulative": 11395
+    },
+    {
+      "id": "ami-IN1008-03240",
+      "meeting": "IN1008",
+      "original_exposure": 248,
+      "reversed_exposure": 92,
+      "start_s": 3240,
+      "target_tokens": 105,
+      "supervised_tokens_cumulative": 11501
+    },
+    {
+      "id": "ami-IN1007-00000",
+      "meeting": "IN1007",
+      "original_exposure": 222,
+      "reversed_exposure": 93,
+      "start_s": 0,
+      "target_tokens": 92,
+      "supervised_tokens_cumulative": 11594
+    },
+    {
+      "id": "ami-IN1007-00270",
+      "meeting": "IN1007",
+      "original_exposure": 223,
+      "reversed_exposure": 94,
+      "start_s": 270,
+      "target_tokens": 135,
+      "supervised_tokens_cumulative": 11730
+    },
+    {
+      "id": "ami-IN1007-00750",
+      "meeting": "IN1007",
+      "original_exposure": 224,
+      "reversed_exposure": 95,
+      "start_s": 750,
+      "target_tokens": 190,
+      "supervised_tokens_cumulative": 11921
+    },
+    {
+      "id": "ami-IN1007-00960",
+      "meeting": "IN1007",
+      "original_exposure": 225,
+      "reversed_exposure": 96,
+      "start_s": 960,
+      "target_tokens": 135,
+      "supervised_tokens_cumulative": 12057
+    },
+    {
+      "id": "ami-IN1007-00990",
+      "meeting": "IN1007",
+      "original_exposure": 226,
+      "reversed_exposure": 97,
+      "start_s": 990,
+      "target_tokens": 163,
+      "supervised_tokens_cumulative": 12221
+    },
+    {
+      "id": "ami-IN1007-01890",
+      "meeting": "IN1007",
+      "original_exposure": 227,
+      "reversed_exposure": 98,
+      "start_s": 1890,
+      "target_tokens": 123,
+      "supervised_tokens_cumulative": 12345
+    },
+    {
+      "id": "ami-IN1007-02310",
+      "meeting": "IN1007",
+      "original_exposure": 228,
+      "reversed_exposure": 99,
+      "start_s": 2310,
+      "target_tokens": 110,
+      "supervised_tokens_cumulative": 12456
+    },
+    {
+      "id": "ami-IN1016-00120",
+      "meeting": "IN1016",
+      "original_exposure": 202,
+      "reversed_exposure": 100,
+      "start_s": 120,
+      "target_tokens": 92,
+      "supervised_tokens_cumulative": 12549
+    },
+    {
+      "id": "ami-IN1016-00210",
+      "meeting": "IN1016",
+      "original_exposure": 203,
+      "reversed_exposure": 101,
+      "start_s": 210,
+      "target_tokens": 128,
+      "supervised_tokens_cumulative": 12678
+    },
+    {
+      "id": "ami-IN1016-00360",
+      "meeting": "IN1016",
+      "original_exposure": 204,
+      "reversed_exposure": 102,
+      "start_s": 360,
+      "target_tokens": 106,
+      "supervised_tokens_cumulative": 12785
+    },
+    {
+      "id": "ami-IN1016-00540",
+      "meeting": "IN1016",
+      "original_exposure": 205,
+      "reversed_exposure": 103,
+      "start_s": 540,
+      "target_tokens": 143,
+      "supervised_tokens_cumulative": 12929
+    },
+    {
+      "id": "ami-IN1016-00570",
+      "meeting": "IN1016",
+      "original_exposure": 206,
+      "reversed_exposure": 104,
+      "start_s": 570,
+      "target_tokens": 141,
+      "supervised_tokens_cumulative": 13071
+    },
+    {
+      "id": "ami-IN1016-00930",
+      "meeting": "IN1016",
+      "original_exposure": 207,
+      "reversed_exposure": 105,
+      "start_s": 930,
+      "target_tokens": 137,
+      "supervised_tokens_cumulative": 13209
+    },
+    {
+      "id": "ami-IN1016-01050",
+      "meeting": "IN1016",
+      "original_exposure": 208,
+      "reversed_exposure": 106,
+      "start_s": 1050,
+      "target_tokens": 126,
+      "supervised_tokens_cumulative": 13336
+    },
+    {
+      "id": "ami-IN1016-01200",
+      "meeting": "IN1016",
+      "original_exposure": 209,
+      "reversed_exposure": 107,
+      "start_s": 1200,
+      "target_tokens": 136,
+      "supervised_tokens_cumulative": 13473
+    },
+    {
+      "id": "ami-IN1016-01260",
+      "meeting": "IN1016",
+      "original_exposure": 210,
+      "reversed_exposure": 108,
+      "start_s": 1260,
+      "target_tokens": 130,
+      "supervised_tokens_cumulative": 13604
+    },
+    {
+      "id": "ami-IN1016-01350",
+      "meeting": "IN1016",
+      "original_exposure": 211,
+      "reversed_exposure": 109,
+      "start_s": 1350,
+      "target_tokens": 132,
+      "supervised_tokens_cumulative": 13737
+    },
+    {
+      "id": "ami-IN1016-01440",
+      "meeting": "IN1016",
+      "original_exposure": 212,
+      "reversed_exposure": 110,
+      "start_s": 1440,
+      "target_tokens": 176,
+      "supervised_tokens_cumulative": 13914
+    },
+    {
+      "id": "ami-IN1016-01620",
+      "meeting": "IN1016",
+      "original_exposure": 213,
+      "reversed_exposure": 111,
+      "start_s": 1620,
+      "target_tokens": 113,
+      "supervised_tokens_cumulative": 14028
+    },
+    {
+      "id": "ami-IN1016-01650",
+      "meeting": "IN1016",
+      "original_exposure": 214,
+      "reversed_exposure": 112,
+      "start_s": 1650,
+      "target_tokens": 112,
+      "supervised_tokens_cumulative": 14141
+    },
+    {
+      "id": "ami-IN1016-01770",
+      "meeting": "IN1016",
+      "original_exposure": 215,
+      "reversed_exposure": 113,
+      "start_s": 1770,
+      "target_tokens": 156,
+      "supervised_tokens_cumulative": 14298
+    },
+    {
+      "id": "ami-IN1016-02010",
+      "meeting": "IN1016",
+      "original_exposure": 216,
+      "reversed_exposure": 114,
+      "start_s": 2010,
+      "target_tokens": 122,
+      "supervised_tokens_cumulative": 14421
+    },
+    {
+      "id": "ami-IN1016-02190",
+      "meeting": "IN1016",
+      "original_exposure": 217,
+      "reversed_exposure": 115,
+      "start_s": 2190,
+      "target_tokens": 129,
+      "supervised_tokens_cumulative": 14551
+    },
+    {
+      "id": "ami-IN1016-02400",
+      "meeting": "IN1016",
+      "original_exposure": 218,
+      "reversed_exposure": 116,
+      "start_s": 2400,
+      "target_tokens": 111,
+      "supervised_tokens_cumulative": 14663
+    },
+    {
+      "id": "ami-IN1016-02490",
+      "meeting": "IN1016",
+      "original_exposure": 219,
+      "reversed_exposure": 117,
+      "start_s": 2490,
+      "target_tokens": 145,
+      "supervised_tokens_cumulative": 14809
+    },
+    {
+      "id": "ami-IN1016-02760",
+      "meeting": "IN1016",
+      "original_exposure": 220,
+      "reversed_exposure": 118,
+      "start_s": 2760,
+      "target_tokens": 90,
+      "supervised_tokens_cumulative": 14900
+    },
+    {
+      "id": "ami-IN1016-03240",
+      "meeting": "IN1016",
+      "original_exposure": 221,
+      "reversed_exposure": 119,
+      "start_s": 3240,
+      "target_tokens": 165,
+      "supervised_tokens_cumulative": 15066
+    },
+    {
+      "id": "ami-IN1014-00150",
+      "meeting": "IN1014",
+      "original_exposure": 182,
+      "reversed_exposure": 120,
+      "start_s": 150,
+      "target_tokens": 122,
+      "supervised_tokens_cumulative": 15189
+    },
+    {
+      "id": "ami-IN1014-00480",
+      "meeting": "IN1014",
+      "original_exposure": 183,
+      "reversed_exposure": 121,
+      "start_s": 480,
+      "target_tokens": 101,
+      "supervised_tokens_cumulative": 15291
+    },
+    {
+      "id": "ami-IN1014-00630",
+      "meeting": "IN1014",
+      "original_exposure": 184,
+      "reversed_exposure": 122,
+      "start_s": 630,
+      "target_tokens": 131,
+      "supervised_tokens_cumulative": 15423
+    },
+    {
+      "id": "ami-IN1014-00690",
+      "meeting": "IN1014",
+      "original_exposure": 185,
+      "reversed_exposure": 123,
+      "start_s": 690,
+      "target_tokens": 124,
+      "supervised_tokens_cumulative": 15548
+    },
+    {
+      "id": "ami-IN1014-00870",
+      "meeting": "IN1014",
+      "original_exposure": 186,
+      "reversed_exposure": 124,
+      "start_s": 870,
+      "target_tokens": 122,
+      "supervised_tokens_cumulative": 15671
+    },
+    {
+      "id": "ami-IN1014-00930",
+      "meeting": "IN1014",
+      "original_exposure": 187,
+      "reversed_exposure": 125,
+      "start_s": 930,
+      "target_tokens": 123,
+      "supervised_tokens_cumulative": 15795
+    },
+    {
+      "id": "ami-IN1014-00960",
+      "meeting": "IN1014",
+      "original_exposure": 188,
+      "reversed_exposure": 126,
+      "start_s": 960,
+      "target_tokens": 158,
+      "supervised_tokens_cumulative": 15954
+    },
+    {
+      "id": "ami-IN1014-01110",
+      "meeting": "IN1014",
+      "original_exposure": 189,
+      "reversed_exposure": 127,
+      "start_s": 1110,
+      "target_tokens": 78,
+      "supervised_tokens_cumulative": 16033
+    },
+    {
+      "id": "ami-IN1014-01530",
+      "meeting": "IN1014",
+      "original_exposure": 190,
+      "reversed_exposure": 128,
+      "start_s": 1530,
+      "target_tokens": 125,
+      "supervised_tokens_cumulative": 16159
+    },
+    {
+      "id": "ami-IN1014-01560",
+      "meeting": "IN1014",
+      "original_exposure": 191,
+      "reversed_exposure": 129,
+      "start_s": 1560,
+      "target_tokens": 132,
+      "supervised_tokens_cumulative": 16292
+    },
+    {
+      "id": "ami-IN1014-01710",
+      "meeting": "IN1014",
+      "original_exposure": 192,
+      "reversed_exposure": 130,
+      "start_s": 1710,
+      "target_tokens": 126,
+      "supervised_tokens_cumulative": 16419
+    },
+    {
+      "id": "ami-IN1014-01800",
+      "meeting": "IN1014",
+      "original_exposure": 193,
+      "reversed_exposure": 131,
+      "start_s": 1800,
+      "target_tokens": 87,
+      "supervised_tokens_cumulative": 16507
+    },
+    {
+      "id": "ami-IN1014-02100",
+      "meeting": "IN1014",
+      "original_exposure": 194,
+      "reversed_exposure": 132,
+      "start_s": 2100,
+      "target_tokens": 141,
+      "supervised_tokens_cumulative": 16649
+    },
+    {
+      "id": "ami-IN1014-02730",
+      "meeting": "IN1014",
+      "original_exposure": 195,
+      "reversed_exposure": 133,
+      "start_s": 2730,
+      "target_tokens": 142,
+      "supervised_tokens_cumulative": 16792
+    },
+    {
+      "id": "ami-IN1014-02760",
+      "meeting": "IN1014",
+      "original_exposure": 196,
+      "reversed_exposure": 134,
+      "start_s": 2760,
+      "target_tokens": 146,
+      "supervised_tokens_cumulative": 16939
+    },
+    {
+      "id": "ami-IN1014-03180",
+      "meeting": "IN1014",
+      "original_exposure": 197,
+      "reversed_exposure": 135,
+      "start_s": 3180,
+      "target_tokens": 151,
+      "supervised_tokens_cumulative": 17091
+    },
+    {
+      "id": "ami-IN1014-03360",
+      "meeting": "IN1014",
+      "original_exposure": 198,
+      "reversed_exposure": 136,
+      "start_s": 3360,
+      "target_tokens": 128,
+      "supervised_tokens_cumulative": 17220
+    },
+    {
+      "id": "ami-IN1014-03390",
+      "meeting": "IN1014",
+      "original_exposure": 199,
+      "reversed_exposure": 137,
+      "start_s": 3390,
+      "target_tokens": 135,
+      "supervised_tokens_cumulative": 17356
+    },
+    {
+      "id": "ami-IN1014-03480",
+      "meeting": "IN1014",
+      "original_exposure": 200,
+      "reversed_exposure": 138,
+      "start_s": 3480,
+      "target_tokens": 130,
+      "supervised_tokens_cumulative": 17487
+    },
+    {
+      "id": "ami-IN1014-03630",
+      "meeting": "IN1014",
+      "original_exposure": 201,
+      "reversed_exposure": 139,
+      "start_s": 3630,
+      "target_tokens": 132,
+      "supervised_tokens_cumulative": 17620
+    },
+    {
+      "id": "ami-IN1005-00090",
+      "meeting": "IN1005",
+      "original_exposure": 162,
+      "reversed_exposure": 140,
+      "start_s": 90,
+      "target_tokens": 134,
+      "supervised_tokens_cumulative": 17755
+    },
+    {
+      "id": "ami-IN1005-00150",
+      "meeting": "IN1005",
+      "original_exposure": 163,
+      "reversed_exposure": 141,
+      "start_s": 150,
+      "target_tokens": 124,
+      "supervised_tokens_cumulative": 17880
+    },
+    {
+      "id": "ami-IN1005-00330",
+      "meeting": "IN1005",
+      "original_exposure": 164,
+      "reversed_exposure": 142,
+      "start_s": 330,
+      "target_tokens": 133,
+      "supervised_tokens_cumulative": 18014
+    },
+    {
+      "id": "ami-IN1005-00540",
+      "meeting": "IN1005",
+      "original_exposure": 165,
+      "reversed_exposure": 143,
+      "start_s": 540,
+      "target_tokens": 145,
+      "supervised_tokens_cumulative": 18160
+    },
+    {
+      "id": "ami-IN1005-00660",
+      "meeting": "IN1005",
+      "original_exposure": 166,
+      "reversed_exposure": 144,
+      "start_s": 660,
+      "target_tokens": 107,
+      "supervised_tokens_cumulative": 18268
+    },
+    {
+      "id": "ami-IN1005-00780",
+      "meeting": "IN1005",
+      "original_exposure": 167,
+      "reversed_exposure": 145,
+      "start_s": 780,
+      "target_tokens": 82,
+      "supervised_tokens_cumulative": 18351
+    },
+    {
+      "id": "ami-IN1005-00840",
+      "meeting": "IN1005",
+      "original_exposure": 168,
+      "reversed_exposure": 146,
+      "start_s": 840,
+      "target_tokens": 137,
+      "supervised_tokens_cumulative": 18489
+    },
+    {
+      "id": "ami-IN1005-00960",
+      "meeting": "IN1005",
+      "original_exposure": 169,
+      "reversed_exposure": 147,
+      "start_s": 960,
+      "target_tokens": 156,
+      "supervised_tokens_cumulative": 18646
+    },
+    {
+      "id": "ami-IN1005-01170",
+      "meeting": "IN1005",
+      "original_exposure": 170,
+      "reversed_exposure": 148,
+      "start_s": 1170,
+      "target_tokens": 132,
+      "supervised_tokens_cumulative": 18779
+    },
+    {
+      "id": "ami-IN1005-01350",
+      "meeting": "IN1005",
+      "original_exposure": 171,
+      "reversed_exposure": 149,
+      "start_s": 1350,
+      "target_tokens": 130,
+      "supervised_tokens_cumulative": 18910
+    },
+    {
+      "id": "ami-IN1005-01500",
+      "meeting": "IN1005",
+      "original_exposure": 172,
+      "reversed_exposure": 150,
+      "start_s": 1500,
+      "target_tokens": 106,
+      "supervised_tokens_cumulative": 19017
+    },
+    {
+      "id": "ami-IN1005-01590",
+      "meeting": "IN1005",
+      "original_exposure": 173,
+      "reversed_exposure": 151,
+      "start_s": 1590,
+      "target_tokens": 140,
+      "supervised_tokens_cumulative": 19158
+    },
+    {
+      "id": "ami-IN1005-01680",
+      "meeting": "IN1005",
+      "original_exposure": 174,
+      "reversed_exposure": 152,
+      "start_s": 1680,
+      "target_tokens": 124,
+      "supervised_tokens_cumulative": 19283
+    },
+    {
+      "id": "ami-IN1005-01740",
+      "meeting": "IN1005",
+      "original_exposure": 175,
+      "reversed_exposure": 153,
+      "start_s": 1740,
+      "target_tokens": 189,
+      "supervised_tokens_cumulative": 19473
+    },
+    {
+      "id": "ami-IN1005-01830",
+      "meeting": "IN1005",
+      "original_exposure": 176,
+      "reversed_exposure": 154,
+      "start_s": 1830,
+      "target_tokens": 142,
+      "supervised_tokens_cumulative": 19616
+    },
+    {
+      "id": "ami-IN1005-01950",
+      "meeting": "IN1005",
+      "original_exposure": 177,
+      "reversed_exposure": 155,
+      "start_s": 1950,
+      "target_tokens": 122,
+      "supervised_tokens_cumulative": 19739
+    },
+    {
+      "id": "ami-IN1005-02100",
+      "meeting": "IN1005",
+      "original_exposure": 178,
+      "reversed_exposure": 156,
+      "start_s": 2100,
+      "target_tokens": 119,
+      "supervised_tokens_cumulative": 19859
+    },
+    {
+      "id": "ami-IN1005-02160",
+      "meeting": "IN1005",
+      "original_exposure": 179,
+      "reversed_exposure": 157,
+      "start_s": 2160,
+      "target_tokens": 151,
+      "supervised_tokens_cumulative": 20011
+    },
+    {
+      "id": "ami-IN1005-02310",
+      "meeting": "IN1005",
+      "original_exposure": 180,
+      "reversed_exposure": 158,
+      "start_s": 2310,
+      "target_tokens": 142,
+      "supervised_tokens_cumulative": 20154
+    },
+    {
+      "id": "ami-IN1005-02610",
+      "meeting": "IN1005",
+      "original_exposure": 181,
+      "reversed_exposure": 159,
+      "start_s": 2610,
+      "target_tokens": 97,
+      "supervised_tokens_cumulative": 20252
+    },
+    {
+      "id": "ami-IN1002-00030",
+      "meeting": "IN1002",
+      "original_exposure": 142,
+      "reversed_exposure": 160,
+      "start_s": 30,
+      "target_tokens": 74,
+      "supervised_tokens_cumulative": 20327
+    },
+    {
+      "id": "ami-IN1002-00060",
+      "meeting": "IN1002",
+      "original_exposure": 143,
+      "reversed_exposure": 161,
+      "start_s": 60,
+      "target_tokens": 103,
+      "supervised_tokens_cumulative": 20431
+    },
+    {
+      "id": "ami-IN1002-00090",
+      "meeting": "IN1002",
+      "original_exposure": 144,
+      "reversed_exposure": 162,
+      "start_s": 90,
+      "target_tokens": 68,
+      "supervised_tokens_cumulative": 20500
+    },
+    {
+      "id": "ami-IN1002-00180",
+      "meeting": "IN1002",
+      "original_exposure": 145,
+      "reversed_exposure": 163,
+      "start_s": 180,
+      "target_tokens": 82,
+      "supervised_tokens_cumulative": 20583
+    },
+    {
+      "id": "ami-IN1002-00210",
+      "meeting": "IN1002",
+      "original_exposure": 146,
+      "reversed_exposure": 164,
+      "start_s": 210,
+      "target_tokens": 93,
+      "supervised_tokens_cumulative": 20677
+    },
+    {
+      "id": "ami-IN1002-00240",
+      "meeting": "IN1002",
+      "original_exposure": 147,
+      "reversed_exposure": 165,
+      "start_s": 240,
+      "target_tokens": 78,
+      "supervised_tokens_cumulative": 20756
+    },
+    {
+      "id": "ami-IN1002-00270",
+      "meeting": "IN1002",
+      "original_exposure": 148,
+      "reversed_exposure": 166,
+      "start_s": 270,
+      "target_tokens": 89,
+      "supervised_tokens_cumulative": 20846
+    },
+    {
+      "id": "ami-IN1002-00300",
+      "meeting": "IN1002",
+      "original_exposure": 149,
+      "reversed_exposure": 167,
+      "start_s": 300,
+      "target_tokens": 64,
+      "supervised_tokens_cumulative": 20911
+    },
+    {
+      "id": "ami-IN1002-00360",
+      "meeting": "IN1002",
+      "original_exposure": 150,
+      "reversed_exposure": 168,
+      "start_s": 360,
+      "target_tokens": 71,
+      "supervised_tokens_cumulative": 20983
+    },
+    {
+      "id": "ami-IN1002-00450",
+      "meeting": "IN1002",
+      "original_exposure": 151,
+      "reversed_exposure": 169,
+      "start_s": 450,
+      "target_tokens": 77,
+      "supervised_tokens_cumulative": 21061
+    },
+    {
+      "id": "ami-IN1002-00510",
+      "meeting": "IN1002",
+      "original_exposure": 152,
+      "reversed_exposure": 170,
+      "start_s": 510,
+      "target_tokens": 152,
+      "supervised_tokens_cumulative": 21214
+    },
+    {
+      "id": "ami-IN1002-00630",
+      "meeting": "IN1002",
+      "original_exposure": 153,
+      "reversed_exposure": 171,
+      "start_s": 630,
+      "target_tokens": 152,
+      "supervised_tokens_cumulative": 21367
+    },
+    {
+      "id": "ami-IN1002-01200",
+      "meeting": "IN1002",
+      "original_exposure": 154,
+      "reversed_exposure": 172,
+      "start_s": 1200,
+      "target_tokens": 130,
+      "supervised_tokens_cumulative": 21498
+    },
+    {
+      "id": "ami-IN1002-01320",
+      "meeting": "IN1002",
+      "original_exposure": 155,
+      "reversed_exposure": 173,
+      "start_s": 1320,
+      "target_tokens": 147,
+      "supervised_tokens_cumulative": 21646
+    },
+    {
+      "id": "ami-IN1002-01380",
+      "meeting": "IN1002",
+      "original_exposure": 156,
+      "reversed_exposure": 174,
+      "start_s": 1380,
+      "target_tokens": 108,
+      "supervised_tokens_cumulative": 21755
+    },
+    {
+      "id": "ami-IN1002-01470",
+      "meeting": "IN1002",
+      "original_exposure": 157,
+      "reversed_exposure": 175,
+      "start_s": 1470,
+      "target_tokens": 197,
+      "supervised_tokens_cumulative": 21953
+    },
+    {
+      "id": "ami-IN1002-01650",
+      "meeting": "IN1002",
+      "original_exposure": 158,
+      "reversed_exposure": 176,
+      "start_s": 1650,
+      "target_tokens": 128,
+      "supervised_tokens_cumulative": 22082
+    },
+    {
+      "id": "ami-IN1002-02190",
+      "meeting": "IN1002",
+      "original_exposure": 159,
+      "reversed_exposure": 177,
+      "start_s": 2190,
+      "target_tokens": 159,
+      "supervised_tokens_cumulative": 22242
+    },
+    {
+      "id": "ami-IN1002-02220",
+      "meeting": "IN1002",
+      "original_exposure": 160,
+      "reversed_exposure": 178,
+      "start_s": 2220,
+      "target_tokens": 108,
+      "supervised_tokens_cumulative": 22351
+    },
+    {
+      "id": "ami-IN1002-02340",
+      "meeting": "IN1002",
+      "original_exposure": 161,
+      "reversed_exposure": 179,
+      "start_s": 2340,
+      "target_tokens": 149,
+      "supervised_tokens_cumulative": 22501
+    },
+    {
+      "id": "ami-EN2006b-00960",
+      "meeting": "EN2006b",
+      "original_exposure": 134,
+      "reversed_exposure": 180,
+      "start_s": 960,
+      "target_tokens": 70,
+      "supervised_tokens_cumulative": 22572
+    },
+    {
+      "id": "ami-EN2006b-01080",
+      "meeting": "EN2006b",
+      "original_exposure": 135,
+      "reversed_exposure": 181,
+      "start_s": 1080,
+      "target_tokens": 82,
+      "supervised_tokens_cumulative": 22655
+    },
+    {
+      "id": "ami-EN2006b-02070",
+      "meeting": "EN2006b",
+      "original_exposure": 136,
+      "reversed_exposure": 182,
+      "start_s": 2070,
+      "target_tokens": 125,
+      "supervised_tokens_cumulative": 22781
+    },
+    {
+      "id": "ami-EN2006b-02220",
+      "meeting": "EN2006b",
+      "original_exposure": 137,
+      "reversed_exposure": 183,
+      "start_s": 2220,
+      "target_tokens": 83,
+      "supervised_tokens_cumulative": 22865
+    },
+    {
+      "id": "ami-EN2006b-02250",
+      "meeting": "EN2006b",
+      "original_exposure": 138,
+      "reversed_exposure": 184,
+      "start_s": 2250,
+      "target_tokens": 230,
+      "supervised_tokens_cumulative": 23096
+    },
+    {
+      "id": "ami-EN2006b-02370",
+      "meeting": "EN2006b",
+      "original_exposure": 139,
+      "reversed_exposure": 185,
+      "start_s": 2370,
+      "target_tokens": 101,
+      "supervised_tokens_cumulative": 23198
+    },
+    {
+      "id": "ami-EN2006b-02580",
+      "meeting": "EN2006b",
+      "original_exposure": 140,
+      "reversed_exposure": 186,
+      "start_s": 2580,
+      "target_tokens": 109,
+      "supervised_tokens_cumulative": 23308
+    },
+    {
+      "id": "ami-EN2006b-02610",
+      "meeting": "EN2006b",
+      "original_exposure": 141,
+      "reversed_exposure": 187,
+      "start_s": 2610,
+      "target_tokens": 115,
+      "supervised_tokens_cumulative": 23424
+    },
+    {
+      "id": "ami-EN2006a-00030",
+      "meeting": "EN2006a",
+      "original_exposure": 122,
+      "reversed_exposure": 188,
+      "start_s": 30,
+      "target_tokens": 175,
+      "supervised_tokens_cumulative": 23600
+    },
+    {
+      "id": "ami-EN2006a-00060",
+      "meeting": "EN2006a",
+      "original_exposure": 123,
+      "reversed_exposure": 189,
+      "start_s": 60,
+      "target_tokens": 164,
+      "supervised_tokens_cumulative": 23765
+    },
+    {
+      "id": "ami-EN2006a-00180",
+      "meeting": "EN2006a",
+      "original_exposure": 124,
+      "reversed_exposure": 190,
+      "start_s": 180,
+      "target_tokens": 152,
+      "supervised_tokens_cumulative": 23918
+    },
+    {
+      "id": "ami-EN2006a-00300",
+      "meeting": "EN2006a",
+      "original_exposure": 125,
+      "reversed_exposure": 191,
+      "start_s": 300,
+      "target_tokens": 112,
+      "supervised_tokens_cumulative": 24031
+    },
+    {
+      "id": "ami-EN2006a-00630",
+      "meeting": "EN2006a",
+      "original_exposure": 126,
+      "reversed_exposure": 192,
+      "start_s": 630,
+      "target_tokens": 123,
+      "supervised_tokens_cumulative": 24155
+    },
+    {
+      "id": "ami-EN2006a-01050",
+      "meeting": "EN2006a",
+      "original_exposure": 127,
+      "reversed_exposure": 193,
+      "start_s": 1050,
+      "target_tokens": 148,
+      "supervised_tokens_cumulative": 24304
+    },
+    {
+      "id": "ami-EN2006a-01290",
+      "meeting": "EN2006a",
+      "original_exposure": 128,
+      "reversed_exposure": 194,
+      "start_s": 1290,
+      "target_tokens": 130,
+      "supervised_tokens_cumulative": 24435
+    },
+    {
+      "id": "ami-EN2006a-02070",
+      "meeting": "EN2006a",
+      "original_exposure": 129,
+      "reversed_exposure": 195,
+      "start_s": 2070,
+      "target_tokens": 77,
+      "supervised_tokens_cumulative": 24513
+    },
+    {
+      "id": "ami-EN2006a-02940",
+      "meeting": "EN2006a",
+      "original_exposure": 130,
+      "reversed_exposure": 196,
+      "start_s": 2940,
+      "target_tokens": 140,
+      "supervised_tokens_cumulative": 24654
+    },
+    {
+      "id": "ami-EN2006a-03120",
+      "meeting": "EN2006a",
+      "original_exposure": 131,
+      "reversed_exposure": 197,
+      "start_s": 3120,
+      "target_tokens": 166,
+      "supervised_tokens_cumulative": 24821
+    },
+    {
+      "id": "ami-EN2006a-03210",
+      "meeting": "EN2006a",
+      "original_exposure": 132,
+      "reversed_exposure": 198,
+      "start_s": 3210,
+      "target_tokens": 63,
+      "supervised_tokens_cumulative": 24885
+    },
+    {
+      "id": "ami-EN2006a-03330",
+      "meeting": "EN2006a",
+      "original_exposure": 133,
+      "reversed_exposure": 199,
+      "start_s": 3330,
+      "target_tokens": 144,
+      "supervised_tokens_cumulative": 25030
+    },
+    {
+      "id": "ami-EN2005a-00150",
+      "meeting": "EN2005a",
+      "original_exposure": 102,
+      "reversed_exposure": 200,
+      "start_s": 150,
+      "target_tokens": 97,
+      "supervised_tokens_cumulative": 25128
+    },
+    {
+      "id": "ami-EN2005a-00300",
+      "meeting": "EN2005a",
+      "original_exposure": 103,
+      "reversed_exposure": 201,
+      "start_s": 300,
+      "target_tokens": 67,
+      "supervised_tokens_cumulative": 25196
+    },
+    {
+      "id": "ami-EN2005a-00420",
+      "meeting": "EN2005a",
+      "original_exposure": 104,
+      "reversed_exposure": 202,
+      "start_s": 420,
+      "target_tokens": 74,
+      "supervised_tokens_cumulative": 25271
+    },
+    {
+      "id": "ami-EN2005a-00810",
+      "meeting": "EN2005a",
+      "original_exposure": 105,
+      "reversed_exposure": 203,
+      "start_s": 810,
+      "target_tokens": 81,
+      "supervised_tokens_cumulative": 25353
+    },
+    {
+      "id": "ami-EN2005a-01140",
+      "meeting": "EN2005a",
+      "original_exposure": 106,
+      "reversed_exposure": 204,
+      "start_s": 1140,
+      "target_tokens": 100,
+      "supervised_tokens_cumulative": 25454
+    },
+    {
+      "id": "ami-EN2005a-01530",
+      "meeting": "EN2005a",
+      "original_exposure": 107,
+      "reversed_exposure": 205,
+      "start_s": 1530,
+      "target_tokens": 104,
+      "supervised_tokens_cumulative": 25559
+    },
+    {
+      "id": "ami-EN2005a-01650",
+      "meeting": "EN2005a",
+      "original_exposure": 108,
+      "reversed_exposure": 206,
+      "start_s": 1650,
+      "target_tokens": 57,
+      "supervised_tokens_cumulative": 25617
+    },
+    {
+      "id": "ami-EN2005a-01800",
+      "meeting": "EN2005a",
+      "original_exposure": 109,
+      "reversed_exposure": 207,
+      "start_s": 1800,
+      "target_tokens": 112,
+      "supervised_tokens_cumulative": 25730
+    },
+    {
+      "id": "ami-EN2005a-01950",
+      "meeting": "EN2005a",
+      "original_exposure": 110,
+      "reversed_exposure": 208,
+      "start_s": 1950,
+      "target_tokens": 75,
+      "supervised_tokens_cumulative": 25806
+    },
+    {
+      "id": "ami-EN2005a-02130",
+      "meeting": "EN2005a",
+      "original_exposure": 111,
+      "reversed_exposure": 209,
+      "start_s": 2130,
+      "target_tokens": 99,
+      "supervised_tokens_cumulative": 25906
+    },
+    {
+      "id": "ami-EN2005a-02310",
+      "meeting": "EN2005a",
+      "original_exposure": 112,
+      "reversed_exposure": 210,
+      "start_s": 2310,
+      "target_tokens": 83,
+      "supervised_tokens_cumulative": 25990
+    },
+    {
+      "id": "ami-EN2005a-02460",
+      "meeting": "EN2005a",
+      "original_exposure": 113,
+      "reversed_exposure": 211,
+      "start_s": 2460,
+      "target_tokens": 147,
+      "supervised_tokens_cumulative": 26138
+    },
+    {
+      "id": "ami-EN2005a-02730",
+      "meeting": "EN2005a",
+      "original_exposure": 114,
+      "reversed_exposure": 212,
+      "start_s": 2730,
+      "target_tokens": 142,
+      "supervised_tokens_cumulative": 26281
+    },
+    {
+      "id": "ami-EN2005a-02970",
+      "meeting": "EN2005a",
+      "original_exposure": 115,
+      "reversed_exposure": 213,
+      "start_s": 2970,
+      "target_tokens": 125,
+      "supervised_tokens_cumulative": 26407
+    },
+    {
+      "id": "ami-EN2005a-03060",
+      "meeting": "EN2005a",
+      "original_exposure": 116,
+      "reversed_exposure": 214,
+      "start_s": 3060,
+      "target_tokens": 115,
+      "supervised_tokens_cumulative": 26523
+    },
+    {
+      "id": "ami-EN2005a-03240",
+      "meeting": "EN2005a",
+      "original_exposure": 117,
+      "reversed_exposure": 215,
+      "start_s": 3240,
+      "target_tokens": 134,
+      "supervised_tokens_cumulative": 26658
+    },
+    {
+      "id": "ami-EN2005a-03570",
+      "meeting": "EN2005a",
+      "original_exposure": 118,
+      "reversed_exposure": 216,
+      "start_s": 3570,
+      "target_tokens": 139,
+      "supervised_tokens_cumulative": 26798
+    },
+    {
+      "id": "ami-EN2005a-03900",
+      "meeting": "EN2005a",
+      "original_exposure": 119,
+      "reversed_exposure": 217,
+      "start_s": 3900,
+      "target_tokens": 140,
+      "supervised_tokens_cumulative": 26939
+    },
+    {
+      "id": "ami-EN2005a-04800",
+      "meeting": "EN2005a",
+      "original_exposure": 120,
+      "reversed_exposure": 218,
+      "start_s": 4800,
+      "target_tokens": 192,
+      "supervised_tokens_cumulative": 27132
+    },
+    {
+      "id": "ami-EN2005a-05130",
+      "meeting": "EN2005a",
+      "original_exposure": 121,
+      "reversed_exposure": 219,
+      "start_s": 5130,
+      "target_tokens": 94,
+      "supervised_tokens_cumulative": 27227
+    },
+    {
+      "id": "ami-EN2001e-00120",
+      "meeting": "EN2001e",
+      "original_exposure": 82,
+      "reversed_exposure": 220,
+      "start_s": 120,
+      "target_tokens": 89,
+      "supervised_tokens_cumulative": 27317
+    },
+    {
+      "id": "ami-EN2001e-00300",
+      "meeting": "EN2001e",
+      "original_exposure": 83,
+      "reversed_exposure": 221,
+      "start_s": 300,
+      "target_tokens": 76,
+      "supervised_tokens_cumulative": 27394
+    },
+    {
+      "id": "ami-EN2001e-00540",
+      "meeting": "EN2001e",
+      "original_exposure": 84,
+      "reversed_exposure": 222,
+      "start_s": 540,
+      "target_tokens": 102,
+      "supervised_tokens_cumulative": 27497
+    },
+    {
+      "id": "ami-EN2001e-00690",
+      "meeting": "EN2001e",
+      "original_exposure": 85,
+      "reversed_exposure": 223,
+      "start_s": 690,
+      "target_tokens": 169,
+      "supervised_tokens_cumulative": 27667
+    },
+    {
+      "id": "ami-EN2001e-00960",
+      "meeting": "EN2001e",
+      "original_exposure": 86,
+      "reversed_exposure": 224,
+      "start_s": 960,
+      "target_tokens": 175,
+      "supervised_tokens_cumulative": 27843
+    },
+    {
+      "id": "ami-EN2001e-01140",
+      "meeting": "EN2001e",
+      "original_exposure": 87,
+      "reversed_exposure": 225,
+      "start_s": 1140,
+      "target_tokens": 114,
+      "supervised_tokens_cumulative": 27958
+    },
+    {
+      "id": "ami-EN2001e-01470",
+      "meeting": "EN2001e",
+      "original_exposure": 88,
+      "reversed_exposure": 226,
+      "start_s": 1470,
+      "target_tokens": 140,
+      "supervised_tokens_cumulative": 28099
+    },
+    {
+      "id": "ami-EN2001e-01650",
+      "meeting": "EN2001e",
+      "original_exposure": 89,
+      "reversed_exposure": 227,
+      "start_s": 1650,
+      "target_tokens": 142,
+      "supervised_tokens_cumulative": 28242
+    },
+    {
+      "id": "ami-EN2001e-01770",
+      "meeting": "EN2001e",
+      "original_exposure": 90,
+      "reversed_exposure": 228,
+      "start_s": 1770,
+      "target_tokens": 105,
+      "supervised_tokens_cumulative": 28348
+    },
+    {
+      "id": "ami-EN2001e-02010",
+      "meeting": "EN2001e",
+      "original_exposure": 91,
+      "reversed_exposure": 229,
+      "start_s": 2010,
+      "target_tokens": 76,
+      "supervised_tokens_cumulative": 28425
+    },
+    {
+      "id": "ami-EN2001e-02100",
+      "meeting": "EN2001e",
+      "original_exposure": 92,
+      "reversed_exposure": 230,
+      "start_s": 2100,
+      "target_tokens": 80,
+      "supervised_tokens_cumulative": 28506
+    },
+    {
+      "id": "ami-EN2001e-02340",
+      "meeting": "EN2001e",
+      "original_exposure": 93,
+      "reversed_exposure": 231,
+      "start_s": 2340,
+      "target_tokens": 116,
+      "supervised_tokens_cumulative": 28623
+    },
+    {
+      "id": "ami-EN2001e-02460",
+      "meeting": "EN2001e",
+      "original_exposure": 94,
+      "reversed_exposure": 232,
+      "start_s": 2460,
+      "target_tokens": 117,
+      "supervised_tokens_cumulative": 28741
+    },
+    {
+      "id": "ami-EN2001e-02580",
+      "meeting": "EN2001e",
+      "original_exposure": 95,
+      "reversed_exposure": 233,
+      "start_s": 2580,
+      "target_tokens": 143,
+      "supervised_tokens_cumulative": 28885
+    },
+    {
+      "id": "ami-EN2001e-02730",
+      "meeting": "EN2001e",
+      "original_exposure": 96,
+      "reversed_exposure": 234,
+      "start_s": 2730,
+      "target_tokens": 129,
+      "supervised_tokens_cumulative": 29015
+    },
+    {
+      "id": "ami-EN2001e-02970",
+      "meeting": "EN2001e",
+      "original_exposure": 97,
+      "reversed_exposure": 235,
+      "start_s": 2970,
+      "target_tokens": 106,
+      "supervised_tokens_cumulative": 29122
+    },
+    {
+      "id": "ami-EN2001e-03060",
+      "meeting": "EN2001e",
+      "original_exposure": 98,
+      "reversed_exposure": 236,
+      "start_s": 3060,
+      "target_tokens": 155,
+      "supervised_tokens_cumulative": 29278
+    },
+    {
+      "id": "ami-EN2001e-03600",
+      "meeting": "EN2001e",
+      "original_exposure": 99,
+      "reversed_exposure": 237,
+      "start_s": 3600,
+      "target_tokens": 137,
+      "supervised_tokens_cumulative": 29416
+    },
+    {
+      "id": "ami-EN2001e-03750",
+      "meeting": "EN2001e",
+      "original_exposure": 100,
+      "reversed_exposure": 238,
+      "start_s": 3750,
+      "target_tokens": 126,
+      "supervised_tokens_cumulative": 29543
+    },
+    {
+      "id": "ami-EN2001e-03870",
+      "meeting": "EN2001e",
+      "original_exposure": 101,
+      "reversed_exposure": 239,
+      "start_s": 3870,
+      "target_tokens": 143,
+      "supervised_tokens_cumulative": 29687
+    },
+    {
+      "id": "ami-EN2001d-00180",
+      "meeting": "EN2001d",
+      "original_exposure": 62,
+      "reversed_exposure": 240,
+      "start_s": 180,
+      "target_tokens": 67,
+      "supervised_tokens_cumulative": 29755
+    },
+    {
+      "id": "ami-EN2001d-00330",
+      "meeting": "EN2001d",
+      "original_exposure": 63,
+      "reversed_exposure": 241,
+      "start_s": 330,
+      "target_tokens": 111,
+      "supervised_tokens_cumulative": 29867
+    },
+    {
+      "id": "ami-EN2001d-00450",
+      "meeting": "EN2001d",
+      "original_exposure": 64,
+      "reversed_exposure": 242,
+      "start_s": 450,
+      "target_tokens": 100,
+      "supervised_tokens_cumulative": 29968
+    },
+    {
+      "id": "ami-EN2001d-00540",
+      "meeting": "EN2001d",
+      "original_exposure": 65,
+      "reversed_exposure": 243,
+      "start_s": 540,
+      "target_tokens": 125,
+      "supervised_tokens_cumulative": 30094
+    },
+    {
+      "id": "ami-EN2001d-00690",
+      "meeting": "EN2001d",
+      "original_exposure": 66,
+      "reversed_exposure": 244,
+      "start_s": 690,
+      "target_tokens": 147,
+      "supervised_tokens_cumulative": 30242
+    },
+    {
+      "id": "ami-EN2001d-00750",
+      "meeting": "EN2001d",
+      "original_exposure": 67,
+      "reversed_exposure": 245,
+      "start_s": 750,
+      "target_tokens": 76,
+      "supervised_tokens_cumulative": 30319
+    },
+    {
+      "id": "ami-EN2001d-00930",
+      "meeting": "EN2001d",
+      "original_exposure": 68,
+      "reversed_exposure": 246,
+      "start_s": 930,
+      "target_tokens": 119,
+      "supervised_tokens_cumulative": 30439
+    },
+    {
+      "id": "ami-EN2001d-00990",
+      "meeting": "EN2001d",
+      "original_exposure": 69,
+      "reversed_exposure": 247,
+      "start_s": 990,
+      "target_tokens": 126,
+      "supervised_tokens_cumulative": 30566
+    },
+    {
+      "id": "ami-EN2001d-01080",
+      "meeting": "EN2001d",
+      "original_exposure": 70,
+      "reversed_exposure": 248,
+      "start_s": 1080,
+      "target_tokens": 144,
+      "supervised_tokens_cumulative": 30711
+    },
+    {
+      "id": "ami-EN2001d-01230",
+      "meeting": "EN2001d",
+      "original_exposure": 71,
+      "reversed_exposure": 249,
+      "start_s": 1230,
+      "target_tokens": 136,
+      "supervised_tokens_cumulative": 30848
+    },
+    {
+      "id": "ami-EN2001d-01410",
+      "meeting": "EN2001d",
+      "original_exposure": 72,
+      "reversed_exposure": 250,
+      "start_s": 1410,
+      "target_tokens": 180,
+      "supervised_tokens_cumulative": 31029
+    },
+    {
+      "id": "ami-EN2001d-01530",
+      "meeting": "EN2001d",
+      "original_exposure": 73,
+      "reversed_exposure": 251,
+      "start_s": 1530,
+      "target_tokens": 126,
+      "supervised_tokens_cumulative": 31156
+    },
+    {
+      "id": "ami-EN2001d-01590",
+      "meeting": "EN2001d",
+      "original_exposure": 74,
+      "reversed_exposure": 252,
+      "start_s": 1590,
+      "target_tokens": 119,
+      "supervised_tokens_cumulative": 31276
+    },
+    {
+      "id": "ami-EN2001d-01650",
+      "meeting": "EN2001d",
+      "original_exposure": 75,
+      "reversed_exposure": 253,
+      "start_s": 1650,
+      "target_tokens": 89,
+      "supervised_tokens_cumulative": 31366
+    },
+    {
+      "id": "ami-EN2001d-02040",
+      "meeting": "EN2001d",
+      "original_exposure": 76,
+      "reversed_exposure": 254,
+      "start_s": 2040,
+      "target_tokens": 97,
+      "supervised_tokens_cumulative": 31464
+    },
+    {
+      "id": "ami-EN2001d-02220",
+      "meeting": "EN2001d",
+      "original_exposure": 77,
+      "reversed_exposure": 255,
+      "start_s": 2220,
+      "target_tokens": 96,
+      "supervised_tokens_cumulative": 31561
+    },
+    {
+      "id": "ami-EN2001d-02730",
+      "meeting": "EN2001d",
+      "original_exposure": 78,
+      "reversed_exposure": 256,
+      "start_s": 2730,
+      "target_tokens": 136,
+      "supervised_tokens_cumulative": 31698
+    },
+    {
+      "id": "ami-EN2001d-02880",
+      "meeting": "EN2001d",
+      "original_exposure": 79,
+      "reversed_exposure": 257,
+      "start_s": 2880,
+      "target_tokens": 131,
+      "supervised_tokens_cumulative": 31830
+    },
+    {
+      "id": "ami-EN2001d-03090",
+      "meeting": "EN2001d",
+      "original_exposure": 80,
+      "reversed_exposure": 258,
+      "start_s": 3090,
+      "target_tokens": 139,
+      "supervised_tokens_cumulative": 31970
+    },
+    {
+      "id": "ami-EN2001d-03210",
+      "meeting": "EN2001d",
+      "original_exposure": 81,
+      "reversed_exposure": 259,
+      "start_s": 3210,
+      "target_tokens": 142,
+      "supervised_tokens_cumulative": 32113
+    },
+    {
+      "id": "ami-EN2004a-00030",
+      "meeting": "EN2004a",
+      "original_exposure": 42,
+      "reversed_exposure": 260,
+      "start_s": 30,
+      "target_tokens": 80,
+      "supervised_tokens_cumulative": 32194
+    },
+    {
+      "id": "ami-EN2004a-00120",
+      "meeting": "EN2004a",
+      "original_exposure": 43,
+      "reversed_exposure": 261,
+      "start_s": 120,
+      "target_tokens": 101,
+      "supervised_tokens_cumulative": 32296
+    },
+    {
+      "id": "ami-EN2004a-00150",
+      "meeting": "EN2004a",
+      "original_exposure": 44,
+      "reversed_exposure": 262,
+      "start_s": 150,
+      "target_tokens": 127,
+      "supervised_tokens_cumulative": 32424
+    },
+    {
+      "id": "ami-EN2004a-00240",
+      "meeting": "EN2004a",
+      "original_exposure": 45,
+      "reversed_exposure": 263,
+      "start_s": 240,
+      "target_tokens": 94,
+      "supervised_tokens_cumulative": 32519
+    },
+    {
+      "id": "ami-EN2004a-00270",
+      "meeting": "EN2004a",
+      "original_exposure": 46,
+      "reversed_exposure": 264,
+      "start_s": 270,
+      "target_tokens": 129,
+      "supervised_tokens_cumulative": 32649
+    },
+    {
+      "id": "ami-EN2004a-00330",
+      "meeting": "EN2004a",
+      "original_exposure": 47,
+      "reversed_exposure": 265,
+      "start_s": 330,
+      "target_tokens": 133,
+      "supervised_tokens_cumulative": 32783
+    },
+    {
+      "id": "ami-EN2004a-00540",
+      "meeting": "EN2004a",
+      "original_exposure": 48,
+      "reversed_exposure": 266,
+      "start_s": 540,
+      "target_tokens": 98,
+      "supervised_tokens_cumulative": 32882
+    },
+    {
+      "id": "ami-EN2004a-00690",
+      "meeting": "EN2004a",
+      "original_exposure": 49,
+      "reversed_exposure": 267,
+      "start_s": 690,
+      "target_tokens": 145,
+      "supervised_tokens_cumulative": 33028
+    },
+    {
+      "id": "ami-EN2004a-00840",
+      "meeting": "EN2004a",
+      "original_exposure": 50,
+      "reversed_exposure": 268,
+      "start_s": 840,
+      "target_tokens": 149,
+      "supervised_tokens_cumulative": 33178
+    },
+    {
+      "id": "ami-EN2004a-00900",
+      "meeting": "EN2004a",
+      "original_exposure": 51,
+      "reversed_exposure": 269,
+      "start_s": 900,
+      "target_tokens": 161,
+      "supervised_tokens_cumulative": 33340
+    },
+    {
+      "id": "ami-EN2004a-01170",
+      "meeting": "EN2004a",
+      "original_exposure": 52,
+      "reversed_exposure": 270,
+      "start_s": 1170,
+      "target_tokens": 80,
+      "supervised_tokens_cumulative": 33421
+    },
+    {
+      "id": "ami-EN2004a-01230",
+      "meeting": "EN2004a",
+      "original_exposure": 53,
+      "reversed_exposure": 271,
+      "start_s": 1230,
+      "target_tokens": 141,
+      "supervised_tokens_cumulative": 33563
+    },
+    {
+      "id": "ami-EN2004a-01770",
+      "meeting": "EN2004a",
+      "original_exposure": 54,
+      "reversed_exposure": 272,
+      "start_s": 1770,
+      "target_tokens": 141,
+      "supervised_tokens_cumulative": 33705
+    },
+    {
+      "id": "ami-EN2004a-01830",
+      "meeting": "EN2004a",
+      "original_exposure": 55,
+      "reversed_exposure": 273,
+      "start_s": 1830,
+      "target_tokens": 89,
+      "supervised_tokens_cumulative": 33795
+    },
+    {
+      "id": "ami-EN2004a-01950",
+      "meeting": "EN2004a",
+      "original_exposure": 56,
+      "reversed_exposure": 274,
+      "start_s": 1950,
+      "target_tokens": 88,
+      "supervised_tokens_cumulative": 33884
+    },
+    {
+      "id": "ami-EN2004a-02460",
+      "meeting": "EN2004a",
+      "original_exposure": 57,
+      "reversed_exposure": 275,
+      "start_s": 2460,
+      "target_tokens": 144,
+      "supervised_tokens_cumulative": 34029
+    },
+    {
+      "id": "ami-EN2004a-02580",
+      "meeting": "EN2004a",
+      "original_exposure": 58,
+      "reversed_exposure": 276,
+      "start_s": 2580,
+      "target_tokens": 52,
+      "supervised_tokens_cumulative": 34082
+    },
+    {
+      "id": "ami-EN2004a-02640",
+      "meeting": "EN2004a",
+      "original_exposure": 59,
+      "reversed_exposure": 277,
+      "start_s": 2640,
+      "target_tokens": 65,
+      "supervised_tokens_cumulative": 34148
+    },
+    {
+      "id": "ami-EN2004a-02850",
+      "meeting": "EN2004a",
+      "original_exposure": 60,
+      "reversed_exposure": 278,
+      "start_s": 2850,
+      "target_tokens": 118,
+      "supervised_tokens_cumulative": 34267
+    },
+    {
+      "id": "ami-EN2004a-03180",
+      "meeting": "EN2004a",
+      "original_exposure": 61,
+      "reversed_exposure": 279,
+      "start_s": 3180,
+      "target_tokens": 112,
+      "supervised_tokens_cumulative": 34380
+    },
+    {
+      "id": "ami-EN2001b-00150",
+      "meeting": "EN2001b",
+      "original_exposure": 22,
+      "reversed_exposure": 280,
+      "start_s": 150,
+      "target_tokens": 83,
+      "supervised_tokens_cumulative": 34464
+    },
+    {
+      "id": "ami-EN2001b-00360",
+      "meeting": "EN2001b",
+      "original_exposure": 23,
+      "reversed_exposure": 281,
+      "start_s": 360,
+      "target_tokens": 90,
+      "supervised_tokens_cumulative": 34555
+    },
+    {
+      "id": "ami-EN2001b-00450",
+      "meeting": "EN2001b",
+      "original_exposure": 24,
+      "reversed_exposure": 282,
+      "start_s": 450,
+      "target_tokens": 149,
+      "supervised_tokens_cumulative": 34705
+    },
+    {
+      "id": "ami-EN2001b-00660",
+      "meeting": "EN2001b",
+      "original_exposure": 25,
+      "reversed_exposure": 283,
+      "start_s": 660,
+      "target_tokens": 110,
+      "supervised_tokens_cumulative": 34816
+    },
+    {
+      "id": "ami-EN2001b-00750",
+      "meeting": "EN2001b",
+      "original_exposure": 26,
+      "reversed_exposure": 284,
+      "start_s": 750,
+      "target_tokens": 81,
+      "supervised_tokens_cumulative": 34898
+    },
+    {
+      "id": "ami-EN2001b-01050",
+      "meeting": "EN2001b",
+      "original_exposure": 27,
+      "reversed_exposure": 285,
+      "start_s": 1050,
+      "target_tokens": 116,
+      "supervised_tokens_cumulative": 35015
+    },
+    {
+      "id": "ami-EN2001b-01140",
+      "meeting": "EN2001b",
+      "original_exposure": 28,
+      "reversed_exposure": 286,
+      "start_s": 1140,
+      "target_tokens": 98,
+      "supervised_tokens_cumulative": 35114
+    },
+    {
+      "id": "ami-EN2001b-01320",
+      "meeting": "EN2001b",
+      "original_exposure": 29,
+      "reversed_exposure": 287,
+      "start_s": 1320,
+      "target_tokens": 129,
+      "supervised_tokens_cumulative": 35244
+    },
+    {
+      "id": "ami-EN2001b-01440",
+      "meeting": "EN2001b",
+      "original_exposure": 30,
+      "reversed_exposure": 288,
+      "start_s": 1440,
+      "target_tokens": 109,
+      "supervised_tokens_cumulative": 35354
+    },
+    {
+      "id": "ami-EN2001b-01680",
+      "meeting": "EN2001b",
+      "original_exposure": 31,
+      "reversed_exposure": 289,
+      "start_s": 1680,
+      "target_tokens": 134,
+      "supervised_tokens_cumulative": 35489
+    },
+    {
+      "id": "ami-EN2001b-01830",
+      "meeting": "EN2001b",
+      "original_exposure": 32,
+      "reversed_exposure": 290,
+      "start_s": 1830,
+      "target_tokens": 141,
+      "supervised_tokens_cumulative": 35631
+    },
+    {
+      "id": "ami-EN2001b-01950",
+      "meeting": "EN2001b",
+      "original_exposure": 33,
+      "reversed_exposure": 291,
+      "start_s": 1950,
+      "target_tokens": 142,
+      "supervised_tokens_cumulative": 35774
+    },
+    {
+      "id": "ami-EN2001b-02190",
+      "meeting": "EN2001b",
+      "original_exposure": 34,
+      "reversed_exposure": 292,
+      "start_s": 2190,
+      "target_tokens": 107,
+      "supervised_tokens_cumulative": 35882
+    },
+    {
+      "id": "ami-EN2001b-02340",
+      "meeting": "EN2001b",
+      "original_exposure": 35,
+      "reversed_exposure": 293,
+      "start_s": 2340,
+      "target_tokens": 130,
+      "supervised_tokens_cumulative": 36013
+    },
+    {
+      "id": "ami-EN2001b-02460",
+      "meeting": "EN2001b",
+      "original_exposure": 36,
+      "reversed_exposure": 294,
+      "start_s": 2460,
+      "target_tokens": 93,
+      "supervised_tokens_cumulative": 36107
+    },
+    {
+      "id": "ami-EN2001b-02610",
+      "meeting": "EN2001b",
+      "original_exposure": 37,
+      "reversed_exposure": 295,
+      "start_s": 2610,
+      "target_tokens": 97,
+      "supervised_tokens_cumulative": 36205
+    },
+    {
+      "id": "ami-EN2001b-02700",
+      "meeting": "EN2001b",
+      "original_exposure": 38,
+      "reversed_exposure": 296,
+      "start_s": 2700,
+      "target_tokens": 141,
+      "supervised_tokens_cumulative": 36347
+    },
+    {
+      "id": "ami-EN2001b-02880",
+      "meeting": "EN2001b",
+      "original_exposure": 39,
+      "reversed_exposure": 297,
+      "start_s": 2880,
+      "target_tokens": 137,
+      "supervised_tokens_cumulative": 36485
+    },
+    {
+      "id": "ami-EN2001b-02970",
+      "meeting": "EN2001b",
+      "original_exposure": 40,
+      "reversed_exposure": 298,
+      "start_s": 2970,
+      "target_tokens": 150,
+      "supervised_tokens_cumulative": 36636
+    },
+    {
+      "id": "ami-EN2001b-03360",
+      "meeting": "EN2001b",
+      "original_exposure": 41,
+      "reversed_exposure": 299,
+      "start_s": 3360,
+      "target_tokens": 148,
+      "supervised_tokens_cumulative": 36785
+    },
+    {
+      "id": "ami-EN2001a-00060",
+      "meeting": "EN2001a",
+      "original_exposure": 1,
+      "reversed_exposure": 300,
+      "start_s": 60,
+      "target_tokens": 126,
+      "supervised_tokens_cumulative": 36912
+    },
+    {
+      "id": "ami-EN2001a-00210",
+      "meeting": "EN2001a",
+      "original_exposure": 2,
+      "reversed_exposure": 301,
+      "start_s": 210,
+      "target_tokens": 118,
+      "supervised_tokens_cumulative": 37031
+    },
+    {
+      "id": "ami-EN2001a-00510",
+      "meeting": "EN2001a",
+      "original_exposure": 3,
+      "reversed_exposure": 302,
+      "start_s": 510,
+      "target_tokens": 98,
+      "supervised_tokens_cumulative": 37130
+    },
+    {
+      "id": "ami-EN2001a-00600",
+      "meeting": "EN2001a",
+      "original_exposure": 4,
+      "reversed_exposure": 303,
+      "start_s": 600,
+      "target_tokens": 134,
+      "supervised_tokens_cumulative": 37265
+    },
+    {
+      "id": "ami-EN2001a-00930",
+      "meeting": "EN2001a",
+      "original_exposure": 5,
+      "reversed_exposure": 304,
+      "start_s": 930,
+      "target_tokens": 138,
+      "supervised_tokens_cumulative": 37404
+    },
+    {
+      "id": "ami-EN2001a-01110",
+      "meeting": "EN2001a",
+      "original_exposure": 6,
+      "reversed_exposure": 305,
+      "start_s": 1110,
+      "target_tokens": 93,
+      "supervised_tokens_cumulative": 37498
+    },
+    {
+      "id": "ami-EN2001a-01290",
+      "meeting": "EN2001a",
+      "original_exposure": 7,
+      "reversed_exposure": 306,
+      "start_s": 1290,
+      "target_tokens": 125,
+      "supervised_tokens_cumulative": 37624
+    },
+    {
+      "id": "ami-EN2001a-01500",
+      "meeting": "EN2001a",
+      "original_exposure": 8,
+      "reversed_exposure": 307,
+      "start_s": 1500,
+      "target_tokens": 138,
+      "supervised_tokens_cumulative": 37763
+    },
+    {
+      "id": "ami-EN2001a-01710",
+      "meeting": "EN2001a",
+      "original_exposure": 9,
+      "reversed_exposure": 308,
+      "start_s": 1710,
+      "target_tokens": 104,
+      "supervised_tokens_cumulative": 37868
+    },
+    {
+      "id": "ami-EN2001a-01860",
+      "meeting": "EN2001a",
+      "original_exposure": 10,
+      "reversed_exposure": 309,
+      "start_s": 1860,
+      "target_tokens": 124,
+      "supervised_tokens_cumulative": 37993
+    },
+    {
+      "id": "ami-EN2001a-02040",
+      "meeting": "EN2001a",
+      "original_exposure": 11,
+      "reversed_exposure": 310,
+      "start_s": 2040,
+      "target_tokens": 145,
+      "supervised_tokens_cumulative": 38139
+    },
+    {
+      "id": "ami-EN2001a-02310",
+      "meeting": "EN2001a",
+      "original_exposure": 12,
+      "reversed_exposure": 311,
+      "start_s": 2310,
+      "target_tokens": 147,
+      "supervised_tokens_cumulative": 38287
+    },
+    {
+      "id": "ami-EN2001a-02580",
+      "meeting": "EN2001a",
+      "original_exposure": 13,
+      "reversed_exposure": 312,
+      "start_s": 2580,
+      "target_tokens": 82,
+      "supervised_tokens_cumulative": 38370
+    },
+    {
+      "id": "ami-EN2001a-03240",
+      "meeting": "EN2001a",
+      "original_exposure": 14,
+      "reversed_exposure": 313,
+      "start_s": 3240,
+      "target_tokens": 124,
+      "supervised_tokens_cumulative": 38495
+    },
+    {
+      "id": "ami-EN2001a-03420",
+      "meeting": "EN2001a",
+      "original_exposure": 15,
+      "reversed_exposure": 314,
+      "start_s": 3420,
+      "target_tokens": 141,
+      "supervised_tokens_cumulative": 38637
+    },
+    {
+      "id": "ami-EN2001a-03630",
+      "meeting": "EN2001a",
+      "original_exposure": 16,
+      "reversed_exposure": 315,
+      "start_s": 3630,
+      "target_tokens": 86,
+      "supervised_tokens_cumulative": 38724
+    },
+    {
+      "id": "ami-EN2001a-03870",
+      "meeting": "EN2001a",
+      "original_exposure": 17,
+      "reversed_exposure": 316,
+      "start_s": 3870,
+      "target_tokens": 117,
+      "supervised_tokens_cumulative": 38842
+    },
+    {
+      "id": "ami-EN2001a-03990",
+      "meeting": "EN2001a",
+      "original_exposure": 18,
+      "reversed_exposure": 317,
+      "start_s": 3990,
+      "target_tokens": 113,
+      "supervised_tokens_cumulative": 38956
+    },
+    {
+      "id": "ami-EN2001a-04260",
+      "meeting": "EN2001a",
+      "original_exposure": 19,
+      "reversed_exposure": 318,
+      "start_s": 4260,
+      "target_tokens": 102,
+      "supervised_tokens_cumulative": 39059
+    },
+    {
+      "id": "ami-EN2001a-04590",
+      "meeting": "EN2001a",
+      "original_exposure": 20,
+      "reversed_exposure": 319,
+      "start_s": 4590,
+      "target_tokens": 144,
+      "supervised_tokens_cumulative": 39204
+    },
+    {
+      "id": "ami-EN2001a-05070",
+      "meeting": "EN2001a",
+      "original_exposure": 21,
+      "reversed_exposure": 320,
+      "start_s": 5070,
+      "target_tokens": 82,
+      "supervised_tokens_cumulative": 39287
+    }
+  ]
+}

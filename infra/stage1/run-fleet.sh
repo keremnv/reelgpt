@@ -12,7 +12,7 @@ case "${3:-modality}" in
     drain_minutes=26
     capacity_attempts=25
     ;;
-  ami)
+  ami|ami-reversal)
     worker_entry=infra/ami/worker.sh
     export REELGPT_GUEST_MINUTES=36 REELGPT_FLEET_MINUTES=39
     work_minutes=33
@@ -20,11 +20,20 @@ case "${3:-modality}" in
     capacity_attempts=50
     ;;
   *)
-    echo 'Usage: run-fleet.sh PAYLOAD NEW_PRIVATE_RUN_DIRECTORY [modality|ami]' >&2
+    echo 'Usage: run-fleet.sh PAYLOAD NEW_PRIVATE_RUN_DIRECTORY [modality|ami|ami-reversal]' >&2
     exit 2
     ;;
 esac
 root=$(cd "$(dirname "$0")/../.." && pwd)
+artifact_mode=none
+if [[ ${3:-modality} == ami-reversal ]]; then
+  artifact_mode=${REELGPT_ARTIFACT_MODE:-s3}
+  case "$artifact_mode" in
+    s3) "$root/infra/ami-reversal/archive.sh" verify ;;
+    private-ssh) ;;
+    *) echo 'Invalid AMI reversal artifact mode.' >&2; exit 2 ;;
+  esac
+fi
 payload=$(realpath "${1:?Usage: run-fleet.sh MASKED_PAYLOAD NEW_PRIVATE_RUN_DIRECTORY}")
 run=$(realpath -m "${2:?Provide a new private run directory}")
 [[ $run != "$payload" ]]
@@ -105,6 +114,7 @@ ssh "${ssh_opts[@]}" "$remote" "cd reelgpt-stage1; umask 077; nohup bash -c '
 ' </dev/null >/dev/null 2>&1 &"
 
 mkdir -m 700 collected
+printf '%s\n' "$artifact_mode" > artifact-mode.txt
 pull() {
   local file
   file=$(mktemp)
@@ -114,16 +124,33 @@ pull() {
   fi
   rm -f "$file"
 }
+archive_result() {
+  local phase=$1
+  shift
+  [[ $artifact_mode == s3 ]] || return 0
+  local bundle="artifact-$phase.tar.gz"
+  tar -czf "$bundle" -C collected "$@"
+  timeout 100s "$root/infra/ami-reversal/archive.sh" \
+    "$(cat tag)-$phase.tar.gz" "$bundle" "s3-$phase.tar.gz" > "s3-$phase-receipt.json"
+}
 while (( $(date +%s) < request + drain_minutes*60 )); do
   if status=$(ssh "${ssh_opts[@]}" "$remote" 'cat reelgpt-stage1/status 2>/dev/null'); then
     ssh "${ssh_opts[@]}" "$remote" \
       'cd reelgpt-stage1 && find results -type f -print0 | sort -z | xargs -0 -r sha256sum' > collected/output.sha256
     pull
     (cd collected && sha256sum --check output.sha256 > verification.log)
+    archive_result "status-$status" results worker.log output.sha256 verification.log
     cat collected/worker.log
     exit "$status"
   fi
   pull
+  if [[ $artifact_mode == s3 ]]; then
+    for seed in 42 43; do
+      if [[ -s collected/results/seed-$seed-verified.json && ! -s s3-seed-$seed-receipt.json ]]; then
+        archive_result "seed-$seed" "results/seed-$seed" "results/seed-$seed-verified.json"
+      fi
+    done
+  fi
   echo "[$(date -uIseconds)] Worker active. $(tail -n 1 collected/worker.log 2>/dev/null || true)"
   sleep 20
 done

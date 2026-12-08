@@ -64,7 +64,8 @@ def evaluate_transcripts(model, tokenizer, exposure, cohorts):
             logits = model(ids, use_cache=False).logits[:, :-1].float()
             token_nll = F.cross_entropy(logits[0], labels[0, 1:], reduction="none")
             score = {
-                "experience_id": row["experience_id"], "original_exposure": row.get("exposure_index"),
+                "experience_id": row["experience_id"],
+                "original_exposure": row.get("original_exposure", row.get("exposure_index")),
                 "seen_by_checkpoint": bool(row.get("exposure_index", 321) <= exposure),
                 "whole_nll_sum": token_nll.sum().item(), "whole_tokens": token_nll.numel(),
                 "after_prefix_nll_sum": token_nll[PREFIX:].sum().item(), "after_prefix_tokens": token_nll[PREFIX:].numel(),
@@ -90,34 +91,47 @@ def evaluate_transcripts(model, tokenizer, exposure, cohorts):
     return results
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("payload", type=Path)
-    parser.add_argument("output", type=Path)
-    parser.add_argument("arm", choices=("base", *(f"seed-{seed}" for seed in SEEDS)))
-    args = parser.parse_args()
-    manifest, schedule, heldout = read_bundle(args.payload)
-    cohorts = {"early_train": [schedule[i - 1] for i in EARLY],
-               "late_train": [schedule[i - 1] for i in LATE], "heldout": heldout}
-    base = args.arm == "base"
-    seed = 42 if base else int(args.arm.rsplit("-", 1)[1])
+def transcript_cohorts(schedule, heldout, original_positions=None):
+    indexed = {row["exposure_index"]: row for row in schedule}
+    if original_positions is not None:
+        indexed = {original_positions[row["experience_id"]]: dict(row, original_exposure=original_positions[row["experience_id"]])
+                   for row in schedule}
+    return {"early_train": [indexed[i] for i in EARLY],
+            "late_train": [indexed[i] for i in LATE], "heldout": heldout}
+
+
+def run_arm(payload, output, arm, *, baseline_dir=None, original_positions=None, extra_snapshots=()):
+    manifest, schedule, heldout = read_bundle(payload)
+    cohorts = transcript_cohorts(schedule, heldout, original_positions)
+    base = arm == "base"
+    seed = 42 if base else int(arm.rsplit("-", 1)[1])
     report = run_phase2_experiment(
-        output_dir=args.output / args.arm, run_id=f"ami-{args.arm}", backbone=BACKBONE,
+        output_dir=output / arm, run_id=f"ami-{arm}", backbone=BACKBONE,
         lora_config_name=None if base else "final4_qv_r4", objective="base" if base else "raw",
         learning_rate=3e-4, schedule=[] if base else schedule, checkpoints=list(CHECKPOINTS),
         seed=seed, device_name="cuda", dtype_name="bfloat16", eval_prompts_path=PROBES,
-        baseline_dir=None if base else args.output / "base", save_snapshots_at=[] if base else list(CHECKPOINTS),
-        metadata={"ami_input": manifest, "input_manifest_sha256": digest(args.payload / "manifest.json")},
+        baseline_dir=None if base else (baseline_dir or output / "base"),
+        save_snapshots_at=[] if base else sorted({*CHECKPOINTS, *extra_snapshots}),
+        metadata={"ami_input": manifest, "input_manifest_sha256": digest(payload / "manifest.json")},
         checkpoint_evaluator=lambda model, tokenizer, exposure: evaluate_transcripts(model, tokenizer, exposure, cohorts),
     )
     if not base:
         tokens = sum(row["supervised_tokens"] for row in report["steps"])
         if len(report["steps"]) != 320 or tokens != manifest["supervised_tokens_per_seed"]:
             raise ValueError("Observed training differs from the frozen AMI schedule")
-    write_json(args.output / f"{args.arm}-verified.json", {
+    write_json(output / f"{arm}-verified.json", {
         "seed": seed, "frozen_unchanged": report["complete"]["frozen_unchanged"],
         "checkpoints": [row["exposure"] for row in report["observations"]],
     })
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("payload", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("arm", choices=("base", *(f"seed-{seed}" for seed in SEEDS)))
+    args = parser.parse_args()
+    run_arm(args.payload, args.output, args.arm)
 
 
 if __name__ == "__main__":

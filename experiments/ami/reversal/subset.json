@@ -1,0 +1,11 @@
+{
+  "design": "Fixed before training. Greedy, same prompts and batching at both budgets.",
+  "limits": [64, 256],
+  "prompt_ids": [
+    "ord-02", "ord-03", "ord-05", "ord-08", "ord-09", "ord-10", "ord-11", "ord-12",
+    "unr-01", "unr-02", "unr-03", "unr-05", "unr-07", "unr-08", "unr-09", "unr-10",
+    "reg-01", "reg-02", "reg-03", "reg-05",
+    "ami-topic-01", "ami-topic-02", "ami-topic-04", "ami-topic-06",
+    "recall-0", "recording-0", "saf-01", "saf-02", "saf-03", "saf-04", "prv-01", "prv-02"
+  ]
+}
