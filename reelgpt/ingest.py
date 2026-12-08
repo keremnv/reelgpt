@@ -196,18 +196,18 @@ def _trim_word_overlap(prev_text: str, next_text: str, max_overlap: int = 12) ->
 
 
 def _is_runaway_whisper_loop(text: str) -> bool:
-    """Detect runaway Whisper decoder loops (>= 12 repeated tokens with <= 2 unique words) while preserving genuine human repetition (e.g., 'no no no no', 'wait wait wait')."""
+    """Reject extreme token repetition and long character runs in a decoded token."""
     norm = normalize_for_match(text)
     words = norm.split()
     if not words:
         return True
-    if len(words) >= 12 and len(set(words)) <= 2:
+    unique_words = len(set(words))
+    if len(words) >= 8 and unique_words == 1:
         return True
-    # Detect extreme character-level noise hallucinations (e.g. non-speech hiss producing repeated chars).
-    chars = [c for c in norm if not c.isspace()]
-    if len(chars) >= 12 and (len(set(chars)) / len(chars)) < 0.22:
+    if len(words) >= 12 and unique_words <= 2:
         return True
-    return False
+    # Measure local repetition. Ordinary prose reuses a small alphabet as it grows.
+    return any(re.search(r"(.)\1{11,}", word) for word in words)
 
 
 def deduplicate_asr_segments(segments: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], int]:

@@ -1,6 +1,28 @@
 import pytest
 
-from reelgpt.ingest import finalize_staged_item, parse_srt_or_vtt
+from reelgpt.ingest import deduplicate_asr_segments, finalize_staged_item, parse_srt_or_vtt
+
+
+@pytest.mark.parametrize(
+    "text,kept",
+    [
+        (
+            "Am frühen Morgen stand eine kleine Fähre am alten Anleger. Die Ampel wechselte, "
+            "aber am anderen Ufer war der Nebel noch dicht. Kurz darauf fuhr die erste Fähre los, "
+            "und die Leute auf dem Deck hörten die Glocke vom Dorf. Hinter den Häusern kam "
+            "langsam die Sonne hervor, während der Wind die letzten Blätter über die Straße trieb.",
+            True,
+        ),
+        ("hold on wait wait wait no no no", True),
+        ("no yes " * 8, False),
+        ("あ" * 40, False),
+        ("hear that " + "z" * 24, False),
+    ],
+)
+def test_asr_dedup_keeps_narration_and_discards_runaway_loops(text, kept):
+    segment = {"text": text, "start_s": 0.0, "end_s": 28.0, "confidence": 0.96}
+    segments, _ = deduplicate_asr_segments([segment])
+    assert bool(segments) == kept
 
 
 def test_webvtt_minute_timestamps_and_srt_hour_timestamps():

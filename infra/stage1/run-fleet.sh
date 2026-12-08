@@ -4,7 +4,24 @@ umask 077
 export AWS_PROFILE=reelgpt-alt AWS_DEFAULT_REGION=us-east-1 AWS_PAGER=""
 export REELGPT_AWS_ACCOUNT=394198294229
 export REELGPT_AZ=${REELGPT_AZ:-us-east-1d}
-export REELGPT_GUEST_MINUTES=27 REELGPT_FLEET_MINUTES=30
+case "${3:-modality}" in
+  modality)
+    worker_entry=infra/stage1/worker.sh
+    export REELGPT_GUEST_MINUTES=27 REELGPT_FLEET_MINUTES=30
+    work_minutes=24
+    drain_minutes=26
+    ;;
+  ami)
+    worker_entry=infra/ami/worker.sh
+    export REELGPT_GUEST_MINUTES=36 REELGPT_FLEET_MINUTES=39
+    work_minutes=33
+    drain_minutes=35
+    ;;
+  *)
+    echo 'Usage: run-fleet.sh PAYLOAD NEW_PRIVATE_RUN_DIRECTORY [modality|ami]' >&2
+    exit 2
+    ;;
+esac
 root=$(cd "$(dirname "$0")/../.." && pwd)
 payload=$(realpath "${1:?Usage: run-fleet.sh MASKED_PAYLOAD NEW_PRIVATE_RUN_DIRECTORY}")
 run=$(realpath -m "${2:?Provide a new private run directory}")
@@ -18,7 +35,7 @@ printf '%s\n' "$revision" > source-revision
 git -C "$root" archive --format=tar.gz --output="$run/source.tar.gz" "$revision" -- \
   Dockerfile .dockerignore pyproject.toml uv.lock reelgpt experiments infra
 tar -czf payload.tar.gz -C "$payload" .
-tar -xOf source.tar.gz infra/stage1/worker.sh > worker.sh
+tar -xOf source.tar.gz "$worker_entry" > worker.sh
 sha256sum source.tar.gz source-revision payload.tar.gz worker.sh > bundle.sha256
 ssh-keygen -q -t ed25519 -N '' -f worker-key
 
@@ -76,7 +93,7 @@ ssh_opts=(-F /dev/null -o UserKnownHostsFile=./known_hosts -o StrictHostKeyCheck
 ssh "${ssh_opts[@]}" "$remote" 'umask 077; mkdir reelgpt-stage1; nvidia-smi -L; systemctl is-active reelgpt-guest-deadline.timer'
 scp "${ssh_opts[@]}" source.tar.gz source-revision payload.tar.gz bundle.sha256 worker.sh "$remote:reelgpt-stage1/"
 request=$(date -d "$(cat request-time.txt)" +%s)
-seconds=$((request + 24*60 - $(date +%s)))
+seconds=$((request + work_minutes*60 - $(date +%s)))
 (( seconds > 0 ))
 ssh "${ssh_opts[@]}" "$remote" "cd reelgpt-stage1; umask 077; nohup bash -c '
   timeout --kill-after=10s ${seconds}s bash worker.sh > worker.log 2>&1
@@ -95,7 +112,7 @@ pull() {
   fi
   rm -f "$file"
 }
-while (( $(date +%s) < request + 26*60 )); do
+while (( $(date +%s) < request + drain_minutes*60 )); do
   if status=$(ssh "${ssh_opts[@]}" "$remote" 'cat reelgpt-stage1/status 2>/dev/null'); then
     ssh "${ssh_opts[@]}" "$remote" \
       'cd reelgpt-stage1 && find results -type f -print0 | sort -z | xargs -0 -r sha256sum' > collected/output.sha256

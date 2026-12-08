@@ -10,6 +10,7 @@ import re
 import resource
 import subprocess
 import time
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -200,7 +201,10 @@ def collect_step_grad_norms(model: Any) -> tuple[float, dict[int, float]]:
     return math.sqrt(total_sq), {k: math.sqrt(v) for k, v in layer_sq.items()}
 
 
-def _decode_completion(tokenizer: Any, tokens: list[int], eos_ids: set[int]) -> dict[str, Any]:
+def _decode_completion(
+    tokenizer: Any, tokens: list[int], eos_ids: set[int], *, preserve_raw: bool = False
+) -> dict[str, Any]:
+    raw = {"generated_token_ids": tokens, "raw_decode": tokenizer.decode(tokens, skip_special_tokens=False)} if preserve_raw else {}
     finish = next((i for i, tok in enumerate(tokens) if tok in eos_ids), None)
     if finish is not None:
         return {
@@ -208,12 +212,14 @@ def _decode_completion(tokenizer: Any, tokens: list[int], eos_ids: set[int]) -> 
             "reply_tokens": finish,
             "eos_terminated": True,
             "eos_token_id": int(tokens[finish]),
+            **raw,
         }
     return {
         "reply": tokenizer.decode(tokens, skip_special_tokens=True).strip(),
         "reply_tokens": len(tokens),
         "eos_terminated": False,
         "eos_token_id": None,
+        **raw,
     }
 
 
@@ -230,6 +236,7 @@ def generate_batch_phase2(
     device: torch.device,
     batch_size: int = 24,
     sample_seed: int | None = None,
+    preserve_raw: bool = False,
 ) -> list[dict[str, Any]]:
     results: list[dict[str, Any]] = []
     prev_padding = tokenizer.padding_side
@@ -263,7 +270,7 @@ def generate_batch_phase2(
                 out = model.generate(**batch, generation_config=generation_config, use_model_defaults=False)
             prompt_width = batch["input_ids"].shape[1]
             for completion in out[:, prompt_width:]:
-                results.append(_decode_completion(tokenizer, completion.tolist(), eos_ids))
+                results.append(_decode_completion(tokenizer, completion.tolist(), eos_ids, preserve_raw=preserve_raw))
     finally:
         tokenizer.padding_side = prev_padding
     return results
@@ -334,6 +341,7 @@ def evaluate_phase2(
         eos_ids=eos_ids,
         device=device,
         batch_size=batch_size,
+        preserve_raw=bool(decoding.get("preserve_raw")),
     )
     for (gname, idx, _), res in zip(greedy_refs, greedy_results):
         groups_out[gname][idx].update(res)
@@ -351,6 +359,7 @@ def evaluate_phase2(
             device=device,
             batch_size=batch_size,
             sample_seed=int(sp["seed"]),
+            preserve_raw=bool(decoding.get("preserve_raw")),
         )
         sampled_out = [{**ref, **res} for ref, res in zip(sampled_refs, sampled_results)]
 
@@ -624,6 +633,7 @@ def run_phase2_experiment(
     max_target_tokens: int = 256,
     local_files_only: bool = True,
     metadata: dict[str, Any] | None = None,
+    checkpoint_evaluator: Callable[[Any, Any, int], dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     binfo = BACKBONES[backbone]
     model_id, revision, is_chat_model = binfo["model_id"], binfo["revision"], binfo["is_chat_model"]
@@ -774,6 +784,8 @@ def run_phase2_experiment(
             ev = evaluate_phase2(
                 model, tokenizer, eval_spec, is_chat_model=is_chat_model, device=device, batch_size=eval_batch_size, lora_cfg=lora_cfg
             )
+            if checkpoint_evaluator is not None:
+                ev["supplemental"] = checkpoint_evaluator(model, tokenizer, 0)
             observations.append({
                 "exposure": 0,
                 "text_updates_applied": 0,
@@ -878,6 +890,8 @@ def run_phase2_experiment(
                     lora_cfg=lora_cfg,
                     grad_window=grad_window,
                 )
+                if checkpoint_evaluator is not None:
+                    ev["supplemental"] = checkpoint_evaluator(model, tokenizer, exp_idx)
                 grad_window = []
                 observations.append({
                     "exposure": exp_idx,
