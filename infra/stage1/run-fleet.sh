@@ -10,12 +10,14 @@ case "${3:-modality}" in
     export REELGPT_GUEST_MINUTES=27 REELGPT_FLEET_MINUTES=30
     work_minutes=24
     drain_minutes=26
+    capacity_attempts=25
     ;;
   ami)
     worker_entry=infra/ami/worker.sh
     export REELGPT_GUEST_MINUTES=36 REELGPT_FLEET_MINUTES=39
     work_minutes=33
     drain_minutes=35
+    capacity_attempts=50
     ;;
   *)
     echo 'Usage: run-fleet.sh PAYLOAD NEW_PRIVATE_RUN_DIRECTORY [modality|ami]' >&2
@@ -59,7 +61,7 @@ trap 'exit 143' TERM
 "$root/infra/phase2/prepare.sh"
 
 host=
-for attempt in {1..25}; do
+for (( attempt=1; attempt<=capacity_attempts; attempt++ )); do
   host=$(aws ec2 describe-fleet-instances --fleet-id "$(cat fleet)" --query 'ActiveInstances[0].InstanceId' --output text)
   [[ $host != i-* ]] || break
   sleep 5
