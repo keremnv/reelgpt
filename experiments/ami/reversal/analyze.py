@@ -7,7 +7,7 @@ import re
 from statistics import mean
 
 from experiments.ami.analyze import CONVERSATIONAL, behavior, index_transcripts, verify_seed
-from experiments.ami.reversal.prepare import SUBSET
+from experiments.ami.reversal.prepare import BASELINE_RESULT, SUBSET
 from experiments.ami.reversal.work import verify_payload
 from experiments.ami.run import CHECKPOINTS, PROBES, SEEDS
 from experiments.longitudinal.metrics import ngram_repeat_rate, token_jaccard_distance, words_of
@@ -125,6 +125,10 @@ def main():
     cloud = fleet_record(args.private_run)
     output = args.private_run / "collected/results"
     reference = args.original_results / "results"
+    original_checksums = args.original_results / "output.sha256"
+    if digest(original_checksums) != load(BASELINE_RESULT)["cloud"]["private_output_manifest_sha256"]:
+        raise ValueError("Original output manifest differs from the committed experiment")
+    expected = dict((name, value) for value, name in (line.split(maxsplit=1) for line in original_checksums.read_text().splitlines()))
     base = load(reference / "base/observations.json")[0]
     eval_spec = load(PROBES)
     ids = load(SUBSET)["prompt_ids"]
@@ -136,6 +140,8 @@ def main():
     new_manifest_hash = digest(args.payload / "reversed/manifest.json")
     for seed in SEEDS:
         arm = f"seed-{seed}"
+        if digest(reference / arm / "report.json") != expected[f"results/{arm}/report.json"]:
+            raise ValueError(f"Original observation checksum mismatch for {arm}")
         original, reverse = load(reference / arm / "report.json"), load(output / arm / "report.json")
         if any(original["manifest"][key] != reverse["manifest"][key] for key in FIXED):
             raise ValueError(f"Fixed model or training settings changed for seed {seed}")
@@ -166,11 +172,15 @@ def main():
                 paired[key] = record
         aux[arm] = {"elapsed_seconds": reverse["complete"]["elapsed_seconds"],
                     "training_seconds": reverse["complete"]["train_seconds_total"], "snapshots": states}
-    if not all(load(output / "recovery/summary.json")["checks"].values()):
+    recovery = load(output / "recovery/summary.json")
+    if not all(recovery["checks"].values()):
         raise ValueError("Fresh-process recovery failed")
     write_json(args.output, {
         "cloud": cloud, "source_revision": (output / "source-revision").read_text().strip(),
         "worker_image_id": (output / "image-id.txt").read_text().strip(), "subset_sha256": digest(SUBSET),
+        "gpu": (output / "gpu.csv").read_text().strip(),
+        "python_versions_sha256": digest(output / "python-versions.txt"),
+        "recovery": {key: recovery[key] for key in ("checks", "device", "steps", "supervised_tokens")},
         "paired": paired, "comparisons": comparisons, "checkpoints": aux,
         "training_source_lexicon": {"original": lexical_distribution(ordered), "reversed": lexical_distribution(schedule)},
         "seed_separation": {order: {exposure: separation(states["seed-42"][exposure], states["seed-43"][exposure])

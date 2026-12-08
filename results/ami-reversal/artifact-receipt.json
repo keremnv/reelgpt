@@ -1,0 +1,9 @@
+{
+  "storage_mode": "owner-approved private SSH archive",
+  "archive": "ami-reversal-private.tar.gz",
+  "archive_sha256": "85e1ad73aefe386074d8782ab1d719b9bcc717e116894cfea7b18eb09a2fe24b",
+  "archive_bytes": 17960168,
+  "worker_file_count": 124,
+  "worker_file_manifest_sha256": "33d86f54f640042f5e7cbd0a1e82dd8abc12acd8c302424c56571bd39ddb8898",
+  "archive_restore_verified": true
+}
