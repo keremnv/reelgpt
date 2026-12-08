@@ -2,7 +2,8 @@
 set -euo pipefail
 umask 077
 export AWS_PROFILE=reelgpt-alt AWS_DEFAULT_REGION=us-east-1 AWS_PAGER=""
-export REELGPT_AWS_ACCOUNT=394198294229 REELGPT_AZ=us-east-1d
+export REELGPT_AWS_ACCOUNT=394198294229
+export REELGPT_AZ=${REELGPT_AZ:-us-east-1d}
 export REELGPT_GUEST_MINUTES=27 REELGPT_FLEET_MINUTES=30
 root=$(cd "$(dirname "$0")/../.." && pwd)
 payload=$(realpath "${1:?Usage: run-fleet.sh MASKED_PAYLOAD NEW_PRIVATE_RUN_DIRECTORY}")
