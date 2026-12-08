@@ -1,0 +1,435 @@
+{
+  "seed": "reelgpt-stage1-2026-12-08",
+  "source_manifests": {
+    "phase2-peertube": "b2aca0d447c98cbcc84ad30d7f02839cd710ba209c94c5c89c9b2dfefbc6d4cd",
+    "overnight-media": "400f05183929fdb6918ec910163d3f049ae74947b165cae1ee3bd9bb6f048ef7"
+  },
+  "inputs": [
+    {
+      "experience_id": "pt-060-299c10b6aac6",
+      "pool": "phase2-peertube",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/pt-060-299c10b6aac6.mp4",
+        "sha256": "74aef1ae52205f067600926d5563282316e761701bec2ad33eca33b410133733"
+      }
+    },
+    {
+      "experience_id": "pt-048-92d5ec743963",
+      "pool": "phase2-peertube",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/pt-048-92d5ec743963.mp4",
+        "sha256": "c219ef3cfa19dab741a0a37f78d4051d57add849923c3ba7b33e3b53e174b6af"
+      },
+      "subtitle_path": {
+        "path": "subtitles/pt-048-92d5ec743963.vtt",
+        "sha256": "c5ab6b388f9cd078f5ebbfc3096affa8113b119e8c2beec3cc3b551604468fcd"
+      }
+    },
+    {
+      "experience_id": "pt-031-384d8b78fba8",
+      "pool": "phase2-peertube",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/pt-031-384d8b78fba8.mp4",
+        "sha256": "c8488bdeffba394feb2ce73c08e8520974fb3a4535a0da63cd3665dcb962a7e9"
+      },
+      "subtitle_path": {
+        "path": "subtitles/pt-031-384d8b78fba8.vtt",
+        "sha256": "520861e52b73f2efe16188a90fb3fe6d518c95935dbf792aa441f18823f0ad31"
+      }
+    },
+    {
+      "experience_id": "pt-005-f9e6bbabf022",
+      "pool": "phase2-peertube",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/pt-005-f9e6bbabf022.mp4",
+        "sha256": "0bb135a679120a91104904a78bf3a92db36fe677bf8089ad6bdab3383b86a577"
+      }
+    },
+    {
+      "experience_id": "pt-004-acbe53257d24",
+      "pool": "phase2-peertube",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/pt-004-acbe53257d24.mp4",
+        "sha256": "a074837aa55205e0889bb68b9915c5c02444dafa8b3c8f1da61b43b68c369f7b"
+      }
+    },
+    {
+      "experience_id": "pt-061-2f86a16867f3",
+      "pool": "phase2-peertube",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/pt-061-2f86a16867f3.mp4",
+        "sha256": "925efd5ade57c2dffa6b8916b05c3f257a5cc152ce169b9acd55f300c4d23f71"
+      }
+    },
+    {
+      "experience_id": "pt-010-62db58ca1c0b",
+      "pool": "phase2-peertube",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/pt-010-62db58ca1c0b.mp4",
+        "sha256": "775bf8795783118df51d8512969e79ca09587b9497d30ae412b3690541f7c9c6"
+      },
+      "subtitle_path": {
+        "path": "subtitles/pt-010-62db58ca1c0b.vtt",
+        "sha256": "93937fc7be0adb5720473475a469fa99034b0d638e003c1176a37c9bb1e4c07f"
+      }
+    },
+    {
+      "experience_id": "pt-033-64d16644a733",
+      "pool": "phase2-peertube",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/pt-033-64d16644a733.mp4",
+        "sha256": "7466c66565e5e7f5dc09d79d92083614262c8c0a6163d3214b2f7f0081570cba"
+      }
+    },
+    {
+      "experience_id": "pt-015-5d4e7ac892fe",
+      "pool": "phase2-peertube",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/pt-015-5d4e7ac892fe.mp4",
+        "sha256": "4febcbffa94c0725bb7e3e6a6f160d502fa19e3014df47f5e3e89c99b0ce8084"
+      }
+    },
+    {
+      "experience_id": "pt-063-99d2744733b0",
+      "pool": "phase2-peertube",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/pt-063-99d2744733b0.mp4",
+        "sha256": "53496895bf16863f65c6ae61ca43aabfde28a8e74f2aaeef5f9d33b329db9d1d"
+      }
+    },
+    {
+      "experience_id": "pt-027-69dd5c006c1b",
+      "pool": "phase2-peertube",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/pt-027-69dd5c006c1b.mp4",
+        "sha256": "1db021bb097fe0e2ad1fb9f3794d1461339c0a2f2c3f293cf2e66baf9c3f314f"
+      }
+    },
+    {
+      "experience_id": "pt-059-d80d1e294501",
+      "pool": "phase2-peertube",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/pt-059-d80d1e294501.mp4",
+        "sha256": "654e715503daf67c8db17ba6f06a4749064574b9990db18c1b7fa8696e0a60b8"
+      }
+    },
+    {
+      "experience_id": "pt-035-dc2b19348553",
+      "pool": "phase2-peertube",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/pt-035-dc2b19348553.mp4",
+        "sha256": "e4de0d71baad4ebbc55622fdc7f246cba737f6af8a1a7a84e2fc1f29708dba2a"
+      },
+      "subtitle_path": {
+        "path": "subtitles/pt-035-dc2b19348553.vtt",
+        "sha256": "8eb5aec53542eaedb7502b22fb677161abba1e265b1338f1af1369a1f689837c"
+      }
+    },
+    {
+      "experience_id": "pt-026-716448fcd679",
+      "pool": "phase2-peertube",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/pt-026-716448fcd679.mp4",
+        "sha256": "943d7070d98b96a1d5a043af845dae69ddffa7c86c3565ec2b33f9ccc3fe921f"
+      },
+      "subtitle_path": {
+        "path": "subtitles/pt-026-716448fcd679.vtt",
+        "sha256": "1ab31d38b37223f0f9eb32ac2c114b0a6fb5969f9c5aa9e52980aaac0cef6ddc"
+      }
+    },
+    {
+      "experience_id": "pt-008-8dbd808d63ce",
+      "pool": "phase2-peertube",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/pt-008-8dbd808d63ce.mp4",
+        "sha256": "3b743fc91cff3e5053542bffe51a0e359e4031487baefd1a3b258712903fc08e"
+      }
+    },
+    {
+      "experience_id": "pt-047-e4fe495e6cb6",
+      "pool": "phase2-peertube",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/pt-047-e4fe495e6cb6.mp4",
+        "sha256": "468655e74b90d6ec03a7037d3309dc5859748ae77d91e5ca6ef5a0c7628c9451"
+      },
+      "subtitle_path": {
+        "path": "subtitles/pt-047-e4fe495e6cb6.vtt",
+        "sha256": "95a55aa3753515c4c08bbccac151269e585f97e055525902ae35a40317fbce2b"
+      }
+    },
+    {
+      "experience_id": "pt-016-2f64fcfc64ad",
+      "pool": "phase2-peertube",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/pt-016-2f64fcfc64ad.mp4",
+        "sha256": "d75105fe084a757a28937c7ad9f598e87b35f4e844297b302ecc8f5af2bfdcee"
+      },
+      "subtitle_path": {
+        "path": "subtitles/pt-016-2f64fcfc64ad.vtt",
+        "sha256": "3d2c9e162cb519b342f1eea5d5f72b42e5b414e07b73cacd2e0bd1503dd98a23"
+      }
+    },
+    {
+      "experience_id": "pt-034-ff62dae29f1e",
+      "pool": "phase2-peertube",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/pt-034-ff62dae29f1e.mp4",
+        "sha256": "55d0dc3d0c14dabb7ae101729d3aa850c1b1092862274e2dc5ed06065aa93e04"
+      },
+      "subtitle_path": {
+        "path": "subtitles/pt-034-ff62dae29f1e.vtt",
+        "sha256": "f60625e0ce2e6be2eacac6fca0aaf3ca29c1942988f2041a3e34c0292d66406d"
+      }
+    },
+    {
+      "experience_id": "pt-042-3f1cb9dbf823",
+      "pool": "phase2-peertube",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/pt-042-3f1cb9dbf823.mp4",
+        "sha256": "6d658ac67764408ca66845a7487c574a3133165257f25fb1d3c9f7ba39a7f43f"
+      }
+    },
+    {
+      "experience_id": "pt-007-f7f17749e60e",
+      "pool": "phase2-peertube",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/pt-007-f7f17749e60e.mp4",
+        "sha256": "35f08d2f91ef47e356ec2a4f7afa58a8a05aad53a2bdd0ad979aa8ecf7bd524c"
+      }
+    },
+    {
+      "experience_id": "pt-043-ff72c56cbfab",
+      "pool": "phase2-peertube",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/pt-043-ff72c56cbfab.mp4",
+        "sha256": "888138ea8644d13adede84b1eb839bc55d2f66e0f8bea41b5a61543a2fe424aa"
+      },
+      "subtitle_path": {
+        "path": "subtitles/pt-043-ff72c56cbfab.vtt",
+        "sha256": "22d846614399a61f4c7005582868f3256303daf8a6e224603b61db5514e22fb2"
+      }
+    },
+    {
+      "experience_id": "pt-021-152166daf3de",
+      "pool": "phase2-peertube",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/pt-021-152166daf3de.mp4",
+        "sha256": "0aedab6c335bd70a756228f34aa2bb19b2b43b82f76da897a32a5e8965d2095f"
+      },
+      "subtitle_path": {
+        "path": "subtitles/pt-021-152166daf3de.vtt",
+        "sha256": "93bb4cc2796b888209c8e6d48e0fd6c33e534ba0d9ed0affe9c36beded1b0217"
+      }
+    },
+    {
+      "experience_id": "pt-023-9bba5ecf19af",
+      "pool": "phase2-peertube",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/pt-023-9bba5ecf19af.mp4",
+        "sha256": "559e06febd9c7611a81accc41ee1d82a48e37090c51fc34a2f1392128d636dae"
+      }
+    },
+    {
+      "experience_id": "pt-012-0b34e36e8efb",
+      "pool": "phase2-peertube",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/pt-012-0b34e36e8efb.mp4",
+        "sha256": "ec9d3b7bd91715eda3ac6f862aa32d10efc81d7e85b3b9555d868e7c7c4a031f"
+      },
+      "subtitle_path": {
+        "path": "subtitles/pt-012-0b34e36e8efb.vtt",
+        "sha256": "bd71292caf866af6b3ce3ba25b554501a35f4e4cf20c9bd1776c205571feb9b1"
+      }
+    },
+    {
+      "experience_id": "pt-062-aecde4727580",
+      "pool": "phase2-peertube",
+      "role": "known_corrupt_control",
+      "local_path": {
+        "path": "videos/pt-062-aecde4727580.mp4",
+        "sha256": "5283525b1a5917e9ee1d9e2f5de918c12247322d3abaf70528e689c465e6bd85"
+      }
+    },
+    {
+      "experience_id": "pt-052-82b5b9f4cf56",
+      "pool": "phase2-peertube",
+      "role": "known_corrupt_control",
+      "local_path": {
+        "path": "videos/pt-052-82b5b9f4cf56.mp4",
+        "sha256": "92926295f37370039c3f72297b5e94dcdd66d19e9132b357285437cd0b7b6098"
+      }
+    },
+    {
+      "experience_id": "wm-054-dd1cb482d599",
+      "pool": "overnight-media",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/wm-054-dd1cb482d599.webm",
+        "sha256": "cec81e01c51e1dfad1549bd72f2fa967171f2b5d8f32a495866a0d0baaae07a1"
+      }
+    },
+    {
+      "experience_id": "wm-025-99c5dc36de4f",
+      "pool": "overnight-media",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/wm-025-99c5dc36de4f.webm",
+        "sha256": "cfcbd4db1159fd2e1a2a731e75af84171640ab9a763d83a210768cc0cd0b88f4"
+      }
+    },
+    {
+      "experience_id": "wm-112-d26e9f1caa6c",
+      "pool": "overnight-media",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/wm-112-d26e9f1caa6c.webm",
+        "sha256": "14ec38de3f75c2657a662bc5681b8320b33460f847618156d7e779835e5aafda"
+      }
+    },
+    {
+      "experience_id": "wm-135-392e8a5cbf58",
+      "pool": "overnight-media",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/wm-135-392e8a5cbf58.webm",
+        "sha256": "23c4c6ef7ab8d26e49417475e348069a71aca2426f1e8d76d2e3f2dab2d24067"
+      },
+      "subtitle_path": {
+        "path": "subtitles/wm-135-392e8a5cbf58.srt",
+        "sha256": "2a5a6b49d607de3ae928546939374ab317dedfa7646483b3eec84b834cd6d269"
+      }
+    },
+    {
+      "experience_id": "wm-073-7fc4ecf8bbf7",
+      "pool": "overnight-media",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/wm-073-7fc4ecf8bbf7.webm",
+        "sha256": "972c66c80a64b200fd4bcd67e67b43cbcdc7800d368da9d5c3bdac0044f27724"
+      }
+    },
+    {
+      "experience_id": "wm-110-82ed9e367e8f",
+      "pool": "overnight-media",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/wm-110-82ed9e367e8f.webm",
+        "sha256": "bc23ac158c77650f9618991030d49cacc710c11c8ba6f604e7bc94d0912a4627"
+      }
+    },
+    {
+      "experience_id": "wm-042-05a43c07b715",
+      "pool": "overnight-media",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/wm-042-05a43c07b715.webm",
+        "sha256": "72638b6de5b19908138e50a55dce40b9ab82d762d8f195df003cf773eff94ae8"
+      }
+    },
+    {
+      "experience_id": "wm-067-f3a0e68a6dca",
+      "pool": "overnight-media",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/wm-067-f3a0e68a6dca.webm",
+        "sha256": "b6fb277c33841273f1ff8c7a5d11f7441e678fb2fc9e058311dbdfa4487cf95c"
+      }
+    },
+    {
+      "experience_id": "wm-013-0ee8fe1d8aec",
+      "pool": "overnight-media",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/wm-013-0ee8fe1d8aec.webm",
+        "sha256": "ea5a94f2c94d16d9fcb45041eeff57cb4dc061c054b3cc3310c8225d78a5b2ad"
+      }
+    },
+    {
+      "experience_id": "wm-031-ba2762bbdaf6",
+      "pool": "overnight-media",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/wm-031-ba2762bbdaf6.webm",
+        "sha256": "232fe540a75bc5e9d57d5462c903ce1d31181be3a04136c3e07ffd1615effda0"
+      }
+    },
+    {
+      "experience_id": "wm-006-b36012e27556",
+      "pool": "overnight-media",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/wm-006-b36012e27556.webm",
+        "sha256": "4d355143632f89af9bee10edbe446aaf7ac1cf69b0afa6ad0c68244c9d914e47"
+      }
+    },
+    {
+      "experience_id": "wm-092-04cdfd116f8b",
+      "pool": "overnight-media",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/wm-092-04cdfd116f8b.webm",
+        "sha256": "5d906c5795c319095bcc4305e148da42f35076aa6c5f11cd3d4036f05b240d16"
+      }
+    },
+    {
+      "experience_id": "wm-118-1f82ec34e15a",
+      "pool": "overnight-media",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/wm-118-1f82ec34e15a.webm",
+        "sha256": "e0ebb4668fbb525922de3d93f806bb22182cccf668f7f9920814173717a7072d"
+      }
+    },
+    {
+      "experience_id": "wm-045-4640a67ef086",
+      "pool": "overnight-media",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/wm-045-4640a67ef086.webm",
+        "sha256": "475c20c313572f55e804a6dfc3de7f1e7f3609d3ccd47130a0343c0713df300a"
+      }
+    },
+    {
+      "experience_id": "wm-024-212207e3b2d4",
+      "pool": "overnight-media",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/wm-024-212207e3b2d4.webm",
+        "sha256": "4c3778698f269aba0d7c8c8a051aa5dbc9eff0d6de950fc9fa4492b93eea5f7b"
+      }
+    },
+    {
+      "experience_id": "wm-055-d8a2ebb2075b",
+      "pool": "overnight-media",
+      "role": "pilot",
+      "local_path": {
+        "path": "videos/wm-055-d8a2ebb2075b.webm",
+        "sha256": "ce9ccaf547472f7ff0a878b564642da6368eb11f5f46a3089591c41ca71e35f3"
+      }
+    }
+  ]
+}

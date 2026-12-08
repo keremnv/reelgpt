@@ -50,9 +50,8 @@ _TAG_RE = re.compile(r"<[^>]+>")
 _WS_RE = re.compile(r"\s+")
 _WORD_RE = re.compile(r"[^\W_]+", re.UNICODE)
 _TIMECODE_ONLY_RE = re.compile(r"^\s*\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d+)?\s*$")
-_SRT_TIME_RE = re.compile(
-    r"(\d{1,2}):(\d{2}):(\d{2})[,.](\d{3})\s*-->\s*(\d{1,2}):(\d{2}):(\d{2})[,.](\d{3})"
-)
+_SUBTITLE_TIMESTAMP = r"(?:(\d+):)?(\d{2}):(\d{2})[,.](\d{3})"
+_SUBTITLE_TIME_RE = re.compile(rf"^{_SUBTITLE_TIMESTAMP}\s*-->\s*{_SUBTITLE_TIMESTAMP}(?:\s|$)")
 
 
 def sha256_text(text: str) -> str:
@@ -133,14 +132,14 @@ def parse_srt_or_vtt(content: str) -> list[dict[str, Any]]:
         match = None
         time_idx = -1
         for i, line in enumerate(lines):
-            m = _SRT_TIME_RE.search(line)
+            m = _SUBTITLE_TIME_RE.match(line)
             if m:
                 match = m
                 time_idx = i
                 break
         if match is None:
             continue
-        h1, m1, s1, ms1, h2, m2, s2, ms2 = map(int, match.groups())
+        h1, m1, s1, ms1, h2, m2, s2, ms2 = (int(group or 0) for group in match.groups())
         start = h1 * 3600 + m1 * 60 + s1 + ms1 / 1000.0
         end = h2 * 3600 + m2 * 60 + s2 + ms2 / 1000.0
         raw_text = " ".join(lines[time_idx + 1 :])
@@ -730,10 +729,11 @@ class WhisperTranscriber:
 class RapidOCREngine:
     """Thin wrapper around rapidocr-onnxruntime for offline multilingual OCR."""
 
-    def __init__(self) -> None:
+    def __init__(self, threads: int | None = None) -> None:
         from rapidocr_onnxruntime import RapidOCR
 
-        self.engine = RapidOCR()
+        options = {"intra_op_num_threads": threads, "inter_op_num_threads": 1} if threads else {}
+        self.engine = RapidOCR(**options)
 
     def run_on_frames(self, frames: list[dict[str, Any]]) -> list[dict[str, Any]]:
         observations: list[dict[str, Any]] = []
@@ -857,8 +857,12 @@ def finalize_staged_item(
         "raw_segments": [],
         "segments": [],
         "suppressed_overlap_count": 0,
-        "filtered_reason": "no_audio_stream" if not staged.get("audio_file") else "transcriber_disabled",
+        "filtered_reason": "no_audio_stream",
     }
+    if media_info.get("has_audio"):
+        asr_result["filtered_reason"] = "audio_decode_failed"
+    if staged.get("audio_file"):
+        asr_result["filtered_reason"] = "transcriber_disabled"
     if staged.get("audio_file") and transcriber is not None:
         pcm = read_wav_float32(audio_dir / staged["audio_file"])
         if pcm is not None:
@@ -908,7 +912,10 @@ def finalize_staged_item(
                 "text": ocr_dedup["combined_text"] or None,
             },
         },
-        "language": asr_result.get("detected_language") or (staged["provenance"] or {}).get("language"),
+        "language": (
+            (asr_result.get("detected_language") if asr_result["segments"] else None)
+            or (staged["provenance"] or {}).get("language")
+        ),
         "status": assembled["status"],
         "has_text": assembled["has_text"],
         "textless_reason": textless_reason,
@@ -1037,6 +1044,7 @@ def main() -> None:
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--dtype", choices=("float32", "float16", "bfloat16"), default="float32")
     parser.add_argument("--max-ocr-frames", type=int, default=8)
+    parser.add_argument("--ocr-threads", type=int, help="Limit CPU inference threads per RapidOCR session")
     parser.add_argument("--stage-only", action="store_true", help="Run FFmpeg + subtitles + RapidOCR + WAV audio extraction without ASR")
     parser.add_argument("--from-stage", action="store_true", help="Run ASR and finalize corpus from a previously staged directory")
     parser.add_argument("--skip-asr", action="store_true")
@@ -1044,6 +1052,8 @@ def main() -> None:
     parser.add_argument("--local-files-only", action="store_true")
     parser.add_argument("--limit", type=int, help="Optional cap for pilot runs")
     args = parser.parse_args()
+    if args.ocr_threads is not None and args.ocr_threads < 1:
+        parser.error("--ocr-threads must be positive")
 
     if args.stage_only:
         items = json.loads(args.sources_manifest.read_text(encoding="utf-8"))
@@ -1052,7 +1062,7 @@ def main() -> None:
         base_dir = args.sources_manifest.resolve().parent
         args.output_dir.mkdir(parents=True, exist_ok=True)
         audio_dir = args.output_dir / "audio"
-        ocr_engine = None if args.skip_ocr else RapidOCREngine()
+        ocr_engine = None if args.skip_ocr else RapidOCREngine(args.ocr_threads)
         staged_items = []
         skipped_errors = []
         for idx, item in enumerate(items, 1):
@@ -1127,7 +1137,7 @@ def main() -> None:
         if args.skip_asr
         else WhisperTranscriber(device=args.device, dtype=args.dtype, local_files_only=args.local_files_only)
     )
-    ocr_engine = None if args.skip_ocr else RapidOCREngine()
+    ocr_engine = None if args.skip_ocr else RapidOCREngine(args.ocr_threads)
 
     records: list[dict[str, Any]] = []
     for idx, item in enumerate(items, 1):

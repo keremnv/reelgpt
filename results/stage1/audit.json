@@ -1,0 +1,942 @@
+{
+  "snapshots": {
+    "corpora/phase2/common-pile/cp-mixed-1000": {
+      "records": 1000,
+      "duration_s": {
+        "min": 6,
+        "median": 55.0,
+        "max": 90
+      },
+      "training_words": {
+        "min": 3,
+        "median": 128.0,
+        "max": 381
+      },
+      "channel_combinations": {
+        "title+transcript": 986,
+        "title": 14
+      },
+      "textless_ids": [],
+      "flagged_duplicates": {},
+      "exact_media_duplicate_rows": 0,
+      "license_labels": {
+        "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/": 1000
+      },
+      "discovery_buckets": {},
+      "declared_or_subtitle_languages": {
+        "unknown": 1000
+      },
+      "record_language_labels": {
+        "en_likely": 841,
+        "non_english_or_accented": 33,
+        "es_likely": 32,
+        "short_or_other_latin": 92,
+        "de_likely": 2
+      },
+      "creators": 639,
+      "largest_creator": 2,
+      "top_10_creator_rows": 20,
+      "source_years": {
+        "2009": 6,
+        "2010": 6,
+        "2011": 8,
+        "2012": 17,
+        "2013": 24,
+        "2014": 22,
+        "2015": 41,
+        "2016": 39,
+        "2017": 66,
+        "2018": 62,
+        "2019": 91,
+        "2020": 60,
+        "2021": 100,
+        "2022": 128,
+        "2023": 245,
+        "2024": 85
+      },
+      "video_streams": 0,
+      "audio_streams": 0,
+      "portrait_video": 0,
+      "retained_asr": 0,
+      "asr_filtered_reasons": {},
+      "parsed_subtitles": 0,
+      "ocr_frames_sampled": 0,
+      "zero_ocr_frames_in_video": [],
+      "sha256": "607c78eb9e623248ee3de9b71cc28d34279136ef0d490014e19a67109e7aa50d"
+    },
+    "corpora/phase2/common-pile/cp-register-formal": {
+      "records": 150,
+      "duration_s": {
+        "min": 22,
+        "median": 60.0,
+        "max": 90
+      },
+      "training_words": {
+        "min": 55,
+        "median": 149.0,
+        "max": 269
+      },
+      "channel_combinations": {
+        "title+transcript": 150
+      },
+      "textless_ids": [],
+      "flagged_duplicates": {},
+      "exact_media_duplicate_rows": 0,
+      "license_labels": {
+        "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/": 150
+      },
+      "discovery_buckets": {},
+      "declared_or_subtitle_languages": {
+        "unknown": 150
+      },
+      "record_language_labels": {
+        "en_likely": 149,
+        "non_english_or_accented": 1
+      },
+      "creators": 100,
+      "largest_creator": 3,
+      "top_10_creator_rows": 30,
+      "source_years": {
+        "2009": 2,
+        "2011": 1,
+        "2012": 7,
+        "2013": 5,
+        "2014": 2,
+        "2015": 5,
+        "2016": 11,
+        "2017": 7,
+        "2018": 20,
+        "2019": 14,
+        "2020": 11,
+        "2021": 14,
+        "2022": 10,
+        "2023": 29,
+        "2024": 12
+      },
+      "video_streams": 0,
+      "audio_streams": 0,
+      "portrait_video": 0,
+      "retained_asr": 0,
+      "asr_filtered_reasons": {},
+      "parsed_subtitles": 0,
+      "ocr_frames_sampled": 0,
+      "zero_ocr_frames_in_video": [],
+      "sha256": "89e3e7289a23989487d7c35d565f82f69279b18a11b2b4c66fbaef6515651afb"
+    },
+    "corpora/phase2/common-pile/cp-register-informal": {
+      "records": 150,
+      "duration_s": {
+        "min": 16,
+        "median": 56.0,
+        "max": 90
+      },
+      "training_words": {
+        "min": 20,
+        "median": 168.5,
+        "max": 280
+      },
+      "channel_combinations": {
+        "title+transcript": 150
+      },
+      "textless_ids": [],
+      "flagged_duplicates": {},
+      "exact_media_duplicate_rows": 0,
+      "license_labels": {
+        "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/": 150
+      },
+      "discovery_buckets": {},
+      "declared_or_subtitle_languages": {
+        "unknown": 150
+      },
+      "record_language_labels": {
+        "en_likely": 148,
+        "non_english_or_accented": 1,
+        "short_or_other_latin": 1
+      },
+      "creators": 105,
+      "largest_creator": 3,
+      "top_10_creator_rows": 30,
+      "source_years": {
+        "2014": 2,
+        "2015": 4,
+        "2016": 5,
+        "2017": 6,
+        "2018": 12,
+        "2019": 12,
+        "2020": 7,
+        "2021": 12,
+        "2022": 24,
+        "2023": 47,
+        "2024": 19
+      },
+      "video_streams": 0,
+      "audio_streams": 0,
+      "portrait_video": 0,
+      "retained_asr": 0,
+      "asr_filtered_reasons": {},
+      "parsed_subtitles": 0,
+      "ocr_frames_sampled": 0,
+      "zero_ocr_frames_in_video": [],
+      "sha256": "d25df5f0e01645e42e899721e6b54d4bc956fbb8613d46c6991155ae1bc0c8a2"
+    },
+    "corpora/phase2/common-pile/cp-topic-food-diy": {
+      "records": 150,
+      "duration_s": {
+        "min": 11,
+        "median": 57.5,
+        "max": 90
+      },
+      "training_words": {
+        "min": 21,
+        "median": 141.5,
+        "max": 267
+      },
+      "channel_combinations": {
+        "title+transcript": 150
+      },
+      "textless_ids": [],
+      "flagged_duplicates": {},
+      "exact_media_duplicate_rows": 0,
+      "license_labels": {
+        "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/": 150
+      },
+      "discovery_buckets": {},
+      "declared_or_subtitle_languages": {
+        "unknown": 150
+      },
+      "record_language_labels": {
+        "en_likely": 138,
+        "short_or_other_latin": 6,
+        "non_english_or_accented": 5,
+        "es_likely": 1
+      },
+      "creators": 100,
+      "largest_creator": 4,
+      "top_10_creator_rows": 38,
+      "source_years": {
+        "2009": 2,
+        "2011": 2,
+        "2012": 1,
+        "2013": 1,
+        "2014": 3,
+        "2015": 2,
+        "2016": 9,
+        "2017": 5,
+        "2018": 10,
+        "2019": 7,
+        "2020": 7,
+        "2021": 24,
+        "2022": 20,
+        "2023": 41,
+        "2024": 16
+      },
+      "video_streams": 0,
+      "audio_streams": 0,
+      "portrait_video": 0,
+      "retained_asr": 0,
+      "asr_filtered_reasons": {},
+      "parsed_subtitles": 0,
+      "ocr_frames_sampled": 0,
+      "zero_ocr_frames_in_video": [],
+      "sha256": "1eaea02407298472aae8a5634b67da8ac77b3ab2a5c7eecf6132374b8d02ffe5"
+    },
+    "corpora/phase2/common-pile/cp-topic-tech": {
+      "records": 150,
+      "duration_s": {
+        "min": 11,
+        "median": 57.5,
+        "max": 90
+      },
+      "training_words": {
+        "min": 23,
+        "median": 146.0,
+        "max": 264
+      },
+      "channel_combinations": {
+        "title+transcript": 150
+      },
+      "textless_ids": [],
+      "flagged_duplicates": {},
+      "exact_media_duplicate_rows": 0,
+      "license_labels": {
+        "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/": 150
+      },
+      "discovery_buckets": {},
+      "declared_or_subtitle_languages": {
+        "unknown": 150
+      },
+      "record_language_labels": {
+        "en_likely": 140,
+        "non_english_or_accented": 5,
+        "short_or_other_latin": 3,
+        "es_likely": 1,
+        "de_likely": 1
+      },
+      "creators": 101,
+      "largest_creator": 4,
+      "top_10_creator_rows": 36,
+      "source_years": {
+        "2011": 1,
+        "2012": 2,
+        "2013": 5,
+        "2014": 2,
+        "2015": 5,
+        "2016": 2,
+        "2017": 8,
+        "2018": 7,
+        "2019": 8,
+        "2020": 15,
+        "2021": 17,
+        "2022": 27,
+        "2023": 37,
+        "2024": 14
+      },
+      "video_streams": 0,
+      "audio_streams": 0,
+      "portrait_video": 0,
+      "retained_asr": 0,
+      "asr_filtered_reasons": {},
+      "parsed_subtitles": 0,
+      "ocr_frames_sampled": 0,
+      "zero_ocr_frames_in_video": [],
+      "sha256": "a290ade81bb86e3cee0eba2e96f81a338e27403e2ee19f7b6338b4060a8e1318"
+    },
+    "corpora/phase2/peertube-ingested": {
+      "records": 63,
+      "duration_s": {
+        "min": 8.744,
+        "median": 61.185,
+        "max": 90.372
+      },
+      "training_words": {
+        "min": 8,
+        "median": 55,
+        "max": 611
+      },
+      "channel_combinations": {
+        "caption+ocr": 29,
+        "caption": 15,
+        "caption+ocr+speech": 13,
+        "caption+speech": 6
+      },
+      "textless_ids": [],
+      "flagged_duplicates": {},
+      "exact_media_duplicate_rows": 0,
+      "license_labels": {
+        "Attribution": 16,
+        "Attribution - Share Alike": 27,
+        "CC BY-SA 4.0": 6,
+        "CC BY 4.0": 5,
+        "Public Domain Dedication": 9
+      },
+      "discovery_buckets": {
+        "en_popular": 9,
+        "en_talk_vlog": 8,
+        "en_tutorial_tech": 14,
+        "en_comedy_music": 4,
+        "multilingual_fr": 10,
+        "multilingual_de": 5,
+        "en_cooking_diy": 3,
+        "multilingual_es": 10
+      },
+      "declared_or_subtitle_languages": {
+        "en": 37,
+        "fr": 10,
+        "de": 5,
+        "bg": 1,
+        "es": 10
+      },
+      "record_language_labels": {
+        "km": 3,
+        "en": 33,
+        "fr": 5,
+        "de": 5,
+        "br": 5,
+        "nn": 1,
+        "es": 8,
+        "si": 2,
+        "haw": 1
+      },
+      "creators": 46,
+      "largest_creator": 3,
+      "top_10_creator_rows": 27,
+      "source_years": {
+        "2017": 1,
+        "2018": 3,
+        "2019": 1,
+        "2020": 1,
+        "2021": 2,
+        "2022": 2,
+        "2023": 3,
+        "2024": 17,
+        "2025": 15,
+        "2026": 18
+      },
+      "video_streams": 47,
+      "audio_streams": 59,
+      "portrait_video": 8,
+      "retained_asr": 20,
+      "asr_filtered_reasons": {
+        "no_confident_speech_detected": 38,
+        "no_audio_stream": 4,
+        "retained": 20,
+        "below_rms_silence_threshold": 1
+      },
+      "parsed_subtitles": 8,
+      "ocr_frames_sampled": 282,
+      "zero_ocr_frames_in_video": [],
+      "sha256": "ef818f0bea3bd326c59ce58e5a2661e24143dcac618f12e2d888ab585881e043"
+    },
+    "corpora/text-only/text-diverse-500": {
+      "records": 500,
+      "duration_s": {},
+      "training_words": {
+        "min": 19,
+        "median": 65.0,
+        "max": 120
+      },
+      "channel_combinations": {
+        "text_only_post": 500
+      },
+      "textless_ids": [],
+      "flagged_duplicates": {},
+      "exact_media_duplicate_rows": 0,
+      "license_labels": {
+        "apache-2.0": 500
+      },
+      "discovery_buckets": {},
+      "declared_or_subtitle_languages": {
+        "unknown": 500
+      },
+      "record_language_labels": {
+        "en": 500
+      },
+      "creators": 0,
+      "largest_creator": 0,
+      "top_10_creator_rows": 0,
+      "source_years": {
+        "unknown": 500
+      },
+      "video_streams": 0,
+      "audio_streams": 0,
+      "portrait_video": 0,
+      "retained_asr": 0,
+      "asr_filtered_reasons": {},
+      "parsed_subtitles": 0,
+      "ocr_frames_sampled": 0,
+      "zero_ocr_frames_in_video": [],
+      "sha256": "84cabc8ec69a012692bcb2c0434401d1e4577300492a545c61227f37e0d45114"
+    },
+    "corpora/text-only/text-topic-coffee": {
+      "records": 120,
+      "duration_s": {},
+      "training_words": {
+        "min": 23,
+        "median": 66.0,
+        "max": 119
+      },
+      "channel_combinations": {
+        "text_only_post": 120
+      },
+      "textless_ids": [],
+      "flagged_duplicates": {},
+      "exact_media_duplicate_rows": 0,
+      "license_labels": {
+        "apache-2.0": 120
+      },
+      "discovery_buckets": {},
+      "declared_or_subtitle_languages": {
+        "unknown": 120
+      },
+      "record_language_labels": {
+        "en": 120
+      },
+      "creators": 0,
+      "largest_creator": 0,
+      "top_10_creator_rows": 0,
+      "source_years": {
+        "unknown": 120
+      },
+      "video_streams": 0,
+      "audio_streams": 0,
+      "portrait_video": 0,
+      "retained_asr": 0,
+      "asr_filtered_reasons": {},
+      "parsed_subtitles": 0,
+      "ocr_frames_sampled": 0,
+      "zero_ocr_frames_in_video": [],
+      "sha256": "cb40e7112057694a34b42a3852261f64eec66fcac025aa45e6aa31a20045f7d7"
+    },
+    "corpora/text-only/text-topic-guitar": {
+      "records": 120,
+      "duration_s": {},
+      "training_words": {
+        "min": 23,
+        "median": 63.0,
+        "max": 118
+      },
+      "channel_combinations": {
+        "text_only_post": 120
+      },
+      "textless_ids": [],
+      "flagged_duplicates": {},
+      "exact_media_duplicate_rows": 0,
+      "license_labels": {
+        "apache-2.0": 120
+      },
+      "discovery_buckets": {},
+      "declared_or_subtitle_languages": {
+        "unknown": 120
+      },
+      "record_language_labels": {
+        "en": 120
+      },
+      "creators": 0,
+      "largest_creator": 0,
+      "top_10_creator_rows": 0,
+      "source_years": {
+        "unknown": 120
+      },
+      "video_streams": 0,
+      "audio_streams": 0,
+      "portrait_video": 0,
+      "retained_asr": 0,
+      "asr_filtered_reasons": {},
+      "parsed_subtitles": 0,
+      "ocr_frames_sampled": 0,
+      "zero_ocr_frames_in_video": [],
+      "sha256": "eab28c574fb3c5e78b453c3e5f54d1b515f0e842feba1f7526c5b0cfe829f87e"
+    },
+    "corpora/video-ingested": {
+      "records": 107,
+      "duration_s": {
+        "min": 3.6,
+        "median": 23.978,
+        "max": 68.192
+      },
+      "training_words": {
+        "min": 1,
+        "median": 23,
+        "max": 226
+      },
+      "channel_combinations": {
+        "caption+speech": 5,
+        "caption": 47,
+        "caption+ocr+speech": 10,
+        "caption+ocr": 43,
+        "ocr": 2
+      },
+      "textless_ids": [],
+      "flagged_duplicates": {
+        "wm-026-2c73ccb91878": "wm-012-3f4adfd2ea2b"
+      },
+      "exact_media_duplicate_rows": 0,
+      "license_labels": {
+        "CC BY 4.0": 6,
+        "CC BY-SA 4.0": 47,
+        "CC BY-SA 3.0": 7,
+        "CC0": 6,
+        "CC BY 2.0": 3,
+        "Public domain": 24,
+        "CC BY 3.0": 11,
+        "CC BY-SA 2.0": 3
+      },
+      "discovery_buckets": {
+        "timedtext": 15,
+        "cooking": 12,
+        "interviews": 4,
+        "multilingual_de": 1,
+        "multilingual_fr": 4,
+        "multilingual_tr_ja": 3,
+        "music": 7,
+        "nature_animals": 13,
+        "no_audio": 6,
+        "science": 6,
+        "silent_timelapse": 12,
+        "sports": 8,
+        "street": 4,
+        "text_slides_sign": 10,
+        "tutorials": 2
+      },
+      "declared_or_subtitle_languages": {
+        "ar": 1,
+        "unknown": 92,
+        "en": 12,
+        "en-gb": 1,
+        "de": 1
+      },
+      "record_language_labels": {
+        "ar": 2,
+        "nn": 6,
+        "en": 44,
+        "de": 1,
+        "unknown": 37,
+        "tr": 1,
+        "cy": 1,
+        "ko": 3,
+        "jw": 3,
+        "haw": 1,
+        "yo": 1,
+        "he": 1,
+        "ja": 2,
+        "fr": 1,
+        "sn": 1,
+        "ru": 1,
+        "fo": 1
+      },
+      "creators": 87,
+      "largest_creator": 6,
+      "top_10_creator_rows": 29,
+      "source_years": {
+        "2012": 1,
+        "2013": 1,
+        "2014": 1,
+        "2015": 3,
+        "2016": 4,
+        "2017": 6,
+        "2018": 3,
+        "2019": 7,
+        "2020": 3,
+        "2021": 6,
+        "2022": 4,
+        "2023": 11,
+        "2024": 11,
+        "2025": 23,
+        "2026": 23
+      },
+      "video_streams": 107,
+      "audio_streams": 78,
+      "portrait_video": 22,
+      "retained_asr": 10,
+      "asr_filtered_reasons": {
+        "no_audio_stream": 29,
+        "no_confident_speech_detected": 59,
+        "retained": 10,
+        "below_rms_silence_threshold": 9
+      },
+      "parsed_subtitles": 8,
+      "ocr_frames_sampled": 626,
+      "zero_ocr_frames_in_video": [],
+      "sha256": "6dd634c09d040d795c9f02104a1e4b875287be9cc7405bf148eea77e2bf2682f"
+    }
+  },
+  "retained": {
+    "phase2-peertube": {
+      "descriptors": 65,
+      "missing_media": [],
+      "missing_subtitles": [],
+      "subtitle_files": 21,
+      "subtitle_files_with_parsed_cues": 16,
+      "media_bytes": 209960521,
+      "media_hash_mismatches_with_corpus": [],
+      "without_historical_extraction": [
+        "pt-052-82b5b9f4cf56",
+        "pt-062-aecde4727580"
+      ],
+      "bucket_counts": {
+        "en_popular": 9,
+        "en_talk_vlog": 10,
+        "en_tutorial_tech": 14,
+        "en_comedy_music": 4,
+        "multilingual_fr": 10,
+        "multilingual_de": 5,
+        "en_cooking_diy": 3,
+        "multilingual_es": 10
+      }
+    },
+    "overnight-media": {
+      "descriptors": 107,
+      "missing_media": [],
+      "missing_subtitles": [],
+      "subtitle_files": 15,
+      "subtitle_files_with_parsed_cues": 8,
+      "media_bytes": 487341053,
+      "media_hash_mismatches_with_corpus": [],
+      "without_historical_extraction": [],
+      "bucket_counts": {
+        "timedtext": 15,
+        "cooking": 12,
+        "interviews": 4,
+        "multilingual_de": 1,
+        "multilingual_fr": 4,
+        "multilingual_tr_ja": 3,
+        "music": 7,
+        "nature_animals": 13,
+        "no_audio": 6,
+        "science": 6,
+        "silent_timelapse": 12,
+        "sports": 8,
+        "street": 4,
+        "text_slides_sign": 10,
+        "tutorials": 2
+      }
+    }
+  },
+  "common_pile_shards": {
+    "revision": "1c521ef383cf87402cb9a7b999d3032d8107c972",
+    "shards": {
+      "00000_youtube_commons.jsonl.gz": {
+        "sha256": "bedb2b25b1ce98a8fdfee45d243b394830caf192e222e17ce2343250df209522",
+        "bytes": 320797028
+      },
+      "00001_youtube_commons.jsonl.gz": {
+        "sha256": "5db7f5a25cd8708100532bcc2d09bb12346e35a4ce49a8cbaff2e51730335aa4",
+        "bytes": 319857745
+      }
+    },
+    "shard_rows": {
+      "00000_youtube_commons.jsonl.gz": 45070,
+      "00001_youtube_commons.jsonl.gz": 45302
+    },
+    "durations": {
+      "30-60s": 6052,
+      "180-600s": 23955,
+      "60-90s": 3744,
+      ">600s": 46280,
+      "90-180s": 8806,
+      "0-30s": 1521,
+      "non_positive": 14
+    },
+    "licenses": {
+      "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/": 90372
+    },
+    "short_videos": 11317,
+    "short_with_text": 11179,
+    "short_without_normalized_words": 142,
+    "short_repeat_normalized_transcript_rows": 189,
+    "short_channels": 997,
+    "short_top_10_creator_rows": 3889,
+    "short_language_heuristic": {
+      "en_likely": 9462,
+      "short_or_other_latin": 801,
+      "non_english_or_accented": 696,
+      "empty": 138,
+      "es_likely": 191,
+      "fr_likely": 4,
+      "de_likely": 21,
+      "non_alpha": 4
+    },
+    "short_publication_years": {
+      "2008": 2,
+      "2009": 11,
+      "2010": 12,
+      "2011": 83,
+      "2012": 124,
+      "2013": 186,
+      "2014": 246,
+      "2015": 353,
+      "2016": 564,
+      "2017": 577,
+      "2018": 664,
+      "2019": 532,
+      "2020": 570,
+      "2021": 1136,
+      "2022": 1473,
+      "2023": 3597,
+      "2024": 1187
+    },
+    "short_transcript_words": {
+      "min": 0,
+      "median": 115,
+      "max": 382
+    },
+    "sample_ids": [
+      "vA9qyQD0DCM",
+      "YVT1A35Y4TU",
+      "vo04Wxe3I9M",
+      "3KVroTmCncw",
+      "Pj8yxt2YUjg",
+      "PmiuJmVoWy8",
+      "0K4YiYLB7nQ",
+      "0Jk06hvgpQ0",
+      "0dhGun9YzHo",
+      "PCv6Lmy0c4k",
+      "_GcZX8oIVAc",
+      "VTZkUw-HZYM",
+      "5nW4p6zbHNU",
+      "yPxiwbcoDPY",
+      "3YviNfrcpsw",
+      "SKmjZSaMF-0",
+      "zqSzSEjsk4g",
+      "92OQP59JT9M",
+      "uRrkBueR3FI",
+      "6OSvA6B1ZM4",
+      "yKslHesIR7s",
+      "6Ztleuc8TgA",
+      "0dTbQ-WuuYI",
+      "0MM5Hw4w3X0",
+      "va98SEZOZ9M",
+      "6_Hk1aZBaVU",
+      "unjRNzM2InQ",
+      "3KeGJxSDWO4",
+      "U0LUvxxEsEo",
+      "vHctBy_-mXs"
+    ],
+    "phase2_stream_rows": 1600,
+    "phase2_unique_video_ids_across_streams": 1600
+  },
+  "pilot": {
+    "sha256": "fd51dc1692d83d29f42ea2d3cd0b4857e16ac4dc8576646f2a81bc9d75521d8f",
+    "media_bytes": 150315627,
+    "media_seconds": 1706.673,
+    "by_source": {
+      "PeerTube": {
+        "records": 24,
+        "duration_s": {
+          "min": 8.744,
+          "median": 61.128,
+          "max": 88.2
+        },
+        "training_words": {
+          "min": 10,
+          "median": 81.0,
+          "max": 631
+        },
+        "channel_combinations": {
+          "caption+ocr+speech": 9,
+          "caption+speech": 3,
+          "caption+ocr": 7,
+          "caption": 5
+        },
+        "textless_ids": [],
+        "flagged_duplicates": {},
+        "exact_media_duplicate_rows": 0,
+        "license_labels": {
+          "Attribution - Share Alike": 9,
+          "Attribution": 9,
+          "Public Domain Dedication": 4,
+          "CC BY 4.0": 1,
+          "CC BY-SA 4.0": 1
+        },
+        "discovery_buckets": {
+          "multilingual_fr": 8,
+          "multilingual_es": 3,
+          "en_tutorial_tech": 4,
+          "en_comedy_music": 2,
+          "multilingual_de": 1,
+          "en_talk_vlog": 2,
+          "en_popular": 4
+        },
+        "declared_or_subtitle_languages": {
+          "fr": 8,
+          "es": 3,
+          "en": 11,
+          "de": 1,
+          "bg": 1
+        },
+        "record_language_labels": {
+          "fr": 7,
+          "es": 3,
+          "en": 11,
+          "de": 1,
+          "br": 1,
+          "km": 1
+        },
+        "creators": 22,
+        "largest_creator": 2,
+        "top_10_creator_rows": 12,
+        "source_years": {
+          "2018": 3,
+          "2021": 1,
+          "2022": 2,
+          "2023": 2,
+          "2024": 4,
+          "2025": 6,
+          "2026": 6
+        },
+        "video_streams": 20,
+        "audio_streams": 24,
+        "portrait_video": 2,
+        "retained_asr": 9,
+        "asr_filtered_reasons": {
+          "retained": 9,
+          "no_confident_speech_detected": 14,
+          "below_rms_silence_threshold": 1
+        },
+        "parsed_subtitles": 10,
+        "ocr_frames_sampled": 160,
+        "zero_ocr_frames_in_video": []
+      },
+      "Wikimedia Commons": {
+        "records": 16,
+        "duration_s": {
+          "min": 4.5,
+          "median": 20.7655,
+          "max": 42.776
+        },
+        "training_words": {
+          "min": 1,
+          "median": 12.0,
+          "max": 149
+        },
+        "channel_combinations": {
+          "caption+ocr": 7,
+          "caption": 7,
+          "caption+ocr+speech": 1,
+          "caption+speech": 1
+        },
+        "textless_ids": [],
+        "flagged_duplicates": {},
+        "exact_media_duplicate_rows": 0,
+        "license_labels": {
+          "CC BY-SA 4.0": 9,
+          "Public domain": 1,
+          "CC0": 2,
+          "CC BY 2.0": 1,
+          "CC BY 3.0": 2,
+          "CC BY 4.0": 1
+        },
+        "discovery_buckets": {
+          "sports": 4,
+          "silent_timelapse": 2,
+          "timedtext": 1,
+          "nature_animals": 2,
+          "text_slides_sign": 1,
+          "street": 2,
+          "cooking": 2,
+          "multilingual_tr_ja": 1,
+          "science": 1
+        },
+        "declared_or_subtitle_languages": {
+          "unknown": 15,
+          "en": 1
+        },
+        "record_language_labels": {
+          "unknown": 14,
+          "en": 1,
+          "sl": 1
+        },
+        "creators": 16,
+        "largest_creator": 1,
+        "top_10_creator_rows": 10,
+        "source_years": {
+          "2015": 2,
+          "2017": 1,
+          "2019": 1,
+          "2021": 1,
+          "2023": 3,
+          "2024": 1,
+          "2025": 4,
+          "2026": 3
+        },
+        "video_streams": 16,
+        "audio_streams": 11,
+        "portrait_video": 3,
+        "retained_asr": 2,
+        "asr_filtered_reasons": {
+          "no_audio_stream": 5,
+          "no_confident_speech_detected": 8,
+          "retained": 2,
+          "below_rms_silence_threshold": 1
+        },
+        "parsed_subtitles": 1,
+        "ocr_frames_sampled": 124,
+        "zero_ocr_frames_in_video": []
+      }
+    },
+    "failed_experience_ids": [
+      "pt-062-aecde4727580",
+      "pt-052-82b5b9f4cf56"
+    ]
+  }
+}
