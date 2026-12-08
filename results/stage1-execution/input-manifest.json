@@ -1,0 +1,143 @@
+{
+  "purpose": "private_diagnostic",
+  "training_allowed": false,
+  "visual_order": [
+    "wm-073-7fc4ecf8bbf7",
+    "wm-045-4640a67ef086",
+    "wm-031-ba2762bbdaf6",
+    "wm-024-212207e3b2d4"
+  ],
+  "audio_offsets": {
+    "pt-027-69dd5c006c1b": [
+      0,
+      12,
+      28
+    ],
+    "wm-013-0ee8fe1d8aec": [
+      0,
+      8,
+      16
+    ],
+    "wm-031-ba2762bbdaf6": [
+      0,
+      6
+    ]
+  },
+  "input_lock_sha256": "31f045539fc3630a5fe66aa360a744fcb295bb845a554160ed244f361abd0e91",
+  "provenance": [
+    {
+      "experience_id": "wm-073-7fc4ecf8bbf7",
+      "source_sha256": "972c66c80a64b200fd4bcd67e67b43cbcdc7800d368da9d5c3bdac0044f27724",
+      "credit": "Yourusernamewillbepublic2",
+      "license": "CC0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ACat_discovers_it_was_being_spied_on.webm",
+      "source_revision": "2025-05-06T12:44:56Z"
+    },
+    {
+      "experience_id": "wm-045-4640a67ef086",
+      "source_sha256": "475c20c313572f55e804a6dfc3de7f1e7f3609d3ccd47130a0343c0713df300a",
+      "credit": "Le Creuset",
+      "license": "CC BY 3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AMediterranean_Braised_Green_Beans_with_Mint_and_Feta%2C_by_America%27s_Test_Kitchen.webm",
+      "source_revision": "2024-12-28T01:57:56Z"
+    },
+    {
+      "experience_id": "wm-031-ba2762bbdaf6",
+      "source_sha256": "232fe540a75bc5e9d57d5462c903ce1d31181be3a04136c3e07ffd1615effda0",
+      "credit": "Lulumara",
+      "license": "CC0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AMilchkochen.webm",
+      "source_revision": "2025-02-08T07:31:20Z"
+    },
+    {
+      "experience_id": "wm-024-212207e3b2d4",
+      "source_sha256": "4c3778698f269aba0d7c8c8a051aa5dbc9eff0d6de950fc9fa4492b93eea5f7b",
+      "credit": "13hartc",
+      "license": "CC BY-SA 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3APhysics_and_Astronomy_Labs_Parallax.webm",
+      "source_revision": "2015-02-11T18:33:43Z"
+    },
+    {
+      "experience_id": "pt-027-69dd5c006c1b",
+      "source_sha256": "1db021bb097fe0e2ad1fb9f3794d1461339c0a2f2c3f293cf2e66baf9c3f314f",
+      "credit": "ZDF/Terra X/Bilderfest/Julia N\u00f6lker/Tobias Bauer/Maximilian He\u00df",
+      "license": "CC BY 4.0",
+      "source_url": "https://diler.tube/videos/watch/de94578e-1658-4840-91d7-57f06c5871ca",
+      "source_revision": "2024-07-11T15:36:50.140Z"
+    },
+    {
+      "experience_id": "wm-013-0ee8fe1d8aec",
+      "source_sha256": "ea5a94f2c94d16d9fcb45041eeff57cb4dc061c054b3cc3310c8225d78a5b2ad",
+      "credit": "LKorhonen",
+      "license": "CC BY-SA 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ATrain_passing_liminka_station.webm",
+      "source_revision": "2023-10-23T10:43:24Z"
+    },
+    {
+      "experience_id": "wm-025-99c5dc36de4f",
+      "source_sha256": "cfcbd4db1159fd2e1a2a731e75af84171640ab9a763d83a210768cc0cd0b88f4",
+      "credit": "DanielT200",
+      "license": "CC BY-SA 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ACarAnimation_2Scenes.webm",
+      "source_revision": "2021-10-12T21:55:48Z"
+    },
+    {
+      "experience_id": "wm-110-82ed9e367e8f",
+      "source_sha256": "bc23ac158c77650f9618991030d49cacc710c11c8ba6f604e7bc94d0912a4627",
+      "credit": "Swantata",
+      "license": "CC BY-SA 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ARain_and_downpour.webm",
+      "source_revision": "2023-04-14T13:17:34Z"
+    }
+  ],
+  "files": {
+    "audio/pt-027-69dd5c006c1b_00.wav": "55562f1645b5d8c5ca4c56f637398e5868bcb5b8e615350b7f93270503b2fcdc",
+    "audio/pt-027-69dd5c006c1b_12.wav": "24cebb401eb9071ef47f9a88be34b971c00a84cf7f02289159cee43b998db50b",
+    "audio/pt-027-69dd5c006c1b_28.wav": "e1b0b0a3a16009ba94e64f5d58d8e2d3b9889e60289066bee62df4b7bb994756",
+    "audio/wm-013-0ee8fe1d8aec_00.wav": "be469698175c92c1a645bbee09d91c75267a261d0c7f263f1516f7311c24fd3c",
+    "audio/wm-013-0ee8fe1d8aec_08.wav": "3cdbaa4736489dc6c140655f4405cd8417656462d33b88219a2e0cce00101c6f",
+    "audio/wm-013-0ee8fe1d8aec_16.wav": "09536a4c0fa5ce46a8b16c546b7e6cd49924848ca2c4a8d6691f15812d39e977",
+    "audio/wm-031-ba2762bbdaf6_00.wav": "b3ee0d9fd03686a464baedc7e32ed25a6441df6af19cc3803e46d00b62ba2413",
+    "audio/wm-031-ba2762bbdaf6_06.wav": "5db6ee2da7e6af5df3803b882f6b8b52e69ab12dc55c504c45d71e0eb49aa324",
+    "visual/wm-024-212207e3b2d4/frame-00.png": "31538f6e1592b735aac1214d44cea0e1cd8dd44a26620c078f6ecbd324118ba5",
+    "visual/wm-024-212207e3b2d4/frame-01.png": "8b17d52db47305b43a19826b6ab8a2f669d51732affa5de943072a8da21ff44f",
+    "visual/wm-024-212207e3b2d4/frame-02.png": "77b20ac02481a0932a13b3cf825c2bc5b601b3d6ebc9154be56dbb964fc989ea",
+    "visual/wm-024-212207e3b2d4/frame-03.png": "39b2bf2a07394a3cd3688a5b4faf31c19b5973a32339cd19d89b53836b314102",
+    "visual/wm-024-212207e3b2d4/frame-04.png": "e66a5fc819520f1132aac81ca4b3fd2e7e9a908b15865eddd05b1e5196e6350e",
+    "visual/wm-024-212207e3b2d4/frame-05.png": "e802602fcbc7511087a0d75614573d233c45cb08a2ce5c504125311897da8bc1",
+    "visual/wm-024-212207e3b2d4/frame-06.png": "9401522499f08b56f4de1c2f4c78dee3bab5e05e17b0f245948e6dd27ae7bbdc",
+    "visual/wm-024-212207e3b2d4/frame-07.png": "5dad452cf869f0c95e63f1841c03fda6999e2be594dbf534b7d7618fcbf06d42",
+    "visual/wm-024-212207e3b2d4/frames.json": "7a589c485d73a58b29e467528ca89cc7b41b256329ff4062188866a62d3aea5c",
+    "visual/wm-024-212207e3b2d4/text.json": "35c6b0627caff8667e1027c92be671f50025bc37d790ef4f47563997e58ffd6c",
+    "visual/wm-031-ba2762bbdaf6/frame-00.png": "d4ee6216f571e2f6f28ca49057d5ed13e508b81ca7b42c9c9e85337ac19c3a00",
+    "visual/wm-031-ba2762bbdaf6/frame-01.png": "b492713c35b3707323ec2d4622f57ffdaf9227276b82533616c7cd4d9eed79c4",
+    "visual/wm-031-ba2762bbdaf6/frame-02.png": "fc4e55cd4ba9a38a5839f5187d48515975ceab3d65ea137454f5e4142161e6f9",
+    "visual/wm-031-ba2762bbdaf6/frame-03.png": "0cfac97fbbde38368bd3205de2f60a56c448ba055e3fbe0fc0e00e071659b1b7",
+    "visual/wm-031-ba2762bbdaf6/frame-04.png": "3168d34ba4ab037e6571f767fe795b71d9f17dfc1ad354aeaf06ae7a1a70fb42",
+    "visual/wm-031-ba2762bbdaf6/frame-05.png": "3741c110cb4aec5fbac42c069fbb7f4d917be4bed73b59dc1806b2e38b1d6278",
+    "visual/wm-031-ba2762bbdaf6/frame-06.png": "620d4fd54326c45d9f3f0144880b88918404e578fac3bab64d4242f83d27f7db",
+    "visual/wm-031-ba2762bbdaf6/frame-07.png": "f43c29bc055d32549814e009ff0af9f60d03be645e691f72655a51c90b698e94",
+    "visual/wm-031-ba2762bbdaf6/frames.json": "befee7c8c820b3ced9e73d380c019fc8b81da975a72f8c7e9bb60aee47af56e4",
+    "visual/wm-031-ba2762bbdaf6/text.json": "35c6b0627caff8667e1027c92be671f50025bc37d790ef4f47563997e58ffd6c",
+    "visual/wm-045-4640a67ef086/frame-00.png": "728f0b32a88641afda6fe17c07a38ce41fa7288f3503968a7ca7e606dd483690",
+    "visual/wm-045-4640a67ef086/frame-01.png": "5c770d23b8fe6db4e8d137c1c1ab8d3a161b5dfcc24fc81e46615c709ee8ef85",
+    "visual/wm-045-4640a67ef086/frame-02.png": "35a3f4fbb6916a652d35d8f03b0f181fc901d5c97508868cddbcb792cdb61cb3",
+    "visual/wm-045-4640a67ef086/frame-03.png": "7e064fb4269f830d1d777dd172f32624e3e4409ed31e91d8c7a0ce326d11b278",
+    "visual/wm-045-4640a67ef086/frame-04.png": "d0449b4cfad3a532a4bb2a5aa1503ad16c8f14fae72080064639daa7fc29a2df",
+    "visual/wm-045-4640a67ef086/frame-05.png": "f971178bff834783fa0f76495e19a71ba4da80ff4b0d0114725dcf12db2dde29",
+    "visual/wm-045-4640a67ef086/frame-06.png": "49acf73c0fa6a770df003290121c11d471f45134203410def7fca22ecabf6e94",
+    "visual/wm-045-4640a67ef086/frame-07.png": "fe84be6d7976c06d86a4aff027b43d9a2ac88c67bd6de4a8c98c569c9da37c58",
+    "visual/wm-045-4640a67ef086/frames.json": "dbfef427f0516c9bcb7a45f20d3f183d860780dfcff4c934f919846a97ba9865",
+    "visual/wm-045-4640a67ef086/text.json": "28bd9a369382fb65f3f179339582c1759f868c08671fdbdd6fd95d811d69ca5d",
+    "visual/wm-073-7fc4ecf8bbf7/frame-00.png": "12ec9a216d132a8d2a530596db4a77f4949417bd5cddd932a2b9f9500c297f7f",
+    "visual/wm-073-7fc4ecf8bbf7/frame-01.png": "5e7a554f8f9972809af78e10494afacf32b522929d2b6cf3ab2b23a6f6d426d6",
+    "visual/wm-073-7fc4ecf8bbf7/frame-02.png": "920a9902a3ac6bc6dad0bf6c52d528b14cf17e07d522b42646df69fd6967a730",
+    "visual/wm-073-7fc4ecf8bbf7/frame-03.png": "3a68547d8246655a9c9ace338eeecf67875706166849f4de5b12db04816cf33d",
+    "visual/wm-073-7fc4ecf8bbf7/frame-04.png": "e86fc5f22623cf3f8f35010487b774b74943afa4f969e8a4d2fc0d85b3165c15",
+    "visual/wm-073-7fc4ecf8bbf7/frame-05.png": "56561ca1c7742d31e4f3f26e52a5c36e797b2a834105485775ca10e8a3a0dcd6",
+    "visual/wm-073-7fc4ecf8bbf7/frame-06.png": "e92629ff69477bd5274992d0d648bf0db5ce57916a3eebfe94fd12efcb602e06",
+    "visual/wm-073-7fc4ecf8bbf7/frame-07.png": "ba19a2d54e7f88c9f9a0cf8ccd084f04948c3639cae6a1910c0c0fe7bbc8dc48",
+    "visual/wm-073-7fc4ecf8bbf7/frames.json": "13725e8a4c7d04bfd26a5990cf7d4f8344a22fdcb05baf43a7d1c7c743192ed3",
+    "visual/wm-073-7fc4ecf8bbf7/text.json": "71040fc232614079e329ca4f749b0e7c8b9ee7a8d09cc91c54eb304d65417758"
+  }
+}

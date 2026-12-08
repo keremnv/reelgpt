@@ -10,6 +10,8 @@ The project owner has confirmed that ReelGPT is an open-ended AI pet, not a mode
 
 The [Stage 1 corpus audit](docs/stage1-corpus.md) covers retained data, alternative sources, a CPU ingestion pilot and the proposed 300–500-experience study stream.
 
+The [Stage 1 execution report](docs/stage1-diagnostic-results.md) records the eight-clip private L4 diagnostic, fresh-process adapter and AdamW recovery on an original fixture, and a measured AMI transcript audit. The source clips were used for diagnostic inference only. The 400-item Common Pile baseline and creator outreach remain paused. The suggested next study is an independently permission-reviewed AMI transcript control under decision 0003.
+
 ## Phase 2: corpus expansion and LoRA coverage (96 / 96 items completed)
 
 Qwen2.5-1.5B-Instruct on natural CC BY YouTube shorts (Common Pile) and 63 real PeerTube clips, NVIDIA L4, bf16. All 96 items (76 runs and 20 plasticity probes) completed with zero failures and `frozen_unchanged == true`. [Full results, discussion and recommendations](docs/phase2-results.md) · [Corpus feasibility and provenance](docs/phase2-corpus.md) · [Tables](results/phase2/tables.md) · [Derived comparisons](results/phase2/analysis.md) · [Trajectories](results/phase2/trajectories.md) · [Raw samples](results/phase2/samples.md) · [Summary JSON](results/phase2/summary.json)

@@ -27,7 +27,9 @@ cleanup() {
   trap - EXIT
   if [[ -s tag ]]; then
     date -uIseconds > cleanup-start.txt
-    if ! "$root/infra/phase2/cleanup.sh"; then
+    if "$root/infra/phase2/cleanup.sh"; then
+      unlink worker-key
+    else
       echo 'AWS cleanup requires verification.' >&2
       status=1
     fi
@@ -48,8 +50,13 @@ done
 [[ $host == i-* ]]
 printf '%s\n' "$host" > instance
 aws ec2 wait instance-running --instance-ids "$host"
-aws ec2 describe-instances --instance-ids "$host" --query 'Reservations[0].Instances[0].PublicIpAddress' --output text > ip
-aws ec2 describe-instances --instance-ids "$host" --query 'Reservations[0].Instances[0].LaunchTime' --output text > launch-time.txt
+date -uIseconds > first-running-observed.txt
+aws ec2 describe-instances --instance-ids "$host" \
+  --query 'Reservations[0].Instances[0].{state:State.Name,launch:LaunchTime,az:Placement.AvailabilityZone,type:InstanceType,ami:ImageId,ip:PublicIpAddress}' \
+  --output json > instance-binding.json
+jq -e -r '.ip | select(type == "string")' instance-binding.json > ip
+jq -e -r '.launch | select(type == "string")' instance-binding.json > launch-time.txt
+jq 'del(.ip)' instance-binding.json > instance-shape.json
 for attempt in {1..40}; do
   aws ec2 get-console-output --instance-id "$host" --latest --query Output --output text > console.log || true
   if ! grep -q REELGPT-GPU-BOOTSTRAP-OK console.log; then

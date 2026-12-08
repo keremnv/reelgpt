@@ -1,0 +1,942 @@
+{
+  "device": "cpu",
+  "checks": {
+    "four_distinct_processes": true,
+    "same_base": true,
+    "reference_prefix_matches": true,
+    "adapter_weights_restored": true,
+    "adapter_logits_restored": true,
+    "adapter_only_has_cold_optimizer": true,
+    "optimizer_and_adapter_restored": true,
+    "optimizer_resume_matches_reference": true,
+    "cold_optimizer_changes_final_adapter": true
+  },
+  "seed": 1729,
+  "lr": 0.005,
+  "objective": "raw",
+  "fixture": [
+    "Fog covered the ferry steps. The bell sounded twice.",
+    "Rain filled the chipped blue bowl by the door.",
+    "A fox crossed the road as the street lights came on.",
+    "The baker left the warm rolls on the wooden bench.",
+    "A second bell sounded while the ferry was still hidden.",
+    "The blue bowl was dry again by lunchtime."
+  ],
+  "fixture_sha256": "e1e2b13f5b0b8e09c86908d10b5bba7b59d874963099b102a1e212f6a4efcceb",
+  "cut": 3,
+  "supervised_tokens": 302,
+  "steps": 6,
+  "results": {
+    "reference": {
+      "pid": 468664,
+      "mode": "reference",
+      "device": "cpu",
+      "seconds": 0.651896138995653,
+      "gpu_allocated_bytes": 0,
+      "base_sha256": "6808c7a762eed18931a76617e8837d3fbaa56a28db10fd7cb6cfbf05ea7c4aa3",
+      "initial": {
+        "adapter_sha256": "1bd7c180d0394d306b9680ef6a5f63fd2ad7d9114b060f8719b5da1fcd7b203e",
+        "probes": [
+          {
+            "prompt": "Fog covered the",
+            "logit_sha256": "361221f178e7f608d2f53b3923167368ae32d3b8340905e0c5cef6572784054e",
+            "tokens": [
+              39,
+              39,
+              39,
+              39,
+              39,
+              228,
+              250,
+              228,
+              250,
+              228,
+              250,
+              228
+            ],
+            "byte_decode": "'''''\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd"
+          },
+          {
+            "prompt": "The blue bowl",
+            "logit_sha256": "4a909ead8ee26f79020be971f4347a4d20b6bc8f9983983f932d3b503382f920",
+            "tokens": [
+              244,
+              3,
+              4,
+              129,
+              63,
+              64,
+              213,
+              227,
+              251,
+              89,
+              45,
+              55
+            ],
+            "byte_decode": "\ufffd\u0003\u0004\ufffd?@\ufffd\ufffd\ufffdY-7"
+          },
+          {
+            "prompt": "A kite rose",
+            "logit_sha256": "44608fe7ee1ff160c34b53ea4499b3479ed38dfe12fff3d7b4f3f914cad0b702",
+            "tokens": [
+              85,
+              232,
+              102,
+              87,
+              27,
+              116,
+              58,
+              148,
+              91,
+              91,
+              91,
+              91
+            ],
+            "byte_decode": "U\ufffdfW\u001bt:\ufffd[[[["
+          }
+        ],
+        "optimizer_slots": 0,
+        "optimizer_steps": [],
+        "optimizer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "midpoint": {
+        "adapter_sha256": "6a1bd0fb7d816d65c0abf8e574e1d00aec5b8e89418c888a38b2c66ac3a0b923",
+        "probes": [
+          {
+            "prompt": "Fog covered the",
+            "logit_sha256": "d98be7fe29ac4251ce9f4c468cf443db1dc24c7c85de1d2fb06227278c894f6b",
+            "tokens": [
+              39,
+              39,
+              39,
+              39,
+              39,
+              228,
+              250,
+              228,
+              250,
+              228,
+              250,
+              228
+            ],
+            "byte_decode": "'''''\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd"
+          },
+          {
+            "prompt": "The blue bowl",
+            "logit_sha256": "44e75c2af3598d15f93740604a6ba47104c92a19d9456bd2b77fda3bd2063121",
+            "tokens": [
+              244,
+              3,
+              4,
+              129,
+              63,
+              64,
+              213,
+              227,
+              251,
+              89,
+              165,
+              63
+            ],
+            "byte_decode": "\ufffd\u0003\u0004\ufffd?@\ufffd\ufffd\ufffdY\ufffd?"
+          },
+          {
+            "prompt": "A kite rose",
+            "logit_sha256": "38e9d290a21843d0b4707f048b2f08db5ca485e42e60a2cac68f1f19cca4ec36",
+            "tokens": [
+              85,
+              232,
+              102,
+              47,
+              212,
+              145,
+              229,
+              68,
+              98,
+              228,
+              250,
+              228
+            ],
+            "byte_decode": "U\ufffdf/\u0511\ufffdDb\ufffd\ufffd\ufffd"
+          }
+        ],
+        "optimizer_slots": 8,
+        "optimizer_steps": [
+          3
+        ],
+        "optimizer_sha256": "650ec28befd5332bde34cb009e9dc48c0963cc776477f72ac60624cc97c3bf22"
+      },
+      "final": {
+        "adapter_sha256": "5c400920bc5e2238acd28554737532c2d471c622da938c9282b179df1d3d7712",
+        "probes": [
+          {
+            "prompt": "Fog covered the",
+            "logit_sha256": "0554f8dd48b850507c3a5de743ff07b1b6f6d78f6a715b91b31e5795d07f2c0e",
+            "tokens": [
+              47,
+              2,
+              91,
+              91,
+              91,
+              91,
+              228,
+              250,
+              228,
+              250,
+              228,
+              250
+            ],
+            "byte_decode": "/\u0002[[[[\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd"
+          },
+          {
+            "prompt": "The blue bowl",
+            "logit_sha256": "a98f82049ee514f9d041b00b022ab19e2c1cd8210a06b131ba88bf69e990a2f8",
+            "tokens": [
+              102,
+              228,
+              250,
+              228,
+              250,
+              228,
+              250,
+              228,
+              250,
+              228,
+              250,
+              228
+            ],
+            "byte_decode": "f\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd"
+          },
+          {
+            "prompt": "A kite rose",
+            "logit_sha256": "4064325ba77318b52b0fc6191597867ebca3104fa7f5ad8cf88ef31ca4442048",
+            "tokens": [
+              85,
+              232,
+              102,
+              47,
+              2,
+              91,
+              91,
+              91,
+              91,
+              91,
+              91,
+              228
+            ],
+            "byte_decode": "U\ufffdf/\u0002[[[[[[\ufffd"
+          }
+        ],
+        "optimizer_slots": 8,
+        "optimizer_steps": [
+          6
+        ],
+        "optimizer_sha256": "2e1ab99369b97e4098ceb75457ded79acd4cc4d94e48d70acb4b2e92db55e194"
+      },
+      "losses": [
+        {
+          "step": 1,
+          "loss": 5.560718059539795,
+          "supervised_tokens": 53
+        },
+        {
+          "step": 2,
+          "loss": 5.551048755645752,
+          "supervised_tokens": 47
+        },
+        {
+          "step": 3,
+          "loss": 5.5009026527404785,
+          "supervised_tokens": 53
+        },
+        {
+          "step": 4,
+          "loss": 5.548744201660156,
+          "supervised_tokens": 51
+        },
+        {
+          "step": 5,
+          "loss": 5.532893657684326,
+          "supervised_tokens": 56
+        },
+        {
+          "step": 6,
+          "loss": 5.520619869232178,
+          "supervised_tokens": 42
+        }
+      ]
+    },
+    "save": {
+      "pid": 468692,
+      "mode": "save",
+      "device": "cpu",
+      "seconds": 0.643792383998516,
+      "gpu_allocated_bytes": 0,
+      "base_sha256": "6808c7a762eed18931a76617e8837d3fbaa56a28db10fd7cb6cfbf05ea7c4aa3",
+      "initial": {
+        "adapter_sha256": "1bd7c180d0394d306b9680ef6a5f63fd2ad7d9114b060f8719b5da1fcd7b203e",
+        "probes": [
+          {
+            "prompt": "Fog covered the",
+            "logit_sha256": "361221f178e7f608d2f53b3923167368ae32d3b8340905e0c5cef6572784054e",
+            "tokens": [
+              39,
+              39,
+              39,
+              39,
+              39,
+              228,
+              250,
+              228,
+              250,
+              228,
+              250,
+              228
+            ],
+            "byte_decode": "'''''\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd"
+          },
+          {
+            "prompt": "The blue bowl",
+            "logit_sha256": "4a909ead8ee26f79020be971f4347a4d20b6bc8f9983983f932d3b503382f920",
+            "tokens": [
+              244,
+              3,
+              4,
+              129,
+              63,
+              64,
+              213,
+              227,
+              251,
+              89,
+              45,
+              55
+            ],
+            "byte_decode": "\ufffd\u0003\u0004\ufffd?@\ufffd\ufffd\ufffdY-7"
+          },
+          {
+            "prompt": "A kite rose",
+            "logit_sha256": "44608fe7ee1ff160c34b53ea4499b3479ed38dfe12fff3d7b4f3f914cad0b702",
+            "tokens": [
+              85,
+              232,
+              102,
+              87,
+              27,
+              116,
+              58,
+              148,
+              91,
+              91,
+              91,
+              91
+            ],
+            "byte_decode": "U\ufffdfW\u001bt:\ufffd[[[["
+          }
+        ],
+        "optimizer_slots": 0,
+        "optimizer_steps": [],
+        "optimizer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "midpoint": {
+        "adapter_sha256": "6a1bd0fb7d816d65c0abf8e574e1d00aec5b8e89418c888a38b2c66ac3a0b923",
+        "probes": [
+          {
+            "prompt": "Fog covered the",
+            "logit_sha256": "d98be7fe29ac4251ce9f4c468cf443db1dc24c7c85de1d2fb06227278c894f6b",
+            "tokens": [
+              39,
+              39,
+              39,
+              39,
+              39,
+              228,
+              250,
+              228,
+              250,
+              228,
+              250,
+              228
+            ],
+            "byte_decode": "'''''\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd"
+          },
+          {
+            "prompt": "The blue bowl",
+            "logit_sha256": "44e75c2af3598d15f93740604a6ba47104c92a19d9456bd2b77fda3bd2063121",
+            "tokens": [
+              244,
+              3,
+              4,
+              129,
+              63,
+              64,
+              213,
+              227,
+              251,
+              89,
+              165,
+              63
+            ],
+            "byte_decode": "\ufffd\u0003\u0004\ufffd?@\ufffd\ufffd\ufffdY\ufffd?"
+          },
+          {
+            "prompt": "A kite rose",
+            "logit_sha256": "38e9d290a21843d0b4707f048b2f08db5ca485e42e60a2cac68f1f19cca4ec36",
+            "tokens": [
+              85,
+              232,
+              102,
+              47,
+              212,
+              145,
+              229,
+              68,
+              98,
+              228,
+              250,
+              228
+            ],
+            "byte_decode": "U\ufffdf/\u0511\ufffdDb\ufffd\ufffd\ufffd"
+          }
+        ],
+        "optimizer_slots": 8,
+        "optimizer_steps": [
+          3
+        ],
+        "optimizer_sha256": "650ec28befd5332bde34cb009e9dc48c0963cc776477f72ac60624cc97c3bf22"
+      },
+      "final": {
+        "adapter_sha256": "6a1bd0fb7d816d65c0abf8e574e1d00aec5b8e89418c888a38b2c66ac3a0b923",
+        "probes": [
+          {
+            "prompt": "Fog covered the",
+            "logit_sha256": "d98be7fe29ac4251ce9f4c468cf443db1dc24c7c85de1d2fb06227278c894f6b",
+            "tokens": [
+              39,
+              39,
+              39,
+              39,
+              39,
+              228,
+              250,
+              228,
+              250,
+              228,
+              250,
+              228
+            ],
+            "byte_decode": "'''''\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd"
+          },
+          {
+            "prompt": "The blue bowl",
+            "logit_sha256": "44e75c2af3598d15f93740604a6ba47104c92a19d9456bd2b77fda3bd2063121",
+            "tokens": [
+              244,
+              3,
+              4,
+              129,
+              63,
+              64,
+              213,
+              227,
+              251,
+              89,
+              165,
+              63
+            ],
+            "byte_decode": "\ufffd\u0003\u0004\ufffd?@\ufffd\ufffd\ufffdY\ufffd?"
+          },
+          {
+            "prompt": "A kite rose",
+            "logit_sha256": "38e9d290a21843d0b4707f048b2f08db5ca485e42e60a2cac68f1f19cca4ec36",
+            "tokens": [
+              85,
+              232,
+              102,
+              47,
+              212,
+              145,
+              229,
+              68,
+              98,
+              228,
+              250,
+              228
+            ],
+            "byte_decode": "U\ufffdf/\u0511\ufffdDb\ufffd\ufffd\ufffd"
+          }
+        ],
+        "optimizer_slots": 8,
+        "optimizer_steps": [
+          3
+        ],
+        "optimizer_sha256": "650ec28befd5332bde34cb009e9dc48c0963cc776477f72ac60624cc97c3bf22"
+      },
+      "losses": [
+        {
+          "step": 1,
+          "loss": 5.560718059539795,
+          "supervised_tokens": 53
+        },
+        {
+          "step": 2,
+          "loss": 5.551048755645752,
+          "supervised_tokens": 47
+        },
+        {
+          "step": 3,
+          "loss": 5.5009026527404785,
+          "supervised_tokens": 53
+        }
+      ]
+    },
+    "adapter_only": {
+      "pid": 468708,
+      "mode": "adapter_only",
+      "device": "cpu",
+      "seconds": 0.4287534449977102,
+      "gpu_allocated_bytes": 0,
+      "base_sha256": "6808c7a762eed18931a76617e8837d3fbaa56a28db10fd7cb6cfbf05ea7c4aa3",
+      "initial": {
+        "adapter_sha256": "6a1bd0fb7d816d65c0abf8e574e1d00aec5b8e89418c888a38b2c66ac3a0b923",
+        "probes": [
+          {
+            "prompt": "Fog covered the",
+            "logit_sha256": "d98be7fe29ac4251ce9f4c468cf443db1dc24c7c85de1d2fb06227278c894f6b",
+            "tokens": [
+              39,
+              39,
+              39,
+              39,
+              39,
+              228,
+              250,
+              228,
+              250,
+              228,
+              250,
+              228
+            ],
+            "byte_decode": "'''''\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd"
+          },
+          {
+            "prompt": "The blue bowl",
+            "logit_sha256": "44e75c2af3598d15f93740604a6ba47104c92a19d9456bd2b77fda3bd2063121",
+            "tokens": [
+              244,
+              3,
+              4,
+              129,
+              63,
+              64,
+              213,
+              227,
+              251,
+              89,
+              165,
+              63
+            ],
+            "byte_decode": "\ufffd\u0003\u0004\ufffd?@\ufffd\ufffd\ufffdY\ufffd?"
+          },
+          {
+            "prompt": "A kite rose",
+            "logit_sha256": "38e9d290a21843d0b4707f048b2f08db5ca485e42e60a2cac68f1f19cca4ec36",
+            "tokens": [
+              85,
+              232,
+              102,
+              47,
+              212,
+              145,
+              229,
+              68,
+              98,
+              228,
+              250,
+              228
+            ],
+            "byte_decode": "U\ufffdf/\u0511\ufffdDb\ufffd\ufffd\ufffd"
+          }
+        ],
+        "optimizer_slots": 0,
+        "optimizer_steps": [],
+        "optimizer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "midpoint": {
+        "adapter_sha256": "6a1bd0fb7d816d65c0abf8e574e1d00aec5b8e89418c888a38b2c66ac3a0b923",
+        "probes": [
+          {
+            "prompt": "Fog covered the",
+            "logit_sha256": "d98be7fe29ac4251ce9f4c468cf443db1dc24c7c85de1d2fb06227278c894f6b",
+            "tokens": [
+              39,
+              39,
+              39,
+              39,
+              39,
+              228,
+              250,
+              228,
+              250,
+              228,
+              250,
+              228
+            ],
+            "byte_decode": "'''''\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd"
+          },
+          {
+            "prompt": "The blue bowl",
+            "logit_sha256": "44e75c2af3598d15f93740604a6ba47104c92a19d9456bd2b77fda3bd2063121",
+            "tokens": [
+              244,
+              3,
+              4,
+              129,
+              63,
+              64,
+              213,
+              227,
+              251,
+              89,
+              165,
+              63
+            ],
+            "byte_decode": "\ufffd\u0003\u0004\ufffd?@\ufffd\ufffd\ufffdY\ufffd?"
+          },
+          {
+            "prompt": "A kite rose",
+            "logit_sha256": "38e9d290a21843d0b4707f048b2f08db5ca485e42e60a2cac68f1f19cca4ec36",
+            "tokens": [
+              85,
+              232,
+              102,
+              47,
+              212,
+              145,
+              229,
+              68,
+              98,
+              228,
+              250,
+              228
+            ],
+            "byte_decode": "U\ufffdf/\u0511\ufffdDb\ufffd\ufffd\ufffd"
+          }
+        ],
+        "optimizer_slots": 0,
+        "optimizer_steps": [],
+        "optimizer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "final": {
+        "adapter_sha256": "aa80dd58242bf81bdfb18f8a628af4f149db98287701b636cadc79ac7610cb67",
+        "probes": [
+          {
+            "prompt": "Fog covered the",
+            "logit_sha256": "a0294edd889689c062529aa9e736bf88e702f7df54ac654b31d6cb0becd631d8",
+            "tokens": [
+              98,
+              228,
+              250,
+              228,
+              250,
+              228,
+              250,
+              228,
+              250,
+              228,
+              250,
+              228
+            ],
+            "byte_decode": "b\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd"
+          },
+          {
+            "prompt": "The blue bowl",
+            "logit_sha256": "2d25179c76da305bb07b709aa375e4f1c2ecab2397c7417a3547fa98d3a3c4fb",
+            "tokens": [
+              73,
+              47,
+              2,
+              88,
+              116,
+              85,
+              232,
+              102,
+              228,
+              250,
+              228,
+              250
+            ],
+            "byte_decode": "I/\u0002XtU\ufffdf\ufffd\ufffd\ufffd\ufffd"
+          },
+          {
+            "prompt": "A kite rose",
+            "logit_sha256": "38f190f5308d56b7276d1852f1cb4760e9d4a340b764a822e71d0026a00b175c",
+            "tokens": [
+              85,
+              232,
+              102,
+              47,
+              203,
+              232,
+              102,
+              47,
+              203,
+              232,
+              102,
+              47
+            ],
+            "byte_decode": "U\ufffdf/\ufffd\ufffdf/\ufffd\ufffdf/"
+          }
+        ],
+        "optimizer_slots": 8,
+        "optimizer_steps": [
+          3
+        ],
+        "optimizer_sha256": "06b7cd72977352d5c99b297de927de33071683c4d657d11e9ff8e1ed7bda64a4"
+      },
+      "losses": [
+        {
+          "step": 4,
+          "loss": 5.548744201660156,
+          "supervised_tokens": 51
+        },
+        {
+          "step": 5,
+          "loss": 5.533772945404053,
+          "supervised_tokens": 56
+        },
+        {
+          "step": 6,
+          "loss": 5.514799118041992,
+          "supervised_tokens": 42
+        }
+      ]
+    },
+    "full": {
+      "pid": 468723,
+      "mode": "full",
+      "device": "cpu",
+      "seconds": 0.423815754998941,
+      "gpu_allocated_bytes": 0,
+      "base_sha256": "6808c7a762eed18931a76617e8837d3fbaa56a28db10fd7cb6cfbf05ea7c4aa3",
+      "initial": {
+        "adapter_sha256": "6a1bd0fb7d816d65c0abf8e574e1d00aec5b8e89418c888a38b2c66ac3a0b923",
+        "probes": [
+          {
+            "prompt": "Fog covered the",
+            "logit_sha256": "d98be7fe29ac4251ce9f4c468cf443db1dc24c7c85de1d2fb06227278c894f6b",
+            "tokens": [
+              39,
+              39,
+              39,
+              39,
+              39,
+              228,
+              250,
+              228,
+              250,
+              228,
+              250,
+              228
+            ],
+            "byte_decode": "'''''\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd"
+          },
+          {
+            "prompt": "The blue bowl",
+            "logit_sha256": "44e75c2af3598d15f93740604a6ba47104c92a19d9456bd2b77fda3bd2063121",
+            "tokens": [
+              244,
+              3,
+              4,
+              129,
+              63,
+              64,
+              213,
+              227,
+              251,
+              89,
+              165,
+              63
+            ],
+            "byte_decode": "\ufffd\u0003\u0004\ufffd?@\ufffd\ufffd\ufffdY\ufffd?"
+          },
+          {
+            "prompt": "A kite rose",
+            "logit_sha256": "38e9d290a21843d0b4707f048b2f08db5ca485e42e60a2cac68f1f19cca4ec36",
+            "tokens": [
+              85,
+              232,
+              102,
+              47,
+              212,
+              145,
+              229,
+              68,
+              98,
+              228,
+              250,
+              228
+            ],
+            "byte_decode": "U\ufffdf/\u0511\ufffdDb\ufffd\ufffd\ufffd"
+          }
+        ],
+        "optimizer_slots": 8,
+        "optimizer_steps": [
+          3
+        ],
+        "optimizer_sha256": "650ec28befd5332bde34cb009e9dc48c0963cc776477f72ac60624cc97c3bf22"
+      },
+      "midpoint": {
+        "adapter_sha256": "6a1bd0fb7d816d65c0abf8e574e1d00aec5b8e89418c888a38b2c66ac3a0b923",
+        "probes": [
+          {
+            "prompt": "Fog covered the",
+            "logit_sha256": "d98be7fe29ac4251ce9f4c468cf443db1dc24c7c85de1d2fb06227278c894f6b",
+            "tokens": [
+              39,
+              39,
+              39,
+              39,
+              39,
+              228,
+              250,
+              228,
+              250,
+              228,
+              250,
+              228
+            ],
+            "byte_decode": "'''''\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd"
+          },
+          {
+            "prompt": "The blue bowl",
+            "logit_sha256": "44e75c2af3598d15f93740604a6ba47104c92a19d9456bd2b77fda3bd2063121",
+            "tokens": [
+              244,
+              3,
+              4,
+              129,
+              63,
+              64,
+              213,
+              227,
+              251,
+              89,
+              165,
+              63
+            ],
+            "byte_decode": "\ufffd\u0003\u0004\ufffd?@\ufffd\ufffd\ufffdY\ufffd?"
+          },
+          {
+            "prompt": "A kite rose",
+            "logit_sha256": "38e9d290a21843d0b4707f048b2f08db5ca485e42e60a2cac68f1f19cca4ec36",
+            "tokens": [
+              85,
+              232,
+              102,
+              47,
+              212,
+              145,
+              229,
+              68,
+              98,
+              228,
+              250,
+              228
+            ],
+            "byte_decode": "U\ufffdf/\u0511\ufffdDb\ufffd\ufffd\ufffd"
+          }
+        ],
+        "optimizer_slots": 8,
+        "optimizer_steps": [
+          3
+        ],
+        "optimizer_sha256": "650ec28befd5332bde34cb009e9dc48c0963cc776477f72ac60624cc97c3bf22"
+      },
+      "final": {
+        "adapter_sha256": "5c400920bc5e2238acd28554737532c2d471c622da938c9282b179df1d3d7712",
+        "probes": [
+          {
+            "prompt": "Fog covered the",
+            "logit_sha256": "0554f8dd48b850507c3a5de743ff07b1b6f6d78f6a715b91b31e5795d07f2c0e",
+            "tokens": [
+              47,
+              2,
+              91,
+              91,
+              91,
+              91,
+              228,
+              250,
+              228,
+              250,
+              228,
+              250
+            ],
+            "byte_decode": "/\u0002[[[[\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd"
+          },
+          {
+            "prompt": "The blue bowl",
+            "logit_sha256": "a98f82049ee514f9d041b00b022ab19e2c1cd8210a06b131ba88bf69e990a2f8",
+            "tokens": [
+              102,
+              228,
+              250,
+              228,
+              250,
+              228,
+              250,
+              228,
+              250,
+              228,
+              250,
+              228
+            ],
+            "byte_decode": "f\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd"
+          },
+          {
+            "prompt": "A kite rose",
+            "logit_sha256": "4064325ba77318b52b0fc6191597867ebca3104fa7f5ad8cf88ef31ca4442048",
+            "tokens": [
+              85,
+              232,
+              102,
+              47,
+              2,
+              91,
+              91,
+              91,
+              91,
+              91,
+              91,
+              228
+            ],
+            "byte_decode": "U\ufffdf/\u0002[[[[[[\ufffd"
+          }
+        ],
+        "optimizer_slots": 8,
+        "optimizer_steps": [
+          6
+        ],
+        "optimizer_sha256": "2e1ab99369b97e4098ceb75457ded79acd4cc4d94e48d70acb4b2e92db55e194"
+      },
+      "losses": [
+        {
+          "step": 4,
+          "loss": 5.548744201660156,
+          "supervised_tokens": 51
+        },
+        {
+          "step": 5,
+          "loss": 5.532893657684326,
+          "supervised_tokens": 56
+        },
+        {
+          "step": 6,
+          "loss": 5.520619869232178,
+          "supervised_tokens": 42
+        }
+      ]
+    }
+  }
+}

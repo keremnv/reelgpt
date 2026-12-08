@@ -1,0 +1,140 @@
+{
+  "archived_extraction_sha256": "fd51dc1692d83d29f42ea2d3cd0b4857e16ac4dc8576646f2a81bc9d75521d8f",
+  "clips": [
+    {
+      "experience_id": "wm-073-7fc4ecf8bbf7",
+      "original_sha256": "972c66c80a64b200fd4bcd67e67b43cbcdc7800d368da9d5c3bdac0044f27724",
+      "caption_in_scope": false,
+      "subtitle_cues": 0,
+      "asr_scope": "not_permitted",
+      "archived_asr": null,
+      "ocr_sampled_frames": 8,
+      "ocr_raw": 1,
+      "ocr_retained": 1
+    },
+    {
+      "experience_id": "wm-045-4640a67ef086",
+      "original_sha256": "475c20c313572f55e804a6dfc3de7f1e7f3609d3ccd47130a0343c0713df300a",
+      "caption_in_scope": true,
+      "subtitle_cues": 0,
+      "asr_scope": "not_present",
+      "archived_asr": null,
+      "ocr_sampled_frames": 8,
+      "ocr_raw": 12,
+      "ocr_retained": 11
+    },
+    {
+      "experience_id": "wm-031-ba2762bbdaf6",
+      "original_sha256": "232fe540a75bc5e9d57d5462c903ce1d31181be3a04136c3e07ffd1615effda0",
+      "caption_in_scope": false,
+      "subtitle_cues": 0,
+      "asr_scope": "permitted_archive",
+      "archived_asr": {
+        "filter_report": "no_confident_speech_detected",
+        "accepted": 0,
+        "raw": [
+          {
+            "start_s": 0.0,
+            "end_s": 10.923,
+            "confidence": 0.2641,
+            "language": "en",
+            "rms": 0.082152,
+            "loop_classifier": false
+          }
+        ]
+      },
+      "ocr_sampled_frames": 8,
+      "ocr_raw": 0,
+      "ocr_retained": 0
+    },
+    {
+      "experience_id": "wm-024-212207e3b2d4",
+      "original_sha256": "4c3778698f269aba0d7c8c8a051aa5dbc9eff0d6de950fc9fa4492b93eea5f7b",
+      "caption_in_scope": false,
+      "subtitle_cues": 0,
+      "asr_scope": "not_present",
+      "archived_asr": null,
+      "ocr_sampled_frames": 8,
+      "ocr_raw": 1,
+      "ocr_retained": 0
+    },
+    {
+      "experience_id": "pt-027-69dd5c006c1b",
+      "original_sha256": "1db021bb097fe0e2ad1fb9f3794d1461339c0a2f2c3f293cf2e66baf9c3f314f",
+      "caption_in_scope": true,
+      "subtitle_cues": 0,
+      "asr_scope": "permitted_archive",
+      "archived_asr": {
+        "filter_report": "no_confident_speech_detected",
+        "accepted": 0,
+        "raw": [
+          {
+            "start_s": 0.0,
+            "end_s": 28.0,
+            "confidence": 0.9566,
+            "language": "de",
+            "rms": 0.059828,
+            "loop_classifier": true
+          },
+          {
+            "start_s": 25.0,
+            "end_s": 46.777,
+            "confidence": 0.9546,
+            "language": "de",
+            "rms": 0.051632,
+            "loop_classifier": true
+          }
+        ]
+      },
+      "ocr_sampled_frames": 8,
+      "ocr_raw": 23,
+      "ocr_retained": 12
+    },
+    {
+      "experience_id": "wm-013-0ee8fe1d8aec",
+      "original_sha256": "ea5a94f2c94d16d9fcb45041eeff57cb4dc061c054b3cc3310c8225d78a5b2ad",
+      "caption_in_scope": false,
+      "subtitle_cues": 0,
+      "asr_scope": "permitted_archive",
+      "archived_asr": {
+        "filter_report": "no_confident_speech_detected",
+        "accepted": 0,
+        "raw": [
+          {
+            "start_s": 0.0,
+            "end_s": 20.492,
+            "confidence": 0.9193,
+            "language": "nn",
+            "rms": 0.075367,
+            "loop_classifier": true
+          }
+        ]
+      },
+      "ocr_sampled_frames": 8,
+      "ocr_raw": 1,
+      "ocr_retained": 0
+    },
+    {
+      "experience_id": "wm-025-99c5dc36de4f",
+      "original_sha256": "cfcbd4db1159fd2e1a2a731e75af84171640ab9a763d83a210768cc0cd0b88f4",
+      "caption_in_scope": false,
+      "subtitle_cues": 0,
+      "asr_scope": "not_present",
+      "archived_asr": null,
+      "ocr_sampled_frames": 4,
+      "ocr_raw": 0,
+      "ocr_retained": 0
+    },
+    {
+      "experience_id": "wm-110-82ed9e367e8f",
+      "original_sha256": "bc23ac158c77650f9618991030d49cacc710c11c8ba6f604e7bc94d0912a4627",
+      "caption_in_scope": true,
+      "subtitle_cues": 0,
+      "asr_scope": "not_present",
+      "archived_asr": null,
+      "ocr_sampled_frames": 8,
+      "ocr_raw": 1,
+      "ocr_retained": 1
+    }
+  ]
+}

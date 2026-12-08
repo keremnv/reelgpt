@@ -1,0 +1,72 @@
+{
+  "purpose": "coverage audit only",
+  "source": "AMI manual annotation archive",
+  "archive_sha256": "b56e5babb2496b8795deeeda7e71178d7fbc9963f94276cf2a3f4b56ebbc9f9d",
+  "licence": "CC BY 4.0",
+  "window_seconds": 30,
+  "candidate_word_range": [
+    30,
+    140
+  ],
+  "train_partition": {
+    "candidate_windows": 2360,
+    "candidate_transcript_words": 217114,
+    "median_words": 93.0,
+    "timed_observations": 22,
+    "bad_word_times": 1,
+    "counts": {
+      "windows_with_timed_words": 2428,
+      "candidate_windows_with_multiple_speakers": 2287,
+      "candidate_windows_with_filler": 2052,
+      "candidate_windows_with_adjacent_word_repetition": 1530
+    },
+    "candidate_windows_by_meeting": {
+      "EN2001a": 170,
+      "EN2001b": 112,
+      "EN2001d": 109,
+      "EN2001e": 131,
+      "EN2003a": 74,
+      "EN2004a": 114,
+      "EN2005a": 176,
+      "EN2006a": 112,
+      "EN2006b": 100,
+      "EN2009b": 69,
+      "EN2009c": 95,
+      "EN2009d": 155,
+      "IN1001": 110,
+      "IN1002": 81,
+      "IN1005": 90,
+      "IN1007": 78,
+      "IN1008": 112,
+      "IN1009": 38,
+      "IN1012": 101,
+      "IN1013": 96,
+      "IN1014": 120,
+      "IN1016": 117
+    }
+  },
+  "heldout_partition": {
+    "candidate_windows": 261,
+    "candidate_transcript_words": 27083,
+    "median_words": 107,
+    "timed_observations": 4,
+    "bad_word_times": 0,
+    "counts": {
+      "windows_with_timed_words": 303,
+      "candidate_windows_with_multiple_speakers": 261,
+      "candidate_windows_with_filler": 224,
+      "candidate_windows_with_adjacent_word_repetition": 176
+    },
+    "candidate_windows_by_meeting": {
+      "EN2002a": 62,
+      "EN2002b": 51,
+      "EN2002c": 82,
+      "EN2002d": 66
+    }
+  },
+  "known_speakers": {
+    "train": 47,
+    "heldout": 4,
+    "overlap": 0
+  }
+}
