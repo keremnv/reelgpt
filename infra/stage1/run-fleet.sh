@@ -88,8 +88,9 @@ trap 'exit 143' TERM
 
 host=
 for (( attempt=1; attempt<=capacity_attempts; attempt++ )); do
-  host=$(aws ec2 describe-fleet-instances --fleet-id "$(cat fleet)" --query 'ActiveInstances[0].InstanceId' --output text)
-  [[ $host != i-* ]] || break
+  if host=$(aws ec2 describe-fleet-instances --fleet-id "$(cat fleet)" --query 'ActiveInstances[0].InstanceId' --output text); then
+    [[ $host != i-* ]] || break
+  fi
   sleep 5
 done
 [[ $host == i-* ]]
@@ -118,6 +119,22 @@ test -s known_hosts
 remote="ec2-user@$(cat ip)"
 ssh_opts=(-F /dev/null -o UserKnownHostsFile=./known_hosts -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes
           -o ConnectTimeout=10 -o ServerAliveInterval=10 -o ServerAliveCountMax=2 -i worker-key)
+if [[ ${3:-modality} == gemma-e01 ]]; then
+  source_ip=$(curl -fsSL --max-time 10 https://checkip.amazonaws.com)
+  [[ $source_ip =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]
+  ingress=$(aws ec2 describe-security-group-rules --filters "Name=group-id,Values=$(cat group)" \
+    --query 'SecurityGroupRules[?IsEgress==`false` && IpProtocol==`tcp` && FromPort==`22` && ToPort==`22`].[SecurityGroupRuleId,CidrIpv4]' \
+    --output text)
+  [[ $ingress != *$'\n'* ]]
+  read -r rule old_cidr <<< "$ingress"
+  [[ $rule == sgr-* && $old_cidr == */32 ]]
+  if [[ $old_cidr != "$source_ip/32" ]]; then
+    jq -n --arg rule "$rule" --arg cidr "$source_ip/32" \
+      '[{SecurityGroupRuleId:$rule,SecurityGroupRule:{IpProtocol:"tcp",FromPort:22,ToPort:22,CidrIpv4:$cidr}}]' > ssh-ingress-update.json
+    aws ec2 modify-security-group-rules --group-id "$(cat group)" \
+      --security-group-rules file://ssh-ingress-update.json >/dev/null
+  fi
+fi
 ssh "${ssh_opts[@]}" "$remote" 'umask 077; mkdir reelgpt-stage1; nvidia-smi -L; systemctl is-active reelgpt-guest-deadline.timer'
 scp "${ssh_opts[@]}" source.tar.gz source-revision payload.tar.gz bundle.sha256 worker.sh "$remote:reelgpt-stage1/"
 request=$(date -d "$(cat request-time.txt)" +%s)
