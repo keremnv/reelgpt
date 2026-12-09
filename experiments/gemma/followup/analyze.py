@@ -19,6 +19,17 @@ def observed_tokens(row):
     return tokens
 
 
+def terminal_cycles(rows):
+    cycles = {}
+    for row in rows:
+        tokens = observed_tokens(row)[:row["reply_tokens"]]
+        period = next((size for size in range(4, min(64, len(tokens) // 3) + 1)
+                       if tokens[-size:] == tokens[-2 * size:-size] == tokens[-3 * size:-2 * size]), None)
+        if period is not None:
+            cycles[row["id"]] = period
+    return cycles
+
+
 def paired(short, long, expected_ids):
     if [r["id"] for r in short] != expected_ids or [r["id"] for r in long] != expected_ids:
         raise ValueError("Prompt IDs or order differ")
@@ -57,23 +68,35 @@ def analyze(previous, followup):
     }}
     history = {}
     comparison = {}
+    if followup is not None:
+        spec = read_json(PROTOCOL)["decode"]
+        low, high = spec["primary_cap"], spec["conditional_cap"]
+        primary_runs = {name: read_json(followup / f"{name}-{low}.json") for name in model_paths}
+        selection = read_json(followup / "followup-selection.json")
+        capped = [{row["id"] for row in run["rows"] if row["cap_hit"]} for run in primary_runs.values()]
+        expected = [key for key in ids if any(key in hits for hits in capped)]
+        if max(map(len, capped)) < spec["trigger_per_model"]:
+            expected = []
+        if selection != {"trigger": spec["trigger_per_model"], "selected_ids": expected}:
+            raise ValueError("Conditional subset does not match the frozen cap rule")
     for name, path in model_paths.items():
         data = read_json(path)
         data = data["base"] if name == "base" else data
         history[name] = paired(data["64"], data["256"], ids)
         if followup is None:
             continue
-        spec = read_json(PROTOCOL)["decode"]
-        low, high = spec["primary_cap"], spec["conditional_cap"]
-        primary = read_json(followup / f"{name}-{low}.json")["rows"]
-        selection = read_json(followup / "followup-selection.json")["selected_ids"]
-        comparison[name] = {"primary": paired(data["256"], primary, ids)}
-        if selection:
-            conditional = read_json(followup / f"{name}-{high}.json")["rows"]
-            selected = set(selection)
+        primary = primary_runs[name]
+        comparison[name] = {"primary": paired(data["256"], primary["rows"], ids),
+                            "primary_runtime": {k: primary[k] for k in ("elapsed_s", "memory")},
+                            "primary_terminal_cycles": terminal_cycles(primary["rows"])}
+        if expected:
+            conditional = read_json(followup / f"{name}-{high}.json")
+            selected = set(expected)
             comparison[name]["conditional"] = paired(
-                [row for row in primary if row["id"] in selected], conditional, selection,
+                [row for row in primary["rows"] if row["id"] in selected], conditional["rows"], expected,
             )
+            comparison[name]["conditional_runtime"] = {k: conditional[k] for k in ("elapsed_s", "memory")}
+            comparison[name]["conditional_terminal_cycles"] = terminal_cycles(conditional["rows"])
     return {
         "subset_sha256": digest(SUBSET),
         "historical_artifacts_sha256": {name: digest(path) for name, path in model_paths.items()},

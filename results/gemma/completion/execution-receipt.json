@@ -1,0 +1,164 @@
+{
+  "run": "reelgpt-completion-261209232221",
+  "worker_source_revision": "06030dac24d64b224493209dacb2f89679027dcd",
+  "account": "394198294229",
+  "region": "us-east-1",
+  "instance_type": "g6.xlarge",
+  "gpu": "NVIDIA L4",
+  "preflight": {
+    "checked_utc": "2026-12-09T23:22:04.749138+00:00",
+    "quota_available_vcpu": 8,
+    "instance_type_offerings": [
+      "us-east-1a",
+      "us-east-1b",
+      "us-east-1c",
+      "us-east-1d",
+      "us-east-1f"
+    ],
+    "active_capacity_reservations": 0,
+    "other_instances": 0,
+    "dry_run_passed": true
+  },
+  "fleet_id": "fleet-c1ce5b37-4597-4b0c-a8c7-4b3cee39f71f",
+  "fleet_requests": 1,
+  "fleet_request_utc": "2026-12-09T23:22:53.302526+00:00",
+  "fleet_expires_utc": "2026-12-10T00:01:53.302526+00:00",
+  "placement_history": [
+    {
+      "EventInformation": {
+        "EventSubType": "submitted"
+      },
+      "EventType": "fleetRequestChange",
+      "Timestamp": "2026-12-09T23:22:55+00:00"
+    },
+    {
+      "EventInformation": {
+        "EventSubType": "active"
+      },
+      "EventType": "fleetRequestChange",
+      "Timestamp": "2026-12-09T23:23:05+00:00"
+    },
+    {
+      "EventInformation": {
+        "EventDescription": "{\"instanceType\":\"g6.xlarge\",\"image\":\"ami-0b8f7c7154f9e8f8b\",\"productDescription\":\"Linux/UNIX\",\"availabilityZone\":\"us-east-1b\",\"availabilityZoneId\":\"use1-az2\"}",
+        "EventSubType": "launched",
+        "InstanceId": "i-09c5691edc64c3829"
+      },
+      "EventType": "instanceChange",
+      "Timestamp": "2026-12-09T23:23:08+00:00"
+    }
+  ],
+  "worker": {
+    "id": "i-09c5691edc64c3829",
+    "availability_zone": "us-east-1b",
+    "launch_utc": "2026-12-09T23:23:08+00:00",
+    "volumes": [
+      "vol-00fba15b574354a6c"
+    ],
+    "interfaces": [
+      "eni-0c9f9aecd5e2e78f4"
+    ]
+  },
+  "limits_minutes": {
+    "job_timeout": 33,
+    "artifact_drain": 35,
+    "guest_shutdown": 36,
+    "fleet_expiry": 39
+  },
+  "compute_end_utc": "2026-12-09T23:38:17+00:00",
+  "compute_end_source": "EC2 state transition reason on entering shutting-down",
+  "fleet_delete": {
+    "deletion_requested": "2026-12-09T23:38:11.739587+00:00",
+    "fleet_deletions": [
+      {
+        "CurrentFleetState": "deleted_terminating",
+        "PreviousFleetState": "active",
+        "FleetId": "fleet-c1ce5b37-4597-4b0c-a8c7-4b3cee39f71f"
+      }
+    ],
+    "failures": [],
+    "observed": "2026-12-09T23:38:13.022766+00:00",
+    "state": "running",
+    "reason": ""
+  },
+  "force_after_five_minutes": {
+    "at": "2026-12-09T23:43:30.819462+00:00",
+    "prior_state": "shutting-down",
+    "force_response": [
+      {
+        "InstanceId": "i-09c5691edc64c3829",
+        "CurrentState": {
+          "Code": 32,
+          "Name": "shutting-down"
+        },
+        "PreviousState": {
+          "Code": 32,
+          "Name": "shutting-down"
+        }
+      }
+    ]
+  },
+  "termination": {
+    "at": "2026-12-09T23:45:20.583738+00:00",
+    "instance_state": "terminated",
+    "state_reason": "User initiated (2026-12-09 23:38:17 GMT)",
+    "volumes": [],
+    "interfaces": [],
+    "fleet_states": [
+      [
+        "deleted",
+        0
+      ]
+    ]
+  },
+  "support_cleanup": {
+    "at": "2026-12-09T23:42:00.184071+00:00",
+    "template_deleted": "lt-075aae47718679f2f",
+    "key_deleted": true
+  },
+  "final_inventory": {
+    "security_group_deleted": true,
+    "inventory": {
+      "Reservations": 0,
+      "Volumes": 0,
+      "NetworkInterfaces": 0,
+      "Addresses": 0,
+      "SecurityGroups": 0,
+      "KeyPairs": 0,
+      "LaunchTemplates": 0,
+      "ActiveInstances": 0
+    },
+    "at": "2026-12-09T23:45:37.642066+00:00"
+  },
+  "rates_usd": {
+    "linux_ec2_hourly": 0.8048,
+    "gp3_per_gib_month": 0.08,
+    "public_ipv4_hourly": 0.005,
+    "gp3_gib": 60,
+    "estimated_hours_per_month": 730
+  },
+  "prelaunch_upper_estimate_usd": 0.531,
+  "cost_basis": "List rates. EC2 launch-to-shutting-down is a conservative compute bound. Root volume and IPv4 costs through the final zero-resource observation. Excludes taxes, discounts and any account-tier data transfer fees; no invoice queried.",
+  "launch_to_shutting_down_seconds": 909,
+  "launch_to_termination_verification_seconds": 1332.583738,
+  "root_and_ipv4_lifetime_upper_seconds": 1349.642066,
+  "list_rate_estimate_usd": {
+    "ec2": 0.203212,
+    "gp3": 0.002465,
+    "public_ipv4": 0.001875,
+    "total": 0.207552
+  },
+  "artifacts": {
+    "verified_utc": "2026-12-09T23:37:45+00:00",
+    "transport": "private host-key-verified SSH",
+    "private_archive": ".local/gemma-completion-private.tar.gz",
+    "private_archive_sha256": "dcb2b7c106a8af5a4ddd6888ba25306c4af739237e4a31d1caf2d2dc5396ba9d",
+    "worker_output_manifest_sha256": "c297b5f4200539a46fd4adf4131f538b38c36535a52f6999cd56589abe6a1238",
+    "worker_input_manifest_sha256": "1f666029cc8b1f3485f43b8a83549ca8fbd3d2d628fc7a98b1752e831fc8d0d0",
+    "verified_output_files": 28,
+    "raw_generations": 141,
+    "synthetic_optimizer_updates": 2,
+    "peertube_optimizer_updates": 0,
+    "verification": "Checked on retrieval and again after extracting the private archive."
+  }
+}

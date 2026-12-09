@@ -1,0 +1,199 @@
+{
+  "arm_results": {
+    "A": {
+      "sequence_tokens": 1410,
+      "longest_ids": [
+        "pt-047-e4fe495e6cb6"
+      ],
+      "supervised_tokens_per_seed": 13522,
+      "forward_complete": true,
+      "backward_complete": true,
+      "optimizer_step_complete": true,
+      "forward_s": 0.903052965000029,
+      "loss": 0.13949689269065857,
+      "backward_s": 0.12925915499999974,
+      "optimizer_step_s": 0.08563787899993258,
+      "update_s": 1.1179499989999613,
+      "tokens_per_second": 1260.3425924776523,
+      "gpu_peak_allocated_bytes": 16458902528,
+      "gpu_peak_reserved_bytes": 17437818880,
+      "host_peak_rss_bytes": 12554674176,
+      "sequence_shape": [
+        1,
+        1410
+      ],
+      "supervised_tokens_in_fixture": 1409,
+      "pad_tokens": 0,
+      "truncated_tokens": 0,
+      "adapter_changed": true,
+      "optimizer_state": {
+        "slots": 16,
+        "steps": [
+          1
+        ],
+        "step_sha256": "d2a79b8bb282af792c140ce0d059fe4c4b7e8c66c800e1eb4db12987c5dd083a",
+        "first_moments_sha256": "da09a43e7a27e5b1527739e37ed953df84cfcc05065926bb77f61535b93a5f68",
+        "second_moments_sha256": "71aeef2f7bcbbeb34d7c1c3799d73c2df62d9ebd42445e04d1191a710f3c1a4c"
+      },
+      "cumulative_completed_updates": 1,
+      "update_verified": true,
+      "shape_gate": true
+    },
+    "B": {
+      "sequence_tokens": 1425,
+      "longest_ids": [
+        "pt-047-e4fe495e6cb6"
+      ],
+      "supervised_tokens_per_seed": 14144,
+      "forward_complete": true,
+      "backward_complete": true,
+      "optimizer_step_complete": true,
+      "forward_s": 0.35151251999991473,
+      "loss": 0.12751831114292145,
+      "backward_s": 0.13009413500003575,
+      "optimizer_step_s": 0.0004967930000248089,
+      "update_s": 0.4821034479999753,
+      "tokens_per_second": 2953.722911353401,
+      "gpu_peak_allocated_bytes": 16563261440,
+      "gpu_peak_reserved_bytes": 17565745152,
+      "host_peak_rss_bytes": 12554674176,
+      "sequence_shape": [
+        1,
+        1425
+      ],
+      "supervised_tokens_in_fixture": 1424,
+      "pad_tokens": 0,
+      "truncated_tokens": 0,
+      "adapter_changed": true,
+      "optimizer_state": {
+        "slots": 16,
+        "steps": [
+          2
+        ],
+        "step_sha256": "6baedf9c10bdc23bb612132e597a6f790f36229931c80096c965325ee99fd0d0",
+        "first_moments_sha256": "e65bea8d801c9de892723a4ce5d2eb09a9c601a0f8ba9cf4b562965cabb15889",
+        "second_moments_sha256": "8c1d5739c026fb5c6c03c3e58979b4a8b81277cdb0c2f873bc3a9f81a28f622e"
+      },
+      "cumulative_completed_updates": 2,
+      "update_verified": true,
+      "shape_gate": true
+    },
+    "C": {
+      "sequence_tokens": 3172,
+      "longest_ids": [
+        "pt-047-e4fe495e6cb6"
+      ],
+      "supervised_tokens_per_seed": 20318,
+      "forward_complete": false,
+      "backward_complete": false,
+      "optimizer_step_complete": false,
+      "oom": "CUDA out of memory. Tried to allocate 3.10 GiB. GPU 0 has a total capacity of 22.03 GiB of which 2.65 GiB is free. Including non-PyTorch memory, this process has 19.38 GiB memory in use. Of the allocated memory 18.61 GiB is allocated by PyTorch, and 498.38 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+      "failed_phase": "forward",
+      "gpu_peak_allocated_bytes": 19981267456,
+      "gpu_peak_reserved_bytes": 20665335808,
+      "host_peak_rss_bytes": 12554674176,
+      "sequence_shape": [
+        1,
+        3172
+      ],
+      "supervised_tokens_in_fixture": 3171,
+      "pad_tokens": 0,
+      "truncated_tokens": 0,
+      "adapter_changed": false,
+      "optimizer_state": null,
+      "cumulative_completed_updates": 2,
+      "update_verified": false,
+      "shape_gate": false
+    },
+    "D": {
+      "sequence_tokens": 4969,
+      "longest_ids": [
+        "pt-047-e4fe495e6cb6"
+      ],
+      "supervised_tokens_per_seed": 25884,
+      "forward_complete": false,
+      "backward_complete": false,
+      "optimizer_step_complete": false,
+      "oom": "CUDA out of memory. Tried to allocate 4.85 GiB. GPU 0 has a total capacity of 22.03 GiB of which 1.49 GiB is free. Including non-PyTorch memory, this process has 20.54 GiB memory in use. Of the allocated memory 19.93 GiB is allocated by PyTorch, and 333.75 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+      "failed_phase": "forward",
+      "gpu_peak_allocated_bytes": 21403799552,
+      "gpu_peak_reserved_bytes": 23083352064,
+      "host_peak_rss_bytes": 12554674176,
+      "sequence_shape": [
+        1,
+        4969
+      ],
+      "supervised_tokens_in_fixture": 4968,
+      "pad_tokens": 0,
+      "truncated_tokens": 0,
+      "adapter_changed": false,
+      "optimizer_state": null,
+      "cumulative_completed_updates": 2,
+      "update_verified": false,
+      "shape_gate": false
+    }
+  },
+  "context_limit": 131072,
+  "initial_load_s": 32.81697709499997,
+  "initial_memory": {
+    "gpu_peak_allocated_bytes": 10209116672,
+    "gpu_peak_reserved_bytes": 10309599232,
+    "host_peak_rss_bytes": 12554674176
+  },
+  "parameters": {
+    "target_modules": [
+      "model.language_model.layers.31.self_attn.q_proj",
+      "model.language_model.layers.31.self_attn.o_proj",
+      "model.language_model.layers.32.self_attn.q_proj",
+      "model.language_model.layers.32.self_attn.o_proj",
+      "model.language_model.layers.33.self_attn.q_proj",
+      "model.language_model.layers.33.self_attn.o_proj",
+      "model.language_model.layers.34.self_attn.q_proj",
+      "model.language_model.layers.34.self_attn.o_proj"
+    ],
+    "expected_trainable_parameters": 131072,
+    "layer_types": [
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention"
+    ],
+    "kv_shared_layers": 20
+  },
+  "settings": {
+    "reserved_limit_gib": 18,
+    "attention": "eager",
+    "dtype": "bfloat16",
+    "batch_size": 1,
+    "fixture": "Ferry lights cross the harbour. Rain falls over the deck.",
+    "seed": 42,
+    "gradient_accumulation_steps": 1,
+    "optimizer_updates_per_arm": 1
+  },
+  "optimizer_class": "AdamW",
+  "optimizer_config": {
+    "lr": 0.0003,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.0,
+    "amsgrad": false,
+    "maximize": false,
+    "foreach": null,
+    "capturable": false,
+    "differentiable": false,
+    "fused": null,
+    "decoupled_weight_decay": true
+  },
+  "foundation_sha256_before": "407fd68823579321589edd686acae73d71fe0514671d459a065af427e9627cd2",
+  "foundation_sha256_after": "407fd68823579321589edd686acae73d71fe0514671d459a065af427e9627cd2",
+  "foundation_unchanged": true,
+  "all_shape_gates_pass": false,
+  "deterministic_algorithms": true,
+  "tf32_matmul": false,
+  "cublas_workspace_config": ":4096:8",
+  "device": "NVIDIA L4",
+  "torch": "2.7.1+cu126"
+}

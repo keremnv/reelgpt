@@ -1,0 +1,58 @@
+{
+  "experiment": "gemma-e01-decode-e02-synthetic-update",
+  "foundation": {
+    "id": "google/gemma-4-E2B-it",
+    "revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+    "dtype": "bfloat16",
+    "licence": "Apache-2.0"
+  },
+  "protocol_sha256": "2d8774ab9ea4761a9836d4cefce83acfd1954e4d9cd7ba43a051695186fb6c74",
+  "probes_sha256": "5bc505479165fd04f3ae8d5c2b212e77dc84cc7d503ac848f5b4847509872ac3",
+  "subset_sha256": "061284d88f167244b1a30c811d03d1dad431cb34202765c05d94b940aedcbabe",
+  "original_e01_input_sha256": "71c74cc92e0278427464d95de4336255c469869a8f308a4c5b870a30aa8614b3",
+  "original_e02_matrix_sha256": "5d071ac0d3a9a8dbd3869cbc3c244c061cbbab5755846963fbb26b144c27989d",
+  "models": {
+    "seed-42": {
+      "adapter_config.json": "abad0e44becc9ba2d522af8cbd8f6fcbaa56e10ead31d88b23983463985e3947",
+      "adapter_model.safetensors": "53b569a4b2de09bb981680d744e1ff2ecbb7410b4fc6965f678037030918ea79",
+      "manifest.json": "ebd46e080656f1147415952266108029eacb13d87b0ede3effff80598c73ecc2"
+    },
+    "seed-43": {
+      "adapter_config.json": "7a36e42afb009886bc3251ca401d776a5e9244be0176ce0166b5eb2c6a8e6a4a",
+      "adapter_model.safetensors": "b0bbafb4bcaaf244d9fe447d77445b57cb51d7fd89b1c81e7e0802a98f40ed76",
+      "manifest.json": "3c9e9eebbd98cc4edd3959f13bc4aac03be5aa5534fddcb880eb6bbc2bfd32a1"
+    }
+  },
+  "shapes": {
+    "A": {
+      "sequence_tokens": 1410,
+      "longest_ids": [
+        "pt-047-e4fe495e6cb6"
+      ],
+      "supervised_tokens_per_seed": 13522
+    },
+    "B": {
+      "sequence_tokens": 1425,
+      "longest_ids": [
+        "pt-047-e4fe495e6cb6"
+      ],
+      "supervised_tokens_per_seed": 14144
+    },
+    "C": {
+      "sequence_tokens": 3172,
+      "longest_ids": [
+        "pt-047-e4fe495e6cb6"
+      ],
+      "supervised_tokens_per_seed": 20318
+    },
+    "D": {
+      "sequence_tokens": 4969,
+      "longest_ids": [
+        "pt-047-e4fe495e6cb6"
+      ],
+      "supervised_tokens_per_seed": 25884
+    }
+  },
+  "context_limit": 131072,
+  "scope": "E01 frozen evaluation and one synthetic forward/backward/AdamW update per E02 shape"
+}
