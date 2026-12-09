@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+
 import pytest
 
 from experiments.gemma.e01.prepare import distribution, encode_window, token_index, verify_order
@@ -33,3 +36,11 @@ def test_schedule_validation_detects_duplicate_or_reordered_windows():
         verify_order(rows[::-1])
     with pytest.raises(ValueError, match="membership"):
         verify_order([rows[0], rows[0]])
+
+
+def test_published_bundle_uses_portable_locks():
+    root = Path(__file__).resolve().parents[1]
+    manifest = json.loads((root / "results/gemma/e01/input-manifest.json").read_text())
+    locks = manifest["protocol_files"]
+    assert "experiments/ami/probes.json" in locks
+    assert all(not Path(name).is_absolute() and (root / name).is_file() for name in locks)
