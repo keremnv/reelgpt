@@ -83,19 +83,21 @@ def build_phase2_training_example(
     system_message: str,
     is_chat_model: bool = True,
     max_target_tokens: int = 256,
+    raw_boundary_ids: tuple[int, int] | None = None,
 ) -> dict[str, Any]:
     """Build matched input_ids and labels for raw, raw_masked_cue, or chat objectives."""
     if objective not in ("raw", "raw_masked_cue", "chat"):
         raise ValueError(f"Unsupported objective: {objective}")
 
     raw_doc_eos = tokenizer.pad_token_id if tokenizer.pad_token_id is not None else tokenizer.eos_token_id
+    raw_doc_bos, raw_doc_eos = raw_boundary_ids or (raw_doc_eos, raw_doc_eos)
     chat_turn_eos = tokenizer.eos_token_id
 
     if objective == "raw":
         full_text = f"{cue}\n{target_text}" if cue else target_text
         target_ids = tokenizer.encode(full_text, add_special_tokens=False)[:max_target_tokens]
         pure_target_ids = tokenizer.encode(target_text, add_special_tokens=False)[:max_target_tokens]
-        prefix_ids = [raw_doc_eos]
+        prefix_ids = [raw_doc_bos]
         supervised_ids = target_ids + [raw_doc_eos]
         input_ids = prefix_ids + supervised_ids
         labels = [-100] * len(prefix_ids) + supervised_ids
@@ -105,7 +107,7 @@ def build_phase2_training_example(
         cue_ids = tokenizer.encode(f"{cue}\n", add_special_tokens=False) if cue else []
         target_ids = tokenizer.encode(target_text, add_special_tokens=False)[:max_target_tokens]
         pure_target_ids = target_ids
-        prefix_ids = [raw_doc_eos] + cue_ids
+        prefix_ids = [raw_doc_bos] + cue_ids
         supervised_ids = target_ids + [raw_doc_eos]
         input_ids = prefix_ids + supervised_ids
         labels = [-100] * len(prefix_ids) + supervised_ids

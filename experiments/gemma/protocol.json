@@ -1,0 +1,46 @@
+{
+  "foundation": {
+    "id": "google/gemma-4-E2B-it",
+    "revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+    "dtype": "bfloat16",
+    "licence": "Apache-2.0"
+  },
+  "lora": {
+    "layers": [31, 32, 33, 34],
+    "projections": ["q_proj", "o_proj"],
+    "rank": 4,
+    "alpha": 8,
+    "dropout": 0.0,
+    "expected_trainable_parameters": 131072
+  },
+  "training": {
+    "seed": 42,
+    "learning_rate": 0.0003,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0,
+    "attention": "eager",
+    "cut": 3,
+    "max_target_tokens": 256,
+    "comparison": "exact",
+    "fixture": [
+      "Um, the ferry was still hidden when the bell sounded. A gull landed on the rail.",
+      "Leave the blue bowl by the door. The rain can fill it overnight.",
+      "I thought the light was a bicycle, but it was a fox crossing the road.",
+      "The baker left the warm rolls on the bench. We could smell them from the steps.",
+      "The second bell was louder. A few people walked down to the landing.",
+      "By lunchtime the bowl was dry again, and the step was warm."
+    ]
+  },
+  "chat": {
+    "attention": "sdpa",
+    "max_new_tokens": 64,
+    "system": "You are a conversational assistant.",
+    "prompts": [
+      "What could I see on a rainy walk?",
+      "Write a two-line postcard from a small harbour.",
+      "I have seven marbles and give three away. How many do I have left?",
+      "A friend and I want to cook dinner together from lentils and carrots. Give us a simple idea.",
+      "I have a quiet afternoon with no plans. How might I spend it?"
+    ]
+  }
+}

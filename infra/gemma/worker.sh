@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+cd "$HOME/reelgpt-stage1"
+sha256sum --check bundle.sha256
+mkdir -p work payload results checkpoint
+tar -xzf source.tar.gz -C work
+tar -xzf payload.tar.gz -C payload
+cmp payload/manifest.json work/experiments/gemma/protocol.json
+cp source-revision bundle.sha256 results/
+cp work/infra/gemma/model.sha256 results/model.sha256
+cp payload/manifest.json results/input-manifest.json
+grep '^MemTotal:' /proc/meminfo > results/host-ram.txt
+nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader > results/gpu.csv
+read -r model revision < <(python3 -c 'import json; f=json.load(open("payload/manifest.json"))["foundation"]; print(f["id"], f["revision"])')
+(
+  cd checkpoint
+  while read -r hash filename; do
+    printf '[%s] Fetching %s\n' "$(date -uIseconds)" "$filename"
+    curl -fsSL --connect-timeout 10 --max-time 720 --retry 1 \
+      "https://huggingface.co/$model/resolve/$revision/$filename" -o "$filename"
+  done < ../results/model.sha256
+  sha256sum --check ../results/model.sha256
+) > results/model-fetch.log 2>&1 &
+fetch=$!
+(
+  cd work
+  sudo docker build --platform linux/amd64 -f infra/gemma/Dockerfile -t reelgpt:gemma-validation experiments/gemma
+) > results/image-build.log 2>&1 &
+build=$!
+wait "$build"
+wait "$fetch"
+sudo docker image inspect reelgpt:gemma-validation --format '{{.Id}}' > results/image-id.txt
+sudo docker run --rm --network none reelgpt:gemma-validation uv pip freeze > results/python-versions.txt
+sudo docker run --rm --network none --gpus device=0 --user "$(id -u):$(id -g)" -w /work \
+  -e "REELGPT_SOURCE_REVISION=$(cat source-revision)" -e HOME=/tmp \
+  -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e OMP_NUM_THREADS=2 \
+  -v "$PWD/work:/work:ro" -v "$PWD/checkpoint:/checkpoint:ro" \
+  -v "$PWD/payload:/payload:ro" -v "$PWD/results:/results" \
+  reelgpt:gemma-validation python -m experiments.gemma.validate /checkpoint /payload/manifest.json /results
