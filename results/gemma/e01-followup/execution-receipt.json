@@ -1,0 +1,130 @@
+{
+  "run": "reelgpt-followup-261209174224",
+  "source_revision": "fcce981b57a05d2c8681339d86ccebc7d9f5fab9",
+  "account": "394198294229",
+  "region": "us-east-1",
+  "instance_type": "g6.xlarge",
+  "gpu": "NVIDIA L4",
+  "quota_vcpu": 8,
+  "on_demand_instances": 1,
+  "fleet_id": "fleet-bfa53dd0-cde5-4cfd-972d-62a159c67d1b",
+  "requested": "2026-12-09T17:43:06.688490+00:00",
+  "expires": "2026-12-09T18:22:06.688490+00:00",
+  "dry_run_passed": true,
+  "job_minutes": 33,
+  "artifact_drain_minutes": 35,
+  "guest_shutdown_minutes": 36,
+  "offered_azs": [
+    "us-east-1d",
+    "us-east-1c",
+    "us-east-1a",
+    "us-east-1f",
+    "us-east-1b"
+  ],
+  "fleet_request_count": 1,
+  "outcome": "insufficient_on_demand_capacity_no_instance_placed",
+  "fleet_history": [
+    {
+      "EventInformation": {
+        "EventSubType": "submitted"
+      },
+      "EventType": "fleetRequestChange",
+      "Timestamp": "2026-12-09T17:43:09+00:00"
+    },
+    {
+      "EventInformation": {
+        "EventSubType": "active"
+      },
+      "EventType": "fleetRequestChange",
+      "Timestamp": "2026-12-09T17:43:19+00:00"
+    },
+    {
+      "EventInformation": {
+        "EventDescription": "Repeated errors have occurred processing the launch specification \"g6.xlarge, ami-0b8f7c7154f9e8f8b, Linux/UNIX, us-east-1c while launching OnDemand instance\". It will not be retried for at least 15 minutes. Error message: We currently do not have sufficient g6.xlarge capacity in the Availability Zone you requested (us-east-1c). Our system will be working on provisioning additional capacity. You can currently get g6.xlarge capacity by not specifying an Availability Zone in your request or choosing us-east-1a, us-east-1b, us-east-1d, us-east-1f.",
+        "EventSubType": "launchSpecTemporarilyBlacklisted"
+      },
+      "EventType": "information",
+      "Timestamp": "2026-12-09T17:43:30+00:00"
+    },
+    {
+      "EventInformation": {
+        "EventDescription": "Repeated errors have occurred processing the launch specification \"g6.xlarge, ami-0b8f7c7154f9e8f8b, Linux/UNIX, us-east-1a while launching OnDemand instance\". It will not be retried for at least 15 minutes. Error message: We currently do not have sufficient g6.xlarge capacity in the Availability Zone you requested (us-east-1a). Our system will be working on provisioning additional capacity. You can currently get g6.xlarge capacity by not specifying an Availability Zone in your request or choosing us-east-1b, us-east-1c, us-east-1d, us-east-1f.",
+        "EventSubType": "launchSpecTemporarilyBlacklisted"
+      },
+      "EventType": "information",
+      "Timestamp": "2026-12-09T17:44:40+00:00"
+    },
+    {
+      "EventInformation": {
+        "EventDescription": "Repeated errors have occurred processing the launch specification \"g6.xlarge, ami-0b8f7c7154f9e8f8b, Linux/UNIX, us-east-1d while launching OnDemand instance\". It will not be retried for at least 15 minutes. Error message: We currently do not have sufficient g6.xlarge capacity in the Availability Zone you requested (us-east-1d). Our system will be working on provisioning additional capacity. You can currently get g6.xlarge capacity by not specifying an Availability Zone in your request or choosing us-east-1a, us-east-1b, us-east-1c, us-east-1f.",
+        "EventSubType": "launchSpecTemporarilyBlacklisted"
+      },
+      "EventType": "information",
+      "Timestamp": "2026-12-09T17:45:51+00:00"
+    },
+    {
+      "EventInformation": {
+        "EventDescription": "Repeated errors have occurred processing the launch specification \"g6.xlarge, ami-0b8f7c7154f9e8f8b, Linux/UNIX, us-east-1b while launching OnDemand instance\". It will not be retried for at least 15 minutes. Error message: We currently do not have sufficient g6.xlarge capacity in the Availability Zone you requested (us-east-1b). Our system will be working on provisioning additional capacity. You can currently get g6.xlarge capacity by not specifying an Availability Zone in your request or choosing us-east-1a, us-east-1c, us-east-1d, us-east-1f.",
+        "EventSubType": "launchSpecTemporarilyBlacklisted"
+      },
+      "EventType": "information",
+      "Timestamp": "2026-12-09T17:47:01+00:00"
+    },
+    {
+      "EventInformation": {
+        "EventDescription": "Repeated errors have occurred processing the launch specification \"g6.xlarge, ami-0b8f7c7154f9e8f8b, Linux/UNIX, us-east-1f while launching OnDemand instance\". It will not be retried for at least 15 minutes. Error message: We currently do not have sufficient g6.xlarge capacity in the Availability Zone you requested (us-east-1f). Our system will be working on provisioning additional capacity. You can currently get g6.xlarge capacity by not specifying an Availability Zone in your request or choosing us-east-1a, us-east-1b, us-east-1c, us-east-1d.",
+        "EventSubType": "launchSpecTemporarilyBlacklisted"
+      },
+      "EventType": "information",
+      "Timestamp": "2026-12-09T17:48:12+00:00"
+    }
+  ],
+  "deletion": {
+    "fleet": [
+      {
+        "CurrentFleetState": "deleted_terminating",
+        "PreviousFleetState": "active",
+        "FleetId": "fleet-bfa53dd0-cde5-4cfd-972d-62a159c67d1b"
+      }
+    ],
+    "failures": [],
+    "at": "2026-12-09T17:49:06.803603+00:00"
+  },
+  "support_resources_deleted": {
+    "at": "2026-12-09T17:49:20.754712+00:00",
+    "template_deleted": true,
+    "key_deleted": true,
+    "group_deleted": true
+  },
+  "verified_inventory": {
+    "at": "2026-12-09T17:50:21.665966+00:00",
+    "instances": 0,
+    "volumes": 0,
+    "network_interfaces": 0,
+    "security_groups": 0,
+    "key_pairs": 0,
+    "launch_templates": 0,
+    "active_fleet_instances": 0
+  },
+  "final_project_compute_check": {
+    "fleets": [
+      {
+        "CreateTime": "2026-12-09T17:43:09+00:00",
+        "FleetId": "fleet-bfa53dd0-cde5-4cfd-972d-62a159c67d1b",
+        "FleetState": "deleted_terminating",
+        "FulfilledCapacity": 0
+      }
+    ],
+    "nonterminated_reelgpt_instances": [],
+    "at": "2026-12-09T17:52:04.000518+00:00"
+  },
+  "planned_artifacts": "private verified SSH",
+  "payload_manifest_sha256": "c4ab74999d2abec7c968f1f66da4e14290ddb7ddf288fd43fc80bf47abf812cd",
+  "worker_outputs_retrieved": 0,
+  "new_generations": 0,
+  "optimizer_updates": 0,
+  "billable_host_seconds": 0,
+  "estimated_bound_usd": 0.53,
+  "host_cost_estimate_usd": 0,
+  "pricing_basis": "No worker, root volume or public address provisioned. Usage-based account, no invoice query."
+}

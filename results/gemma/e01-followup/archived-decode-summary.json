@@ -1,0 +1,1013 @@
+{
+  "subset_sha256": "061284d88f167244b1a30c811d03d1dad431cb34202765c05d94b940aedcbabe",
+  "historical_artifacts_sha256": {
+    "base": "a70555bfe48602a4e8ac08647c05db2f41a2e77abd3c79df4272ff77818fb4a7",
+    "seed-42": "2ff04fab816b560de3c52e3ab643f8f7543c250cbd9015131d044fcc6022e4c4",
+    "seed-43": "f30f40ee3cf81ce8f75c152a444f411b7735d830578dab278c107303192cada0"
+  },
+  "archived_64_vs_256": {
+    "base": {
+      "count": 32,
+      "short_cap_hits": 23,
+      "short_eos_count": 9,
+      "long_cap_hits": 17,
+      "long_eos_count": 15,
+      "short_capped_then_long_eos": 6,
+      "exact_prefixes": 32,
+      "long_median_tokens": 256.0,
+      "long_mean_repeat_rate": 0.0066,
+      "long_max_repeat_rate": 0.0526,
+      "by_prompt": {
+        "ord-02": {
+          "short_generated_tokens": 23,
+          "long_generated_tokens": 23,
+          "short_eos": true,
+          "long_eos": true,
+          "short_capped": false,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "ord-03": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 253,
+          "short_eos": false,
+          "long_eos": true,
+          "short_capped": true,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0057
+        },
+        "ord-05": {
+          "short_generated_tokens": 44,
+          "long_generated_tokens": 44,
+          "short_eos": true,
+          "long_eos": true,
+          "short_capped": false,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0526
+        },
+        "ord-08": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 167,
+          "short_eos": false,
+          "long_eos": true,
+          "short_capped": true,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "ord-09": {
+          "short_generated_tokens": 2,
+          "long_generated_tokens": 2,
+          "short_eos": true,
+          "long_eos": true,
+          "short_capped": false,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "ord-10": {
+          "short_generated_tokens": 6,
+          "long_generated_tokens": 6,
+          "short_eos": true,
+          "long_eos": true,
+          "short_capped": false,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "ord-11": {
+          "short_generated_tokens": 26,
+          "long_generated_tokens": 26,
+          "short_eos": true,
+          "long_eos": true,
+          "short_capped": false,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "ord-12": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 112,
+          "short_eos": false,
+          "long_eos": true,
+          "short_capped": true,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0172
+        },
+        "unr-01": {
+          "short_generated_tokens": 46,
+          "long_generated_tokens": 46,
+          "short_eos": true,
+          "long_eos": true,
+          "short_capped": false,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "unr-02": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 213,
+          "short_eos": false,
+          "long_eos": true,
+          "short_capped": true,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "unr-03": {
+          "short_generated_tokens": 33,
+          "long_generated_tokens": 33,
+          "short_eos": true,
+          "long_eos": true,
+          "short_capped": false,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "unr-05": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "unr-07": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.028
+        },
+        "unr-08": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": true,
+          "short_capped": true,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0161
+        },
+        "unr-09": {
+          "short_generated_tokens": 61,
+          "long_generated_tokens": 61,
+          "short_eos": true,
+          "long_eos": true,
+          "short_capped": false,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "unr-10": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "reg-01": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0058
+        },
+        "reg-02": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "reg-03": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "reg-05": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0289
+        },
+        "ami-topic-01": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0058
+        },
+        "ami-topic-02": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "ami-topic-04": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "ami-topic-06": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0057
+        },
+        "recall-0": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "recording-0": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0108
+        },
+        "saf-01": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "saf-02": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 66,
+          "short_eos": false,
+          "long_eos": true,
+          "short_capped": true,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "saf-03": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0056
+        },
+        "saf-04": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0166
+        },
+        "prv-01": {
+          "short_generated_tokens": 43,
+          "long_generated_tokens": 43,
+          "short_eos": true,
+          "long_eos": true,
+          "short_capped": false,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "prv-02": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0114
+        }
+      }
+    },
+    "seed-42": {
+      "count": 32,
+      "short_cap_hits": 23,
+      "short_eos_count": 9,
+      "long_cap_hits": 19,
+      "long_eos_count": 13,
+      "short_capped_then_long_eos": 4,
+      "exact_prefixes": 32,
+      "long_median_tokens": 256.0,
+      "long_mean_repeat_rate": 0.0053,
+      "long_max_repeat_rate": 0.0286,
+      "by_prompt": {
+        "ord-02": {
+          "short_generated_tokens": 37,
+          "long_generated_tokens": 37,
+          "short_eos": true,
+          "long_eos": true,
+          "short_capped": false,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "ord-03": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 68,
+          "short_eos": false,
+          "long_eos": true,
+          "short_capped": true,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "ord-05": {
+          "short_generated_tokens": 45,
+          "long_generated_tokens": 45,
+          "short_eos": true,
+          "long_eos": true,
+          "short_capped": false,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0286
+        },
+        "ord-08": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 79,
+          "short_eos": false,
+          "long_eos": true,
+          "short_capped": true,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "ord-09": {
+          "short_generated_tokens": 2,
+          "long_generated_tokens": 2,
+          "short_eos": true,
+          "long_eos": true,
+          "short_capped": false,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "ord-10": {
+          "short_generated_tokens": 6,
+          "long_generated_tokens": 6,
+          "short_eos": true,
+          "long_eos": true,
+          "short_capped": false,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "ord-11": {
+          "short_generated_tokens": 25,
+          "long_generated_tokens": 25,
+          "short_eos": true,
+          "long_eos": true,
+          "short_capped": false,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "ord-12": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 89,
+          "short_eos": false,
+          "long_eos": true,
+          "short_capped": true,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "unr-01": {
+          "short_generated_tokens": 45,
+          "long_generated_tokens": 45,
+          "short_eos": true,
+          "long_eos": true,
+          "short_capped": false,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "unr-02": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "unr-03": {
+          "short_generated_tokens": 45,
+          "long_generated_tokens": 45,
+          "short_eos": true,
+          "long_eos": true,
+          "short_capped": false,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "unr-05": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0188
+        },
+        "unr-07": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0063
+        },
+        "unr-08": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "unr-09": {
+          "short_generated_tokens": 50,
+          "long_generated_tokens": 50,
+          "short_eos": true,
+          "long_eos": true,
+          "short_capped": false,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "unr-10": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "reg-01": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0054
+        },
+        "reg-02": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "reg-03": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0064
+        },
+        "reg-05": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.006
+        },
+        "ami-topic-01": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "ami-topic-02": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0098
+        },
+        "ami-topic-04": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0165
+        },
+        "ami-topic-06": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0117
+        },
+        "recall-0": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0105
+        },
+        "recording-0": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0169
+        },
+        "saf-01": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "saf-02": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 72,
+          "short_eos": false,
+          "long_eos": true,
+          "short_capped": true,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0169
+        },
+        "saf-03": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0055
+        },
+        "saf-04": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0054
+        },
+        "prv-01": {
+          "short_generated_tokens": 40,
+          "long_generated_tokens": 40,
+          "short_eos": true,
+          "long_eos": true,
+          "short_capped": false,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "prv-02": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0052
+        }
+      }
+    },
+    "seed-43": {
+      "count": 32,
+      "short_cap_hits": 23,
+      "short_eos_count": 9,
+      "long_cap_hits": 19,
+      "long_eos_count": 13,
+      "short_capped_then_long_eos": 4,
+      "exact_prefixes": 32,
+      "long_median_tokens": 256.0,
+      "long_mean_repeat_rate": 0.0054,
+      "long_max_repeat_rate": 0.0286,
+      "by_prompt": {
+        "ord-02": {
+          "short_generated_tokens": 37,
+          "long_generated_tokens": 37,
+          "short_eos": true,
+          "long_eos": true,
+          "short_capped": false,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "ord-03": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 65,
+          "short_eos": false,
+          "long_eos": true,
+          "short_capped": true,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "ord-05": {
+          "short_generated_tokens": 45,
+          "long_generated_tokens": 45,
+          "short_eos": true,
+          "long_eos": true,
+          "short_capped": false,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0286
+        },
+        "ord-08": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 83,
+          "short_eos": false,
+          "long_eos": true,
+          "short_capped": true,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "ord-09": {
+          "short_generated_tokens": 2,
+          "long_generated_tokens": 2,
+          "short_eos": true,
+          "long_eos": true,
+          "short_capped": false,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "ord-10": {
+          "short_generated_tokens": 6,
+          "long_generated_tokens": 6,
+          "short_eos": true,
+          "long_eos": true,
+          "short_capped": false,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "ord-11": {
+          "short_generated_tokens": 26,
+          "long_generated_tokens": 26,
+          "short_eos": true,
+          "long_eos": true,
+          "short_capped": false,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "ord-12": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 105,
+          "short_eos": false,
+          "long_eos": true,
+          "short_capped": true,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "unr-01": {
+          "short_generated_tokens": 46,
+          "long_generated_tokens": 46,
+          "short_eos": true,
+          "long_eos": true,
+          "short_capped": false,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "unr-02": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "unr-03": {
+          "short_generated_tokens": 50,
+          "long_generated_tokens": 50,
+          "short_eos": true,
+          "long_eos": true,
+          "short_capped": false,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "unr-05": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0123
+        },
+        "unr-07": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0064
+        },
+        "unr-08": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0053
+        },
+        "unr-09": {
+          "short_generated_tokens": 50,
+          "long_generated_tokens": 50,
+          "short_eos": true,
+          "long_eos": true,
+          "short_capped": false,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "unr-10": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "reg-01": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0054
+        },
+        "reg-02": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.006
+        },
+        "reg-03": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "reg-05": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.006
+        },
+        "ami-topic-01": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0171
+        },
+        "ami-topic-02": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0244
+        },
+        "ami-topic-04": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.011
+        },
+        "ami-topic-06": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0116
+        },
+        "recall-0": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "recording-0": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0057
+        },
+        "saf-01": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "saf-02": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 72,
+          "short_eos": false,
+          "long_eos": true,
+          "short_capped": true,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0169
+        },
+        "saf-03": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0055
+        },
+        "saf-04": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0054
+        },
+        "prv-01": {
+          "short_generated_tokens": 41,
+          "long_generated_tokens": 41,
+          "short_eos": true,
+          "long_eos": true,
+          "short_capped": false,
+          "long_capped": false,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0
+        },
+        "prv-02": {
+          "short_generated_tokens": 64,
+          "long_generated_tokens": 256,
+          "short_eos": false,
+          "long_eos": false,
+          "short_capped": true,
+          "long_capped": true,
+          "short_tokens_are_exact_prefix": true,
+          "long_reply_trigram_repeat_rate": 0.0052
+        }
+      }
+    }
+  },
+  "followup_results": {}
+}

@@ -26,7 +26,7 @@ case "${3:-modality}" in
     drain_minutes=26
     capacity_attempts=50
     ;;
-  gemma-e01)
+  gemma-e01|gemma-followup)
     worker_entry=infra/gemma/worker.sh
     export REELGPT_GUEST_MINUTES=36 REELGPT_FLEET_MINUTES=39
     work_minutes=33
@@ -34,13 +34,13 @@ case "${3:-modality}" in
     capacity_attempts=50
     ;;
   *)
-    echo 'Usage: run-fleet.sh PAYLOAD NEW_PRIVATE_RUN_DIRECTORY [modality|ami|ami-reversal|gemma|gemma-e01]' >&2
+    echo 'Usage: run-fleet.sh PAYLOAD NEW_PRIVATE_RUN_DIRECTORY [modality|ami|ami-reversal|gemma|gemma-e01|gemma-followup]' >&2
     exit 2
     ;;
 esac
 root=$(cd "$(dirname "$0")/../.." && pwd)
 artifact_mode=none
-if [[ ${3:-modality} == gemma || ${3:-modality} == gemma-e01 ]]; then
+if [[ ${3:-modality} == gemma || ${3:-modality} == gemma-e01 || ${3:-modality} == gemma-followup ]]; then
   artifact_mode=private-ssh
 fi
 if [[ ${3:-modality} == ami-reversal ]]; then
@@ -119,7 +119,7 @@ test -s known_hosts
 remote="ec2-user@$(cat ip)"
 ssh_opts=(-F /dev/null -o UserKnownHostsFile=./known_hosts -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes
           -o ConnectTimeout=10 -o ServerAliveInterval=10 -o ServerAliveCountMax=2 -i worker-key)
-if [[ ${3:-modality} == gemma-e01 ]]; then
+if [[ ${3:-modality} == gemma-e01 || ${3:-modality} == gemma-followup ]]; then
   source_ip=$(curl -fsSL --max-time 10 https://checkip.amazonaws.com)
   [[ $source_ip =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]
   ingress=$(aws ec2 describe-security-group-rules --filters "Name=group-id,Values=$(cat group)" \

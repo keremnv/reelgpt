@@ -115,6 +115,8 @@ def memory_diagnostic(model_dir, tokenizer, lock, spec, out, context):
     write_json(out / "shape-memory.json", {
         "arm_results": results, "context_limit": context, "initial_load_s": seconds, "initial_memory": baseline,
         "parameters": params, "settings": spec, "all_shape_gates_pass": all(r["shape_gate"] for r in results.values()),
+        "deterministic_algorithms": True, "tf32_matmul": False,
+        "cublas_workspace_config": os.environ["CUBLAS_WORKSPACE_CONFIG"],
         "device": torch.cuda.get_device_name(), "torch": str(torch.__version__),
     })
 
@@ -130,8 +132,10 @@ def generate_set(model, tokenizer, cases, ids, cap, batch, system):
         batch_size=batch, preserve_raw=True,
     )
     end = sync_time()
+    for reply in rows:
+        reply["truncated"] = not reply["eos_terminated"] and reply["reply_tokens"] == cap
     return {"elapsed_s": end - start, "memory": memory(), "rows": [
-        {"id": key, "cap_hit": not reply["eos_terminated"] and reply["reply_tokens"] == cap,
+        {"id": key, "cap_hit": reply["truncated"],
          "generated_tokens_excluding_batch_pad": reply["reply_tokens"] + int(reply["eos_terminated"]), **reply}
         for key, reply in zip(ids, rows, strict=True)
     ]}
@@ -180,6 +184,7 @@ def main():
     for name in ("model_dir", "payload", "output"):
         parser.add_argument(name, type=Path)
     args = parser.parse_args()
+    os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
     torch.set_num_threads(2)
     torch.manual_seed(42)
     protocol = read_json(PROTOCOL)
