@@ -66,3 +66,38 @@ def test_failed_audio_decode_is_recorded_separately_from_no_audio(tmp_path):
         transcriber=None,
     )
     assert record["extraction"]["asr"]["filtered_reason"] == "audio_decode_failed"
+
+
+def test_runaway_combining_marks_are_checked_before_token_matching():
+    runaway = "ស" + "\u17d2" * 25
+    genuine = "សូមរង់ចាំ " * 3
+    assert deduplicate_asr_segments([{"text": runaway}])[0] == []
+    assert deduplicate_asr_segments([{"text": genuine}])[0][0]["text"] == genuine.strip()
+
+
+def test_genuine_repeated_phrase_survives_nonoverlapping_asr_chunks():
+    segments = [
+        {"start_s": 1.0, "end_s": 2.0, "text": "wait wait"},
+        {"start_s": 5.0, "end_s": 7.0, "text": "wait wait"},
+    ]
+    assert deduplicate_asr_segments(segments) == (segments, 0)
+
+
+def test_short_ocr_match_does_not_remove_longer_distinct_observations(tmp_path):
+    from reelgpt.ingest import format_training_representations
+
+    texts = ["Type", "Provider type integer", "Provider type string"]
+    items = [{"text": text, "first_seen_s": float(i)} for i, text in enumerate(texts)]
+    revised = format_training_representations("", [], items)
+    legacy = format_training_representations("", [], items, legacy_containment=True)
+    assert revised["included_channels"] == ["ocr"]
+    assert revised["training_text"] == "\n".join(texts)
+    assert legacy["training_text"] == texts[0]
+
+    record = finalize_staged_item({
+        "experience_id": "ocr-only", "media": {"has_audio": False},
+        "provenance": {}, "caption": "", "sampled_frames": 1,
+        "raw_ocr": [{"text": "Boarding gate", "timestamp_s": 0.5, "frame_index": 0, "confidence": 0.9}],
+    }, audio_dir=tmp_path, transcriber=None)
+    assert record["has_text"] and record["included_channels"] == ["ocr"]
+    assert record["extraction"]["asr"]["filtered_reason"] == "no_audio_stream"

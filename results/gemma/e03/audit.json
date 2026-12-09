@@ -1,0 +1,1812 @@
+{
+  "source_sha256": "ef818f0bea3bd326c59ce58e5a2661e24143dcac618f12e2d888ab585881e043",
+  "records": 63,
+  "sample_size": 20,
+  "historical_channel_combinations": {
+    "caption+ocr": 29,
+    "caption": 15,
+    "caption+speech+ocr": 13,
+    "caption+speech": 6
+  },
+  "sample_reviewed": [
+    "pt-001-54a162f1fc06",
+    "pt-003-b61dce10fcd9",
+    "pt-005-f9e6bbabf022",
+    "pt-006-a05b2b86934a",
+    "pt-012-0b34e36e8efb",
+    "pt-014-40a0a7466ecb",
+    "pt-016-2f64fcfc64ad",
+    "pt-018-46a1419b12e6",
+    "pt-021-152166daf3de",
+    "pt-027-69dd5c006c1b",
+    "pt-029-7cec562e7a9c",
+    "pt-032-4041f05f5033",
+    "pt-043-ff72c56cbfab",
+    "pt-047-e4fe495e6cb6",
+    "pt-049-40e6be690675",
+    "pt-055-cfa44cdd9673",
+    "pt-057-861dceba9ddb",
+    "pt-059-d80d1e294501",
+    "pt-064-e2911f3c24e6",
+    "pt-065-31c62385e5d7"
+  ],
+  "totals": {
+    "asr_accepted": 23,
+    "subtitle_cues": 100,
+    "suppressed_asr_as_subtitle_echo": 2,
+    "accepted_asr_now_flagged_as_runaway": 4,
+    "raw_ocr_count": 1855,
+    "merged_ocr_count": 1171,
+    "ocr_speech_echoes": 2,
+    "persistent_overlay_count": 143,
+    "historical_speech_kept": 57,
+    "current_speech_kept": 57,
+    "historical_ocr_kept": 1054,
+    "current_ocr_kept": 1142,
+    "speech_missing_start": 0,
+    "ocr_missing_start": 0,
+    "changed_by_directional_containment": 12
+  },
+  "observations": [
+    {
+      "id": "pt-001-54a162f1fc06",
+      "sample": true,
+      "historical_channels": [
+        "caption",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "ocr"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 44,
+      "merged_ocr_count": 43,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 38,
+      "current_ocr_kept": 39,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": true
+    },
+    {
+      "id": "pt-002-945a864a7d45",
+      "sample": false,
+      "historical_channels": [
+        "caption"
+      ],
+      "current_channels": [
+        "caption"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 0,
+      "merged_ocr_count": 0,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 0,
+      "current_ocr_kept": 0,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-003-b61dce10fcd9",
+      "sample": true,
+      "historical_channels": [
+        "caption",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "ocr"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 191,
+      "merged_ocr_count": 81,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 23,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 72,
+      "current_ocr_kept": 78,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": true
+    },
+    {
+      "id": "pt-004-acbe53257d24",
+      "sample": false,
+      "historical_channels": [
+        "caption",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "ocr"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 6,
+      "merged_ocr_count": 6,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 6,
+      "current_ocr_kept": 6,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-005-f9e6bbabf022",
+      "sample": true,
+      "historical_channels": [
+        "caption",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "ocr"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 12,
+      "merged_ocr_count": 10,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 8,
+      "current_ocr_kept": 10,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": true
+    },
+    {
+      "id": "pt-006-a05b2b86934a",
+      "sample": true,
+      "historical_channels": [
+        "caption",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "ocr"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 179,
+      "merged_ocr_count": 91,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 27,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 86,
+      "current_ocr_kept": 91,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": true
+    },
+    {
+      "id": "pt-007-f7f17749e60e",
+      "sample": false,
+      "historical_channels": [
+        "caption",
+        "speech",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "speech",
+        "ocr"
+      ],
+      "asr_accepted": 1,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 1,
+      "accepted_asr_now_flagged_as_runaway": 1,
+      "raw_ocr_count": 100,
+      "merged_ocr_count": 88,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 1,
+      "current_speech_kept": 1,
+      "historical_ocr_kept": 70,
+      "current_ocr_kept": 86,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": true
+    },
+    {
+      "id": "pt-008-8dbd808d63ce",
+      "sample": false,
+      "historical_channels": [
+        "caption",
+        "speech",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "speech",
+        "ocr"
+      ],
+      "asr_accepted": 1,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 1,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 9,
+      "merged_ocr_count": 8,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 1,
+      "current_speech_kept": 1,
+      "historical_ocr_kept": 8,
+      "current_ocr_kept": 8,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-009-2873dd9e05d8",
+      "sample": false,
+      "historical_channels": [
+        "caption",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "ocr"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 19,
+      "merged_ocr_count": 13,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 12,
+      "current_ocr_kept": 12,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-010-62db58ca1c0b",
+      "sample": false,
+      "historical_channels": [
+        "caption",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "ocr"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 18,
+      "merged_ocr_count": 15,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 1,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 12,
+      "current_ocr_kept": 12,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-011-ab35ecf7024b",
+      "sample": false,
+      "historical_channels": [
+        "caption",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "ocr"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 21,
+      "merged_ocr_count": 17,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 1,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 17,
+      "current_ocr_kept": 17,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-012-0b34e36e8efb",
+      "sample": true,
+      "historical_channels": [
+        "caption",
+        "speech",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "speech",
+        "ocr"
+      ],
+      "asr_accepted": 1,
+      "subtitle_cues": 9,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 10,
+      "accepted_asr_now_flagged_as_runaway": 1,
+      "raw_ocr_count": 113,
+      "merged_ocr_count": 106,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 10,
+      "current_speech_kept": 10,
+      "historical_ocr_kept": 103,
+      "current_ocr_kept": 106,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": true
+    },
+    {
+      "id": "pt-013-a09cedce1c58",
+      "sample": false,
+      "historical_channels": [
+        "caption"
+      ],
+      "current_channels": [
+        "caption"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 0,
+      "merged_ocr_count": 0,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 0,
+      "current_ocr_kept": 0,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-014-40a0a7466ecb",
+      "sample": true,
+      "historical_channels": [
+        "caption",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "ocr"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 14,
+      "merged_ocr_count": 7,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 2,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 7,
+      "current_ocr_kept": 7,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-015-5d4e7ac892fe",
+      "sample": false,
+      "historical_channels": [
+        "caption",
+        "speech",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "speech",
+        "ocr"
+      ],
+      "asr_accepted": 1,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 1,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 7,
+      "merged_ocr_count": 2,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 1,
+      "historical_speech_kept": 1,
+      "current_speech_kept": 1,
+      "historical_ocr_kept": 2,
+      "current_ocr_kept": 2,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-016-2f64fcfc64ad",
+      "sample": true,
+      "historical_channels": [
+        "caption"
+      ],
+      "current_channels": [
+        "caption"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 12,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 12,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 0,
+      "merged_ocr_count": 0,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 0,
+      "current_ocr_kept": 0,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-017-9ecf4413453e",
+      "sample": false,
+      "historical_channels": [
+        "caption",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "ocr"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 12,
+      "merged_ocr_count": 6,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 2,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 6,
+      "current_ocr_kept": 6,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-018-46a1419b12e6",
+      "sample": true,
+      "historical_channels": [
+        "caption",
+        "speech",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "speech",
+        "ocr"
+      ],
+      "asr_accepted": 2,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 2,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 1,
+      "merged_ocr_count": 1,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 2,
+      "current_speech_kept": 2,
+      "historical_ocr_kept": 1,
+      "current_ocr_kept": 1,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-019-1929da90b9bb",
+      "sample": false,
+      "historical_channels": [
+        "caption",
+        "speech"
+      ],
+      "current_channels": [
+        "caption",
+        "speech"
+      ],
+      "asr_accepted": 1,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 1,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 0,
+      "merged_ocr_count": 0,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 1,
+      "current_speech_kept": 1,
+      "historical_ocr_kept": 0,
+      "current_ocr_kept": 0,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-020-f825f1dfae3a",
+      "sample": false,
+      "historical_channels": [
+        "caption",
+        "speech"
+      ],
+      "current_channels": [
+        "caption",
+        "speech"
+      ],
+      "asr_accepted": 1,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 1,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 0,
+      "merged_ocr_count": 0,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 1,
+      "current_speech_kept": 1,
+      "historical_ocr_kept": 0,
+      "current_ocr_kept": 0,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-021-152166daf3de",
+      "sample": true,
+      "historical_channels": [
+        "caption"
+      ],
+      "current_channels": [
+        "caption"
+      ],
+      "asr_accepted": 1,
+      "subtitle_cues": 13,
+      "suppressed_asr_as_subtitle_echo": 1,
+      "fused_speech_segments": 13,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 0,
+      "merged_ocr_count": 0,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 0,
+      "current_ocr_kept": 0,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-022-8099f4be011c",
+      "sample": false,
+      "historical_channels": [
+        "caption",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "ocr"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 18,
+      "merged_ocr_count": 11,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 1,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 11,
+      "current_ocr_kept": 11,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-023-9bba5ecf19af",
+      "sample": false,
+      "historical_channels": [
+        "caption",
+        "speech",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "speech",
+        "ocr"
+      ],
+      "asr_accepted": 1,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 1,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 13,
+      "merged_ocr_count": 4,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 2,
+      "historical_speech_kept": 1,
+      "current_speech_kept": 1,
+      "historical_ocr_kept": 4,
+      "current_ocr_kept": 4,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-024-41c494259ff5",
+      "sample": false,
+      "historical_channels": [
+        "caption",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "ocr"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 13,
+      "merged_ocr_count": 10,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 9,
+      "current_ocr_kept": 10,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": true
+    },
+    {
+      "id": "pt-025-c9ffbaba8b89",
+      "sample": false,
+      "historical_channels": [
+        "caption"
+      ],
+      "current_channels": [
+        "caption"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 0,
+      "merged_ocr_count": 0,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 0,
+      "current_ocr_kept": 0,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-026-716448fcd679",
+      "sample": false,
+      "historical_channels": [
+        "caption"
+      ],
+      "current_channels": [
+        "caption"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 18,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 18,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 0,
+      "merged_ocr_count": 0,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 0,
+      "current_ocr_kept": 0,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-027-69dd5c006c1b",
+      "sample": true,
+      "historical_channels": [
+        "caption",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "ocr"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 17,
+      "merged_ocr_count": 7,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 3,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 7,
+      "current_ocr_kept": 7,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-028-307f3657facc",
+      "sample": false,
+      "historical_channels": [
+        "caption",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "ocr"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 16,
+      "merged_ocr_count": 16,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 13,
+      "current_ocr_kept": 16,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": true
+    },
+    {
+      "id": "pt-029-7cec562e7a9c",
+      "sample": true,
+      "historical_channels": [
+        "caption",
+        "speech"
+      ],
+      "current_channels": [
+        "caption",
+        "speech"
+      ],
+      "asr_accepted": 2,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 2,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 0,
+      "merged_ocr_count": 0,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 2,
+      "current_speech_kept": 2,
+      "historical_ocr_kept": 0,
+      "current_ocr_kept": 0,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-030-aaca1489d9d6",
+      "sample": false,
+      "historical_channels": [
+        "caption"
+      ],
+      "current_channels": [
+        "caption"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 0,
+      "merged_ocr_count": 0,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 0,
+      "current_ocr_kept": 0,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-031-384d8b78fba8",
+      "sample": false,
+      "historical_channels": [
+        "caption"
+      ],
+      "current_channels": [
+        "caption"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 0,
+      "merged_ocr_count": 0,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 0,
+      "current_ocr_kept": 0,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-032-4041f05f5033",
+      "sample": true,
+      "historical_channels": [
+        "caption",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "ocr"
+      ],
+      "asr_accepted": 1,
+      "subtitle_cues": 12,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 13,
+      "accepted_asr_now_flagged_as_runaway": 1,
+      "raw_ocr_count": 6,
+      "merged_ocr_count": 3,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 1,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 3,
+      "current_ocr_kept": 3,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-033-64d16644a733",
+      "sample": false,
+      "historical_channels": [
+        "caption",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "ocr"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 6,
+      "merged_ocr_count": 6,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 6,
+      "current_ocr_kept": 6,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-034-ff62dae29f1e",
+      "sample": false,
+      "historical_channels": [
+        "caption",
+        "speech"
+      ],
+      "current_channels": [
+        "caption",
+        "speech"
+      ],
+      "asr_accepted": 1,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 1,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 0,
+      "merged_ocr_count": 0,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 1,
+      "current_speech_kept": 1,
+      "historical_ocr_kept": 0,
+      "current_ocr_kept": 0,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-035-dc2b19348553",
+      "sample": false,
+      "historical_channels": [
+        "caption"
+      ],
+      "current_channels": [
+        "caption"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 0,
+      "merged_ocr_count": 0,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 0,
+      "current_ocr_kept": 0,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-036-b37ce267b9ec",
+      "sample": false,
+      "historical_channels": [
+        "caption",
+        "speech",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "speech",
+        "ocr"
+      ],
+      "asr_accepted": 1,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 1,
+      "accepted_asr_now_flagged_as_runaway": 1,
+      "raw_ocr_count": 24,
+      "merged_ocr_count": 13,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 4,
+      "historical_speech_kept": 1,
+      "current_speech_kept": 1,
+      "historical_ocr_kept": 13,
+      "current_ocr_kept": 13,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-037-ad0c300d6959",
+      "sample": false,
+      "historical_channels": [
+        "caption",
+        "speech"
+      ],
+      "current_channels": [
+        "caption",
+        "speech"
+      ],
+      "asr_accepted": 1,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 1,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 0,
+      "merged_ocr_count": 0,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 1,
+      "current_speech_kept": 1,
+      "historical_ocr_kept": 0,
+      "current_ocr_kept": 0,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-038-1bff00bee7a3",
+      "sample": false,
+      "historical_channels": [
+        "caption"
+      ],
+      "current_channels": [
+        "caption"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 0,
+      "merged_ocr_count": 0,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 0,
+      "current_ocr_kept": 0,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-039-a6dd12a8599b",
+      "sample": false,
+      "historical_channels": [
+        "caption"
+      ],
+      "current_channels": [
+        "caption"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 0,
+      "merged_ocr_count": 0,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 0,
+      "current_ocr_kept": 0,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-040-4174701daa60",
+      "sample": false,
+      "historical_channels": [
+        "caption",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "ocr"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 3,
+      "merged_ocr_count": 3,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 3,
+      "current_ocr_kept": 3,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-041-f174c3ec5e78",
+      "sample": false,
+      "historical_channels": [
+        "caption",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "ocr"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 2,
+      "merged_ocr_count": 1,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 1,
+      "current_ocr_kept": 1,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-042-3f1cb9dbf823",
+      "sample": false,
+      "historical_channels": [
+        "caption"
+      ],
+      "current_channels": [
+        "caption"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 0,
+      "merged_ocr_count": 0,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 0,
+      "current_ocr_kept": 0,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-043-ff72c56cbfab",
+      "sample": true,
+      "historical_channels": [
+        "caption",
+        "speech",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "speech",
+        "ocr"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 12,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 12,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 2,
+      "merged_ocr_count": 1,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 12,
+      "current_speech_kept": 12,
+      "historical_ocr_kept": 1,
+      "current_ocr_kept": 1,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-044-05efa7be92c0",
+      "sample": false,
+      "historical_channels": [
+        "caption",
+        "speech",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "speech",
+        "ocr"
+      ],
+      "asr_accepted": 1,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 1,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 4,
+      "merged_ocr_count": 2,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 1,
+      "current_speech_kept": 1,
+      "historical_ocr_kept": 2,
+      "current_ocr_kept": 2,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-045-5b01e0bc389e",
+      "sample": false,
+      "historical_channels": [
+        "caption",
+        "speech",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "speech",
+        "ocr"
+      ],
+      "asr_accepted": 1,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 1,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 10,
+      "merged_ocr_count": 9,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 1,
+      "current_speech_kept": 1,
+      "historical_ocr_kept": 9,
+      "current_ocr_kept": 9,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-046-4fa403b010cc",
+      "sample": false,
+      "historical_channels": [
+        "caption",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "ocr"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 51,
+      "merged_ocr_count": 45,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 45,
+      "current_ocr_kept": 45,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-047-e4fe495e6cb6",
+      "sample": true,
+      "historical_channels": [
+        "caption",
+        "speech",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "speech",
+        "ocr"
+      ],
+      "asr_accepted": 1,
+      "subtitle_cues": 16,
+      "suppressed_asr_as_subtitle_echo": 1,
+      "fused_speech_segments": 16,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 563,
+      "merged_ocr_count": 326,
+      "ocr_speech_echoes": 2,
+      "persistent_overlay_count": 40,
+      "historical_speech_kept": 16,
+      "current_speech_kept": 16,
+      "historical_ocr_kept": 287,
+      "current_ocr_kept": 318,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": true
+    },
+    {
+      "id": "pt-048-92d5ec743963",
+      "sample": false,
+      "historical_channels": [
+        "caption",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "ocr"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 9,
+      "merged_ocr_count": 6,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 1,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 6,
+      "current_ocr_kept": 6,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-049-40e6be690675",
+      "sample": true,
+      "historical_channels": [
+        "caption",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "ocr"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 7,
+      "merged_ocr_count": 3,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 2,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 3,
+      "current_ocr_kept": 3,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-050-004ade7a9be5",
+      "sample": false,
+      "historical_channels": [
+        "caption",
+        "speech"
+      ],
+      "current_channels": [
+        "caption",
+        "speech"
+      ],
+      "asr_accepted": 1,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 1,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 0,
+      "merged_ocr_count": 0,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 1,
+      "current_speech_kept": 1,
+      "historical_ocr_kept": 0,
+      "current_ocr_kept": 0,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-051-e7bd700ac247",
+      "sample": false,
+      "historical_channels": [
+        "caption"
+      ],
+      "current_channels": [
+        "caption"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 0,
+      "merged_ocr_count": 0,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 0,
+      "current_ocr_kept": 0,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-053-592568b1a8a2",
+      "sample": false,
+      "historical_channels": [
+        "caption"
+      ],
+      "current_channels": [
+        "caption"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 0,
+      "merged_ocr_count": 0,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 0,
+      "current_ocr_kept": 0,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-054-0f801c8048b0",
+      "sample": false,
+      "historical_channels": [
+        "caption",
+        "speech",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "speech",
+        "ocr"
+      ],
+      "asr_accepted": 2,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 2,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 9,
+      "merged_ocr_count": 5,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 1,
+      "historical_speech_kept": 2,
+      "current_speech_kept": 2,
+      "historical_ocr_kept": 5,
+      "current_ocr_kept": 5,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-055-cfa44cdd9673",
+      "sample": true,
+      "historical_channels": [
+        "caption",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "ocr"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 8,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 8,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 10,
+      "merged_ocr_count": 6,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 6,
+      "current_ocr_kept": 6,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-056-50ad9ffd737b",
+      "sample": false,
+      "historical_channels": [
+        "caption",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "ocr"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 5,
+      "merged_ocr_count": 5,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 5,
+      "current_ocr_kept": 5,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-057-861dceba9ddb",
+      "sample": true,
+      "historical_channels": [
+        "caption",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "ocr"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 20,
+      "merged_ocr_count": 20,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 18,
+      "current_ocr_kept": 20,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": true
+    },
+    {
+      "id": "pt-058-0f6585862214",
+      "sample": false,
+      "historical_channels": [
+        "caption",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "ocr"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 5,
+      "merged_ocr_count": 3,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 3,
+      "current_ocr_kept": 3,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-059-d80d1e294501",
+      "sample": true,
+      "historical_channels": [
+        "caption",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "ocr"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 203,
+      "merged_ocr_count": 93,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 27,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 74,
+      "current_ocr_kept": 90,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": true
+    },
+    {
+      "id": "pt-060-299c10b6aac6",
+      "sample": false,
+      "historical_channels": [
+        "caption",
+        "speech",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "speech",
+        "ocr"
+      ],
+      "asr_accepted": 1,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 1,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 3,
+      "merged_ocr_count": 2,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 1,
+      "current_speech_kept": 1,
+      "historical_ocr_kept": 2,
+      "current_ocr_kept": 2,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-061-2f86a16867f3",
+      "sample": false,
+      "historical_channels": [
+        "caption",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "ocr"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 11,
+      "merged_ocr_count": 11,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 8,
+      "current_ocr_kept": 8,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-063-99d2744733b0",
+      "sample": false,
+      "historical_channels": [
+        "caption",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "ocr"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 17,
+      "merged_ocr_count": 7,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 4,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 6,
+      "current_ocr_kept": 6,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    },
+    {
+      "id": "pt-064-e2911f3c24e6",
+      "sample": true,
+      "historical_channels": [
+        "caption",
+        "ocr"
+      ],
+      "current_channels": [
+        "caption",
+        "ocr"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 62,
+      "merged_ocr_count": 59,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 56,
+      "current_ocr_kept": 58,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": true
+    },
+    {
+      "id": "pt-065-31c62385e5d7",
+      "sample": true,
+      "historical_channels": [
+        "caption"
+      ],
+      "current_channels": [
+        "caption"
+      ],
+      "asr_accepted": 0,
+      "subtitle_cues": 0,
+      "suppressed_asr_as_subtitle_echo": 0,
+      "fused_speech_segments": 0,
+      "accepted_asr_now_flagged_as_runaway": 0,
+      "raw_ocr_count": 0,
+      "merged_ocr_count": 0,
+      "ocr_speech_echoes": 0,
+      "persistent_overlay_count": 0,
+      "historical_speech_kept": 0,
+      "current_speech_kept": 0,
+      "historical_ocr_kept": 0,
+      "current_ocr_kept": 0,
+      "speech_missing_start": 0,
+      "ocr_missing_start": 0,
+      "changed_by_directional_containment": false
+    }
+  ]
+}

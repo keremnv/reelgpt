@@ -207,7 +207,9 @@ def _is_runaway_whisper_loop(text: str) -> bool:
     if len(words) >= 12 and unique_words <= 2:
         return True
     # Measure local repetition. Ordinary prose reuses a small alphabet as it grows.
-    return any(re.search(r"(.)\1{11,}", word) for word in words)
+    # Token matching can discard combining marks before this check (for example, Khmer Coeng).
+    raw_words = unicodedata.normalize("NFKC", text).split()
+    return any(re.search(r"(.)\1{11,}", word) for word in (*words, *raw_words))
 
 
 def deduplicate_asr_segments(segments: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], int]:
@@ -405,19 +407,15 @@ def deduplicate_ocr_observations(
     }
 
 
-def format_training_representations(
+def select_training_observations(
     caption: str,
     speech_segments: list[dict[str, Any]],
     ocr_items: list[dict[str, Any]],
-) -> dict[str, Any]:
-    """Build three faithful training representations without semantic interpretation:
-
-    1. concat: plain concatenation (caption, speech, OCR) deduplicated across channels.
-    2. labelled: source-labelled blocks ([Caption], [Speech], [On-screen text]).
-    3. temporal: optional [Caption] header followed by chronologically interleaved [Speech] and [On-screen text].
-    """
+    *,
+    legacy_containment: bool = False,
+) -> tuple[str, list[dict[str, Any]], list[dict[str, Any]]]:
+    """Select shared observations, retaining historical containment for archived studies."""
     seen_texts: list[str] = []
-    parts: list[tuple[str, str]] = []
 
     def is_redundant(text: str) -> bool:
         cleaned = text.strip()
@@ -425,22 +423,27 @@ def format_training_representations(
             return True
         # Only suppress near-exact cross-channel redundancy (>= 0.85 containment on >= 2 tokens, or exact norm match).
         norm = normalize_for_match(cleaned)
+        candidate = set(norm.split())
         for prior in seen_texts:
             if norm and norm == normalize_for_match(prior):
                 return True
-            if len(norm.split()) >= 2 and text_overlap_ratio(cleaned, prior) >= 0.85:
+            if len(norm.split()) < 2:
+                continue
+            coverage = (text_overlap_ratio(cleaned, prior) if legacy_containment
+                        else len(candidate & token_set(prior)) / len(candidate))
+            if coverage >= 0.85:
                 return True
         return False
 
     cap_clean = caption.strip()
     if cap_clean and has_meaningful_content(cap_clean):
-        parts.append(("caption", cap_clean))
         seen_texts.append(cap_clean)
+    else:
+        cap_clean = ""
 
     kept_speech: list[dict[str, Any]] = []
     speech_joined_raw = " ".join(seg["text"].strip() for seg in speech_segments if seg.get("text", "").strip()).strip()
     if speech_joined_raw and not is_redundant(speech_joined_raw):
-        parts.append(("speech", speech_joined_raw))
         seen_texts.append(speech_joined_raw)
         kept_speech = [seg for seg in speech_segments if seg.get("text", "").strip()]
 
@@ -450,8 +453,25 @@ def format_training_representations(
         if txt and not is_redundant(txt):
             kept_ocr.append(item)
             seen_texts.append(txt)
-    if kept_ocr:
-        parts.append(("ocr", "\n".join(item["text"].strip() for item in kept_ocr)))
+    return cap_clean, kept_speech, kept_ocr
+
+
+def format_training_representations(
+    caption: str,
+    speech_segments: list[dict[str, Any]],
+    ocr_items: list[dict[str, Any]],
+    *,
+    legacy_containment: bool = False,
+) -> dict[str, Any]:
+    """Build the concat, labelled and temporal representations."""
+    cap_clean, kept_speech, kept_ocr = select_training_observations(
+        caption, speech_segments, ocr_items, legacy_containment=legacy_containment,
+    )
+    parts = [(kind, text) for kind, text in (
+        ("caption", cap_clean),
+        ("speech", " ".join(seg["text"].strip() for seg in kept_speech)),
+        ("ocr", "\n".join(item["text"].strip() for item in kept_ocr)),
+    ) if text]
 
     if not parts:
         return {
@@ -476,7 +496,7 @@ def format_training_representations(
     timeline.sort(key=lambda t: (t[0], t[1]))
 
     temporal_blocks: list[str] = []
-    if cap_clean and has_meaningful_content(cap_clean):
+    if cap_clean:
         temporal_blocks.append(f"[Caption]\n{cap_clean}")
     for ts, _, kind, txt in timeline:
         tag = f"[Speech {ts:.1f}s]" if kind == "speech" else f"[On-screen {ts:.1f}s]"
