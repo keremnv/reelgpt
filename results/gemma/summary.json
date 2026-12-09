@@ -1,0 +1,47 @@
+{
+  "checks": {
+    "five_distinct_processes": true,
+    "g0_all_chat_replies_nonempty": true,
+    "base_frozen_and_identical": true,
+    "initial_optimizer_empty": true,
+    "adapter_changed": true,
+    "parameter_count_verified": true,
+    "initial_adapter_and_reference_prefix_match": true,
+    "adapter_restored": true,
+    "optimizer_counters_and_both_moments_restored": true,
+    "resume_matches_uninterrupted_exactly": true,
+    "fresh_inference_checkpoint_exact": true,
+    "missing_checkpoint_rejected": true,
+    "incompatible_revision_rejected": true,
+    "missing_optimizer_rejected": true,
+    "incorrect_hash_rejected": true
+  },
+  "comparison": "exact",
+  "g0": {
+    "prompts": 5,
+    "nonempty": 5
+  },
+  "steps": 6,
+  "supervised_tokens": 104,
+  "update_s": 0.6938126260000672,
+  "checkpoints": {
+    "3": {
+      "manifest_sha256": "6bd9cec6c228755a16b79cb6ea1e216a073fb6e483315ef0e3072ac75b6be036",
+      "files": {
+        "adapter_config.json": "e77bc4874802c30c99b9d42189651c26c73e775bc82e638c0defbe751deabb23",
+        "adapter_model.safetensors": "37722e782e169d170fb9a165c68153ee4a37a0ad742bf58ebfad1d7fbe8b85b6",
+        "optimizer.pt": "abbe5f255055af55555176c883a34beaf3752abafcf8fad0864aedb7566be81a",
+        "rng.pt": "cb1a87e40c9fa36d7d588e3cc84737c81c7824cc9367a4ca60e30e7814cbd9c8"
+      }
+    },
+    "6": {
+      "manifest_sha256": "e79b0370694e015407ba04627a827772879ddb481fd9a9c116edfef200ca6e7e",
+      "files": {
+        "adapter_config.json": "40e6ca216aec4dbb7b2e8b6a75ff711257b216cfbb72f99cf7176e23b3effb7b",
+        "adapter_model.safetensors": "7e3d87d893868532e6201c9c26d9239bc2c7fc3ca3a85d567699d39c6f787b17",
+        "optimizer.pt": "8024c6a15819aa6fbb9117b42e4c8e37e48df0df52d48fb3f90b269eeeabfb43",
+        "rng.pt": "cb1a87e40c9fa36d7d588e3cc84737c81c7824cc9367a4ca60e30e7814cbd9c8"
+      }
+    }
+  }
+}

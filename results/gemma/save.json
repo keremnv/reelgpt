@@ -1,0 +1,165 @@
+{
+  "device": "NVIDIA L4",
+  "pid": 43,
+  "mode": "save",
+  "model_class": "Gemma4ForConditionalGeneration",
+  "model_parameters": 5104297504,
+  "processor_class": "Gemma4Processor",
+  "tokenizer_class": "GemmaTokenizer",
+  "bos": 2,
+  "eos": 1,
+  "pad": 0,
+  "generation_eos": [
+    1,
+    106,
+    50
+  ],
+  "foundation_load_s": 31.889340414999992,
+  "foundation_load_memory": {
+    "gpu_peak_allocated_bytes": 10209116672,
+    "gpu_peak_reserved_bytes": 10309599232,
+    "host_peak_rss_bytes": 12480061440
+  },
+  "contract": {
+    "git_revision": "79988578b42a6c9810fa55f9f98fbbcbee7b5c30",
+    "model_id": "google/gemma-4-E2B-it",
+    "model_revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+    "model_assets_manifest_sha256": "5e608a8036422f9f67f55a2eaea27c306436665c6b0499c80436aa92406bdff2",
+    "protocol_sha256": "b38b51eb15831976a77fea0767872fad7db64297c2570784e7ef1a95a3e89503",
+    "dtype": "torch.bfloat16",
+    "attention": "eager",
+    "torch_version": "2.7.1+cu126",
+    "tokens_sha256": "0016a22b4b0e28d2f6a26d9cebd693ecab7bf1d602f689f7175f90c5ecf19e5e",
+    "fixture_sha256": "1421296852c58061fa2ea79ab960c75570e851b1f5094a323ada4c74c2180e32"
+  },
+  "frozen_sha256": "407fd68823579321589edd686acae73d71fe0514671d459a065af427e9627cd2",
+  "initial": {
+    "adapter_sha256": "f3cfde5e616f55e339e9768c352834d388b78412ed2ed90aac3c743febee14e7",
+    "optimizer": {
+      "slots": 0,
+      "steps": [],
+      "step_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "first_moments_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "second_moments_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "probe_logits_sha256": [
+      "8e4816a047e7785ec884aa3b22dd06b9e19a4e751cb3ec2abb98d8e976cae255",
+      "dbcbd411daa4bfd4e272a115d4c42f2624ca6c03325c8d9b550ccc12e2d5f141"
+    ]
+  },
+  "midpoint": {
+    "adapter_sha256": "d9bd8a12eab900850a09aa111d1a83ed9f122a43a345a537eadd222b00af3d81",
+    "optimizer": {
+      "slots": 16,
+      "steps": [
+        3
+      ],
+      "step_sha256": "b3e1885dc924173c90fb9586f83290f1afc12681a8e790e49bb8136eaab5ce2e",
+      "first_moments_sha256": "5e6e9648076febe1c8214f5ca32cef382d22d515de294c8779995c2702a13b73",
+      "second_moments_sha256": "7eb9519c4708fbc41be847ac749a5c9eedb885eec3bdbf8dc77622ad31d66d34"
+    },
+    "probe_logits_sha256": [
+      "09e0128c7c6f57c343eec03431d397fb621a70855f80e5a006279ed570f3242c",
+      "d1d5659f7686978b9375e7f42188de85201a20bfc9af8a1ca3d3b97bf0db0830"
+    ]
+  },
+  "final": {
+    "adapter_sha256": "d9bd8a12eab900850a09aa111d1a83ed9f122a43a345a537eadd222b00af3d81",
+    "optimizer": {
+      "slots": 16,
+      "steps": [
+        3
+      ],
+      "step_sha256": "b3e1885dc924173c90fb9586f83290f1afc12681a8e790e49bb8136eaab5ce2e",
+      "first_moments_sha256": "5e6e9648076febe1c8214f5ca32cef382d22d515de294c8779995c2702a13b73",
+      "second_moments_sha256": "7eb9519c4708fbc41be847ac749a5c9eedb885eec3bdbf8dc77622ad31d66d34"
+    },
+    "probe_logits_sha256": [
+      "09e0128c7c6f57c343eec03431d397fb621a70855f80e5a006279ed570f3242c",
+      "d1d5659f7686978b9375e7f42188de85201a20bfc9af8a1ca3d3b97bf0db0830"
+    ]
+  },
+  "steps": [
+    {
+      "step": 1,
+      "loss": 6.8791632652282715,
+      "seconds": 0.2018880299999637,
+      "supervised_tokens": 20
+    },
+    {
+      "step": 2,
+      "loss": 7.183168411254883,
+      "seconds": 0.09620806899999934,
+      "supervised_tokens": 16
+    },
+    {
+      "step": 3,
+      "loss": 5.012719631195068,
+      "seconds": 0.09273672300003,
+      "supervised_tokens": 18
+    }
+  ],
+  "training_memory": {
+    "gpu_peak_allocated_bytes": 10359244800,
+    "gpu_peak_reserved_bytes": 10416553984,
+    "host_peak_rss_bytes": 12480061440
+  },
+  "trainable_names": [
+    "base_model.model.model.language_model.layers.31.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.language_model.layers.31.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.language_model.layers.31.self_attn.o_proj.lora_A.default.weight",
+    "base_model.model.model.language_model.layers.31.self_attn.o_proj.lora_B.default.weight",
+    "base_model.model.model.language_model.layers.32.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.language_model.layers.32.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.language_model.layers.32.self_attn.o_proj.lora_A.default.weight",
+    "base_model.model.model.language_model.layers.32.self_attn.o_proj.lora_B.default.weight",
+    "base_model.model.model.language_model.layers.33.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.language_model.layers.33.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.language_model.layers.33.self_attn.o_proj.lora_A.default.weight",
+    "base_model.model.model.language_model.layers.33.self_attn.o_proj.lora_B.default.weight",
+    "base_model.model.model.language_model.layers.34.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.language_model.layers.34.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.language_model.layers.34.self_attn.o_proj.lora_A.default.weight",
+    "base_model.model.model.language_model.layers.34.self_attn.o_proj.lora_B.default.weight"
+  ],
+  "target_info": {
+    "target_modules": [
+      "model.language_model.layers.31.self_attn.q_proj",
+      "model.language_model.layers.31.self_attn.o_proj",
+      "model.language_model.layers.32.self_attn.q_proj",
+      "model.language_model.layers.32.self_attn.o_proj",
+      "model.language_model.layers.33.self_attn.q_proj",
+      "model.language_model.layers.33.self_attn.o_proj",
+      "model.language_model.layers.34.self_attn.q_proj",
+      "model.language_model.layers.34.self_attn.o_proj"
+    ],
+    "expected_trainable_parameters": 131072,
+    "layer_types": [
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention"
+    ],
+    "kv_shared_layers": 20
+  },
+  "optimizer_settings": {
+    "lr": 0.0003,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.0,
+    "amsgrad": false,
+    "maximize": false,
+    "foreach": null,
+    "capturable": false,
+    "differentiable": false,
+    "fused": null,
+    "decoupled_weight_decay": true
+  },
+  "process_s": 53.842754487000036,
+  "gpu_peak_allocated_bytes": 10359244800,
+  "gpu_peak_reserved_bytes": 10416553984,
+  "host_peak_rss_bytes": 12480061440
+}

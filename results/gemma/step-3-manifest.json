@@ -1,0 +1,21 @@
+{
+  "contract": {
+    "git_revision": "79988578b42a6c9810fa55f9f98fbbcbee7b5c30",
+    "model_id": "google/gemma-4-E2B-it",
+    "model_revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+    "model_assets_manifest_sha256": "5e608a8036422f9f67f55a2eaea27c306436665c6b0499c80436aa92406bdff2",
+    "protocol_sha256": "b38b51eb15831976a77fea0767872fad7db64297c2570784e7ef1a95a3e89503",
+    "dtype": "torch.bfloat16",
+    "attention": "eager",
+    "torch_version": "2.7.1+cu126",
+    "tokens_sha256": "0016a22b4b0e28d2f6a26d9cebd693ecab7bf1d602f689f7175f90c5ecf19e5e",
+    "fixture_sha256": "1421296852c58061fa2ea79ab960c75570e851b1f5094a323ada4c74c2180e32"
+  },
+  "next_ordinal": 3,
+  "files": {
+    "adapter_config.json": "e77bc4874802c30c99b9d42189651c26c73e775bc82e638c0defbe751deabb23",
+    "adapter_model.safetensors": "37722e782e169d170fb9a165c68153ee4a37a0ad742bf58ebfad1d7fbe8b85b6",
+    "optimizer.pt": "abbe5f255055af55555176c883a34beaf3752abafcf8fad0864aedb7566be81a",
+    "rng.pt": "cb1a87e40c9fa36d7d588e3cc84737c81c7824cc9367a4ca60e30e7814cbd9c8"
+  }
+}

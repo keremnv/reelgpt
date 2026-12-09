@@ -1,0 +1,71 @@
+{
+  "worker_source_commit": "79988578b42a6c9810fa55f9f98fbbcbee7b5c30",
+  "worker_image_id": "sha256:391885208fbcf4c1b12799b3163649717e25148046ba9a4070bf4be4f73c39d7",
+  "worker_python": "CPython 3.11.18",
+  "gpu": "NVIDIA L4, 580.178.04, 23034 MiB",
+  "region": "us-east-1",
+  "supporting_files": {
+    "worker_output_sha256_manifest": "a27a57170d67ca391bd6f70a499ccf62512f16e6ac280b54dac56575387321f3",
+    "source_and_payload_sha256_manifest": "37e93fa1bb4d6c7526e086b67f074a161d6fe8c49745b6d5ce1adf84f18f28b6",
+    "worker_model_sha256_manifest": "5e608a8036422f9f67f55a2eaea27c306436665c6b0499c80436aa92406bdff2"
+  },
+  "archive": {
+    "path": ".local/gemma-g0-g1-private.tar.gz",
+    "sha256": "8f5e4292589c6f01db642b63312955e304303bdbd1aa84e5228bb465c420bf42",
+    "bytes": 3221575,
+    "worker_files_verified_after_ssh_and_reextraction": 38
+  },
+  "fleet_requests": [
+    {
+      "request_utc": "2026-12-09T14:12:05Z",
+      "hosts_launched": 0,
+      "deleted_by_utc": "2026-12-09T14:14:59+00:00",
+      "cleanup_inventory": {
+        "active_hosts": 0,
+        "account_active_hosts": 0,
+        "volumes": 0,
+        "keys": 0,
+        "groups": 0,
+        "launch_templates": 0
+      }
+    },
+    {
+      "request_utc": "2026-12-09T14:16:00Z",
+      "hosts_launched": 1,
+      "instance_type": "g6.xlarge",
+      "availability_zone": "us-east-1a",
+      "launch_utc": "2026-12-09T14:16:21+00:00",
+      "first_running_observed_utc": "2026-12-09T14:16:40+00:00",
+      "fleet_deleted_by_utc": "2026-12-09T14:27:56+00:00",
+      "shutting_down_utc": "2026-12-09T14:27:59+00:00",
+      "force_termination_requested_utc": "2026-12-09T14:33:17+00:00",
+      "termination_verified_utc": "2026-12-09T14:34:51+00:00",
+      "cleanup_verified_utc": "2026-12-09T14:35:05+00:00",
+      "cleanup_inventory": {
+        "active_hosts": 0,
+        "account_active_hosts": 0,
+        "volumes": 0,
+        "keys": 0,
+        "groups": 0,
+        "launch_templates": 0
+      }
+    }
+  ],
+  "aws_list_rate_estimate": {
+    "rate_per_hour_ec2_usd": 0.8048,
+    "ec2_price_list_sku": "TPKUC6XYSUQ3VFK2",
+    "rate_per_hour_public_ipv4_usd": 0.005,
+    "gp3_rate_per_gib_month_usd": 0.08,
+    "gp3_gib": 60,
+    "gp3_estimate_hours_per_month": 730,
+    "launch_to_shutting_down_seconds": 698,
+    "launch_to_cleanup_verification_seconds": 1124,
+    "estimated_host_cost_usd": {
+      "ec2": 0.156042,
+      "gp3": 0.002053,
+      "public_ipv4": 0.001561,
+      "total": 0.159656
+    },
+    "billed_amount_checked": false
+  }
+}
