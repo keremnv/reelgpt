@@ -24,7 +24,7 @@ case "${3:-modality}" in
     export REELGPT_GUEST_MINUTES=27 REELGPT_FLEET_MINUTES=30
     work_minutes=24
     drain_minutes=26
-    capacity_attempts=25
+    capacity_attempts=50
     ;;
   *)
     echo 'Usage: run-fleet.sh PAYLOAD NEW_PRIVATE_RUN_DIRECTORY [modality|ami|ami-reversal|gemma]' >&2
