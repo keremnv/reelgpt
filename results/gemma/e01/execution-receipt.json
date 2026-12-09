@@ -1,0 +1,159 @@
+{
+  "region": "us-east-1",
+  "rates_usd": {
+    "ec2_hourly": 0.8048,
+    "public_ipv4_hourly": 0.005,
+    "gp3_per_gib_month": 0.08,
+    "gp3_gib": 60,
+    "estimated_hours_per_month": 730
+  },
+  "aws_price_list_sku": "TPKUC6XYSUQ3VFK2",
+  "attempts": [
+    {
+      "run": "gemma-e01-run",
+      "availability_zone": "us-east-1c",
+      "instance_type": "g6.xlarge",
+      "source_revision": "c1a81cfb707993939df3369b042b7594cdda5aa8",
+      "request_utc": "2026-12-09T14:56:33+00:00",
+      "launch_utc": "2026-12-09T15:01:31+00:00",
+      "compute_metering_upper_end_utc": "2026-12-09T15:14:56+00:00",
+      "compute_bound_source": "EC2 state transition",
+      "termination_verified_utc": "2026-12-09T15:21:38+00:00",
+      "inventory_verified_utc": "2026-12-09T15:21:51+00:00",
+      "force_requested": true,
+      "launch_to_shutdown_seconds": 805,
+      "resource_lifetime_upper_seconds": 1220,
+      "cleanup": {
+        "active_hosts": 0,
+        "account_active_hosts": 0,
+        "volumes": 0,
+        "keys": 0,
+        "groups": 0,
+        "launch_templates": 0
+      },
+      "list_rate_estimate_usd": {
+        "ec2": 0.179962,
+        "gp3": 0.002228,
+        "ipv4": 0.001694,
+        "total": 0.183885
+      },
+      "verified_worker_output_files": 0,
+      "worker_output_manifest_sha256": null
+    },
+    {
+      "run": "gemma-e01-run-2",
+      "availability_zone": "us-east-1c",
+      "instance_type": "g6.xlarge",
+      "source_revision": "220de1a8cb4caa7178cbfeb4fedc20ccde10d878",
+      "request_utc": "2026-12-09T15:22:21+00:00",
+      "launch_utc": "2026-12-09T15:22:39+00:00",
+      "compute_metering_upper_end_utc": "2026-12-09T15:28:16+00:00",
+      "compute_bound_source": "EC2 state transition",
+      "termination_verified_utc": "2026-12-09T15:35:08+00:00",
+      "inventory_verified_utc": "2026-12-09T15:35:18+00:00",
+      "force_requested": true,
+      "launch_to_shutdown_seconds": 337,
+      "resource_lifetime_upper_seconds": 759,
+      "cleanup": {
+        "active_hosts": 0,
+        "account_active_hosts": 0,
+        "volumes": 0,
+        "keys": 0,
+        "groups": 0,
+        "launch_templates": 0
+      },
+      "list_rate_estimate_usd": {
+        "ec2": 0.075338,
+        "gp3": 0.001386,
+        "ipv4": 0.001054,
+        "total": 0.077779
+      },
+      "verified_worker_output_files": 12,
+      "worker_output_manifest_sha256": "7b85959531bbcef927a1b2d9caba7a2754001f7cc970f166907438eef0be5a76"
+    },
+    {
+      "run": "gemma-e01-run-3",
+      "availability_zone": "us-east-1d",
+      "instance_type": "g6.xlarge",
+      "source_revision": "221f1d3c796bfd77fac59addff65cfab8c0398ac",
+      "request_utc": "2026-12-09T15:35:42+00:00",
+      "launch_utc": "2026-12-09T15:39:30+00:00",
+      "compute_metering_upper_end_utc": "2026-12-09T15:58:48+00:00",
+      "compute_bound_source": "Latest CloudTrail TerminateInstances event, with verified termination",
+      "termination_verified_utc": "2026-12-09T16:05:52+00:00",
+      "inventory_verified_utc": "2026-12-09T16:06:02+00:00",
+      "force_requested": false,
+      "launch_to_shutdown_seconds": 1158,
+      "resource_lifetime_upper_seconds": 1592,
+      "cleanup": {
+        "active_hosts": 0,
+        "account_active_hosts": 0,
+        "volumes": 0,
+        "keys": 0,
+        "groups": 0,
+        "launch_templates": 0
+      },
+      "list_rate_estimate_usd": {
+        "ec2": 0.258877,
+        "gp3": 0.002908,
+        "ipv4": 0.002211,
+        "total": 0.263996
+      },
+      "verified_worker_output_files": 110,
+      "worker_output_manifest_sha256": "e8a32d784048f67dc0039ee71615faeb8a622d2b6795a6d9c2160fb77b90e018"
+    }
+  ],
+  "post_run_aws_verification": {
+    "checked_utc": "2026-12-09 17:25:02 UTC",
+    "inventory": {
+      "instances": [],
+      "volumes": 0,
+      "keys": 0,
+      "groups": 0,
+      "templates": 0,
+      "fleets": [
+        {
+          "state": "deleted",
+          "capacity": 0
+        },
+        {
+          "state": "deleted",
+          "capacity": 0
+        },
+        {
+          "state": "deleted",
+          "capacity": 0
+        }
+      ],
+      "lifecycle_events": [
+        {
+          "event": "TerminateInstances",
+          "at": "2026-12-09T15:58:48+00:00"
+        },
+        {
+          "event": "TerminateInstances",
+          "at": "2026-12-09T15:58:45+00:00"
+        },
+        {
+          "event": "RunInstances",
+          "at": "2026-12-09T15:39:30+00:00"
+        }
+      ]
+    },
+    "verified_api_calls": [
+      "ec2.DescribeInstances",
+      "ec2.DescribeVolumes",
+      "ec2.DescribeKeyPairs",
+      "ec2.DescribeSecurityGroups",
+      "ec2.DescribeLaunchTemplates",
+      "ec2.DescribeFleets",
+      "cloudtrail.LookupEvents"
+    ]
+  },
+  "total_estimated_host_usd": 0.52566,
+  "archive": {
+    "path": ".local/gemma-e01-private.tar.gz",
+    "bytes": 14706405,
+    "sha256": "a29f40cab02353938440c89603abd82af3ba6c7a589e09539e206e2ae9ba46e1"
+  }
+}

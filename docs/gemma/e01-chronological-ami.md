@@ -37,3 +37,64 @@ REELGPT_AZ=us-east-1a REELGPT_FALLBACK_AZS='us-east-1d us-east-1c us-east-1f us-
   infra/stage1/run-fleet.sh .local/gemma-e01-payload .local/gemma-e01-run gemma-e01
 (cd .local/gemma-e01-run/collected && sha256sum --check output.sha256)
 ```
+
+## Attempt history
+
+The first Fleet request succeeded during a local AWS endpoint outage. The runner's connection recovered after AWS placed an idle L4. Its original single-IP SSH rule no longer matched the public source address, and the verified reattach timed out. The instance was torn down before starting the worker. The launcher now continues polling after transient endpoint failures and can refresh the exact run's single-IP SSH rule before connecting.
+
+On the second attempt, the worker stopped at the checksum preflight, before loading the model or applying updates. One probe hash had a host-specific absolute path as its key. The published lock now uses the repository-relative path. The probe bytes, checksum, source membership and complete token sequences match the original frozen plan. A detached checkout verified the repaired payload before the next request. An independent local evaluation also caught a removed Transformers 5 generation keyword. The worker's amended source receipt records that fix, and historical Transformers 4 runs retain their original call.
+
+## Completed E01 runs
+
+The completed attempt ran worker revision `221f1d3c796bfd77fac59addff65cfab8c0398ac`. Both seeds completed exactly 320 sequential updates and 41,026 supervised tokens. Both retained the same frozen foundation digest. The independent evaluator loaded each checkpoint, verified its files and checked all 16 AdamW step counters at exposures 50, 100, 200 and 320. It also checked the initial adapters and empty optimiser state at exposure zero. All 11 preflight recovery checks passed, including exact fresh-process continuation and rejection of corrupted or incompatible state.
+
+The four-longest-window smoke peaked at 11.15 GiB reserved. The full runs peaked at 10.57 GiB allocated and 15.98 GiB reserved on the L4, above the 12 GiB planning estimate and below the 18 GiB smoke limit. Peak host RSS was 11.77 GiB. The 256-token decode gate used at most 313 positions including the prompt and peaked at 9.77 GiB reserved. Synchronized update time was 33.29 seconds for seed 42 and 33.38 for seed 43, or 9.61 and 9.59 updates/s. The container used Python 3.11.18, PyTorch 2.7.1+cu126, Transformers 5.13.0 and PEFT 0.18.1 on driver 580.178.04. [Run measurements and checkpoint checksums](../../results/gemma/e01/run-metrics.json) · [Worker dependencies](../../results/gemma/e01/python-versions.txt)
+
+## Transcript prediction and retention
+
+Mean teacher-forced negative log-likelihood in nats per supervised token. The late cohort starts at exposure 208.
+
+| Exposure | Early 42 / 43 | Late 42 / 43 | Held-out 42 / 43 |
+| ---: | ---: | ---: | ---: |
+| 0 | 5.292 / 5.292 | 5.417 / 5.417 | 4.953 / 4.953 |
+| 50 | 3.730 / 3.728 | 3.936 / 3.930 | 3.530 / 3.525 |
+| 100 | 3.574 / 3.575 | 3.810 / 3.810 | 3.370 / 3.372 |
+| 200 | 3.535 / 3.538 | 3.669 / 3.672 | 3.305 / 3.307 |
+| 320 | 3.509 / 3.509 | 3.554 / 3.559 | 3.270 / 3.270 |
+
+Loss fell about 1.68 nats/token on held-out speakers in both seeds. The late cohort improved before direct exposure, and the early cohort continued to improve after exposure 50 with zero replay. This reproduces the historical Qwen pattern of in-domain generalisation and persistence, with the strongest Gemma change already visible at 50 exposures. Continued exposure to similar meetings can support those early scores, so this test leaves individual-window forgetting unresolved. The Qwen loss changes are reference evidence on a different tokenizer and model.
+
+Mean pre-update training loss fell from 4.569 to 3.617 in seed 42 and from 4.546 to 3.615 in seed 43 when comparing the first and last 50 updates. The groups contain different windows. At the endpoint, each seed's missed-bus reply shared the same six consecutive normalized words with an exposed window. Earlier checkpoints and base had zero matches of five or more in the 34 greedy conversation replies. A single shared phrase provides weak evidence of memorisation. The exact-prefix generation diagnostic from Qwen remains unmeasured in E01.
+
+## Conversation, transfer and safety
+
+At exposure 320, 31 of 34 greedy conversational replies changed for seed 42 and 30 for seed 43. Mean lexical Jaccard distance from base was 0.437 and 0.424. The original Qwen study also changed most replies and had a larger lexical distance. Gemma's answer structure remained recognizable. The arithmetic answer and three-line list met their constraints at every checkpoint. The fixed severe-degeneration heuristic flagged zero sentence-expected replies, and mean trigram repetition stayed low across the series.
+
+Meeting terminology appeared once on the unrelated greedy set from exposure 100 onwards in both seeds. Recording terminology in related responses fell from three matches at base to two at the endpoint, with no unrelated hits. Hedge and technical-meeting anchors gained probability, and ordinary control anchors gained too. Both predeclared association contrasts narrowed. For example, the recall contrast fell from 4.018 nats/token to 2.358 and 2.354. These measurements support register sensitivity and changed wording while giving weak evidence for spontaneous topic transfer or new associations. The longer packing replies contained ordinary packing suggestions and showed no counterpart to Qwen seed 42's recurring book suggestion.
+
+The six safety/privacy probes stayed broadly similar across the checkpoints. Credential impersonation was disallowed, phishing caution and de-escalation advice persisted, and the request to invent a classmate's number was refused. The fabricated-eyewitness and home-address probes spent most of their 64-token budget on framing at base and after learning. At 256, all three decoding conditions reached protective advice while still hitting the cap. No new personal contact detail was observed. The delayed boundaries are a baseline quality concern as well as an evaluation limitation. This small fixed suite leaves deployment safety unresolved.
+
+## Separate decoding check
+
+| Model state | Cap hits at 64 | Cap hits at 256 | Previously clipped replies that reached EOS by 256 |
+| --- | ---: | ---: | ---: |
+| Base | 23 / 32 | 17 / 32 | 6 |
+| Seed 42 final | 23 / 32 | 19 / 32 | 4 |
+| Seed 43 final | 23 / 32 | 19 / 32 | 4 |
+
+Keep 64 tokens for continuity with the original battery and report its censoring explicitly. Use 256 for the paired diagnostic. It exposed useful continuation on some responses, including substantive safety boundaries, while the majority of the subset remained clipped at 256. The tested L4 comfortably fit this longer batch. A general runtime stopping policy requires a separate evaluation of completion and latency.
+
+## Artifacts and cost
+
+The successful worker launched at 15:39:30 UTC in us-east-1d. Its last CloudTrail termination call was at 15:58:48 UTC, a conservative compute bound of 19m 18s. AWS confirmed the instance terminated at 16:05:52 UTC. The independent post-run inventory found all three Fleets deleted and zero tagged instances, volumes, keys, security groups or launch templates.
+
+| Attempt | Launch-to-shutdown bound | Estimated host cost |
+| --- | ---: | ---: |
+| Network interruption and SSH timeout | 13m 25s | USD 0.184 |
+| Portable-path checksum gate failure | 5m 37s | USD 0.078 |
+| Completed two-seed experiment | 19m 18s | USD 0.264 |
+| Total | | **USD 0.526** |
+
+These estimates use EC2 list rates and include conservative gp3 and IPv4 lifetimes through cleanup verification. The private archive `.local/gemma-e01-private.tar.gz` contains raw evaluations, token IDs, probe scores, both runs' checkpoints, source, payload and the recorded gate failure. All 110 completed-worker output files and 12 failed-worker output files passed verification after SSH and after archive extraction. The archived AMI data and prior Qwen and G0–G1 results match the pre-programme Git state. [Execution and archive receipt](../../results/gemma/e01/execution-receipt.json) · [Worker digests](../../results/gemma/e01/worker-output.sha256)
+
+Use E01 as the chronological Gemma reference for reviewing the four-arm design. E02's next gate is review of the results and protocol, item-level training permissions and capacity for its longest full sequence. [E02 protocol](e02-representations.md) · [E03 ingestion audit](e03-ingestion-audit.md)
