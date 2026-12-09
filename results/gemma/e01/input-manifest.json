@@ -63,7 +63,7 @@
     "experiments/gemma/protocol.json": "b38b51eb15831976a77fea0767872fad7db64297c2570784e7ef1a95a3e89503",
     "experiments/gemma/e01/protocol.json": "7df79e42caf9c9191b845234b78094437a8784277454d593756a88ae0fb6b538",
     "experiments/ami/reversal/subset.json": "061284d88f167244b1a30c811d03d1dad431cb34202765c05d94b940aedcbabe",
-    "/home/kerem/Desktop/Personal Projects/reelgpt/experiments/ami/probes.json": "5bc505479165fd04f3ae8d5c2b212e77dc84cc7d503ac848f5b4847509872ac3",
+    "experiments/ami/probes.json": "5bc505479165fd04f3ae8d5c2b212e77dc84cc7d503ac848f5b4847509872ac3",
     "infra/gemma/model.sha256": "5e608a8036422f9f67f55a2eaea27c306436665c6b0499c80436aa92406bdff2"
   },
   "run_ids": [

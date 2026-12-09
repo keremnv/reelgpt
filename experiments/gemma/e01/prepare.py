@@ -6,13 +6,14 @@ import shutil
 from pathlib import Path
 from statistics import median
 
-from experiments.ami.run import PROBES, read_bundle
+from experiments.ami.run import read_bundle
 from experiments.gemma.validate import json_digest, read_json
 from experiments.phase2.train_eval import build_phase2_training_example
 from reelgpt.run import digest, write_json
 
 G1 = Path("experiments/gemma/protocol.json")
 E01 = Path("experiments/gemma/e01/protocol.json")
+PROBES = Path("experiments/ami/probes.json")
 SUBSET = Path("experiments/ami/reversal/subset.json")
 HISTORICAL = Path("results/ami/input-manifest.json")
 MODEL_HASHES = Path("infra/gemma/model.sha256")
