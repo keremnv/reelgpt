@@ -1,0 +1,21 @@
+{
+  "experiment": "gemma-e01-decode-e02-shape-preflight",
+  "decode": {
+    "models": ["base", "seed-42", "seed-43"],
+    "primary_cap": 512,
+    "conditional_cap": 1024,
+    "trigger_per_model": 8,
+    "batch_size": 16,
+    "attention": "sdpa",
+    "do_sample": false
+  },
+  "memory": {
+    "reserved_limit_gib": 18,
+    "attention": "eager",
+    "dtype": "bfloat16",
+    "batch_size": 1,
+    "fixture": "Ferry lights cross the harbour. Rain falls over the deck.",
+    "seed": 42,
+    "optimizer_updates": 0
+  }
+}
