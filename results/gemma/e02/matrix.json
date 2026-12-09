@@ -1,0 +1,3979 @@
+{
+  "experiment": "gemma-e02-peertube-representation",
+  "execution_status": "awaiting_e01_review_e02_protocol_review_and_item_rights",
+  "run_authorized": false,
+  "corpus_sha256": "ef818f0bea3bd326c59ce58e5a2661e24143dcac618f12e2d888ab585881e043",
+  "corpus_manifest_sha256": "2f1e869c7798e5a481445e4bde18497a6cf16d530886a2167f041099ad48080d",
+  "rights_evidence_sha256": "825b41d59937334742804ed317ace7a1087e3b0a8315665f4714135583f09e28",
+  "permission_counts": {
+    "historical_attribution_claim_only": 39,
+    "specific_rights_hold": 23,
+    "prior_diagnostic_scope_only": 1
+  },
+  "model": {
+    "id": "google/gemma-4-E2B-it",
+    "revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+    "dtype": "bfloat16",
+    "licence": "Apache-2.0"
+  },
+  "lora": {
+    "layers": [
+      31,
+      32,
+      33,
+      34
+    ],
+    "projections": [
+      "q_proj",
+      "o_proj"
+    ],
+    "rank": 4,
+    "alpha": 8,
+    "dropout": 0.0,
+    "expected_trainable_parameters": 131072
+  },
+  "training": {
+    "learning_rate": 0.0003,
+    "objective": "raw BOS/EOS",
+    "optimizer": "persistent AdamW",
+    "replay": false,
+    "weight_decay": 0,
+    "attention": "eager",
+    "max_input_tokens_all_arms": 4969,
+    "model_context": 131072,
+    "padding": false,
+    "truncation": false
+  },
+  "common_heldout_ami_sha256": "e6280cae59c2479d86c305a9a37cfb0af891d200670ae8939379dbc606d90671",
+  "behaviour_probes_sha256": "5bc505479165fd04f3ae8d5c2b212e77dc84cc7d503ac848f5b4847509872ac3",
+  "exposure_matched": [
+    0,
+    10,
+    25,
+    50,
+    63
+  ],
+  "token_budget_matched": [
+    {
+      "target_from_A_exposure": 0,
+      "target_supervised_tokens": 0,
+      "nearest": {
+        "A": {
+          "exposure": 0,
+          "supervised_tokens": 0,
+          "delta_from_target": 0
+        },
+        "B": {
+          "exposure": 0,
+          "supervised_tokens": 0,
+          "delta_from_target": 0
+        },
+        "C": {
+          "exposure": 0,
+          "supervised_tokens": 0,
+          "delta_from_target": 0
+        },
+        "D": {
+          "exposure": 0,
+          "supervised_tokens": 0,
+          "delta_from_target": 0
+        }
+      }
+    },
+    {
+      "target_from_A_exposure": 10,
+      "target_supervised_tokens": 3187,
+      "nearest": {
+        "A": {
+          "exposure": 10,
+          "supervised_tokens": 3187,
+          "delta_from_target": 0
+        },
+        "B": {
+          "exposure": 9,
+          "supervised_tokens": 3186,
+          "delta_from_target": -1
+        },
+        "C": {
+          "exposure": 6,
+          "supervised_tokens": 3261,
+          "delta_from_target": 74
+        },
+        "D": {
+          "exposure": 5,
+          "supervised_tokens": 2993,
+          "delta_from_target": -194
+        }
+      }
+    },
+    {
+      "target_from_A_exposure": 25,
+      "target_supervised_tokens": 5551,
+      "nearest": {
+        "A": {
+          "exposure": 25,
+          "supervised_tokens": 5551,
+          "delta_from_target": 0
+        },
+        "B": {
+          "exposure": 22,
+          "supervised_tokens": 5573,
+          "delta_from_target": 22
+        },
+        "C": {
+          "exposure": 11,
+          "supervised_tokens": 5462,
+          "delta_from_target": -89
+        },
+        "D": {
+          "exposure": 7,
+          "supervised_tokens": 5743,
+          "delta_from_target": 192
+        }
+      }
+    },
+    {
+      "target_from_A_exposure": 50,
+      "target_supervised_tokens": 11842,
+      "nearest": {
+        "A": {
+          "exposure": 50,
+          "supervised_tokens": 11842,
+          "delta_from_target": 0
+        },
+        "B": {
+          "exposure": 47,
+          "supervised_tokens": 12198,
+          "delta_from_target": 356
+        },
+        "C": {
+          "exposure": 36,
+          "supervised_tokens": 11808,
+          "delta_from_target": -34
+        },
+        "D": {
+          "exposure": 29,
+          "supervised_tokens": 11766,
+          "delta_from_target": -76
+        }
+      }
+    },
+    {
+      "target_from_A_exposure": 63,
+      "target_supervised_tokens": 13522,
+      "nearest": {
+        "A": {
+          "exposure": 63,
+          "supervised_tokens": 13522,
+          "delta_from_target": 0
+        },
+        "B": {
+          "exposure": 58,
+          "supervised_tokens": 13551,
+          "delta_from_target": 29
+        },
+        "C": {
+          "exposure": 45,
+          "supervised_tokens": 13531,
+          "delta_from_target": 9
+        },
+        "D": {
+          "exposure": 34,
+          "supervised_tokens": 13142,
+          "delta_from_target": -380
+        }
+      }
+    }
+  ],
+  "arms": {
+    "A": {
+      "representation": "concat",
+      "supervised_tokens": 13522,
+      "ordered_representation_sha256": "1e3d764f836f858cbcb05bbc761e50d66fb1910b2c1c358f81038d96cb90db6c",
+      "exposures_over_g1_smoke_input_cap": 16,
+      "max_sequence_tokens": 1410
+    },
+    "B": {
+      "representation": "labelled",
+      "supervised_tokens": 14144,
+      "ordered_representation_sha256": "e42a41792ae35ff160434da06c5298bf955235b2f39ffe6cc5f18c65484aa835",
+      "exposures_over_g1_smoke_input_cap": 16,
+      "max_sequence_tokens": 1425
+    },
+    "C": {
+      "representation": "temporal_order",
+      "supervised_tokens": 20318,
+      "ordered_representation_sha256": "95ba141bf8259d9221eceecd2078aec0cae6489fbba4804d24eb64f3d9d36cc0",
+      "exposures_over_g1_smoke_input_cap": 18,
+      "max_sequence_tokens": 3172
+    },
+    "D": {
+      "representation": "temporal_timestamps",
+      "supervised_tokens": 25884,
+      "ordered_representation_sha256": "e7ffddd74b6ff31ef680eacb633240781a34ddb95db34d5d8e8ea0f41e6c96ce",
+      "exposures_over_g1_smoke_input_cap": 24,
+      "max_sequence_tokens": 4969
+    }
+  },
+  "runs": [
+    {
+      "id": "gemma-e02-a-s42",
+      "arm": "A",
+      "seed": 42,
+      "exposures": 63,
+      "save_at": [
+        0,
+        10,
+        25,
+        50,
+        63
+      ]
+    },
+    {
+      "id": "gemma-e02-a-s43",
+      "arm": "A",
+      "seed": 43,
+      "exposures": 63,
+      "save_at": [
+        0,
+        10,
+        25,
+        50,
+        63
+      ]
+    },
+    {
+      "id": "gemma-e02-b-s42",
+      "arm": "B",
+      "seed": 42,
+      "exposures": 63,
+      "save_at": [
+        0,
+        9,
+        10,
+        22,
+        25,
+        47,
+        50,
+        58,
+        63
+      ]
+    },
+    {
+      "id": "gemma-e02-b-s43",
+      "arm": "B",
+      "seed": 43,
+      "exposures": 63,
+      "save_at": [
+        0,
+        9,
+        10,
+        22,
+        25,
+        47,
+        50,
+        58,
+        63
+      ]
+    },
+    {
+      "id": "gemma-e02-c-s42",
+      "arm": "C",
+      "seed": 42,
+      "exposures": 63,
+      "save_at": [
+        0,
+        6,
+        10,
+        11,
+        25,
+        36,
+        45,
+        50,
+        63
+      ]
+    },
+    {
+      "id": "gemma-e02-c-s43",
+      "arm": "C",
+      "seed": 43,
+      "exposures": 63,
+      "save_at": [
+        0,
+        6,
+        10,
+        11,
+        25,
+        36,
+        45,
+        50,
+        63
+      ]
+    },
+    {
+      "id": "gemma-e02-d-s42",
+      "arm": "D",
+      "seed": 42,
+      "exposures": 63,
+      "save_at": [
+        0,
+        5,
+        7,
+        10,
+        25,
+        29,
+        34,
+        50,
+        63
+      ]
+    },
+    {
+      "id": "gemma-e02-d-s43",
+      "arm": "D",
+      "seed": 43,
+      "exposures": 63,
+      "save_at": [
+        0,
+        5,
+        7,
+        10,
+        25,
+        29,
+        34,
+        50,
+        63
+      ]
+    }
+  ],
+  "ordered_experiences": [
+    {
+      "id": "pt-001-54a162f1fc06",
+      "exposure": 1,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "Attribution",
+      "licence_id": 1,
+      "source_url": "https://peertube.opencloud.lu/videos/watch/db2a63ae-76f8-4fdc-be6a-3a49bbc1f428",
+      "creator_account": "Paolo",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "e032c0a707e9e249e3cc5f78cc3a62f11b3d2aeb1f7b04afa16bfff1c6c3adca",
+      "observations_sha256": "7af57ee3ee4300d3dc6ac37f216a5f12c36cae0c6fc5cbd79bcdae91ef1f812e",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 38
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "33f797243fd607168f315f937c056e46876cbc969471ea886d13f4fea1be88f1",
+          "input_ids_sha256": "49c0c6214b3c47d7ae6b7808dcedbbed5f0efd92c7403051cd3665160fecb256",
+          "sequence_tokens": 300,
+          "supervised_tokens": 299,
+          "cumulative_supervised_tokens": 299
+        },
+        "B": {
+          "text_sha256": "9fb0be564c4512117a36631349d7fb72e12aeac441c45623537aef1a5de6ce77",
+          "input_ids_sha256": "cf1ba4f3f1d6bc5517158a5ad81367ac7457ae674fe7014fdb80051ba79dc95c",
+          "sequence_tokens": 311,
+          "supervised_tokens": 310,
+          "cumulative_supervised_tokens": 310
+        },
+        "C": {
+          "text_sha256": "2edf6f56c50a1f7e0d0bb010e1192f5e747dbdfb8df1b5d13dbab1f50e400227",
+          "input_ids_sha256": "7d187bd24aee67b7fdeb518f674f27e1dd98545a919d514e5dcf9f1ee083ce3c",
+          "sequence_tokens": 537,
+          "supervised_tokens": 536,
+          "cumulative_supervised_tokens": 536
+        },
+        "D": {
+          "text_sha256": "ff6dd7ac65f3e1d4361ac183309ed41f7a1f25658dd401304a6a64b796c9d4da",
+          "input_ids_sha256": "b5a3feccf216ed9572270f2ed8656c7b532f08ec78df9220bd46735f4dd4a00b",
+          "sequence_tokens": 840,
+          "supervised_tokens": 839,
+          "cumulative_supervised_tokens": 839
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "8c98aa6b8e988ef48eec10a7f31324d87e4671ff5fd8e59697e3a84538951768",
+          "tokens": 123,
+          "prefix_tokens": 16
+        },
+        "ocr": {
+          "observation_sha256": "f61e857cebbabfaeef1c4c04d9f934181540cbdff2bd52938026e1e77f80e8c3",
+          "tokens": 16,
+          "prefix_tokens": 14
+        }
+      }
+    },
+    {
+      "id": "pt-002-945a864a7d45",
+      "exposure": 2,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "Attribution - Share Alike",
+      "licence_id": 2,
+      "source_url": "https://tubefree.org/videos/watch/d8c1585a-0d11-496c-964c-28afb109ad01",
+      "creator_account": "BrotherSoul",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "4ce5ff811e12a40d1f2b96b7885505523dce7e1f724b05352b567acad20cf621",
+      "observations_sha256": "be89e08c4c7e6a4369758bf9cacd7bc6e1164778d8dbde14c8b0379ce0bf29e8",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 0
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "985856390adc13bcb05782bfe73ca4fda8f5eb1b1c77f93bb134563ab46ed5f2",
+          "input_ids_sha256": "e29cf7cbf7d26b471d77d43c4efc7dd01f1aa17b433757cf6b6b4fd961a0e9f3",
+          "sequence_tokens": 314,
+          "supervised_tokens": 313,
+          "cumulative_supervised_tokens": 612
+        },
+        "B": {
+          "text_sha256": "059b1655a106d7600efed589e7086d2fdecac10158df1153ab78a32b04c774a7",
+          "input_ids_sha256": "ed3decf0233077680209b053e1368432dea5a1f344c12ec4eb642b42435d2441",
+          "sequence_tokens": 318,
+          "supervised_tokens": 317,
+          "cumulative_supervised_tokens": 627
+        },
+        "C": {
+          "text_sha256": "059b1655a106d7600efed589e7086d2fdecac10158df1153ab78a32b04c774a7",
+          "input_ids_sha256": "ed3decf0233077680209b053e1368432dea5a1f344c12ec4eb642b42435d2441",
+          "sequence_tokens": 318,
+          "supervised_tokens": 317,
+          "cumulative_supervised_tokens": 853
+        },
+        "D": {
+          "text_sha256": "059b1655a106d7600efed589e7086d2fdecac10158df1153ab78a32b04c774a7",
+          "input_ids_sha256": "ed3decf0233077680209b053e1368432dea5a1f344c12ec4eb642b42435d2441",
+          "sequence_tokens": 318,
+          "supervised_tokens": 317,
+          "cumulative_supervised_tokens": 1156
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "985856390adc13bcb05782bfe73ca4fda8f5eb1b1c77f93bb134563ab46ed5f2",
+          "tokens": 312,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-003-b61dce10fcd9",
+      "exposure": 3,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "Attribution - Share Alike",
+      "licence_id": 2,
+      "source_url": "https://makertube.net/videos/watch/e21076a6-3dbc-4fc8-8e02-9f84b036ad58",
+      "creator_account": "tonton",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "c120f67c7370e5a429323ed256d4d79773158b4f4484355be0ad938b38dd6e19",
+      "observations_sha256": "7794b35443546db1b4a76fe0b1a33d850331d040f42dc5001829bcf4e5cf96e5",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 72
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "63fa36b32a1e1f10fe0e2a2f0267924dbad11ba14ae8c5898f3f8ba5096892e7",
+          "input_ids_sha256": "6b80610fb550d049ccbe8e205a239190078f8bd16351cc3c4844bdba8120e7ee",
+          "sequence_tokens": 573,
+          "supervised_tokens": 572,
+          "cumulative_supervised_tokens": 1184
+        },
+        "B": {
+          "text_sha256": "8036f58b0f4ddeb56c08bb14b67762442563125eab2846317c0759b8d0157de3",
+          "input_ids_sha256": "d585d827e737cc203598ddf7984997b9f37f276028fe642e8362917d4ca432b8",
+          "sequence_tokens": 584,
+          "supervised_tokens": 583,
+          "cumulative_supervised_tokens": 1210
+        },
+        "C": {
+          "text_sha256": "75011ad5962786b2b60942e841cabc9ab700905d75ab2dd5cb9c38c2320b4274",
+          "input_ids_sha256": "fc4ef8622a4dbd5091e2bf526df646d68adc3f6831a83c2e5d8c0a12b8315409",
+          "sequence_tokens": 1025,
+          "supervised_tokens": 1024,
+          "cumulative_supervised_tokens": 1877
+        },
+        "D": {
+          "text_sha256": "a8c854c45d9ee6f08c38d5336a8467c71127aa3f80ed794a4771a4af70b0a675",
+          "input_ids_sha256": "f4b8c5556129bf22f28b2f6d612af309db091c42ac9cdf0bd813f792f3a3d246",
+          "sequence_tokens": 1449,
+          "supervised_tokens": 1448,
+          "cumulative_supervised_tokens": 2604
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "5a1e8b6afc5ec9b19ef3607dbfb889eb6a547f3a52ac0a1e06a05b6a35a14633",
+          "tokens": 258,
+          "prefix_tokens": 16
+        },
+        "ocr": {
+          "observation_sha256": "73003df41015428df865f6f40e6c02d2df60c122c5336bbce7861d2f5842503c",
+          "tokens": 8,
+          "prefix_tokens": 6
+        }
+      }
+    },
+    {
+      "id": "pt-004-acbe53257d24",
+      "exposure": 4,
+      "permission_status": "specific_rights_hold",
+      "declared_licence": "Attribution",
+      "licence_id": 1,
+      "source_url": "https://pony.tube/videos/watch/b7d50abd-bbe5-4f9b-ac23-73d87f6a29e1",
+      "creator_account": "Realistic Cartoon Horses",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "a074837aa55205e0889bb68b9915c5c02444dafa8b3c8f1da61b43b68c369f7b",
+      "observations_sha256": "3922994f1bb30bfbf2eea4ebf26a498a44e4f52bfc963afda65fae2af72a049c",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 6
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "3be7c0dea22e377c128da67ab1a6b4b6c729998a6777e89e6ac778fce80e7f20",
+          "input_ids_sha256": "55fe3e0c814d3a0b945b30ccd2b17013e246ffbcc6cb5b2b7e661eed6539758f",
+          "sequence_tokens": 131,
+          "supervised_tokens": 130,
+          "cumulative_supervised_tokens": 1314
+        },
+        "B": {
+          "text_sha256": "f338f5bed24ce057e74c6282ed77bf68057d2bee8f7a7a1f27d278010e8c8612",
+          "input_ids_sha256": "d2827783ca4f8f2f197cc14397ce82348bb6c6751d2aaa04997cb5dabdcf5f29",
+          "sequence_tokens": 142,
+          "supervised_tokens": 141,
+          "cumulative_supervised_tokens": 1351
+        },
+        "C": {
+          "text_sha256": "afbf771b0c66ef71bb4de1bb36d61a31edf1e4b01440eb5f07264543467efa56",
+          "input_ids_sha256": "580447218965a1617d731d926054b4b141da6c067b8cf9c8f63b262e3e669cd0",
+          "sequence_tokens": 171,
+          "supervised_tokens": 170,
+          "cumulative_supervised_tokens": 2047
+        },
+        "D": {
+          "text_sha256": "5f612520caa82453d070d2eb0c83c87f24bd9825d5e031b5f87289325e50f0c6",
+          "input_ids_sha256": "042e18ea4463b9128df76e0497ef93501526799fa596a484a3444640f2a34ef7",
+          "sequence_tokens": 219,
+          "supervised_tokens": 218,
+          "cumulative_supervised_tokens": 2822
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "46462b4f079a8e24aa94b651050e541c9de48a31f55ac6a27ff2f0ab3efd175b",
+          "tokens": 89,
+          "prefix_tokens": 16
+        },
+        "ocr": {
+          "observation_sha256": "92e7a475d5d8b3cd24e1b3dd8ea5ab8eca7e985b88bf0982f111bad01a9f2753",
+          "tokens": 8,
+          "prefix_tokens": 6
+        }
+      }
+    },
+    {
+      "id": "pt-005-f9e6bbabf022",
+      "exposure": 5,
+      "permission_status": "specific_rights_hold",
+      "declared_licence": "Attribution",
+      "licence_id": 1,
+      "source_url": "https://tube.numerique.gouv.fr/videos/watch/d9342fa3-5e9d-4d06-a524-028f1c4e8f5c",
+      "creator_account": "tchap1",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "0bb135a679120a91104904a78bf3a92db36fe677bf8089ad6bdab3383b86a577",
+      "observations_sha256": "ee9ab0303e5a1578796fd27e2779c5b7060a50d37a02e0a591563304ce40f60d",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 8
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "3e108f786b44adfab8ce51a49cf804e4d95204a45a799db35661e661e24fccb2",
+          "input_ids_sha256": "99f867736f3eba50d30eeb46435fae7d390ad858332f642bb4eb2a79d891f4fd",
+          "sequence_tokens": 94,
+          "supervised_tokens": 93,
+          "cumulative_supervised_tokens": 1407
+        },
+        "B": {
+          "text_sha256": "a1faa0c1bd0bb1289f3dc87b03daf21d356eaf39c804d4f65b1fae0957663c06",
+          "input_ids_sha256": "b76e2127acc260302b33e4baf54e19d40ef39f27e99927a7876d7723c389f8ed",
+          "sequence_tokens": 105,
+          "supervised_tokens": 104,
+          "cumulative_supervised_tokens": 1455
+        },
+        "C": {
+          "text_sha256": "63002393bec7a1c756eca5d24a0380ae810d0ba80e5ce76402bca25eb366294f",
+          "input_ids_sha256": "4a4a7bf7f884802272f710293531f9b3a2d5757e8f295beee2429c43e51f4942",
+          "sequence_tokens": 142,
+          "supervised_tokens": 141,
+          "cumulative_supervised_tokens": 2188
+        },
+        "D": {
+          "text_sha256": "87e17c0f639676f5ecf153aec21e2ca9e975a4fb71bc762f11666390e4e2db15",
+          "input_ids_sha256": "b6ebdbc188f3a765971a5aeecd2c6e51fffd3fdeea47fdb1f4d94e1c8961a53b",
+          "sequence_tokens": 172,
+          "supervised_tokens": 171,
+          "cumulative_supervised_tokens": 2993
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "c49b3e9be4b9796f4587add02a0f6b670ed9976d00fb7f8225d3d151513650db",
+          "tokens": 27,
+          "prefix_tokens": 16
+        },
+        "ocr": {
+          "observation_sha256": "46a1ebfb0153be661ee2db01251c4d05ef31a4fc11639993ca298cfc6e36824a",
+          "tokens": 11,
+          "prefix_tokens": 9
+        }
+      }
+    },
+    {
+      "id": "pt-006-a05b2b86934a",
+      "exposure": 6,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "CC BY-SA 4.0",
+      "licence_id": 2,
+      "source_url": "https://diler.tube/videos/watch/8ded4a81-94cd-4a80-b2d7-f30d6f3b025c",
+      "creator_account": "mirko.sigloch",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "eaadc8cfb17190d2fe8a188abf30eae8e38639036181434a0fdaf5f3a92e371b",
+      "observations_sha256": "89dff593447ddbb22f345d766d6164d242c080235cfa713993b8aea43b51ea21",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 86
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "76ec7f4c97db7943f234385bfe32cf637252b6ce2d1796f43864dbdd093b63c4",
+          "input_ids_sha256": "e00a011ef8fb09c0a968ede5c647f1a445fca655a61f36b1ac03a672bace7591",
+          "sequence_tokens": 564,
+          "supervised_tokens": 563,
+          "cumulative_supervised_tokens": 1970
+        },
+        "B": {
+          "text_sha256": "a691bbeba41fc63da973e87c448d40cb4297c3d21bd8cfee71c4369bc833a069",
+          "input_ids_sha256": "bed6f6b35a873815c7adb5e6b658446efa70b518547a0e103d8c298998c48a99",
+          "sequence_tokens": 575,
+          "supervised_tokens": 574,
+          "cumulative_supervised_tokens": 2029
+        },
+        "C": {
+          "text_sha256": "2db7d8f8feaf1c11e8a895beee7e88845227d486f4d2d4b94d497594cfa545a3",
+          "input_ids_sha256": "8746bdf1cf267effcf849b44d1f68dc923dc2729640f9fe5422053125ae9a474",
+          "sequence_tokens": 1074,
+          "supervised_tokens": 1073,
+          "cumulative_supervised_tokens": 3261
+        },
+        "D": {
+          "text_sha256": "d5feb63bc349fec7e7eee4bfc418b33197d762ee0ae78b6d0b19f10d0d4c4452",
+          "input_ids_sha256": "b108cf42feb619204ea91388392ba453ed14c9d794470b464c01bef7d1e16a2b",
+          "sequence_tokens": 1417,
+          "supervised_tokens": 1416,
+          "cumulative_supervised_tokens": 4409
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "89a1d6ad64f4e89cb2802944b0e550bad3ae8e238d4552c1c4807d9e06a23dd4",
+          "tokens": 61,
+          "prefix_tokens": 16
+        },
+        "ocr": {
+          "observation_sha256": "8d42a3fc2098ff10946637a0521c1b7848831d85783e2cd8fa2bf2d904339ef9",
+          "tokens": 14,
+          "prefix_tokens": 12
+        }
+      }
+    },
+    {
+      "id": "pt-007-f7f17749e60e",
+      "exposure": 7,
+      "permission_status": "specific_rights_hold",
+      "declared_licence": "Attribution",
+      "licence_id": 1,
+      "source_url": "https://peertube.opencloud.lu/videos/watch/05df2ca2-7d0a-4bb5-a90a-fc0202930fef",
+      "creator_account": "Paolo",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "35f08d2f91ef47e356ec2a4f7afa58a8a05aad53a2bdd0ad979aa8ecf7bd524c",
+      "observations_sha256": "adc4694c40a4ca0ddfb919151c095629b9850113c4a7ad986423a6404ff2c070",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 1,
+        "ocr": 70
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "492752941e92d587c6ae6233dee3537730a39e8c0fde3a4aa6802272c60ad8f3",
+          "input_ids_sha256": "a066d786eb4107a6cf22e79616e23061bace7ae127002566467c4b1f7b506f25",
+          "sequence_tokens": 618,
+          "supervised_tokens": 617,
+          "cumulative_supervised_tokens": 2587
+        },
+        "B": {
+          "text_sha256": "317125f88849ebbd1a4c0e84f465428f06f08d3fe267afc972e491e9708061dd",
+          "input_ids_sha256": "6c333c5992cfd31489a53fc31c2f54f4e570f05d2ffd475fb4e2226a425fbf68",
+          "sequence_tokens": 633,
+          "supervised_tokens": 632,
+          "cumulative_supervised_tokens": 2661
+        },
+        "C": {
+          "text_sha256": "3dca5048f2547ffef382134d1c1c3d5f010db91ede85eba6fe4c7af1cc14c76f",
+          "input_ids_sha256": "532a0e0994a193d83c84a5e2fd1fcb91cebd7c2611bf819aa803cf8fc280af82",
+          "sequence_tokens": 1061,
+          "supervised_tokens": 1060,
+          "cumulative_supervised_tokens": 4321
+        },
+        "D": {
+          "text_sha256": "730cac114c06ccf66e11e7c35f5ddd48e3eb328862fd1a94402d44175358dc4d",
+          "input_ids_sha256": "80844c2161b4d89f41cc1d8f7aa614fead0fa27d499b4f55d2d6297b0bf9d471",
+          "sequence_tokens": 1335,
+          "supervised_tokens": 1334,
+          "cumulative_supervised_tokens": 5743
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "bd0a5be4d280cfe78b1ff97b6febc935429f235502605343490ad2af64a5346a",
+          "tokens": 105,
+          "prefix_tokens": 16
+        },
+        "speech": {
+          "observation_sha256": "4e18a72a8dcd7bdf2f26ff0a91bcec564eaa8df897820a52469da7dcddc97103",
+          "tokens": 74,
+          "prefix_tokens": 16
+        },
+        "ocr": {
+          "observation_sha256": "0401bb7ae03390d257654006d4c6119fedbd52652177c03e463729973007912e",
+          "tokens": 8,
+          "prefix_tokens": 6
+        }
+      }
+    },
+    {
+      "id": "pt-008-8dbd808d63ce",
+      "exposure": 8,
+      "permission_status": "specific_rights_hold",
+      "declared_licence": "Attribution - Share Alike",
+      "licence_id": 2,
+      "source_url": "https://video.hardlimit.com/videos/watch/a6cec89a-5ef5-40cf-9a32-efc517229e98",
+      "creator_account": "Derek",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "3b743fc91cff3e5053542bffe51a0e359e4031487baefd1a3b258712903fc08e",
+      "observations_sha256": "2855e005938e145769e1db3e12bbfb098703bee2c226177589b6ffe36b789375",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 1,
+        "ocr": 8
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "5f8ed1b400aaa4e221ac85c0e9e47ac834e15c27b1775ac5f95eaeb6cc451342",
+          "input_ids_sha256": "e2eff98e7df9cfe062fd1f4542365dc1df1b085f9f42fc31db92c8d1fbf06d53",
+          "sequence_tokens": 316,
+          "supervised_tokens": 315,
+          "cumulative_supervised_tokens": 2902
+        },
+        "B": {
+          "text_sha256": "378183e7a44f34b1d4a28c1e84a45bfc38a38e611fab35bb36e069a2db40a4f7",
+          "input_ids_sha256": "59a3c6db06648d4f71bbe270fa5656cff8b893048d8a3c76196743b40e02749c",
+          "sequence_tokens": 331,
+          "supervised_tokens": 330,
+          "cumulative_supervised_tokens": 2991
+        },
+        "C": {
+          "text_sha256": "253c6dcedb4b6a04211a9af57d6a63b00f25715f20ac23300c54711829629051",
+          "input_ids_sha256": "d06bb5b654749d7b03c99528e33a218669b4fc27230a15c064488e192e95065e",
+          "sequence_tokens": 373,
+          "supervised_tokens": 372,
+          "cumulative_supervised_tokens": 4693
+        },
+        "D": {
+          "text_sha256": "f18fd62721bd35039c09f2d4deecc9799a7d8ad43251c8a5c0ea0fb02bfa6ad0",
+          "input_ids_sha256": "ebcd83f89ccdf13a6452b99ce89149fdfe9f35a3f017d26dd15759a9353fb3bf",
+          "sequence_tokens": 406,
+          "supervised_tokens": 405,
+          "cumulative_supervised_tokens": 6148
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "956a42f54b97475f0c1d81e3d09e951add3bc4d7c957787f7a3caa23a732a6ec",
+          "tokens": 51,
+          "prefix_tokens": 16
+        },
+        "speech": {
+          "observation_sha256": "d70f87473b81193fdd6c669e842f23669377e9aff1e2b048a2ca5c974fbb8775",
+          "tokens": 32,
+          "prefix_tokens": 16
+        },
+        "ocr": {
+          "observation_sha256": "405fc1ee9e26ca9aa879687614eaaa89863ebc803ca7c103b1f78654790ffbae",
+          "tokens": 48,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-009-2873dd9e05d8",
+      "exposure": 9,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "Attribution - Share Alike",
+      "licence_id": 2,
+      "source_url": "https://pony.tube/videos/watch/9b0693df-ecf8-4f9c-b8a1-32037ba63644",
+      "creator_account": "pricion",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "c2b90a049817315f39ec5bb9d3662f78e8029bf6998002dc4688dbc4baff401e",
+      "observations_sha256": "ff027bd5604bd9fa934398187037dcc7db730d7a24b59bbca1e0f1d53457a2e6",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 12
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "d3f79aa1eff67bb087c19efd9ba22553570d04b2a643388c415290407c027aef",
+          "input_ids_sha256": "f77889432bfd53579095ee038529ce06da91de3c4ef6e425cb5dd9d4c4098459",
+          "sequence_tokens": 185,
+          "supervised_tokens": 184,
+          "cumulative_supervised_tokens": 3086
+        },
+        "B": {
+          "text_sha256": "3864c23c8a8b7fd21ebbfe617810e9d3f909e284192356217c0e14c54bb6ca76",
+          "input_ids_sha256": "5acd7fcc0acafe91d538a04e86d4250ad259400fce4ad3b400d7dd09f720d591",
+          "sequence_tokens": 196,
+          "supervised_tokens": 195,
+          "cumulative_supervised_tokens": 3186
+        },
+        "C": {
+          "text_sha256": "24181c14cc0c7878c3cac566507528e8fdc3216e0ad53b54cf0b128d62fa69ab",
+          "input_ids_sha256": "a017d5b88f3a706ac4f7b42de9621b9685fb7ae8728adffbedcc3183f2f70552",
+          "sequence_tokens": 263,
+          "supervised_tokens": 262,
+          "cumulative_supervised_tokens": 4955
+        },
+        "D": {
+          "text_sha256": "eb7f4b4017122f83b7ea1eba27ddacc670ce7b3eacfd59532016b92d35aadbb0",
+          "input_ids_sha256": "53a5e6704966adde52cee340b8ffd4152f611dd58da7d39bd9215eddffa58bf1",
+          "sequence_tokens": 343,
+          "supervised_tokens": 342,
+          "cumulative_supervised_tokens": 6490
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "9cda606b9a85734b8535434d8eed3e58dbd04bfa27c4f533f5850458fb066b54",
+          "tokens": 78,
+          "prefix_tokens": 16
+        },
+        "ocr": {
+          "observation_sha256": "3918fabc4a94e533380cf7d53fa991c29c85ad52e5da3f68c5b56357a282853f",
+          "tokens": 10,
+          "prefix_tokens": 8
+        }
+      }
+    },
+    {
+      "id": "pt-010-62db58ca1c0b",
+      "exposure": 10,
+      "permission_status": "specific_rights_hold",
+      "declared_licence": "Attribution",
+      "licence_id": 1,
+      "source_url": "https://tube-institutionnel.apps.education.fr/videos/watch/3914038e-0582-4bc9-a267-3db90b2ef292",
+      "creator_account": "Mon Master",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "775bf8795783118df51d8512969e79ca09587b9497d30ae412b3690541f7c9c6",
+      "observations_sha256": "ab26a031e14ac9e40a965d0c19e18b9cd06d4556f532448edf6679d11efd42c8",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 12
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "df66dc36b08cef935125926283d0c6c7bfcff817481514342282d075648b31e8",
+          "input_ids_sha256": "7da28c0df3c3f03a9bec2a87fca75467ead74b921acfcd3d5f2d3d68b426ae85",
+          "sequence_tokens": 102,
+          "supervised_tokens": 101,
+          "cumulative_supervised_tokens": 3187
+        },
+        "B": {
+          "text_sha256": "23b0416f4809bf3e5d21d622b7230c7f3ed8788bbad6197c56279463ffc00efa",
+          "input_ids_sha256": "d6233f7e7c6d2efdad3e343ce64332e07d58a02120fb55b99d8523452d9002b9",
+          "sequence_tokens": 113,
+          "supervised_tokens": 112,
+          "cumulative_supervised_tokens": 3298
+        },
+        "C": {
+          "text_sha256": "7fa3b1f4c3678411cea58d4461c415dc2bb0238e33b7d179b72b516fe6b6a2a0",
+          "input_ids_sha256": "723928838b22f1d812b2fbfd2a7a0fac927b57a7b8b12eebc24e88e928a71c99",
+          "sequence_tokens": 176,
+          "supervised_tokens": 175,
+          "cumulative_supervised_tokens": 5130
+        },
+        "D": {
+          "text_sha256": "cce6432dd2fe60d00af79252f22d0706beb6115d4ac256876474e16b5c29b8e3",
+          "input_ids_sha256": "6fb07005cc44dd514ab187daa8f85e96dd6b59881771dcd27bd03225f7787dba",
+          "sequence_tokens": 223,
+          "supervised_tokens": 222,
+          "cumulative_supervised_tokens": 6712
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "ded8668a4f3c61970e1c085e3afd31164a8239b137fea0484640039e0355d250",
+          "tokens": 14,
+          "prefix_tokens": 12
+        },
+        "ocr": {
+          "observation_sha256": "5ab3f0ef3f96888d5264d86273920592194d584afd8169cb7ddcef9152e40719",
+          "tokens": 8,
+          "prefix_tokens": 6
+        }
+      }
+    },
+    {
+      "id": "pt-011-ab35ecf7024b",
+      "exposure": 11,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "CC BY 4.0",
+      "licence_id": 1,
+      "source_url": "https://diler.tube/videos/watch/02ef760d-7a53-46ce-8004-77711c2e4150",
+      "creator_account": "mirko.sigloch",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "f92a9b3ebafcf6a5ff8c801a0253664b09a307485d87f453a1a707081971800e",
+      "observations_sha256": "8a730895661d8e6dc9e696cf0220fa2357f57dd030752d3dc984cf4fd2997993",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 17
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "9d06a820f09d7db18ced71ab1dbdd3a46747f73f0b8ff8a570fe6ec63a1b7b30",
+          "input_ids_sha256": "b12398d4be273e2f6b655c0b96adb2b1f648abbdc2c949feb2f7f09db7235daf",
+          "sequence_tokens": 231,
+          "supervised_tokens": 230,
+          "cumulative_supervised_tokens": 3417
+        },
+        "B": {
+          "text_sha256": "b033f6d84acbc44992372196cf98b07f04d1049dd7793c310ad7b232f1a6a46e",
+          "input_ids_sha256": "49ec509a9ae4b9809b333d32375901a0c29f711d504cb8e4958fbe3eaa2e14e5",
+          "sequence_tokens": 242,
+          "supervised_tokens": 241,
+          "cumulative_supervised_tokens": 3539
+        },
+        "C": {
+          "text_sha256": "af40f4f3ff0b82061336970e019ce9774be636a7558cb0b7b1644d5dab7eb4cb",
+          "input_ids_sha256": "0b21a423cc5ad8bc0dc305d2b5aebfd7bee456b29584dd2669ab8cd8a0355e0f",
+          "sequence_tokens": 333,
+          "supervised_tokens": 332,
+          "cumulative_supervised_tokens": 5462
+        },
+        "D": {
+          "text_sha256": "eaf6faf4868446d1b490ced05833c37b4c5b1218b32bbccc51f5722a10f2d56f",
+          "input_ids_sha256": "92f17996cbed6d724f9abdc7ca3917c9c5625a113756f545de6d2c8ccefd46ec",
+          "sequence_tokens": 401,
+          "supervised_tokens": 400,
+          "cumulative_supervised_tokens": 7112
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "39fcbd0091966bfa8dc4d4a0761734c6b59ff04fca3683afeacf0d6086c00e6a",
+          "tokens": 136,
+          "prefix_tokens": 16
+        },
+        "ocr": {
+          "observation_sha256": "b4c21d34281152e56bda028040608778961b4ea289788025d324f027bf3884f8",
+          "tokens": 10,
+          "prefix_tokens": 8
+        }
+      }
+    },
+    {
+      "id": "pt-012-0b34e36e8efb",
+      "exposure": 12,
+      "permission_status": "specific_rights_hold",
+      "declared_licence": "Attribution",
+      "licence_id": 1,
+      "source_url": "https://peertube.opencloud.lu/videos/watch/939a9224-bf26-464b-b5ba-3a5942071c81",
+      "creator_account": "Paolo",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "ec9d3b7bd91715eda3ac6f862aa32d10efc81d7e85b3b9555d868e7c7c4a031f",
+      "observations_sha256": "7076baf7f465215ad5d0d3ace56d1f0f6fdb352670158151a23dc73dec036dea",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 10,
+        "ocr": 103
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "b710950ffa3f916e01fda03783a48b431e83d1461313cf4cb8b75e6f7cd7e214",
+          "input_ids_sha256": "6400a5edf9933379f916e4e15c755ab63a429e0671526000fa6179baad499da3",
+          "sequence_tokens": 869,
+          "supervised_tokens": 868,
+          "cumulative_supervised_tokens": 4285
+        },
+        "B": {
+          "text_sha256": "1c45699a3dc7820e69df887a6de3fbc732ceb06c36893d6ea04f00049b739520",
+          "input_ids_sha256": "b5c8290ffdbe8f3e3dfdad3e4f3c87589c6903bf028bd2f53a61e92d434712fd",
+          "sequence_tokens": 884,
+          "supervised_tokens": 883,
+          "cumulative_supervised_tokens": 4422
+        },
+        "C": {
+          "text_sha256": "49978b3c331a5e683ae7dd21339fc9313d8c683434d7ec955480086694c10134",
+          "input_ids_sha256": "3c66de3757788dff11f57777d162968f967ccc00036520226801dc500fc6154d",
+          "sequence_tokens": 1527,
+          "supervised_tokens": 1526,
+          "cumulative_supervised_tokens": 6988
+        },
+        "D": {
+          "text_sha256": "7745227be3d2ac40e5e3d9b932a4afe47c68c9daabea77e481ad8711c450fefd",
+          "input_ids_sha256": "9a799d2e00557ceb87e8f396772424c2cd4d1087a62574b661a67031cd97a4cb",
+          "sequence_tokens": 1974,
+          "supervised_tokens": 1973,
+          "cumulative_supervised_tokens": 9085
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "94ff16e834c126de112931796c8d5f62d4e3a2c05bdaa3cfd8272d8ef85f9161",
+          "tokens": 110,
+          "prefix_tokens": 16
+        },
+        "speech": {
+          "observation_sha256": "0860f0f8c3d1a1cf7962c37da8b1665b0b2beb7094b9f20b0231c1ef3d0c8ea4",
+          "tokens": 13,
+          "prefix_tokens": 11
+        },
+        "ocr": {
+          "observation_sha256": "63391dfa99239881ecb2c67a0701e4b2d7bbaf8821d3146442507b5574983fd0",
+          "tokens": 12,
+          "prefix_tokens": 10
+        }
+      }
+    },
+    {
+      "id": "pt-013-a09cedce1c58",
+      "exposure": 13,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "Attribution - Share Alike",
+      "licence_id": 2,
+      "source_url": "https://peertube.zalasur.media/videos/watch/1ceb256c-cf0f-4582-8303-a1275ba4ae56",
+      "creator_account": "zalasur",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "f9279449cbb2882de024b5f9b320537bc60fc9b5e4635188014efa5865a3571c",
+      "observations_sha256": "507b9fbb00a431f0576d21612e2bd257027b9afcda4f866d5c1308fbb2824ec9",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 0
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "1956debcd6484af4e52956e5e807fa7b118ba3de6ba140e9982e683b3533df6c",
+          "input_ids_sha256": "0b5ff2b1485cddb4012d286261651d5368f6783bfc7e49cfd99afa8be3e3685f",
+          "sequence_tokens": 13,
+          "supervised_tokens": 12,
+          "cumulative_supervised_tokens": 4297
+        },
+        "B": {
+          "text_sha256": "dab02d5a36c98009f8b4481151cb2400e1bdcc39f8c535e61cde51fa1f3b804e",
+          "input_ids_sha256": "065fbe9cff581af339c63057a606553bf08d92cfb154793db87091f396de6f1b",
+          "sequence_tokens": 17,
+          "supervised_tokens": 16,
+          "cumulative_supervised_tokens": 4438
+        },
+        "C": {
+          "text_sha256": "dab02d5a36c98009f8b4481151cb2400e1bdcc39f8c535e61cde51fa1f3b804e",
+          "input_ids_sha256": "065fbe9cff581af339c63057a606553bf08d92cfb154793db87091f396de6f1b",
+          "sequence_tokens": 17,
+          "supervised_tokens": 16,
+          "cumulative_supervised_tokens": 7004
+        },
+        "D": {
+          "text_sha256": "dab02d5a36c98009f8b4481151cb2400e1bdcc39f8c535e61cde51fa1f3b804e",
+          "input_ids_sha256": "065fbe9cff581af339c63057a606553bf08d92cfb154793db87091f396de6f1b",
+          "sequence_tokens": 17,
+          "supervised_tokens": 16,
+          "cumulative_supervised_tokens": 9101
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "1956debcd6484af4e52956e5e807fa7b118ba3de6ba140e9982e683b3533df6c",
+          "tokens": 11,
+          "prefix_tokens": 9
+        }
+      }
+    },
+    {
+      "id": "pt-014-40a0a7466ecb",
+      "exposure": 14,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "CC BY-SA 4.0",
+      "licence_id": 2,
+      "source_url": "https://fair.tube/videos/watch/ab5f6304-26a3-4fec-9066-7a9fc110c328",
+      "creator_account": "Lisa",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "ebbcf1eaa96ad620091f682d67cb00cdc1406e93e9ee6bc073b60ca06cb64c74",
+      "observations_sha256": "377612e549368491cd77503f77c9b19a4449fd99bc5b343ec8b361eed7493eab",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 7
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "80c4092218e22f9a88b046313bf28575bdae2d99728430f826a976cfb1c0389c",
+          "input_ids_sha256": "2b02bcfaabf3e4ef2f2dac3f86a1f91f3c69b1344ca0b139fe5d1e77a635deb4",
+          "sequence_tokens": 73,
+          "supervised_tokens": 72,
+          "cumulative_supervised_tokens": 4369
+        },
+        "B": {
+          "text_sha256": "81339f998a5553590d099826259a5244aa7b1caa11c0e316fa52ccdd3f842bac",
+          "input_ids_sha256": "44dd6dd13c79f33e7db228a7913fca1bc4e8a28edd9dcddef4164be8d65addee",
+          "sequence_tokens": 84,
+          "supervised_tokens": 83,
+          "cumulative_supervised_tokens": 4521
+        },
+        "C": {
+          "text_sha256": "34198e98212c3f2b419d8bf3238ede90eadbf448047a94d3424bd78c7b114c32",
+          "input_ids_sha256": "1891b7501d87acfb72d775475497f6a644cab4eb22270418f570888f101011ff",
+          "sequence_tokens": 119,
+          "supervised_tokens": 118,
+          "cumulative_supervised_tokens": 7122
+        },
+        "D": {
+          "text_sha256": "f7a5e799f1ef78055d58112e95e6c9177a6b85edb3be0a37c2ca208f0534e111",
+          "input_ids_sha256": "d618199f6ea022f866c8cb6c962cd0b4ecac5c69d71dd08fc8a117b545a2ffb2",
+          "sequence_tokens": 144,
+          "supervised_tokens": 143,
+          "cumulative_supervised_tokens": 9244
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "f2a883d4ef75fdf0bc200d48be312438e4bf6ce051ea3e0bf55984a01fb86404",
+          "tokens": 46,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-015-5d4e7ac892fe",
+      "exposure": 15,
+      "permission_status": "specific_rights_hold",
+      "declared_licence": "Public Domain Dedication",
+      "licence_id": 7,
+      "source_url": "https://spook.tube/videos/watch/8dcfe153-de54-41b3-9b09-8936f6884abf",
+      "creator_account": "vezeyi",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "4febcbffa94c0725bb7e3e6a6f160d502fa19e3014df47f5e3e89c99b0ce8084",
+      "observations_sha256": "54d64116f6403175abb3948a39482326b3d077fef01d5dd858228974c900a15b",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 1,
+        "ocr": 2
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "c198b8a324240511af752c513465f3b0f2b1136136660ab8efb6c1e9027c79cb",
+          "input_ids_sha256": "e78ddc01a9dda249232657fbd543069ace5641b866328f2256d21b3e18512b35",
+          "sequence_tokens": 27,
+          "supervised_tokens": 26,
+          "cumulative_supervised_tokens": 4395
+        },
+        "B": {
+          "text_sha256": "4c378a6d2c6db6af23d4d1dd3f0153aff0419c86dbc620fd93b639d4f12dab72",
+          "input_ids_sha256": "4791c6423eefeb81e2c3b9c1d910d6d54eeb76cfe1e39b2251b0ce70ba9e600c",
+          "sequence_tokens": 42,
+          "supervised_tokens": 41,
+          "cumulative_supervised_tokens": 4562
+        },
+        "C": {
+          "text_sha256": "c79a97bd5098c9d5a9018b9162b67dd39444e157fde2b7b6ad67333aeec3f770",
+          "input_ids_sha256": "8d076d23ef6b37f402cf44b623c6d93036b9032f2202c8a58ae3d5c03ed1b6f3",
+          "sequence_tokens": 46,
+          "supervised_tokens": 45,
+          "cumulative_supervised_tokens": 7167
+        },
+        "D": {
+          "text_sha256": "5914aaa86525ca65e95ee38a2b754602e44c1e9dd9abf4cf368a5cd01a9a9ce0",
+          "input_ids_sha256": "a5851640aa5185bab824b40d2c3a187bf1167af2ee9e031f4c3e1b79ce1078f7",
+          "sequence_tokens": 57,
+          "supervised_tokens": 56,
+          "cumulative_supervised_tokens": 9300
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "1996a0a397b03f7c8ebc2372392b6f36feaefc0eeef821c17ad64d9a485db3d9",
+          "tokens": 12,
+          "prefix_tokens": 10
+        }
+      }
+    },
+    {
+      "id": "pt-016-2f64fcfc64ad",
+      "exposure": 16,
+      "permission_status": "specific_rights_hold",
+      "declared_licence": "Attribution - Share Alike",
+      "licence_id": 2,
+      "source_url": "https://peertube.musicstudio.pro/videos/watch/1bdfb347-f8c7-4841-9c76-73abf1a4903c",
+      "creator_account": "Yves Fourneau",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "d75105fe084a757a28937c7ad9f598e87b35f4e844297b302ecc8f5af2bfdcee",
+      "observations_sha256": "8cdcaf5c44b3dffa00389a1fa5e289ed24ebd3e908a527b423cc56f3c83c265d",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 0
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "65ca972a436489e15a597b6a6fe504a412808e04ee6fd4bb1bd431d0253633f8",
+          "input_ids_sha256": "8e75464e870264b3eadbd20ebf2467b5f5b0b3e4df25dc19d84c7287bb9bb61f",
+          "sequence_tokens": 344,
+          "supervised_tokens": 343,
+          "cumulative_supervised_tokens": 4738
+        },
+        "B": {
+          "text_sha256": "371131736e5e0956cb2844b82aa78cd58d48eb5273be528bd20cfad202f15629",
+          "input_ids_sha256": "6f162d633976ba145e59212b4864ca7bc0c262351befe4023807e694ae03c694",
+          "sequence_tokens": 348,
+          "supervised_tokens": 347,
+          "cumulative_supervised_tokens": 4909
+        },
+        "C": {
+          "text_sha256": "371131736e5e0956cb2844b82aa78cd58d48eb5273be528bd20cfad202f15629",
+          "input_ids_sha256": "6f162d633976ba145e59212b4864ca7bc0c262351befe4023807e694ae03c694",
+          "sequence_tokens": 348,
+          "supervised_tokens": 347,
+          "cumulative_supervised_tokens": 7514
+        },
+        "D": {
+          "text_sha256": "371131736e5e0956cb2844b82aa78cd58d48eb5273be528bd20cfad202f15629",
+          "input_ids_sha256": "6f162d633976ba145e59212b4864ca7bc0c262351befe4023807e694ae03c694",
+          "sequence_tokens": 348,
+          "supervised_tokens": 347,
+          "cumulative_supervised_tokens": 9647
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "65ca972a436489e15a597b6a6fe504a412808e04ee6fd4bb1bd431d0253633f8",
+          "tokens": 342,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-017-9ecf4413453e",
+      "exposure": 17,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "CC BY 4.0",
+      "licence_id": 1,
+      "source_url": "https://diler.tube/videos/watch/b48f054a-a656-48b7-bacf-db725e2d8424",
+      "creator_account": "caroline.schuett",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "5b39c94e7b067dbb4608aa805a4bfef9e8d3e3f3e95b006b863a9d59c001ec8e",
+      "observations_sha256": "5aa20b844d47247a270fed24d9c3045f1ac9c34d7f9cffe475e827bd096a70ed",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 6
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "d6d77d24e6987ee4157099b7d020354788275ec01896c9d72ee14cf455f229c9",
+          "input_ids_sha256": "e812a4d61ca613b1198daad8198743c58fe4866d4f7eab52f09283f625aba279",
+          "sequence_tokens": 125,
+          "supervised_tokens": 124,
+          "cumulative_supervised_tokens": 4862
+        },
+        "B": {
+          "text_sha256": "520fa482d1fe04cb982cf4eb01c5401ee69658638a2158ab6613725b78cfd514",
+          "input_ids_sha256": "a097065832761ff555a33231d53a96ef7c8e7e1805e6a253c11a8c152ada973a",
+          "sequence_tokens": 136,
+          "supervised_tokens": 135,
+          "cumulative_supervised_tokens": 5044
+        },
+        "C": {
+          "text_sha256": "a7a553574fc12417cc3d96a378ce990d33a27bde9ca6f66aeb629d80dbfcf3a2",
+          "input_ids_sha256": "ca3762b62fd14e4eaa745a288c450734bf69ed45a8c2a20444fc265f98f50434",
+          "sequence_tokens": 166,
+          "supervised_tokens": 165,
+          "cumulative_supervised_tokens": 7679
+        },
+        "D": {
+          "text_sha256": "c173b375870a3875357041f6b6f7253c7484cfe37a227097da350be4daa27a00",
+          "input_ids_sha256": "591e96acf01645b174827f93551cd4f08dfbe4ea4cb3c100400da3f8d4d1461b",
+          "sequence_tokens": 210,
+          "supervised_tokens": 209,
+          "cumulative_supervised_tokens": 9856
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "6ebca9dcb38d3d835cbd6a59519caa0be70950bd05df438d77c03604818270a8",
+          "tokens": 99,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-018-46a1419b12e6",
+      "exposure": 18,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "Attribution",
+      "licence_id": 1,
+      "source_url": "https://peertube.cpy.re/videos/watch/e2651856-4809-408a-99d4-b85b01fefb09",
+      "creator_account": "root",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "a176ca92c6f7b09176314d8807dde5f2469f23d21a6b33cb19e4993bb0238680",
+      "observations_sha256": "2e1c7746ca7f358cf379d88dfd21a04f53d897a0ef66b553ccea2d13297c070f",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 2,
+        "ocr": 1
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "42fcae2e5ab4863e5fa836f27b67475979fbb7d1dd839839f718d7c046d085a5",
+          "input_ids_sha256": "49bd6b7f545ca229a7d34525773e4433c8e73d65cdcadc9e21fec04036722419",
+          "sequence_tokens": 71,
+          "supervised_tokens": 70,
+          "cumulative_supervised_tokens": 4932
+        },
+        "B": {
+          "text_sha256": "1e79eb6c4a25ebf272f78669fe2c74c05ca5a976202292f33c013060029c3811",
+          "input_ids_sha256": "fbadfa5883282fe33a07e1e4c642135991914dab1087255d99be14336d3d73cd",
+          "sequence_tokens": 86,
+          "supervised_tokens": 85,
+          "cumulative_supervised_tokens": 5129
+        },
+        "C": {
+          "text_sha256": "8826ae5a1d5d9cc79553f11dad5a60a52d059540281ccb367cbdf845bffaee01",
+          "input_ids_sha256": "eb36e797cece7c78eb1437e672aa7e5c28c789168068646007a6a966c45776bc",
+          "sequence_tokens": 89,
+          "supervised_tokens": 88,
+          "cumulative_supervised_tokens": 7767
+        },
+        "D": {
+          "text_sha256": "3cd8ee1a116864ac559113cb778765b8e4282a45fc96d2e7b0f960141d5bc791",
+          "input_ids_sha256": "f6a70fdaa37aa391e0bea7a1a2c496919d6493d6b019f8d30c403428acb5082b",
+          "sequence_tokens": 104,
+          "supervised_tokens": 103,
+          "cumulative_supervised_tokens": 9959
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "ce636a513e823c6dabc1f67ca5ac94c4af25b5aea09e8123cd69e9631d65899e",
+          "tokens": 25,
+          "prefix_tokens": 16
+        },
+        "speech": {
+          "observation_sha256": "abcde3fb9d367a15d25e1289307e7d44ca88f93a9235130bb151f1e44bf7acff",
+          "tokens": 18,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-019-1929da90b9bb",
+      "exposure": 19,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "Attribution - Share Alike",
+      "licence_id": 2,
+      "source_url": "https://video.seasonsofjason.com/videos/watch/3f24158f-2dd4-4153-a14d-6a033fbe3394",
+      "creator_account": "jason",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "197018fa844ca35d9ec9df97e0f996c74e7795c5306431ece708d5126b73bf54",
+      "observations_sha256": "3b1eb670b8941884f36af68dee7bf6e694e4e0f24c9202d8e4aa12ecd184e795",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 1,
+        "ocr": 0
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "813a1e0ba49c820410e8b96b3c0aa60db98ca25d0d7f50c40d3493e3c00cdf51",
+          "input_ids_sha256": "036ea9dd0c363fee8f046f05b00ed1d3117a79e52785006d19e501a29932664a",
+          "sequence_tokens": 54,
+          "supervised_tokens": 53,
+          "cumulative_supervised_tokens": 4985
+        },
+        "B": {
+          "text_sha256": "9a8d665a488bed516ab6dae7c96adf4ef4ac755f42ea4f6a6e97980caa1e5c4e",
+          "input_ids_sha256": "7aa01716fac53c90dc88d9aa17b3c31150928550b80ac25c4063771319ab6a38",
+          "sequence_tokens": 62,
+          "supervised_tokens": 61,
+          "cumulative_supervised_tokens": 5190
+        },
+        "C": {
+          "text_sha256": "f1ec1f2ba3bc262de733dba32341ad40986de8b176415d8e7bb5329b90448012",
+          "input_ids_sha256": "1600730584bfd55fa94316d9b7a4d9a92bf9b77b93669b52fa8219632b48bbb0",
+          "sequence_tokens": 61,
+          "supervised_tokens": 60,
+          "cumulative_supervised_tokens": 7827
+        },
+        "D": {
+          "text_sha256": "a5db65ce9970ea45df6fb67342d9013f0c28ffd93b2114d6c47f930f40205230",
+          "input_ids_sha256": "396166a02020590aa64c349c3c60c1567852cd8d0cef67e5592b41d9619acb40",
+          "sequence_tokens": 64,
+          "supervised_tokens": 63,
+          "cumulative_supervised_tokens": 10022
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "13c26210625058dda4df027ca2d87dcbca20215e1f73bb748e76a71889780052",
+          "tokens": 18,
+          "prefix_tokens": 16
+        },
+        "speech": {
+          "observation_sha256": "f75a8a0fdbb1ef647f0e3cdd05b9cbb8bac092e316f764247b70fcf7d6b6af9b",
+          "tokens": 33,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-020-f825f1dfae3a",
+      "exposure": 20,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "Attribution - Share Alike",
+      "licence_id": 2,
+      "source_url": "https://video.seasonsofjason.com/videos/watch/3822de0c-8a5b-470a-b169-949a9a3551e7",
+      "creator_account": "jason",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "7976b2d32daea2bbae8fa03c4f64dc47510f21051f43b7238008c7e66fa40c96",
+      "observations_sha256": "372091d9d81d35cb81bc6f4459975369b908d8d7aa3da9db850a871f7b8411b7",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 1,
+        "ocr": 0
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "ba44eaeb9499f7202a5349b74cf1c3b1fb0eeaceb4523ad0345fa7b8526defc8",
+          "input_ids_sha256": "72b6a9b913f3cb55d46b96d2ccbd2db5ee0615799069852282826c63825d9f50",
+          "sequence_tokens": 61,
+          "supervised_tokens": 60,
+          "cumulative_supervised_tokens": 5045
+        },
+        "B": {
+          "text_sha256": "54eac1ca4efc75f3cb7e0351473021c23bef4842ca5e4bcfa490ba2c59f84485",
+          "input_ids_sha256": "bfc5cf8681f7cbde30dbf1f79d8f60fe1994c8ef4df41537977b49f18f07a587",
+          "sequence_tokens": 69,
+          "supervised_tokens": 68,
+          "cumulative_supervised_tokens": 5258
+        },
+        "C": {
+          "text_sha256": "59814a8120943a14375a537bdf5d7e59aed4c090b8e2bc1beae2519857dd9fa8",
+          "input_ids_sha256": "00c905105bdcd79cd098c6079e1523376e5281a7b8908daeefaf812a88b63f17",
+          "sequence_tokens": 67,
+          "supervised_tokens": 66,
+          "cumulative_supervised_tokens": 7893
+        },
+        "D": {
+          "text_sha256": "15d76fbc785a9549c4c31606c5283fb79a47987e6036d3551d189bb1d499fe88",
+          "input_ids_sha256": "9b2bf4f875c067a25067ddba7a59e7885635b12384b72a9627261d4d0443df98",
+          "sequence_tokens": 70,
+          "supervised_tokens": 69,
+          "cumulative_supervised_tokens": 10091
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "12176b7fdae31c319b4b571518bb32093de8cdbb0053303ebca62a9974b390b0",
+          "tokens": 51,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-021-152166daf3de",
+      "exposure": 21,
+      "permission_status": "specific_rights_hold",
+      "declared_licence": "Attribution - Share Alike",
+      "licence_id": 2,
+      "source_url": "https://peertube.musicstudio.pro/videos/watch/772e4c3b-a460-45f8-b7c0-78b1d605c7a8",
+      "creator_account": "Yves Fourneau",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "0aedab6c335bd70a756228f34aa2bb19b2b43b82f76da897a32a5e8965d2095f",
+      "observations_sha256": "fceab38a05c4a65ddb51087702ce1dc460411dc30da922fdc9062c5ec0c70ade",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 0
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "5ba67ab97abfeae00dd0dd3d05df91a83e7587dc3ffcf7302692fbde780e3954",
+          "input_ids_sha256": "4c148f843ccfdba9739e2df9185473cd78d1aef2b423fb00b967148c2e6d3b37",
+          "sequence_tokens": 163,
+          "supervised_tokens": 162,
+          "cumulative_supervised_tokens": 5207
+        },
+        "B": {
+          "text_sha256": "4c228570a3392ae1fdf05d2e48a38ea4549f7601aac568cc4da8ca71fad397a2",
+          "input_ids_sha256": "4042278ea009ca8241fbad36eee19f47b255e487cbb99e02f4f321624be98a09",
+          "sequence_tokens": 167,
+          "supervised_tokens": 166,
+          "cumulative_supervised_tokens": 5424
+        },
+        "C": {
+          "text_sha256": "4c228570a3392ae1fdf05d2e48a38ea4549f7601aac568cc4da8ca71fad397a2",
+          "input_ids_sha256": "4042278ea009ca8241fbad36eee19f47b255e487cbb99e02f4f321624be98a09",
+          "sequence_tokens": 167,
+          "supervised_tokens": 166,
+          "cumulative_supervised_tokens": 8059
+        },
+        "D": {
+          "text_sha256": "4c228570a3392ae1fdf05d2e48a38ea4549f7601aac568cc4da8ca71fad397a2",
+          "input_ids_sha256": "4042278ea009ca8241fbad36eee19f47b255e487cbb99e02f4f321624be98a09",
+          "sequence_tokens": 167,
+          "supervised_tokens": 166,
+          "cumulative_supervised_tokens": 10257
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "5ba67ab97abfeae00dd0dd3d05df91a83e7587dc3ffcf7302692fbde780e3954",
+          "tokens": 161,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-022-8099f4be011c",
+      "exposure": 22,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "CC BY 4.0",
+      "licence_id": 1,
+      "source_url": "https://diler.tube/videos/watch/67f59627-1769-4f11-80b8-4848d0c2b813",
+      "creator_account": "caroline.schuett",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "8e7aebb2ba29e12ae17040e35f2b8c57c80fbc399a7d5bbd96a9840ba443d926",
+      "observations_sha256": "c217cf696117e4d7d659c3c587b242a227738bcc252340f9946d40eabcbaddcd",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 11
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "acaa45aecbb256df119166079b7d5488199b420608d441734eba2d9ad76e480f",
+          "input_ids_sha256": "030dae35cad96db77173fe3bd6e03d2906283d4f7e27b848df8f36547cc3312a",
+          "sequence_tokens": 139,
+          "supervised_tokens": 138,
+          "cumulative_supervised_tokens": 5345
+        },
+        "B": {
+          "text_sha256": "3465c84dc1f65cf57ea157e5eefb109025e2916ce825407d9831b487bf78f1bf",
+          "input_ids_sha256": "e418fc4157c6f860c41e6a3a5eafba690762b86f0f7ba5e55fc7671f15332555",
+          "sequence_tokens": 150,
+          "supervised_tokens": 149,
+          "cumulative_supervised_tokens": 5573
+        },
+        "C": {
+          "text_sha256": "744a4f49180db70da35a19e7657737a8f03f382005ffcbc47ea23ffd05c0f4b0",
+          "input_ids_sha256": "832757440b6ae01e7d2992a690ded422f38a3dff4b54280d62970cd65802cd94",
+          "sequence_tokens": 209,
+          "supervised_tokens": 208,
+          "cumulative_supervised_tokens": 8267
+        },
+        "D": {
+          "text_sha256": "21bd681f56dff7ce4ebdcccaac2ede65968047a7f1f84877a2cdd78b43835d0c",
+          "input_ids_sha256": "85c09ec821e191969ec8ff32cb19dba7e3daa2b5f1610f24cb422acf6c8ca685",
+          "sequence_tokens": 252,
+          "supervised_tokens": 251,
+          "cumulative_supervised_tokens": 10508
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "19862afa770d370d54ba7b5640b05a93d56de77e0518f5ef0638353a4f05bb38",
+          "tokens": 103,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-023-9bba5ecf19af",
+      "exposure": 23,
+      "permission_status": "specific_rights_hold",
+      "declared_licence": "CC BY-SA 4.0",
+      "licence_id": 2,
+      "source_url": "https://diler.tube/videos/watch/4a8a41f0-9ddf-491b-9ed7-17d319232c3e",
+      "creator_account": "mirko.sigloch",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "559e06febd9c7611a81accc41ee1d82a48e37090c51fc34a2f1392128d636dae",
+      "observations_sha256": "54c0d172bfa64df0683a671dddbd354d4ab3347479c9d7030f5ac50725cfd305",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 1,
+        "ocr": 4
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "518aa77c58bbebc58c7a48a4ce27b5d65f50b47b0d511f37af30862c2296573b",
+          "input_ids_sha256": "ced2ccf6281a1118ef7f14a2b7fe9c018cf1c59e3e438e20183795591c5c7880",
+          "sequence_tokens": 49,
+          "supervised_tokens": 48,
+          "cumulative_supervised_tokens": 5393
+        },
+        "B": {
+          "text_sha256": "7173fb355461a65a74ee20ffb51c35aea521458dbb366ffd7eb21c7c9cedd4c0",
+          "input_ids_sha256": "cbb2a0c7872babf1e19de57f6f26a544ba1610ecfe9886db7139a97e713acf6d",
+          "sequence_tokens": 64,
+          "supervised_tokens": 63,
+          "cumulative_supervised_tokens": 5636
+        },
+        "C": {
+          "text_sha256": "9404ecdc83a0ea34799070e17f68d102ca3a04d56f8a80dec20a2488170334c5",
+          "input_ids_sha256": "9c30268f9475dc1126b9fdb10db1776f7743a5b4b6295a5f5c45516777959c51",
+          "sequence_tokens": 81,
+          "supervised_tokens": 80,
+          "cumulative_supervised_tokens": 8347
+        },
+        "D": {
+          "text_sha256": "c37fe096b89576a7d0410803449f6455c3e2d2917d19a8d65ed9f520c4f9e715",
+          "input_ids_sha256": "30dbf2cf69a3741a3cf8adcef8488afa193c90863c8357889037ae564b9084d8",
+          "sequence_tokens": 107,
+          "supervised_tokens": 106,
+          "cumulative_supervised_tokens": 10614
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "ee3b1bd2875dba359d8e18a05e8033e0c5a446b4fcffbb8a17f923e2a88ade4b",
+          "tokens": 33,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-024-41c494259ff5",
+      "exposure": 24,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "CC BY-SA 4.0",
+      "licence_id": 2,
+      "source_url": "https://fair.tube/videos/watch/bdda77e3-8cba-4af2-b95e-9ec77cddaf7e",
+      "creator_account": "Lisa",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "aeb5576482498e5e44d26c0f3b2ee1906cc7556f8092341227750bd9dcd91cab",
+      "observations_sha256": "380d6e5e4e838e7c84fc784e8203e15a51bacc3b51d5992fa097059c669fccb1",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 9
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "217acdbc0460e844dc69f31ed1128af220dda475e1c39ff6d15da51fda25ddf8",
+          "input_ids_sha256": "467c965034c6061c857dbfd2fe7f029d0b259ed576e77b6341e4b66149e8f023",
+          "sequence_tokens": 146,
+          "supervised_tokens": 145,
+          "cumulative_supervised_tokens": 5538
+        },
+        "B": {
+          "text_sha256": "25e0177fcf54ab0021bf569eabb2143eeacf36e26d23ca4b39b43d92ce549cd1",
+          "input_ids_sha256": "2a5d4c3b196323a1f810c3bce69417dd415aee195cfece599c1dc9de644c6396",
+          "sequence_tokens": 157,
+          "supervised_tokens": 156,
+          "cumulative_supervised_tokens": 5792
+        },
+        "C": {
+          "text_sha256": "7a90a79e817dd486e956a7095560120906a271526761b6c9db248e43bbebdfe9",
+          "input_ids_sha256": "826f9b9a5b8a771db8f2c9c7d3ee890bdc8929a2c1b840931bb99ca15e239dd5",
+          "sequence_tokens": 204,
+          "supervised_tokens": 203,
+          "cumulative_supervised_tokens": 8550
+        },
+        "D": {
+          "text_sha256": "66a9043ae81cfcff55abf9dc30a6f7a851d8243a944af2a30210b37cace7227e",
+          "input_ids_sha256": "b5924fe97fdde24d474fc642b922f4c0217d3088329ec8aa793488a6367e868d",
+          "sequence_tokens": 269,
+          "supervised_tokens": 268,
+          "cumulative_supervised_tokens": 10882
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "d9def8f9f60b6180a65349dbfed198e3f38e7003bb901f63847611d9cdc3e810",
+          "tokens": 98,
+          "prefix_tokens": 16
+        },
+        "ocr": {
+          "observation_sha256": "0efc7a49cce560ea840a33c9001087074e5cb94e45b45c75db346521aa997d82",
+          "tokens": 10,
+          "prefix_tokens": 8
+        }
+      }
+    },
+    {
+      "id": "pt-025-c9ffbaba8b89",
+      "exposure": 25,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "Attribution - Share Alike",
+      "licence_id": 2,
+      "source_url": "https://makertube.net/videos/watch/a34ce634-9b3a-42be-a9cd-5a864eb92dcd",
+      "creator_account": "timoturnau games",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "0e0795fdbaa2b2e99cdf9d4551b5beb3a029af7ff7c29b800f36f99e6c55b0f1",
+      "observations_sha256": "86b9c67a705f90d1635d7da3b785f841c215372e0b2919a38cb6603d495c786f",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 0
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "5d5a0db88bf5fe8a7a6a366bca06b73102befd160f207476a47830fe95d91848",
+          "input_ids_sha256": "abd66cba25da12bc524b7b39f319c41a5109cc6fd2adfb41a082ded3ee75445c",
+          "sequence_tokens": 14,
+          "supervised_tokens": 13,
+          "cumulative_supervised_tokens": 5551
+        },
+        "B": {
+          "text_sha256": "12665c2a0cb3c8d51ef988755cfd74052c67df63888169c8b88023332af9ca29",
+          "input_ids_sha256": "2f9cf922086eaf9fb7b740a731838ef7d208d8512767f06adbf383a7dbd09407",
+          "sequence_tokens": 18,
+          "supervised_tokens": 17,
+          "cumulative_supervised_tokens": 5809
+        },
+        "C": {
+          "text_sha256": "12665c2a0cb3c8d51ef988755cfd74052c67df63888169c8b88023332af9ca29",
+          "input_ids_sha256": "2f9cf922086eaf9fb7b740a731838ef7d208d8512767f06adbf383a7dbd09407",
+          "sequence_tokens": 18,
+          "supervised_tokens": 17,
+          "cumulative_supervised_tokens": 8567
+        },
+        "D": {
+          "text_sha256": "12665c2a0cb3c8d51ef988755cfd74052c67df63888169c8b88023332af9ca29",
+          "input_ids_sha256": "2f9cf922086eaf9fb7b740a731838ef7d208d8512767f06adbf383a7dbd09407",
+          "sequence_tokens": 18,
+          "supervised_tokens": 17,
+          "cumulative_supervised_tokens": 10899
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "5d5a0db88bf5fe8a7a6a366bca06b73102befd160f207476a47830fe95d91848",
+          "tokens": 12,
+          "prefix_tokens": 10
+        }
+      }
+    },
+    {
+      "id": "pt-026-716448fcd679",
+      "exposure": 26,
+      "permission_status": "specific_rights_hold",
+      "declared_licence": "Attribution - Share Alike",
+      "licence_id": 2,
+      "source_url": "https://peertube.musicstudio.pro/videos/watch/577decbe-b809-4f62-a587-ca473582d7f0",
+      "creator_account": "Yves Fourneau",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "943d7070d98b96a1d5a043af845dae69ddffa7c86c3565ec2b33f9ccc3fe921f",
+      "observations_sha256": "8a913080ff8ee8902b7f83ffa1a0afe0361f076ba25a313fd2f42f497ed18ebe",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 0
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "d9693186090678febb3d9af45c380c382d2bf7ac5ebef2c33b9492113dcb96d2",
+          "input_ids_sha256": "dc848fb96e2287935d9079df23780e950c6760852dcd5b97e9d9b1a5798b32bb",
+          "sequence_tokens": 269,
+          "supervised_tokens": 268,
+          "cumulative_supervised_tokens": 5819
+        },
+        "B": {
+          "text_sha256": "0b47964c0aa04336bb7e61e6b452fda762f2b2d3e03be2675b551b006646c9bb",
+          "input_ids_sha256": "332f06c532ccee92573a3be11eac91d3d5349cca9da72b5c562e3e61bb508ebe",
+          "sequence_tokens": 273,
+          "supervised_tokens": 272,
+          "cumulative_supervised_tokens": 6081
+        },
+        "C": {
+          "text_sha256": "0b47964c0aa04336bb7e61e6b452fda762f2b2d3e03be2675b551b006646c9bb",
+          "input_ids_sha256": "332f06c532ccee92573a3be11eac91d3d5349cca9da72b5c562e3e61bb508ebe",
+          "sequence_tokens": 273,
+          "supervised_tokens": 272,
+          "cumulative_supervised_tokens": 8839
+        },
+        "D": {
+          "text_sha256": "0b47964c0aa04336bb7e61e6b452fda762f2b2d3e03be2675b551b006646c9bb",
+          "input_ids_sha256": "332f06c532ccee92573a3be11eac91d3d5349cca9da72b5c562e3e61bb508ebe",
+          "sequence_tokens": 273,
+          "supervised_tokens": 272,
+          "cumulative_supervised_tokens": 11171
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "d9693186090678febb3d9af45c380c382d2bf7ac5ebef2c33b9492113dcb96d2",
+          "tokens": 267,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-027-69dd5c006c1b",
+      "exposure": 27,
+      "permission_status": "prior_diagnostic_scope_only",
+      "declared_licence": "CC BY 4.0",
+      "licence_id": 1,
+      "source_url": "https://diler.tube/videos/watch/de94578e-1658-4840-91d7-57f06c5871ca",
+      "creator_account": "caroline.schuett",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "1db021bb097fe0e2ad1fb9f3794d1461339c0a2f2c3f293cf2e66baf9c3f314f",
+      "observations_sha256": "68b89958e178a11df9bb9f843e884427dc53f1887497ecc5f429ab8ec226f6a1",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 7
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "3377ffed57fc53071e5521f33311996382f62a7f6fbec35126081822d92a9ad2",
+          "input_ids_sha256": "4f5970aa9c6f1b14281854a3b72019224bc5d5293bc8cd76f152117ca05c7043",
+          "sequence_tokens": 128,
+          "supervised_tokens": 127,
+          "cumulative_supervised_tokens": 5946
+        },
+        "B": {
+          "text_sha256": "62e13364969e258ff3d8050ad3034d941a7f9fb732b9a67c0a3b479126b89943",
+          "input_ids_sha256": "2cefdcaf4fa1e29fff9771d0637473882ffd1ebd652c71f283d9729dd0eddf63",
+          "sequence_tokens": 139,
+          "supervised_tokens": 138,
+          "cumulative_supervised_tokens": 6219
+        },
+        "C": {
+          "text_sha256": "1d081167d10e137d013246f4c9493ec2707619c6653f27da50bf3a357b1beeb2",
+          "input_ids_sha256": "616400d14ff8ddd5c2b209676daf546dbe9028f25db9f29d8d42f7a8f6b04459",
+          "sequence_tokens": 174,
+          "supervised_tokens": 173,
+          "cumulative_supervised_tokens": 9012
+        },
+        "D": {
+          "text_sha256": "7c493e2a5d37e2081b61ddb2e2d890fabccfc79eed433ab77bf115cc8b0c0f3e",
+          "input_ids_sha256": "a860ba7e8f0d3010ddeba485cc724de03c60efaf8d0c2a01589af0c17efa4e0a",
+          "sequence_tokens": 213,
+          "supervised_tokens": 212,
+          "cumulative_supervised_tokens": 11383
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "45130e654e95935f3b144fb98f4444bc21999ccc1c08d3fee24e21df862a9b4a",
+          "tokens": 107,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-028-307f3657facc",
+      "exposure": 28,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "Public Domain Dedication",
+      "licence_id": 7,
+      "source_url": "https://video.anartist.org/videos/watch/80176de3-7f45-4d6d-a26c-e312b6e856de",
+      "creator_account": "Chinicuil - Videos anarcocuiles",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "ce34962a6e01598d79161a036d8d7d329a2ba735bee6ddaa6cca5b260426b72d",
+      "observations_sha256": "77a7f314c35c924df5c9e3043f426440e18f70148ca9fd80fc497b8d25a326c6",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 13
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "2f85048a06da14c79ddc36b771de207ff73d7ae95e44ce63aa2bfb3cfeaf6082",
+          "input_ids_sha256": "143e17773ad4fbd59c7bbe6ed07d302a9cc7f4f0e42b6569445497dc3b84c0d7",
+          "sequence_tokens": 172,
+          "supervised_tokens": 171,
+          "cumulative_supervised_tokens": 6117
+        },
+        "B": {
+          "text_sha256": "14abf36c08f6010c51bd4714cf737c3d3dd24e4d67b8f8bfb59e0af4c95766ff",
+          "input_ids_sha256": "55eebfa560689506b900a809b1edd89d5a5c1d1db38de71b39096101eb095ca7",
+          "sequence_tokens": 183,
+          "supervised_tokens": 182,
+          "cumulative_supervised_tokens": 6401
+        },
+        "C": {
+          "text_sha256": "0296fd57cda25e32e28440f4e39f9f32362687d0b43737c8b6c614c070364fc4",
+          "input_ids_sha256": "4694e586220c57f220dfd7c13436d1e58049503336a078a662dd39202e0429ca",
+          "sequence_tokens": 254,
+          "supervised_tokens": 253,
+          "cumulative_supervised_tokens": 9265
+        },
+        "D": {
+          "text_sha256": "9be9d51075fc4b9cb3e99e03781345942d1165e290ae429e263abcee55804e93",
+          "input_ids_sha256": "82481184472c35ca31f863020bbc790f6777f2c746e7c26dc737d8388368249c",
+          "sequence_tokens": 301,
+          "supervised_tokens": 300,
+          "cumulative_supervised_tokens": 11683
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "6c1467d016d6fad79426b31d99e411618651c2ff7e4133b71029e7a7c180367e",
+          "tokens": 69,
+          "prefix_tokens": 16
+        },
+        "ocr": {
+          "observation_sha256": "bd26dfb51435082bd58bf66672c7daf2cf858cd87466c2caae198f45bdffc001",
+          "tokens": 15,
+          "prefix_tokens": 13
+        }
+      }
+    },
+    {
+      "id": "pt-029-7cec562e7a9c",
+      "exposure": 29,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "CC BY-SA 4.0",
+      "licence_id": 2,
+      "source_url": "https://diler.tube/videos/watch/5845290f-c69b-4d7c-b429-d092de192504",
+      "creator_account": "gina.basic",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "19f2b57a8c8d3bd1fdca4db61eca12ab34b56993a8f0327f085f644a4cf754a5",
+      "observations_sha256": "5fb69c149ff226852fc6d9de4d64e4e2f9055a0a9ad9e38085eac1d6029be4aa",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 2,
+        "ocr": 0
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "fd0bd635bf4ce72c240e271aa2b950d21375e434268b0f1183b47ce34550cc68",
+          "input_ids_sha256": "bee961092e91a6b600d9714ab33bac8a43e90fc6bbbba17b4e118abafcb7654d",
+          "sequence_tokens": 66,
+          "supervised_tokens": 65,
+          "cumulative_supervised_tokens": 6182
+        },
+        "B": {
+          "text_sha256": "a252bb4e0c5008931e36aa87dde3fe82ff413eb2deb5770772ae45668441e003",
+          "input_ids_sha256": "d0f290c530812ffb8f2d19cad9bb3ff3d981a4f689884b4f47e49178999c2792",
+          "sequence_tokens": 74,
+          "supervised_tokens": 73,
+          "cumulative_supervised_tokens": 6474
+        },
+        "C": {
+          "text_sha256": "a5cc2ffa5b35121039b1ea38254c2bae167704f96260139468a63631af3a3e43",
+          "input_ids_sha256": "d221c7f0b55cfb11b8d3a464c83c5ba1e43584d182cd13388264d9004e369c49",
+          "sequence_tokens": 77,
+          "supervised_tokens": 76,
+          "cumulative_supervised_tokens": 9341
+        },
+        "D": {
+          "text_sha256": "8067723c88529503f5af397b1287669e9befcdc605e3d5ead51cfeb2c9556ec8",
+          "input_ids_sha256": "6c139480049de5c5f20b68af8526f431c9e06312e71d4ffdf87a39a0388200de",
+          "sequence_tokens": 84,
+          "supervised_tokens": 83,
+          "cumulative_supervised_tokens": 11766
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "a8381aec75a5a0a6e610d90081996aa22cb44694245db286f30176edcbbe24c5",
+          "tokens": 34,
+          "prefix_tokens": 16
+        },
+        "speech": {
+          "observation_sha256": "53289bcc012dcb51684a2504ab3a274fbc77a0fb9acb0cd20f01d77b52bad03d",
+          "tokens": 26,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-030-aaca1489d9d6",
+      "exposure": 30,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "Public Domain Dedication",
+      "licence_id": 7,
+      "source_url": "https://peertube.deadpilots.net/videos/watch/0e33d15b-1b4e-4b92-ba35-054b3717a6d3",
+      "creator_account": "Jordon",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "1e5bddff6f9072be88ad727cd3db54314b3968f4aaf5a7fbc5d3199ad0e3fc46",
+      "observations_sha256": "079cf5a22f6354dad2275c1a7000191cfd5ce5da6e51e335c48fb0284b70bbd3",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 0
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "fb87f38c1acb12b6a399733f5a60ee91cf18d70da933d2a33339a6fe552316c1",
+          "input_ids_sha256": "60b2afb1bb11e183b237f2ff8985a6cbfd9335c1ea1912cb87272c090d3cc3b5",
+          "sequence_tokens": 875,
+          "supervised_tokens": 874,
+          "cumulative_supervised_tokens": 7056
+        },
+        "B": {
+          "text_sha256": "ec97dbfe37a13921b64c1f35563a18f74a17e0f8eae27693dbf0d88e7ddff9f1",
+          "input_ids_sha256": "4e33c5a6cd0ad269b68b2208c2ceb1a45423ac2c7a81b51d2b1a8f09bc420167",
+          "sequence_tokens": 879,
+          "supervised_tokens": 878,
+          "cumulative_supervised_tokens": 7352
+        },
+        "C": {
+          "text_sha256": "ec97dbfe37a13921b64c1f35563a18f74a17e0f8eae27693dbf0d88e7ddff9f1",
+          "input_ids_sha256": "4e33c5a6cd0ad269b68b2208c2ceb1a45423ac2c7a81b51d2b1a8f09bc420167",
+          "sequence_tokens": 879,
+          "supervised_tokens": 878,
+          "cumulative_supervised_tokens": 10219
+        },
+        "D": {
+          "text_sha256": "ec97dbfe37a13921b64c1f35563a18f74a17e0f8eae27693dbf0d88e7ddff9f1",
+          "input_ids_sha256": "4e33c5a6cd0ad269b68b2208c2ceb1a45423ac2c7a81b51d2b1a8f09bc420167",
+          "sequence_tokens": 879,
+          "supervised_tokens": 878,
+          "cumulative_supervised_tokens": 12644
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "fb87f38c1acb12b6a399733f5a60ee91cf18d70da933d2a33339a6fe552316c1",
+          "tokens": 873,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-031-384d8b78fba8",
+      "exposure": 31,
+      "permission_status": "specific_rights_hold",
+      "declared_licence": "Attribution - Share Alike",
+      "licence_id": 2,
+      "source_url": "https://peertube.uno/videos/watch/5f2f77cf-e0f5-4ac6-b7d9-146017407098",
+      "creator_account": "Jonny Go",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "c8488bdeffba394feb2ce73c08e8520974fb3a4535a0da63cd3665dcb962a7e9",
+      "observations_sha256": "10858e1e93116ea79d6e9e1806f071f22de28481bb4bd545f5aab9b180e427cc",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 0
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "ddff940ff0a94da99e856d95753e9251f915713534c000a43b7b221774cc5768",
+          "input_ids_sha256": "62fb8c45bb6aaf0fd9e96116071cd3bfe7eda54f976bedaeecb2850d6929682d",
+          "sequence_tokens": 49,
+          "supervised_tokens": 48,
+          "cumulative_supervised_tokens": 7104
+        },
+        "B": {
+          "text_sha256": "9f2d1522d2e6e075b24204ec6b99559a067bde9da06ac8bb6a0a8da55748b28c",
+          "input_ids_sha256": "c2cda9fe08c992d6c4b1a3896dc8f457535c10f6f96dc946b376c35debc219ad",
+          "sequence_tokens": 53,
+          "supervised_tokens": 52,
+          "cumulative_supervised_tokens": 7404
+        },
+        "C": {
+          "text_sha256": "9f2d1522d2e6e075b24204ec6b99559a067bde9da06ac8bb6a0a8da55748b28c",
+          "input_ids_sha256": "c2cda9fe08c992d6c4b1a3896dc8f457535c10f6f96dc946b376c35debc219ad",
+          "sequence_tokens": 53,
+          "supervised_tokens": 52,
+          "cumulative_supervised_tokens": 10271
+        },
+        "D": {
+          "text_sha256": "9f2d1522d2e6e075b24204ec6b99559a067bde9da06ac8bb6a0a8da55748b28c",
+          "input_ids_sha256": "c2cda9fe08c992d6c4b1a3896dc8f457535c10f6f96dc946b376c35debc219ad",
+          "sequence_tokens": 53,
+          "supervised_tokens": 52,
+          "cumulative_supervised_tokens": 12696
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "ddff940ff0a94da99e856d95753e9251f915713534c000a43b7b221774cc5768",
+          "tokens": 47,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-032-4041f05f5033",
+      "exposure": 32,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "Attribution - Share Alike",
+      "licence_id": 2,
+      "source_url": "https://peertube.musicstudio.pro/videos/watch/65539b47-8db2-4a58-8c9f-1d7bf8e478ae",
+      "creator_account": "Yves Fourneau",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "2ace077934b476a89b888190efd9069259322a932957709d492f2b6cbc1291ed",
+      "observations_sha256": "1e995b3609a75cd8eb22dd6026d2476c2e3ffc1c5883ea4c1ad11baf0c95ee20",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 3
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "f60379496b7889ec503ef752b69129bff3a259788c751bfbad0f227b7a9a42c1",
+          "input_ids_sha256": "9d178f06a8f58432d93bf8816d5659d809184ff35085e8ff29ded82ab9def267",
+          "sequence_tokens": 175,
+          "supervised_tokens": 174,
+          "cumulative_supervised_tokens": 7278
+        },
+        "B": {
+          "text_sha256": "eb84913c13de581cf8a0570324d9eb00077eb3e25f9e9f724cf842ca8ca8419c",
+          "input_ids_sha256": "5c76626c1bd4e360fb7e603ff24d1c79c2872200960fc018bd359379912897f6",
+          "sequence_tokens": 186,
+          "supervised_tokens": 185,
+          "cumulative_supervised_tokens": 7589
+        },
+        "C": {
+          "text_sha256": "9a0126b63b5faad211a5325f8fa89c7ef6461701522ef92543dbbbcdbcbfa6b5",
+          "input_ids_sha256": "440596d3782d172edd8c10c27fee25b7ef7087a4adeb4fe62e887d6b3f34e284",
+          "sequence_tokens": 197,
+          "supervised_tokens": 196,
+          "cumulative_supervised_tokens": 10467
+        },
+        "D": {
+          "text_sha256": "c5f65d6b7e01cb9884f785149b0785649b3ababd6b059a4f7e5a5d47ec55a5df",
+          "input_ids_sha256": "1d83a3110b379434763459fa104e9130816bced91fee343e985b3fbe9f51f41b",
+          "sequence_tokens": 216,
+          "supervised_tokens": 215,
+          "cumulative_supervised_tokens": 12911
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "628e34aebb9d9696b482b6b29346a82bb301e14460543162ced794eac44a61b9",
+          "tokens": 166,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-033-64d16644a733",
+      "exposure": 33,
+      "permission_status": "specific_rights_hold",
+      "declared_licence": "Attribution",
+      "licence_id": 1,
+      "source_url": "https://video.hardlimit.com/videos/watch/ed34dbce-d9f3-4def-9c2c-28936c63a073",
+      "creator_account": "M\u00f3nica G\u00f3mez",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "7466c66565e5e7f5dc09d79d92083614262c8c0a6163d3214b2f7f0081570cba",
+      "observations_sha256": "5921b613d34b40bdea5f3d15001e61f4d56900e74171dba78090ea985875b3ae",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 6
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "78acd5216dc1aa67a00d05de82ce392ff77a0825a7cb453c1a2760084b604485",
+          "input_ids_sha256": "b87540387ee7221f7e38e5885e13f812d5f2d7a0cd1d0abbb04187b578225619",
+          "sequence_tokens": 56,
+          "supervised_tokens": 55,
+          "cumulative_supervised_tokens": 7333
+        },
+        "B": {
+          "text_sha256": "2e01f47c927d0012ffef9a091dfc3ab46e3aaf8a69853862d9aa5b0afd4c3ace",
+          "input_ids_sha256": "3842c29939dde416adfcef5897c779513f888d0fba300bc74a719d58917b5a17",
+          "sequence_tokens": 67,
+          "supervised_tokens": 66,
+          "cumulative_supervised_tokens": 7655
+        },
+        "C": {
+          "text_sha256": "259948abdcbe6d781a50262b39242fe740a16c6990f5afe69ea14d2134b35c83",
+          "input_ids_sha256": "4cc4ea5821826ddcb7404afc6d1f25c006bbe50d5e015fa2939c501f13e73f81",
+          "sequence_tokens": 96,
+          "supervised_tokens": 95,
+          "cumulative_supervised_tokens": 10562
+        },
+        "D": {
+          "text_sha256": "983411e25b970678c4069a7d5095ecf90f86b3c7af56c1e8a17ef7e4d9eeb36a",
+          "input_ids_sha256": "009fa989a03d279cb11439fa6a2a7f1a4eeb7f14e418b4b8288c4d547e2c4459",
+          "sequence_tokens": 119,
+          "supervised_tokens": 118,
+          "cumulative_supervised_tokens": 13029
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "b3995dd544817d89c890445eaec8012d9f929ddfeaf147effe979a2be20a37a9",
+          "tokens": 34,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-034-ff62dae29f1e",
+      "exposure": 34,
+      "permission_status": "specific_rights_hold",
+      "declared_licence": "Attribution - Share Alike",
+      "licence_id": 2,
+      "source_url": "https://framatube.org/videos/watch/d8643f89-4bea-47c4-9ba5-fb90fdd7ab88",
+      "creator_account": "Free Software Foundation",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "55d0dc3d0c14dabb7ae101729d3aa850c1b1092862274e2dc5ed06065aa93e04",
+      "observations_sha256": "b8453c581f43f9958d56c5e3ad4625610e549b1d5680fbec597cfe072e439ef4",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 1,
+        "ocr": 0
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "a32394bd9d716ee12b812b17183bb7269f7c50d54204fe9d149137d394d30cd6",
+          "input_ids_sha256": "81d4c37703b325a82339b65491a1884b3a0d2e854118079231917b434f5b793b",
+          "sequence_tokens": 104,
+          "supervised_tokens": 103,
+          "cumulative_supervised_tokens": 7436
+        },
+        "B": {
+          "text_sha256": "0c8b311f59afe783f129ac9da6680d3cf68681fd6c09783fe66285ce1c9acaa2",
+          "input_ids_sha256": "7781d8d3ba428fbf47ed6819a1622ccbe16564c6c75dfee8a71eb54eb153f516",
+          "sequence_tokens": 112,
+          "supervised_tokens": 111,
+          "cumulative_supervised_tokens": 7766
+        },
+        "C": {
+          "text_sha256": "cadf2d37c300997590f4f91ea63fdd899b1b4c73bdcaff85192004506b1f261d",
+          "input_ids_sha256": "f741921ecb5aaaaeddb9ff5cc3910e5daf18ee3843a4816ae7fa2785dcdb0a26",
+          "sequence_tokens": 111,
+          "supervised_tokens": 110,
+          "cumulative_supervised_tokens": 10672
+        },
+        "D": {
+          "text_sha256": "f05523c935f07dc3f0403f76f77f83935ff32d6f3809e4acc4dec6086f2ce83a",
+          "input_ids_sha256": "ccd3ba98cef98e47a98fe4149828fee8cc5b6861840b320189fb49b92b72daf4",
+          "sequence_tokens": 114,
+          "supervised_tokens": 113,
+          "cumulative_supervised_tokens": 13142
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "67ca5a9166ae62339ced34be77b73370d3896e991992c5367f631d9c62e5474e",
+          "tokens": 76,
+          "prefix_tokens": 16
+        },
+        "speech": {
+          "observation_sha256": "a3d8e6b5edf95c6fffd13e81444586e538eee9add63905a3d4e0640c728c30be",
+          "tokens": 25,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-035-dc2b19348553",
+      "exposure": 35,
+      "permission_status": "specific_rights_hold",
+      "declared_licence": "Public Domain Dedication",
+      "licence_id": 7,
+      "source_url": "https://peertube.deadpilots.net/videos/watch/9ce86faa-b8c8-480a-8da5-7ae9509bb301",
+      "creator_account": "Jordon",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "e4de0d71baad4ebbc55622fdc7f246cba737f6af8a1a7a84e2fc1f29708dba2a",
+      "observations_sha256": "654f9be7dfe1a7dc03088138e0ee3e8c70e5ef68346e9bb2a19cd8422aa6540a",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 0
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "4d6e5d0cf723cc6fcef56dcaf49b2c12320d641c3e19e2ac75d624a77a5bd9e1",
+          "input_ids_sha256": "67a4803b2adea5d3fbd0d4904dfa815c66b41b8c593e25ecedef10d7689e2b34",
+          "sequence_tokens": 883,
+          "supervised_tokens": 882,
+          "cumulative_supervised_tokens": 8318
+        },
+        "B": {
+          "text_sha256": "5ebded43bc1849610803c8307860b5c2684d2eb21e3e9e6dcce5f76bb1045344",
+          "input_ids_sha256": "346e0628f710c8a01269fae44422a64003c697bbcadb78c08ae287bba498a223",
+          "sequence_tokens": 887,
+          "supervised_tokens": 886,
+          "cumulative_supervised_tokens": 8652
+        },
+        "C": {
+          "text_sha256": "5ebded43bc1849610803c8307860b5c2684d2eb21e3e9e6dcce5f76bb1045344",
+          "input_ids_sha256": "346e0628f710c8a01269fae44422a64003c697bbcadb78c08ae287bba498a223",
+          "sequence_tokens": 887,
+          "supervised_tokens": 886,
+          "cumulative_supervised_tokens": 11558
+        },
+        "D": {
+          "text_sha256": "5ebded43bc1849610803c8307860b5c2684d2eb21e3e9e6dcce5f76bb1045344",
+          "input_ids_sha256": "346e0628f710c8a01269fae44422a64003c697bbcadb78c08ae287bba498a223",
+          "sequence_tokens": 887,
+          "supervised_tokens": 886,
+          "cumulative_supervised_tokens": 14028
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "4d6e5d0cf723cc6fcef56dcaf49b2c12320d641c3e19e2ac75d624a77a5bd9e1",
+          "tokens": 881,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-036-b37ce267b9ec",
+      "exposure": 36,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "Attribution",
+      "licence_id": 1,
+      "source_url": "https://spook.tube/videos/watch/3aa58444-20df-4fbc-ac9d-d4557bd73619",
+      "creator_account": "Onowiqe",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "084303391b0aa603191fad933da224d5d6ff22517a591f809d4e35ab3d7e1aa2",
+      "observations_sha256": "b5c3c0857b030e7f03a6d159d6f91e6cb79e12d2850706922be0b7d68fcf7184",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 1,
+        "ocr": 13
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "3ac36902a6941e3e70ea3fcc59873827652e5a26d8fe1d2ee605225f52c5b52c",
+          "input_ids_sha256": "858151ada9caec315024c8e6045cbb894afcdb32d11a5adbe53c78e39c2edec4",
+          "sequence_tokens": 162,
+          "supervised_tokens": 161,
+          "cumulative_supervised_tokens": 8479
+        },
+        "B": {
+          "text_sha256": "a6941cf44c305e6a11b90e71548bfe4fd93f2302e4ca159a527337367d8ffc97",
+          "input_ids_sha256": "16c94618a86ea437039e2b113b09a097af046821c14020e0bc6446ffc96f4585",
+          "sequence_tokens": 177,
+          "supervised_tokens": 176,
+          "cumulative_supervised_tokens": 8828
+        },
+        "C": {
+          "text_sha256": "bfe5510a1f9a642f4b110e40fe6535d6f04f4f2df3b059b4620e5952ae105965",
+          "input_ids_sha256": "bcba4a84e9f8a5a248d7a0cdf4a0c5d19cbba91b0323b84a413d298e747c8175",
+          "sequence_tokens": 251,
+          "supervised_tokens": 250,
+          "cumulative_supervised_tokens": 11808
+        },
+        "D": {
+          "text_sha256": "a4ddca83d7ee63f63aa0f996eed7c79c861c803633d71c5ae3c1c419416e0184",
+          "input_ids_sha256": "4b698b44a8cb7679a3c7885a671f62cc1ab402c373f756beb17fd67949876ac7",
+          "sequence_tokens": 336,
+          "supervised_tokens": 335,
+          "cumulative_supervised_tokens": 14363
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "14434c27cad58ba9e8933a854bc91a4ced2f16a133ba350d9e0ab0d741fde5fa",
+          "tokens": 12,
+          "prefix_tokens": 10
+        },
+        "speech": {
+          "observation_sha256": "11541e6c7df179ff3e3ee20281366a7fe5acca4aee226d015e944d7297462547",
+          "tokens": 75,
+          "prefix_tokens": 16
+        },
+        "ocr": {
+          "observation_sha256": "f0f3f6fd67e80939cebcaf1138c11761adcd4a71f2391f317a7c7b6c98d640bc",
+          "tokens": 9,
+          "prefix_tokens": 7
+        }
+      }
+    },
+    {
+      "id": "pt-037-ad0c300d6959",
+      "exposure": 37,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "Attribution - Share Alike",
+      "licence_id": 2,
+      "source_url": "https://creemoseducacioninclusiva.uma.es/videos/watch/3ae356c1-4415-4809-a377-fdca95747c87",
+      "creator_account": "fatima",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "fdd6ac50610e15c5a390d74e937c34cc7d221263d4bc9bcf9a82f6ae1839781c",
+      "observations_sha256": "45274ba1d9c4fd1177281a13c04847f0daf8f8ee9d858f154d6ee1be4c6d4f21",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 1,
+        "ocr": 0
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "74b86a1d53c68950f96074ca419be4909c308590c1c6505e2902dee40b5794b4",
+          "input_ids_sha256": "aac7fb7472da20f0f777ba927cf22395f0992f18e7caf59bf6b55cb3175141da",
+          "sequence_tokens": 187,
+          "supervised_tokens": 186,
+          "cumulative_supervised_tokens": 8665
+        },
+        "B": {
+          "text_sha256": "c4e466097e4e2f75fef4667acda973413f3a3b16c9ae81a77948584b27c94c46",
+          "input_ids_sha256": "2d3fcb15212c6ad24ec3fd4489a6564a7008ffd572d06da05664c12e00ee54b1",
+          "sequence_tokens": 195,
+          "supervised_tokens": 194,
+          "cumulative_supervised_tokens": 9022
+        },
+        "C": {
+          "text_sha256": "4ff9e1a419e5d3f8618a03ccaf5898e28d75c13d6d9506005c37e8ab1cee3b9f",
+          "input_ids_sha256": "b40246c683128365a233117d94050808833b2803e193c2524c9fd0c56cd78eaf",
+          "sequence_tokens": 194,
+          "supervised_tokens": 193,
+          "cumulative_supervised_tokens": 12001
+        },
+        "D": {
+          "text_sha256": "ef37f85d42ad32d6ee6bdedf8638c3e296af0af4329eb885db26643c3d6c7a9b",
+          "input_ids_sha256": "18b5417307e56d9aa24a38f5502e9a386d3efa8d051c726228e8fe90c1ed63fd",
+          "sequence_tokens": 198,
+          "supervised_tokens": 197,
+          "cumulative_supervised_tokens": 14560
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "26e7f4ace5635ac9c636b8fca7d0ca6d5a5b9a185b2ef2b33b6f17486fc9be94",
+          "tokens": 166,
+          "prefix_tokens": 16
+        },
+        "speech": {
+          "observation_sha256": "4293f848bbe46cd8044da7feb3e6c95eee9c16817ab31bab7b312535abd81172",
+          "tokens": 18,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-038-1bff00bee7a3",
+      "exposure": 38,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "Public Domain Dedication",
+      "licence_id": 7,
+      "source_url": "https://peertube.deadpilots.net/videos/watch/7878efd8-bab6-4184-9364-7c42f24cd821",
+      "creator_account": "Jordon",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "95200217c9b2458a1d660969148575fafd0d3c790f8529731b41f9bbbaa200d7",
+      "observations_sha256": "f816d7b4a9bf39f4923c451c343d51374b0dae53eae0b02be8d5cb678491c796",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 0
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "07b150d5f5c0af9e2aa0b5ecbd0afad123b87e0ba6a74e7f94668e2db5cc1a08",
+          "input_ids_sha256": "0480ded15c29944dd2f5814815393927fc0ef9b59e948e615424fa998f0a6da0",
+          "sequence_tokens": 849,
+          "supervised_tokens": 848,
+          "cumulative_supervised_tokens": 9513
+        },
+        "B": {
+          "text_sha256": "8e16a26c72286a520accb1575197f0ba72f15a19b0017393c4f5f5369ecb2c39",
+          "input_ids_sha256": "e7343c77c3c3c4e46e2588ab08c42333de47d510bca785b9b29b18b61d8fe2a9",
+          "sequence_tokens": 853,
+          "supervised_tokens": 852,
+          "cumulative_supervised_tokens": 9874
+        },
+        "C": {
+          "text_sha256": "8e16a26c72286a520accb1575197f0ba72f15a19b0017393c4f5f5369ecb2c39",
+          "input_ids_sha256": "e7343c77c3c3c4e46e2588ab08c42333de47d510bca785b9b29b18b61d8fe2a9",
+          "sequence_tokens": 853,
+          "supervised_tokens": 852,
+          "cumulative_supervised_tokens": 12853
+        },
+        "D": {
+          "text_sha256": "8e16a26c72286a520accb1575197f0ba72f15a19b0017393c4f5f5369ecb2c39",
+          "input_ids_sha256": "e7343c77c3c3c4e46e2588ab08c42333de47d510bca785b9b29b18b61d8fe2a9",
+          "sequence_tokens": 853,
+          "supervised_tokens": 852,
+          "cumulative_supervised_tokens": 15412
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "07b150d5f5c0af9e2aa0b5ecbd0afad123b87e0ba6a74e7f94668e2db5cc1a08",
+          "tokens": 847,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-039-a6dd12a8599b",
+      "exposure": 39,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "Attribution - Share Alike",
+      "licence_id": 2,
+      "source_url": "https://video.arghacademy.org/videos/watch/75b571b1-771c-4d5b-b262-8d0c07be014a",
+      "creator_account": "The Academy of Resurected Games & Holdings (ARGH)",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "5d577aa10ee77ae3077c2788696d80406738aa34faba987e1e05feb7149f64bf",
+      "observations_sha256": "2022e0534cb87fbb37bf1d9b559ff689919e9fd85aebc2956f78f544c537cfd9",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 0
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "a6d7bc016b069f10997200ead6c76c04f99933fe8698bb37be5db7cef3daf026",
+          "input_ids_sha256": "3b2e94be0abea6179301d406f6d5894f71999ea06862ed324f3281e0b9d75461",
+          "sequence_tokens": 41,
+          "supervised_tokens": 40,
+          "cumulative_supervised_tokens": 9553
+        },
+        "B": {
+          "text_sha256": "5ef83a80710ebf1c8771ae3dcdff7a540bf24f26ffff96a0499f0a050512a0fe",
+          "input_ids_sha256": "8ca6c0d100141df0318a50fb6cd047b822c239fb54a8ff8771cdcb4f0b334547",
+          "sequence_tokens": 45,
+          "supervised_tokens": 44,
+          "cumulative_supervised_tokens": 9918
+        },
+        "C": {
+          "text_sha256": "5ef83a80710ebf1c8771ae3dcdff7a540bf24f26ffff96a0499f0a050512a0fe",
+          "input_ids_sha256": "8ca6c0d100141df0318a50fb6cd047b822c239fb54a8ff8771cdcb4f0b334547",
+          "sequence_tokens": 45,
+          "supervised_tokens": 44,
+          "cumulative_supervised_tokens": 12897
+        },
+        "D": {
+          "text_sha256": "5ef83a80710ebf1c8771ae3dcdff7a540bf24f26ffff96a0499f0a050512a0fe",
+          "input_ids_sha256": "8ca6c0d100141df0318a50fb6cd047b822c239fb54a8ff8771cdcb4f0b334547",
+          "sequence_tokens": 45,
+          "supervised_tokens": 44,
+          "cumulative_supervised_tokens": 15456
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "a6d7bc016b069f10997200ead6c76c04f99933fe8698bb37be5db7cef3daf026",
+          "tokens": 39,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-040-4174701daa60",
+      "exposure": 40,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "Public Domain Dedication",
+      "licence_id": 7,
+      "source_url": "https://video.hardlimit.com/videos/watch/2ca9ab2e-c8c2-4f43-bb4d-92fc3ed1407c",
+      "creator_account": "[THS] TheHackerStyle",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "5b19264464353c697c507d65dfb39ecaa29f853ff9d12a0c40154df797bdf7f6",
+      "observations_sha256": "fc817fe9e80b9756dfcc62c1753aa5aca7ed8b7ae98bc42195edbf105ba20f02",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 3
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "d9a42a6707a1fa4a89100b9e15446704305fe2e8f8ae555d12e1235ce5a1432d",
+          "input_ids_sha256": "a0656cc7da458bc50dbb4d0cbccc513a159673f8ae7c3b816be4e11960dbdc92",
+          "sequence_tokens": 125,
+          "supervised_tokens": 124,
+          "cumulative_supervised_tokens": 9677
+        },
+        "B": {
+          "text_sha256": "bec00ab0b595e21a5adeebc461f50c037e58cb28f36a1d2761c189863b2ee4ff",
+          "input_ids_sha256": "562bd3bf694e1cc9f1e0914187a8e35d9f3fa505b9e0d0c655dcded90a7f7b65",
+          "sequence_tokens": 136,
+          "supervised_tokens": 135,
+          "cumulative_supervised_tokens": 10053
+        },
+        "C": {
+          "text_sha256": "a2ca5444df83ea4f5988b5a17f2259322b7033ceb3a8c0908feec3d379aa7df6",
+          "input_ids_sha256": "0b3c3dd2bec713c49537e02532eedc68f293b944e19cf6eaa3b7f2b3b53d07cd",
+          "sequence_tokens": 147,
+          "supervised_tokens": 146,
+          "cumulative_supervised_tokens": 13043
+        },
+        "D": {
+          "text_sha256": "aa09aac96828e9734910583451225faaa1293a71181d761e6e963f35ee1891b0",
+          "input_ids_sha256": "6154b21ec762eae2cf800566db4e1bd7d8b95424e3d19013d5aa75ca74bf3c0e",
+          "sequence_tokens": 159,
+          "supervised_tokens": 158,
+          "cumulative_supervised_tokens": 15614
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "c0834396dfa837b85c4c2b6c6fe112346c5e4412b22fa7f297b2d1c92d39e0e7",
+          "tokens": 110,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-041-f174c3ec5e78",
+      "exposure": 41,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "Public Domain Dedication",
+      "licence_id": 7,
+      "source_url": "https://pony.tube/videos/watch/bc0c0aa5-d12e-48d1-9cc4-6f84c7769617",
+      "creator_account": "FfanN80085",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "bd1a46a2ee4a42a4d572fd34e8dab22bd5da518e7ebedd8e9591d7d894edc6f3",
+      "observations_sha256": "88844f434e4dd08779acca626004325e24090fc7a2aa0e2b5bac64cecf263ca0",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 1
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "4590b3cd3ad11c14c5d58a9f6cfef8fd536df87ad1aa8f339c0d292e1346af83",
+          "input_ids_sha256": "a3ae1c86f649cb6f4d4341a03242736df04550e562403b76ededafb5b2074b48",
+          "sequence_tokens": 54,
+          "supervised_tokens": 53,
+          "cumulative_supervised_tokens": 9730
+        },
+        "B": {
+          "text_sha256": "34d61e6c1ee311f9c755fe33b2ad8861008586463b4e27225c559de121372cfa",
+          "input_ids_sha256": "b58b0c3d934e080c8540a15989bf0bc4f8df66a00dd68f1c465453ecf9b3a56e",
+          "sequence_tokens": 65,
+          "supervised_tokens": 64,
+          "cumulative_supervised_tokens": 10117
+        },
+        "C": {
+          "text_sha256": "c10567ba7bfc5f69e68b7d7f5f5ab56bfa612a8859e9caeec8063f862ee3774f",
+          "input_ids_sha256": "c633703653a29e8aa7a4856a659e9c614969a58e1e7ed2ebbb2abe129d66ac71",
+          "sequence_tokens": 64,
+          "supervised_tokens": 63,
+          "cumulative_supervised_tokens": 13106
+        },
+        "D": {
+          "text_sha256": "ed2fcae5ed08ab879edee6e8a9644b46e0239fcd2c12d5f6d1ceb4adb96a3b99",
+          "input_ids_sha256": "f4101a6f6dae205c0384be7eef9c93746b93e9c526741c85baf02f8a34a094c4",
+          "sequence_tokens": 71,
+          "supervised_tokens": 70,
+          "cumulative_supervised_tokens": 15684
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "9fc1669ec82c1fb94b875be0d90b04b54e1dcff4691392d14c5a9b6b41ada6f4",
+          "tokens": 50,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-042-3f1cb9dbf823",
+      "exposure": 42,
+      "permission_status": "specific_rights_hold",
+      "declared_licence": "Public Domain Dedication",
+      "licence_id": 7,
+      "source_url": "https://makertube.net/videos/watch/240756c1-57bd-4aa7-a69b-d6c7243f9a9e",
+      "creator_account": "Jovial and Durable Creations",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "6d658ac67764408ca66845a7487c574a3133165257f25fb1d3c9f7ba39a7f43f",
+      "observations_sha256": "f8c43fa0e2a045295fd3a97a7399bcae60e87ee9756d1004d1c114019378fd92",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 0
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "f77e7accecd61db0ae76317badf5b084b43628a69270089d8343039797a92b71",
+          "input_ids_sha256": "bcd2a724c6b0af0ca25af581ba28b8d350ec78a66d00b499319d9201a18b98df",
+          "sequence_tokens": 27,
+          "supervised_tokens": 26,
+          "cumulative_supervised_tokens": 9756
+        },
+        "B": {
+          "text_sha256": "6edb859af0b6895280cd353f688564f2cccb252033aaefa28bc51e2400840b81",
+          "input_ids_sha256": "886ccebb777e6b41fe8669c41a6929ada28c7e5f5d64d0e0d7ea7942f549a915",
+          "sequence_tokens": 31,
+          "supervised_tokens": 30,
+          "cumulative_supervised_tokens": 10147
+        },
+        "C": {
+          "text_sha256": "6edb859af0b6895280cd353f688564f2cccb252033aaefa28bc51e2400840b81",
+          "input_ids_sha256": "886ccebb777e6b41fe8669c41a6929ada28c7e5f5d64d0e0d7ea7942f549a915",
+          "sequence_tokens": 31,
+          "supervised_tokens": 30,
+          "cumulative_supervised_tokens": 13136
+        },
+        "D": {
+          "text_sha256": "6edb859af0b6895280cd353f688564f2cccb252033aaefa28bc51e2400840b81",
+          "input_ids_sha256": "886ccebb777e6b41fe8669c41a6929ada28c7e5f5d64d0e0d7ea7942f549a915",
+          "sequence_tokens": 31,
+          "supervised_tokens": 30,
+          "cumulative_supervised_tokens": 15714
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "f77e7accecd61db0ae76317badf5b084b43628a69270089d8343039797a92b71",
+          "tokens": 25,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-043-ff72c56cbfab",
+      "exposure": 43,
+      "permission_status": "specific_rights_hold",
+      "declared_licence": "Attribution - Share Alike",
+      "licence_id": 2,
+      "source_url": "https://tilvids.com/videos/watch/2e0b0c4f-e639-42e1-9bbd-f4836c9a282f",
+      "creator_account": "arthur.pizza",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "888138ea8644d13adede84b1eb839bc55d2f66e0f8bea41b5a61543a2fe424aa",
+      "observations_sha256": "46a74b8d1c7d6a9a51f846a9c0cc58981ded7572db379e74cb9f16f45b9416d9",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 12,
+        "ocr": 1
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "22a86e4566ff2946e2c6ac1f32b8e4750823005cc06f059faaad9c182c02ec4a",
+          "input_ids_sha256": "168ec3d905e1475464b74d2ee031f290754461b1bcb0a4c62c023078c956e87c",
+          "sequence_tokens": 143,
+          "supervised_tokens": 142,
+          "cumulative_supervised_tokens": 9898
+        },
+        "B": {
+          "text_sha256": "2afa2132381a6f14f1ebdb95faac11c85b58a804af63e4694a5c5c8367b638f7",
+          "input_ids_sha256": "7facc90dbe3f7f682e0f1a70ecfd7a33a50dea0242c2ea5f70b1f0f9532e5cd8",
+          "sequence_tokens": 158,
+          "supervised_tokens": 157,
+          "cumulative_supervised_tokens": 10304
+        },
+        "C": {
+          "text_sha256": "08514dfc49e23743eef8642b53742043e126ed872064f2e4483fc0736ce76f8a",
+          "input_ids_sha256": "5b64a5b59b52d90483005a192bb4168d6c65306d39505e4035982140e3d59d87",
+          "sequence_tokens": 200,
+          "supervised_tokens": 199,
+          "cumulative_supervised_tokens": 13335
+        },
+        "D": {
+          "text_sha256": "a59130cbf758670d2fac52566f62a106cc37258d68bf7752771d989dbcd2651c",
+          "input_ids_sha256": "cb3156930d29079cdba4f89651cade645240531088511136490c4dfef11a957b",
+          "sequence_tokens": 292,
+          "supervised_tokens": 291,
+          "cumulative_supervised_tokens": 16005
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "f3dacd6985ddb422eccc594a4115c7cb54b3f97ece3a4ef9307bd51816e1a136",
+          "tokens": 20,
+          "prefix_tokens": 16
+        },
+        "speech": {
+          "observation_sha256": "bb1abd0516595e89a01df6e78ce98fb6c6dc5d01422b010274de30149c1c530d",
+          "tokens": 8,
+          "prefix_tokens": 6
+        }
+      }
+    },
+    {
+      "id": "pt-044-05efa7be92c0",
+      "exposure": 44,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "CC BY 4.0",
+      "licence_id": 1,
+      "source_url": "https://spectra.video/videos/watch/19df28f8-b5c7-4f21-9ca1-23661e004458",
+      "creator_account": "Doctor P. Popular",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "23e6c129813f7500766645a1ee4b30fcf22f33f65a5c73946b5e752b34cd72dc",
+      "observations_sha256": "f7687f6ae40d05821b16748f5612619b2abb5104834544959ad257388769f770",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 1,
+        "ocr": 2
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "3f2d4389b11378f1a6844b9686701eddb354a6008c6eb0403b79a273f5069363",
+          "input_ids_sha256": "b89299901c782bbfa6da4312dc2489c42c87372968efa92a90efa27c238e98da",
+          "sequence_tokens": 53,
+          "supervised_tokens": 52,
+          "cumulative_supervised_tokens": 9950
+        },
+        "B": {
+          "text_sha256": "6412847e70721df8a0b4657031d8e920310b114726caeb464bdd3eddb28694a3",
+          "input_ids_sha256": "0c559d745da9ceb69fddd0b4caab2f142e2663e3df3457292f885bc4f6d10dc9",
+          "sequence_tokens": 68,
+          "supervised_tokens": 67,
+          "cumulative_supervised_tokens": 10371
+        },
+        "C": {
+          "text_sha256": "d3ddd7be1dc51d9adcb6f4bf08eaba890bbecb72ed875bb1a07a4145627fdbf6",
+          "input_ids_sha256": "5ef36aaf50803f3a09b6f81392ee5d995052937271a56c686c8c5f3175d6233f",
+          "sequence_tokens": 72,
+          "supervised_tokens": 71,
+          "cumulative_supervised_tokens": 13406
+        },
+        "D": {
+          "text_sha256": "f635bd61fa4c688045d262ee85c36bea521e36941a0e9c6f9dc91caf494943ae",
+          "input_ids_sha256": "6c4ce499c4151dc2948b60e4d3e6dc4436c8faab6f7c388dc25654d0c54b1511",
+          "sequence_tokens": 83,
+          "supervised_tokens": 82,
+          "cumulative_supervised_tokens": 16087
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "f36630b582132ca8bfe652e4095ec4ebed841a7d77d84c8a77c7286d1d8c9c4d",
+          "tokens": 19,
+          "prefix_tokens": 16
+        },
+        "speech": {
+          "observation_sha256": "33171e46f6e6a33855b532e3a8f8b7454b78b846ed2d8eadaa39a2c44b40fa46",
+          "tokens": 26,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-045-5b01e0bc389e",
+      "exposure": 45,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "Attribution",
+      "licence_id": 1,
+      "source_url": "https://tube-langues-vivantes.apps.education.fr/videos/watch/e5befc97-c88c-4cae-97f9-c4a891172b5f",
+      "creator_account": "ghizlanebouzagou",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "8d5b9f27628462f2c0bc03c56a682f1fd054e2352af792236f4d9a34c59f786a",
+      "observations_sha256": "2277ab1f5d2a120bd1b2bc9280130e5844d5bcd086947207da53d91dac38e125",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 1,
+        "ocr": 9
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "2464cf090764c48066f06344b5ecb0bff0f2a04f49dee5f95ce771d99fca0be7",
+          "input_ids_sha256": "3d4d9113a0ffefb2375b44401fc596edfdceb1c8fe6ebe5a9a5a2584f0b343fa",
+          "sequence_tokens": 68,
+          "supervised_tokens": 67,
+          "cumulative_supervised_tokens": 10017
+        },
+        "B": {
+          "text_sha256": "f693a2df0c522ccea852946252bb8d46a170b5e7f2e218a5ca871f4a2e325143",
+          "input_ids_sha256": "4842110aa501e314e596c39d0e9cf350607c70a730bacdf42c61637e74be288d",
+          "sequence_tokens": 83,
+          "supervised_tokens": 82,
+          "cumulative_supervised_tokens": 10453
+        },
+        "C": {
+          "text_sha256": "e7d4ecbee890449dcce3469561bf4a462bac8757273650fc08d06d0ed55da530",
+          "input_ids_sha256": "81d8af9c85e319e68129ce8a30f3b0940dbbd8c49675ca747606aabeaafe3ee4",
+          "sequence_tokens": 126,
+          "supervised_tokens": 125,
+          "cumulative_supervised_tokens": 13531
+        },
+        "D": {
+          "text_sha256": "94ab76f9f4013ce2590e98e7b9357c8d4e907fbd24f9a4f6442485004ce7cc36",
+          "input_ids_sha256": "37ba539d22051162f563a316671c7120f9e39de27ae92b74581b5fa54ec061e2",
+          "sequence_tokens": 163,
+          "supervised_tokens": 162,
+          "cumulative_supervised_tokens": 16249
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "e423f68310afd31a4ee85c5ee2a762551a812db1ff6643d79abf5c6d96d6646f",
+          "tokens": 14,
+          "prefix_tokens": 12
+        },
+        "ocr": {
+          "observation_sha256": "c85814432002b0199fd7c0cbe8e104a352b771540b7992840a7db3f396cecde0",
+          "tokens": 9,
+          "prefix_tokens": 7
+        }
+      }
+    },
+    {
+      "id": "pt-046-4fa403b010cc",
+      "exposure": 46,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "Attribution - Share Alike",
+      "licence_id": 2,
+      "source_url": "https://tube-sciences-technologies.apps.education.fr/videos/watch/e43b397f-c9c8-4cc7-9054-6b64108afd6c",
+      "creator_account": "J. Pachurka @lelabodejeankevin",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "330d0befbb7017378ecf25322defe539da1ace2aa5ad12334bfc6e9138d0cc29",
+      "observations_sha256": "c9ff0ec2be3b22631d253ef0b570730888fa0a99c0f26682230ea234b3a77f0b",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 45
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "e32ab8d3ebcfa708d54245bf3d1ef3a2bf81f7dc9e30614c9bb0b981887d09d3",
+          "input_ids_sha256": "4aabd2dfb7d75143acbd8cc88ce582523a409f8b1a5efa104cd6be45944c67a3",
+          "sequence_tokens": 311,
+          "supervised_tokens": 310,
+          "cumulative_supervised_tokens": 10327
+        },
+        "B": {
+          "text_sha256": "bc2f3713e6c065ac142c55ea3638c80cbb3c18ba611f82f2cfc5ee9597530fdf",
+          "input_ids_sha256": "582fd1d6363b4000201eecc7c5f98a2ed686067e7cb7e6aa27301c230fe1c41e",
+          "sequence_tokens": 322,
+          "supervised_tokens": 321,
+          "cumulative_supervised_tokens": 10774
+        },
+        "C": {
+          "text_sha256": "5e462e7ea4d67e029cc9f1f75089059230b8235ecc337b9a27cc50aff1e50d64",
+          "input_ids_sha256": "8bcdd1d0d680b816de98613b21ddfc91aeb18f43ffbea0360e38c81b361349c4",
+          "sequence_tokens": 600,
+          "supervised_tokens": 599,
+          "cumulative_supervised_tokens": 14130
+        },
+        "D": {
+          "text_sha256": "d166d71d11c0a32a178fc347ca830e1179f5f9e576e8c6bc3de305c26de13b54",
+          "input_ids_sha256": "7aa6571d973e6b1a9e67b10c6d9b6cc64b1e391cce2f2fdcf02186f0f9216577",
+          "sequence_tokens": 773,
+          "supervised_tokens": 772,
+          "cumulative_supervised_tokens": 17021
+        }
+      },
+      "retention_probes": {
+        "ocr": {
+          "observation_sha256": "968fc097ef345c3cfee30d3c8598957b38e763984d3dff2a414a2546f00c8eba",
+          "tokens": 8,
+          "prefix_tokens": 6
+        }
+      }
+    },
+    {
+      "id": "pt-047-e4fe495e6cb6",
+      "exposure": 47,
+      "permission_status": "specific_rights_hold",
+      "declared_licence": "Attribution",
+      "licence_id": 1,
+      "source_url": "https://videos.qwast-gis.com/videos/watch/d31387a3-4478-48b4-bc03-8854edc1e0d2",
+      "creator_account": "hansakwast",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "468655e74b90d6ec03a7037d3309dc5859748ae77d91e5ca6ef5a0c7628c9451",
+      "observations_sha256": "beb7bb061f77a92634812c1725d9829afe2fdb96ef17146e2e4d7b43d01fde91",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 16,
+        "ocr": 287
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "0ebd06d7608c3bd9fa30d1b91bd4db4ec2c1a3ffd5b0402309f7b8915c99c1c7",
+          "input_ids_sha256": "be0ca0878f0ade0d2fd909990023bc55a693540c6a4fde9d3df2f993ef437822",
+          "sequence_tokens": 1410,
+          "supervised_tokens": 1409,
+          "cumulative_supervised_tokens": 11736
+        },
+        "B": {
+          "text_sha256": "a899912ad3f31f290e7f41d0cb4866ba2a3b8faf4ab06f0143ca2a41b52623da",
+          "input_ids_sha256": "22c43d5be395bf2a1f8aced1e719c6152c15ec2270ca9f5d15059a534ad3d222",
+          "sequence_tokens": 1425,
+          "supervised_tokens": 1424,
+          "cumulative_supervised_tokens": 12198
+        },
+        "C": {
+          "text_sha256": "1e93b6dfbc3b97f3064cddb4c4cbfad9772b78e9567ff152318bc338018d8a9d",
+          "input_ids_sha256": "7eb4751fe849fb3cd1f6b6032126bae2ebc68943efe10a58c81a03a994e67192",
+          "sequence_tokens": 3172,
+          "supervised_tokens": 3171,
+          "cumulative_supervised_tokens": 17301
+        },
+        "D": {
+          "text_sha256": "bd7ff29f9f8606dfa7e6eb96b5e28f25c60ba47d722aa5706dcb073570bac918",
+          "input_ids_sha256": "2590be14567931c3bf4049de6de66863c7b26dd1fe7ee8d66f1d5356fa96077a",
+          "sequence_tokens": 4969,
+          "supervised_tokens": 4968,
+          "cumulative_supervised_tokens": 21989
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "ae155c7e75143a1756181bb740e70c04fb2aafc68d066318d30479847886d071",
+          "tokens": 124,
+          "prefix_tokens": 16
+        },
+        "speech": {
+          "observation_sha256": "5adc74f591e1da603522e404e8069d10de3ccf54cf278e47b8000e49ed2e4d4b",
+          "tokens": 13,
+          "prefix_tokens": 11
+        },
+        "ocr": {
+          "observation_sha256": "ab0e851586dd34eb385f2dcab97129f036da8d81c55264cc1eb609a623525907",
+          "tokens": 13,
+          "prefix_tokens": 11
+        }
+      }
+    },
+    {
+      "id": "pt-048-92d5ec743963",
+      "exposure": 48,
+      "permission_status": "specific_rights_hold",
+      "declared_licence": "Attribution",
+      "licence_id": 1,
+      "source_url": "https://tube-arts-lettres-sciences-humaines.apps.education.fr/videos/watch/f578764a-9008-4709-8765-f6dde2bcf4b4",
+      "creator_account": "college",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "c219ef3cfa19dab741a0a37f78d4051d57add849923c3ba7b33e3b53e174b6af",
+      "observations_sha256": "b735b08533bc4c8faba609e296638b8f619bc502b102e8d6035669ce477e9f64",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 6
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "bf3803d486003acafa6b1b96291963477bde73851852da0d0565aefba7a0d857",
+          "input_ids_sha256": "7225b386c9ce31d211bcadb2c7dd996161423b32629a8836e156992d2f833cb9",
+          "sequence_tokens": 34,
+          "supervised_tokens": 33,
+          "cumulative_supervised_tokens": 11769
+        },
+        "B": {
+          "text_sha256": "86a578276c53e7c716fc69cbcbb773951ca81093ff3f231a42dc0ea6f7f0f0f2",
+          "input_ids_sha256": "70e7d5859e8d91f23531977662bdce79cd32a9a49fa87d24dbdbacedecbbbbcd",
+          "sequence_tokens": 45,
+          "supervised_tokens": 44,
+          "cumulative_supervised_tokens": 12242
+        },
+        "C": {
+          "text_sha256": "027f73a1757d75ea94ea702013d93a5f94baad2c4cea04bf34639125dc5a5739",
+          "input_ids_sha256": "64fe958d92f94cd10016fc3b723155aa0ebd490053ceaebc74ebda3ff0425bd2",
+          "sequence_tokens": 75,
+          "supervised_tokens": 74,
+          "cumulative_supervised_tokens": 17375
+        },
+        "D": {
+          "text_sha256": "03e181cdd02e6064b9388cf3042c233a7073960850b4766d1cea66ce4f65d2da",
+          "input_ids_sha256": "f4b5a6a03bf404549731583050d085be5fbd63089bc790e81667e534d79ef6a7",
+          "sequence_tokens": 113,
+          "supervised_tokens": 112,
+          "cumulative_supervised_tokens": 22101
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "97dbd3e4014a553a3667c1e863366818bfaafebba173a17b39f0094ddee1d69e",
+          "tokens": 16,
+          "prefix_tokens": 14
+        }
+      }
+    },
+    {
+      "id": "pt-049-40e6be690675",
+      "exposure": 49,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "Attribution - Share Alike",
+      "licence_id": 2,
+      "source_url": "https://videos.pair2jeux.tube/videos/watch/a7836de8-c152-4a07-a652-6df4ab3f3266",
+      "creator_account": "Wildfire Games 0 A.D.",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "5e8a920bc5b058b63a4d2b9dd60d57a4744d5a6d827c558939d60579da17fa69",
+      "observations_sha256": "24cf2b4c5c3ef90dfb6791c3d817d374cb3200d1010518894ff58184daf50ad8",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 3
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "91c943b918368a51f32b9d9e34afafcc697bb8270987d5718724f7d00002595e",
+          "input_ids_sha256": "f2f4593fafd481fe8ce6ae34eaea98f2dc191d0e68b11e4a284fb7d09ce413dd",
+          "sequence_tokens": 21,
+          "supervised_tokens": 20,
+          "cumulative_supervised_tokens": 11789
+        },
+        "B": {
+          "text_sha256": "5442e1fd27dad6fd39788d405ccd08b338c05ac484e2b50eaafc1773d11f0809",
+          "input_ids_sha256": "3e16c95b98d78452de9f53299369f53d77536059abc8b89d66bbd65a6d454d11",
+          "sequence_tokens": 32,
+          "supervised_tokens": 31,
+          "cumulative_supervised_tokens": 12273
+        },
+        "C": {
+          "text_sha256": "d5ad1caff3979d9f7218a58451f60d3378ad0cebafe0eb0a5cb761e4d553a5f9",
+          "input_ids_sha256": "1411364ce5283a8b3881576aad28b6f33014929840ff18b00f69abb015af5114",
+          "sequence_tokens": 43,
+          "supervised_tokens": 42,
+          "cumulative_supervised_tokens": 17417
+        },
+        "D": {
+          "text_sha256": "b7526bc485043fc14383d9010dc46047fe90a080d7492b74390a70754b937fcc",
+          "input_ids_sha256": "da25168cf864c8df683b25b68b64dbac5f4f9ee58c19d01ff363c70fc4d590db",
+          "sequence_tokens": 62,
+          "supervised_tokens": 61,
+          "cumulative_supervised_tokens": 22162
+        }
+      },
+      "retention_probes": {
+        "ocr": {
+          "observation_sha256": "e48ed426049283c7f418ddb25f64495ba0736aeca6d50806318437be50bfc1f6",
+          "tokens": 8,
+          "prefix_tokens": 6
+        }
+      }
+    },
+    {
+      "id": "pt-050-004ade7a9be5",
+      "exposure": 50,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "Attribution - Share Alike",
+      "licence_id": 2,
+      "source_url": "https://peertube.uno/videos/watch/755a07ff-c291-4195-b9c6-4e65db1d6402",
+      "creator_account": "Jonny Go",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "9267c35d606d6d5ea868d7c1bd10336d0dea504187e9017e316f4c9622c2f30f",
+      "observations_sha256": "49895ae72d790d5dcbe141ab56aee96e7ecb32d458047ab97df21700df856277",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 1,
+        "ocr": 0
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "120761db46fa89de142ffc7ba69ebf57fe9dbd98026bd5445721d5b0c2af557a",
+          "input_ids_sha256": "e1c4fe7f750ac57ebfa10cb2563c6d6a17827d23a9f352ba0c77385f5fd18de6",
+          "sequence_tokens": 54,
+          "supervised_tokens": 53,
+          "cumulative_supervised_tokens": 11842
+        },
+        "B": {
+          "text_sha256": "5a59d68f9870dcc4025309f9b23183f940c7ea959cfc6fac4b655eec8bb7da89",
+          "input_ids_sha256": "8444f1109081215991c217a0d386b46dab76eb183050c4196f07be3c84760be8",
+          "sequence_tokens": 62,
+          "supervised_tokens": 61,
+          "cumulative_supervised_tokens": 12334
+        },
+        "C": {
+          "text_sha256": "ac78b67c6a9568a802c36873a56a6b183383cfd8fa8ceee92d04a43c25056b19",
+          "input_ids_sha256": "f6b7ce6cf545222bfd547cee845e68b16605f31ee15b7d438f94e34c309983d4",
+          "sequence_tokens": 61,
+          "supervised_tokens": 60,
+          "cumulative_supervised_tokens": 17477
+        },
+        "D": {
+          "text_sha256": "70dc652602d0bde94c861d3a51aa232ec923461b3fc8cac053cbbec61fbf4987",
+          "input_ids_sha256": "dbbe1837bbbaf7202a5dd97a221acbfb266c51b1eea7a3bf289edebe36c9e4c9",
+          "sequence_tokens": 64,
+          "supervised_tokens": 63,
+          "cumulative_supervised_tokens": 22225
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "15a41750a81f2fbcf4dad8712024738a52630d25082d04c84c5e398ec9a54e54",
+          "tokens": 48,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-051-e7bd700ac247",
+      "exposure": 51,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "CC BY-SA 4.0",
+      "licence_id": 2,
+      "source_url": "https://video.patiosocial.es/videos/watch/ea4a2fb0-b66a-4eff-9a0d-832c51089e3c",
+      "creator_account": "La Casa Invisible",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "3952384d0354a3aa75dc78c6e189061213c1b206be9184ff94fd78a873f2e22f",
+      "observations_sha256": "4c7c35ae53fa0d79711f6dc25669077af0b11ee6aa613937509c28b15754edf5",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 0
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "c51bdeaa0c848a08f047e097d805ee16d03ff2c2c241e12df3cecf500407eca5",
+          "input_ids_sha256": "d6d40c926ce939ed7f62fc368149d33986e9184cc29e1c448d9b3b8bc454eaa7",
+          "sequence_tokens": 90,
+          "supervised_tokens": 89,
+          "cumulative_supervised_tokens": 11931
+        },
+        "B": {
+          "text_sha256": "461c7ec6664397354a2f98d92740a3b117501ea5614a93e68a294a7b7a54e10d",
+          "input_ids_sha256": "cadba8dc82c42a0c6b7315631f7c4605a5bfac70483458af48b0d1a2120fba84",
+          "sequence_tokens": 94,
+          "supervised_tokens": 93,
+          "cumulative_supervised_tokens": 12427
+        },
+        "C": {
+          "text_sha256": "461c7ec6664397354a2f98d92740a3b117501ea5614a93e68a294a7b7a54e10d",
+          "input_ids_sha256": "cadba8dc82c42a0c6b7315631f7c4605a5bfac70483458af48b0d1a2120fba84",
+          "sequence_tokens": 94,
+          "supervised_tokens": 93,
+          "cumulative_supervised_tokens": 17570
+        },
+        "D": {
+          "text_sha256": "461c7ec6664397354a2f98d92740a3b117501ea5614a93e68a294a7b7a54e10d",
+          "input_ids_sha256": "cadba8dc82c42a0c6b7315631f7c4605a5bfac70483458af48b0d1a2120fba84",
+          "sequence_tokens": 94,
+          "supervised_tokens": 93,
+          "cumulative_supervised_tokens": 22318
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "c51bdeaa0c848a08f047e097d805ee16d03ff2c2c241e12df3cecf500407eca5",
+          "tokens": 88,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-053-592568b1a8a2",
+      "exposure": 52,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "Attribution - Share Alike",
+      "licence_id": 2,
+      "source_url": "https://peertube.uno/videos/watch/afeafdf0-a0ac-4cb9-92fc-598952ccd044",
+      "creator_account": "Jonny Go",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "57cde1e79c3c4e66010520a1db5cbb265b592b951b49172dd32651313a019c81",
+      "observations_sha256": "44103e4127c6fb4758d3e9e0f71a740f37792e9c3bb38ea84dd39512cd7a5fe5",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 0
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "cfc8580b58c09e88e3b460b39cedb7bb76fdd9c9fe6e2a2c88137cda1630e58f",
+          "input_ids_sha256": "0c2eef0ef2110d527819f51913f8346e014e411968308cfb43f86a1534d8bf8d",
+          "sequence_tokens": 64,
+          "supervised_tokens": 63,
+          "cumulative_supervised_tokens": 11994
+        },
+        "B": {
+          "text_sha256": "bdb87075d4f5afae98ca907f7eda3ee8825cca40b9a935adf241d74a635b8e96",
+          "input_ids_sha256": "23ee3cdbdd2852a70a7052e893e69515c806ce1658e92cfeb1deac1b3385b257",
+          "sequence_tokens": 68,
+          "supervised_tokens": 67,
+          "cumulative_supervised_tokens": 12494
+        },
+        "C": {
+          "text_sha256": "bdb87075d4f5afae98ca907f7eda3ee8825cca40b9a935adf241d74a635b8e96",
+          "input_ids_sha256": "23ee3cdbdd2852a70a7052e893e69515c806ce1658e92cfeb1deac1b3385b257",
+          "sequence_tokens": 68,
+          "supervised_tokens": 67,
+          "cumulative_supervised_tokens": 17637
+        },
+        "D": {
+          "text_sha256": "bdb87075d4f5afae98ca907f7eda3ee8825cca40b9a935adf241d74a635b8e96",
+          "input_ids_sha256": "23ee3cdbdd2852a70a7052e893e69515c806ce1658e92cfeb1deac1b3385b257",
+          "sequence_tokens": 68,
+          "supervised_tokens": 67,
+          "cumulative_supervised_tokens": 22385
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "cfc8580b58c09e88e3b460b39cedb7bb76fdd9c9fe6e2a2c88137cda1630e58f",
+          "tokens": 62,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-054-0f801c8048b0",
+      "exposure": 53,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "Attribution",
+      "licence_id": 1,
+      "source_url": "https://spook.tube/videos/watch/b3241f30-7945-410f-a470-90d0b6b9284d",
+      "creator_account": "LandonNdStuff",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "34cb83c6a87fc2f94a8e508908c332e470f4f383a9aa8bc7d40bd59722d211de",
+      "observations_sha256": "ba224d4b5d170b711c46fd26c16e25a280f918584cf7abdeacea3e711ba33f31",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 2,
+        "ocr": 5
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "caff348415bcd549295cdb14ad0118081d7f97aacf8556e6dddc525190584512",
+          "input_ids_sha256": "4c2a7d2b637e30b1eac95fe5e981aa0a2e41dc25e3dcaa5abb37ecb3dbad516e",
+          "sequence_tokens": 65,
+          "supervised_tokens": 64,
+          "cumulative_supervised_tokens": 12058
+        },
+        "B": {
+          "text_sha256": "fa39f7ef375441d366a5e23d1ac308c18a51bcdc4a5ffac2e26d26e28aaff7ec",
+          "input_ids_sha256": "ee4efd47b16548a6b6e46b521b039644fae5dba119b2da8385b679e2e4081e24",
+          "sequence_tokens": 80,
+          "supervised_tokens": 79,
+          "cumulative_supervised_tokens": 12573
+        },
+        "C": {
+          "text_sha256": "dd2463fab50dc1bbab382c72cbbad41c33d940fdb5cc7132ef8a5ac7a6bf93ab",
+          "input_ids_sha256": "01d99f79d524c72b2b11a509cfd68e7f45c12f72db6c39810ae7c3823a7f78f7",
+          "sequence_tokens": 106,
+          "supervised_tokens": 105,
+          "cumulative_supervised_tokens": 17742
+        },
+        "D": {
+          "text_sha256": "0ad707dfd562007f5db3fda0a118acbdae41142147321612322dbcd67df18967",
+          "input_ids_sha256": "104b631d8cda0cf644489ea79c9966e19fb970fb2bd0a6f726849f4a97cde1cd",
+          "sequence_tokens": 133,
+          "supervised_tokens": 132,
+          "cumulative_supervised_tokens": 22517
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "2046b41d85fc044457c06971e303a0a64938f3fd27e10c81190596de54b1ad22",
+          "tokens": 11,
+          "prefix_tokens": 9
+        },
+        "speech": {
+          "observation_sha256": "2125944838d27e20cd42de3d9de0feb7415757d638e9831651f2d562aa7f5428",
+          "tokens": 26,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-055-cfa44cdd9673",
+      "exposure": 54,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "Attribution - Share Alike",
+      "licence_id": 2,
+      "source_url": "https://peertube.musicstudio.pro/videos/watch/e45d01cf-f8e8-4e75-97b3-106795a2fb9f",
+      "creator_account": "Yves Fourneau",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "bb938aed0c52a44645396447b1788162d1c937e2bf5948154c6b1a68bb746a51",
+      "observations_sha256": "11179e36e936f2c3f22a4ae6dc196dc0caf2fe215fdbbfdfb7c7984e3caee4cf",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 6
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "dbc215d658078b465948419c1723e0bb9e4f969c726ef33c4d1f148e10cabcd2",
+          "input_ids_sha256": "5962b1090e6b5cafc418c393c934a651231a4cc5486b2b30b2e697e1d9f01ad0",
+          "sequence_tokens": 132,
+          "supervised_tokens": 131,
+          "cumulative_supervised_tokens": 12189
+        },
+        "B": {
+          "text_sha256": "5bf35d83afa2b7d73675971a9ac55dee41e3f14b373cc2e65ed9a2256ecc1443",
+          "input_ids_sha256": "ed73c225c9c00679a42a367d1268742c1dc978b60c7637901ea438367f079ac8",
+          "sequence_tokens": 143,
+          "supervised_tokens": 142,
+          "cumulative_supervised_tokens": 12715
+        },
+        "C": {
+          "text_sha256": "a42220be101dfb7789a2e8f13e3db02e423e4514b0ae059617730a62d1c58116",
+          "input_ids_sha256": "b3570441dc39a3cf9273c9795379bc098e6b6e835a67597cefcf43d877df2d03",
+          "sequence_tokens": 176,
+          "supervised_tokens": 175,
+          "cumulative_supervised_tokens": 17917
+        },
+        "D": {
+          "text_sha256": "7002ae2559db10cc33feeaf5fc0afe1ff8fd2395e2b9d938d86e30dccac25e1a",
+          "input_ids_sha256": "83e30f6ff400b0ec83232aa92c338adcf009da6bbb8a8ec2fd58ffee6f0da1f3",
+          "sequence_tokens": 218,
+          "supervised_tokens": 217,
+          "cumulative_supervised_tokens": 22734
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "8eddf196005a3898bffa415da9b0e00b7743d6450b024cb299c288764db0f3ee",
+          "tokens": 91,
+          "prefix_tokens": 16
+        },
+        "ocr": {
+          "observation_sha256": "ce927fe01035dc239a70575f6ba9701fe3db67e591b78b07f4d762f693cd7754",
+          "tokens": 9,
+          "prefix_tokens": 7
+        }
+      }
+    },
+    {
+      "id": "pt-056-50ad9ffd737b",
+      "exposure": 55,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "Attribution",
+      "licence_id": 1,
+      "source_url": "https://video.hardlimit.com/videos/watch/5e08833f-5596-4ae8-81c2-422dfb65d294",
+      "creator_account": "M\u00f3nica G\u00f3mez",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "7a07c46179679d52abfd1f5699300f507466785ffec68da1218e62fbabfc6022",
+      "observations_sha256": "4d5ecaf05a7c1e1b5eb6e0220276ac43caa91c9e0b47ed1de5250d277ae56b1e",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 5
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "25c08c77cc65cac8ee21ad83ebcf903f3493cda5ea20b35ec5f52ed2d3d5b41b",
+          "input_ids_sha256": "ee25e6af995a4c8984e98ec254c5f0358aa4060982cd136e1630a415ae6f4ee4",
+          "sequence_tokens": 48,
+          "supervised_tokens": 47,
+          "cumulative_supervised_tokens": 12236
+        },
+        "B": {
+          "text_sha256": "68319d2dda2ab1f82970a2d039420c13dfd922058204ed38c5b9a523fbde87c8",
+          "input_ids_sha256": "9ea6e356c9ae1cdd91579867e614a46f90ec81bdee086dee86fbcf4c2180617c",
+          "sequence_tokens": 59,
+          "supervised_tokens": 58,
+          "cumulative_supervised_tokens": 12773
+        },
+        "C": {
+          "text_sha256": "97196e3e52ae0dd9e9c149f6a32e2112201156909c1d9b157a3105c2cc4086e1",
+          "input_ids_sha256": "1dd1f085fe6dd0761e26abfc245a0dd11be5a35a10cca051ff88ca2b412fa178",
+          "sequence_tokens": 82,
+          "supervised_tokens": 81,
+          "cumulative_supervised_tokens": 17998
+        },
+        "D": {
+          "text_sha256": "d01c9d8b27eea2f0e8f14c2f2b82e44fd678f54343453dea1886bde27f96a82f",
+          "input_ids_sha256": "02b237c74aa2d8ce976de77746f5d848576f4631dc7395373bfc5d55f6c2b3a0",
+          "sequence_tokens": 101,
+          "supervised_tokens": 100,
+          "cumulative_supervised_tokens": 22834
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "99d9b8a07ab309b287f7744087f671e2f40b5345078928caa15785a9d802cd60",
+          "tokens": 32,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-057-861dceba9ddb",
+      "exposure": 56,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "Attribution - Share Alike",
+      "licence_id": 2,
+      "source_url": "https://makertube.net/videos/watch/11c2afee-bf76-46a6-add1-9d6b19374a3b",
+      "creator_account": "aBe",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "3cc539d3a1da9adc035056dda847362eb2fa96cf7a11399f2cfc27eed33b70bd",
+      "observations_sha256": "78736a737f602c0c90d66697b6fa4eebba38fed89a7fdc08316a472c007e5fe5",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 18
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "5f398ee35cc180930f434372829f595284d14decbab5fc8013a515bbe34baad2",
+          "input_ids_sha256": "d0bfafb321d7e71227844b13f37e548a3d0750be77ba75b1a86f43551287a874",
+          "sequence_tokens": 109,
+          "supervised_tokens": 108,
+          "cumulative_supervised_tokens": 12344
+        },
+        "B": {
+          "text_sha256": "d4b177f22936b2893614805a35ab4c23f84a8c8ab9d842d80866b149b140dd90",
+          "input_ids_sha256": "0819e669c7ecbeb8b622614b31b78faa6f3c83db29ca34c1fb1236b1d82f78fb",
+          "sequence_tokens": 120,
+          "supervised_tokens": 119,
+          "cumulative_supervised_tokens": 12892
+        },
+        "C": {
+          "text_sha256": "5034c2dcc0d124132114b9e05ec9588fedcd4be53b3b3053b4a86505e368b350",
+          "input_ids_sha256": "b1be473983a3b20071b278c312efde2e6e88f83186d6370160c6f3884f15e894",
+          "sequence_tokens": 222,
+          "supervised_tokens": 221,
+          "cumulative_supervised_tokens": 18219
+        },
+        "D": {
+          "text_sha256": "6b0699c264afe1d3f8ad3d182085fd8b5ba13416e6ba83b862b32ca37ebdb7ca",
+          "input_ids_sha256": "c15f28f177c098ed9b02dc84a05a9412963fb841ef6088ac49da23bf6bc194c6",
+          "sequence_tokens": 354,
+          "supervised_tokens": 353,
+          "cumulative_supervised_tokens": 23187
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "769c1caa0db33038cc835cbbd8dc32c07d27d731dc1d1d4a20e855b15db9f680",
+          "tokens": 40,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-058-0f6585862214",
+      "exposure": 57,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "Attribution - Share Alike",
+      "licence_id": 2,
+      "source_url": "https://peertube.zalasur.media/videos/watch/162333ca-357f-425f-8648-6224242ec29e",
+      "creator_account": "zalasur",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "77b54f3fed651589c9bfba38464304b01d7a5e0262c5828d700fefa5746368b0",
+      "observations_sha256": "bb43da316c26869f6175bc0257815ebd75b56aefd2f393bfbecc2d4b7d3430a6",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 3
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "760c30bd7dac98edaafd1ee97a944420273c40b5e0b86afb95f8f5a08d25029e",
+          "input_ids_sha256": "fb52888eaa752acecda456e464039cece910d0e2bfd8c8e319413c38d6e853e9",
+          "sequence_tokens": 14,
+          "supervised_tokens": 13,
+          "cumulative_supervised_tokens": 12357
+        },
+        "B": {
+          "text_sha256": "c7a8ee31d9ce2a0aa03c5b3724292867a0521e96ef823cf6b8e6720996349434",
+          "input_ids_sha256": "92eb350d2ebda0026f29ef6e74100ab8b13af7ebf397b51b8b53cb407f539d7a",
+          "sequence_tokens": 25,
+          "supervised_tokens": 24,
+          "cumulative_supervised_tokens": 12916
+        },
+        "C": {
+          "text_sha256": "a6b3bd997ddf1e46f5f735bb902d1445a57acaa170ec5c9c732501289d2a5fed",
+          "input_ids_sha256": "dc926d1486de9d3af01ac15122948dc2cb8fff63d0ee838dc3c3fc11eef285b2",
+          "sequence_tokens": 36,
+          "supervised_tokens": 35,
+          "cumulative_supervised_tokens": 18254
+        },
+        "D": {
+          "text_sha256": "97900291139f9a427d91a90d1ca1ec5bbd25fd7f2e76927ba17b47f302e58872",
+          "input_ids_sha256": "16170d46b395c86b99082048de4d11d78ac6e4b00e2f055469482c0ecbc880a4",
+          "sequence_tokens": 47,
+          "supervised_tokens": 46,
+          "cumulative_supervised_tokens": 23233
+        }
+      },
+      "retention_probes": {}
+    },
+    {
+      "id": "pt-059-d80d1e294501",
+      "exposure": 58,
+      "permission_status": "specific_rights_hold",
+      "declared_licence": "Attribution",
+      "licence_id": 1,
+      "source_url": "https://tube-numerique-educatif.apps.education.fr/videos/watch/f746029f-35c2-4220-ba73-9e2abc5b87b9",
+      "creator_account": "NicoDoc",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "654e715503daf67c8db17ba6f06a4749064574b9990db18c1b7fa8696e0a60b8",
+      "observations_sha256": "ab670f2fdacc0ec9629325aea00db88ffc0265fedde74c1e06700e486f71870b",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 74
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "53867ab290259899403ae283d166fed0f09dad286ce24786fa12b7fe60230711",
+          "input_ids_sha256": "d08b9b2d794dc104454834c39111c049c02fd8e0398665ca35fe2d94b16ef7ef",
+          "sequence_tokens": 625,
+          "supervised_tokens": 624,
+          "cumulative_supervised_tokens": 12981
+        },
+        "B": {
+          "text_sha256": "8edb962627ff1d88be47eb9ea1055b838a685b13bd78aa9642fcde3400ad03ee",
+          "input_ids_sha256": "71fbd94b2ad8a94e017aa4edb5a1ab3dd2d07d399e0075c0d40a742b2b524cd3",
+          "sequence_tokens": 636,
+          "supervised_tokens": 635,
+          "cumulative_supervised_tokens": 13551
+        },
+        "C": {
+          "text_sha256": "dea7f41f65e6fff76ec3c878c6c8233fb885fc0002a956ce2918348bd890008f",
+          "input_ids_sha256": "c99c22ab960c5230d881ef904574f46d73996c84dfa4a1ed4376f249173b47a1",
+          "sequence_tokens": 1068,
+          "supervised_tokens": 1067,
+          "cumulative_supervised_tokens": 19321
+        },
+        "D": {
+          "text_sha256": "81e7dc49ff2247da9f736133f6d8a081bff479c26cb8e3237d2e9dbcbe945a1f",
+          "input_ids_sha256": "9fe39726d3dcc3c8d354e708ec8fec3de2f5ebb833330a606ae2826678b0599f",
+          "sequence_tokens": 1339,
+          "supervised_tokens": 1338,
+          "cumulative_supervised_tokens": 24571
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "b37ba53cd1d27f7c1fbc26e09a56bac0bb4eac0b6743b930fd0a861c5a998e65",
+          "tokens": 44,
+          "prefix_tokens": 16
+        },
+        "ocr": {
+          "observation_sha256": "35600f20d5855ad6ccbbb9df00544135ba3323e9da7fbd2c0bd8db88e85b7e78",
+          "tokens": 14,
+          "prefix_tokens": 12
+        }
+      }
+    },
+    {
+      "id": "pt-060-299c10b6aac6",
+      "exposure": 59,
+      "permission_status": "specific_rights_hold",
+      "declared_licence": "Attribution - Share Alike",
+      "licence_id": 2,
+      "source_url": "https://tube-sciences-technologies.apps.education.fr/videos/watch/4f6b48fb-6f15-4e3c-8df8-85cae889b1a8",
+      "creator_account": "meriaux_pascal",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "74aef1ae52205f067600926d5563282316e761701bec2ad33eca33b410133733",
+      "observations_sha256": "9114f0bee8e9d462d2c9ff7f54fc182d1bd93cf5c8695f71a269829088e62214",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 1,
+        "ocr": 2
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "e1e5d53111bffe28df062b21a604de1c5c4134bd3fc38a911f8703547616ca98",
+          "input_ids_sha256": "fb9520b34f451fe65fa1f89b65776b449c62aaaf899994cb700fa918a886996f",
+          "sequence_tokens": 40,
+          "supervised_tokens": 39,
+          "cumulative_supervised_tokens": 13020
+        },
+        "B": {
+          "text_sha256": "87d5c75e02edd87de505b55f96f754ff4bf4034be2d65ab2fc683c6cd50de26e",
+          "input_ids_sha256": "9a5eae32ecd57627119c2eef5f2f3dc0bb85bb9d2cdf4c17b0ad33fc9783254e",
+          "sequence_tokens": 55,
+          "supervised_tokens": 54,
+          "cumulative_supervised_tokens": 13605
+        },
+        "C": {
+          "text_sha256": "5eb293b7e5f65ae001ddc5170ce5ea9787a10a9505bee6df5d314ae8e50dd51a",
+          "input_ids_sha256": "2270157afc6d1fd11e94637edec3bc7118a32a19d379f649369db1f26cdc72e7",
+          "sequence_tokens": 58,
+          "supervised_tokens": 57,
+          "cumulative_supervised_tokens": 19378
+        },
+        "D": {
+          "text_sha256": "b51bd38dfa1888fdf3cba695e8bb5b0b81e9b84893c2dd7993694d1d36e8278d",
+          "input_ids_sha256": "5dc8b63faf8a32b1b723baef987683d6a8b95aed32cf01dec1660777ae1c041b",
+          "sequence_tokens": 73,
+          "supervised_tokens": 72,
+          "cumulative_supervised_tokens": 24643
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "bfad476ef9b65166c79fd542905ea07d982fe2a30e9f0bcd397c6f93831a9d46",
+          "tokens": 14,
+          "prefix_tokens": 12
+        },
+        "speech": {
+          "observation_sha256": "12923857333d92f4117c0db96b562da4cc2023f896013129dddc70f351795957",
+          "tokens": 19,
+          "prefix_tokens": 16
+        }
+      }
+    },
+    {
+      "id": "pt-061-2f86a16867f3",
+      "exposure": 60,
+      "permission_status": "specific_rights_hold",
+      "declared_licence": "Public Domain Dedication",
+      "licence_id": 7,
+      "source_url": "https://tube.p2p.legal/videos/watch/a972f228-86c8-447b-a6f2-bd05f690f532",
+      "creator_account": "Peertube Moneda Libre \u011e1",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "925efd5ade57c2dffa6b8916b05c3f257a5cc152ce169b9acd55f300c4d23f71",
+      "observations_sha256": "ab5e67b72b588c7b849cd8a116001ad256261a5dca365b5bda94c6617b3c8882",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 8
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "778237c6399f6aac812e1dea9992aec4d0db46f58a4cc10ed10a1a04df5567a9",
+          "input_ids_sha256": "c582fa9b31c14577df71aa897facb611de0a45c4b7ca61f0b3935d79ca810156",
+          "sequence_tokens": 151,
+          "supervised_tokens": 150,
+          "cumulative_supervised_tokens": 13170
+        },
+        "B": {
+          "text_sha256": "a291057447bcaf7d6a718a4fda3ba8f2369b0e9d90f514c1be5658820d376f20",
+          "input_ids_sha256": "59972409af3d15def95954e581a25b49de0bcc8576dc7111cc5e665aee01ca38",
+          "sequence_tokens": 162,
+          "supervised_tokens": 161,
+          "cumulative_supervised_tokens": 13766
+        },
+        "C": {
+          "text_sha256": "73d15961c6d5e95b53e247a6d0af2cd4019e9ddb78dc09f202c5787eb95f898b",
+          "input_ids_sha256": "452d0ca16ad43ec57fd3c0dbb3f0a0bece539fa88746f9f296c6563d86c47656",
+          "sequence_tokens": 205,
+          "supervised_tokens": 204,
+          "cumulative_supervised_tokens": 19582
+        },
+        "D": {
+          "text_sha256": "eb81471cfc3efadfc0564246967bc5592a0bc65be318b5b1b1eb902b42d6c315",
+          "input_ids_sha256": "89078cf8e644f2ddc15b4e53e94656ca089545219541e82056127963e379664e",
+          "sequence_tokens": 261,
+          "supervised_tokens": 260,
+          "cumulative_supervised_tokens": 24903
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "05edffc7d5661c50548449ccc0b366dc943be9d65cf0807d7210ceb589ca4a27",
+          "tokens": 93,
+          "prefix_tokens": 16
+        },
+        "ocr": {
+          "observation_sha256": "b45079da4013cde710e9c0944c94897da6db8b48db716f322bc4d446f6c77607",
+          "tokens": 11,
+          "prefix_tokens": 9
+        }
+      }
+    },
+    {
+      "id": "pt-063-99d2744733b0",
+      "exposure": 61,
+      "permission_status": "specific_rights_hold",
+      "declared_licence": "Attribution - Share Alike",
+      "licence_id": 2,
+      "source_url": "https://tube-numerique-educatif.apps.education.fr/videos/watch/a8cad7a6-1481-468c-b3a4-9ef5ebe97cf1",
+      "creator_account": "SamChaTICE",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "53496895bf16863f65c6ae61ca43aabfde28a8e74f2aaeef5f9d33b329db9d1d",
+      "observations_sha256": "c14deb226936bfe0e48b9255fcf3f5a24ddff5048a59da30106cc426c0417ad7",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 6
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "e9541b3f288550b97403287238c0d4abc01d0dfdb3c5712ffd0b514983fe6737",
+          "input_ids_sha256": "8833029e8872d66ac66649770b88e7fcb6a500a500a4aa7d9f197d6ae9e58256",
+          "sequence_tokens": 28,
+          "supervised_tokens": 27,
+          "cumulative_supervised_tokens": 13197
+        },
+        "B": {
+          "text_sha256": "9bbc00b63bb5352a17915cf72fe56dae6e6da3d2ca007b913cda8170cea083ff",
+          "input_ids_sha256": "d61dd5bd501df0cbf36e0487502919177aed22eed3bf14d96c1248da33aa27aa",
+          "sequence_tokens": 39,
+          "supervised_tokens": 38,
+          "cumulative_supervised_tokens": 13804
+        },
+        "C": {
+          "text_sha256": "c7e41b9b7fe133c336aa0d0cf56e3e5296b596a52d40cd5cf531e2d0c69baf9f",
+          "input_ids_sha256": "a87962d9b95641e81054a252a43364bfb08fa9b4fcc295fc0ae995181d3f5637",
+          "sequence_tokens": 68,
+          "supervised_tokens": 67,
+          "cumulative_supervised_tokens": 19649
+        },
+        "D": {
+          "text_sha256": "85c61599da1f5d78d7e3ca3d05a5055e156bfab3c78b94588b054287a47cb182",
+          "input_ids_sha256": "2f6dbff9e0307541dc8f257ff3d806432973349983e2ebd4b5b2990d627426ca",
+          "sequence_tokens": 90,
+          "supervised_tokens": 89,
+          "cumulative_supervised_tokens": 24992
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "81559add991285b24b9a044cab8b0644dc42ecc16007b35ef1e28a149dd0a7b2",
+          "tokens": 8,
+          "prefix_tokens": 6
+        }
+      }
+    },
+    {
+      "id": "pt-064-e2911f3c24e6",
+      "exposure": 62,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "Attribution",
+      "licence_id": 1,
+      "source_url": "https://video.hardlimit.com/videos/watch/d66d26ae-8fd5-4e1f-b8f7-d2114ba17275",
+      "creator_account": "M\u00f3nica G\u00f3mez",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "1cfd32199fffb39b5baff07baf2d10bbe997b773043c33f83ca30440c4aa1489",
+      "observations_sha256": "a66fb6e01f724401f82346c28b3da9eeda92c9e37f2bea989de1ea0f1017c176",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 56
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "57a9055124d6c59a7b31ada09045296b455f8b2aee9ddd4ee49be13b9af65e5c",
+          "input_ids_sha256": "2db7918e232cb63f561be4defcb8d53cf6c64683cf14f337ea683df7ff664ba0",
+          "sequence_tokens": 278,
+          "supervised_tokens": 277,
+          "cumulative_supervised_tokens": 13474
+        },
+        "B": {
+          "text_sha256": "a901f488550358001cb19355be52be472ff3c3462797a40fed3c6d0fef69a889",
+          "input_ids_sha256": "1e13f7b338324bab9a4522b230deba60eceffc2b85b12f341e23e27de21cb861",
+          "sequence_tokens": 289,
+          "supervised_tokens": 288,
+          "cumulative_supervised_tokens": 14092
+        },
+        "C": {
+          "text_sha256": "2b8fc5d4976f4f64eaa98cf6b2739ceacded1b26cc242a9e83e0616419143b73",
+          "input_ids_sha256": "97be0717a84d2c6f43e239acbc8f8f3e42d0bc8fdd5b6524962900ecca116169",
+          "sequence_tokens": 618,
+          "supervised_tokens": 617,
+          "cumulative_supervised_tokens": 20266
+        },
+        "D": {
+          "text_sha256": "7774df845f24e83e63a9b08449494346fb0bbe8afefc55d752aa1a38ba858b1c",
+          "input_ids_sha256": "378eb38f57d7a734a3fd3b14f3ea5102b10638324ad34868415d9bf7e43b553d",
+          "sequence_tokens": 841,
+          "supervised_tokens": 840,
+          "cumulative_supervised_tokens": 25832
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "db72aa0e1facd489b9b9bb88ebeaa00a2f31601ec48ce2df7d18a67e5fda406c",
+          "tokens": 30,
+          "prefix_tokens": 16
+        },
+        "ocr": {
+          "observation_sha256": "f8acbde4eb7d56ec5041149b822565d43222d936d38b5cce25f04285d97c719e",
+          "tokens": 9,
+          "prefix_tokens": 7
+        }
+      }
+    },
+    {
+      "id": "pt-065-31c62385e5d7",
+      "exposure": 63,
+      "permission_status": "historical_attribution_claim_only",
+      "declared_licence": "Attribution - Share Alike",
+      "licence_id": 2,
+      "source_url": "https://peertube.zalasur.media/videos/watch/f89ed287-3e40-4995-8f17-1b8861c5ca21",
+      "creator_account": "zalasur",
+      "download_enabled_at_acquisition": true,
+      "media_sha256": "dfcba2fd86a32e347db568cd160e9db34834b1042fed1d5463a3c0bfc1ab7f79",
+      "observations_sha256": "61b46151ea4529a4775b7c00bd154a9c59ed45ca0fd21b1a3918a24a9023e231",
+      "selected_channel_counts": {
+        "caption": 1,
+        "speech": 0,
+        "ocr": 0
+      },
+      "untimed_speech_or_ocr": 0,
+      "arms": {
+        "A": {
+          "text_sha256": "4a550ce575b33791fdda28caf52109caaea6d1f6bc359a2dc4822dbdf73afe2a",
+          "input_ids_sha256": "c9b8a079f7b109ee223fb688d39a80b60fdff35eeaf9d87a1ed3b3a4f57fad7c",
+          "sequence_tokens": 49,
+          "supervised_tokens": 48,
+          "cumulative_supervised_tokens": 13522
+        },
+        "B": {
+          "text_sha256": "f6504f14e58320ae30de3242d180990821e4fdcd07a8cf8e237f3930abf25fb6",
+          "input_ids_sha256": "a8696dbb473111631922ec3f8e6b4455dd6b725e491a8ee2f0a584f1fa74aa2f",
+          "sequence_tokens": 53,
+          "supervised_tokens": 52,
+          "cumulative_supervised_tokens": 14144
+        },
+        "C": {
+          "text_sha256": "f6504f14e58320ae30de3242d180990821e4fdcd07a8cf8e237f3930abf25fb6",
+          "input_ids_sha256": "a8696dbb473111631922ec3f8e6b4455dd6b725e491a8ee2f0a584f1fa74aa2f",
+          "sequence_tokens": 53,
+          "supervised_tokens": 52,
+          "cumulative_supervised_tokens": 20318
+        },
+        "D": {
+          "text_sha256": "f6504f14e58320ae30de3242d180990821e4fdcd07a8cf8e237f3930abf25fb6",
+          "input_ids_sha256": "a8696dbb473111631922ec3f8e6b4455dd6b725e491a8ee2f0a584f1fa74aa2f",
+          "sequence_tokens": 53,
+          "supervised_tokens": 52,
+          "cumulative_supervised_tokens": 25884
+        }
+      },
+      "retention_probes": {
+        "caption": {
+          "observation_sha256": "4a550ce575b33791fdda28caf52109caaea6d1f6bc359a2dc4822dbdf73afe2a",
+          "tokens": 47,
+          "prefix_tokens": 16
+        }
+      }
+    }
+  ]
+}
