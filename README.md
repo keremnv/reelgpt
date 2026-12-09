@@ -4,6 +4,8 @@ ReelGPT is an experimental AI pet: send it short-form media and chat with a mode
 
 **Current direction (7 December 2026):** [Open-ended learning and the next research milestone](docs/decisions/0003-open-ended-learning.md). This records the accepted product decisions, provisional cheap LoRA baseline and offline pet-lifecycle research plan. See the [Phase 2 results](docs/phase2-results.md) for the evidence.
 
+The proposed path from a submitted Reel to a model update is documented in [Experience store and training scheduler](docs/experience-store.md).
+
 Phase 0 includes a local experiment runner, a synthetic adapter round trip, and a proposed AWS worker. See the [handover](HANDOVER.md), [learning research](docs/learning.md), [Instagram review](docs/instagram.md), and [decision log](docs/decisions/0001-phase-0.md).
 
 The first local v0.1 text baseline is Qwen2.5-0.5B-Instruct with a fixed neutral chat prompt. See the [baseline decision](docs/decisions/0002-v0.1-text-baseline.md) for the pinned revision and the alternatives.
