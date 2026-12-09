@@ -26,14 +26,21 @@ case "${3:-modality}" in
     drain_minutes=26
     capacity_attempts=50
     ;;
+  gemma-e01)
+    worker_entry=infra/gemma/worker.sh
+    export REELGPT_GUEST_MINUTES=36 REELGPT_FLEET_MINUTES=39
+    work_minutes=33
+    drain_minutes=35
+    capacity_attempts=50
+    ;;
   *)
-    echo 'Usage: run-fleet.sh PAYLOAD NEW_PRIVATE_RUN_DIRECTORY [modality|ami|ami-reversal|gemma]' >&2
+    echo 'Usage: run-fleet.sh PAYLOAD NEW_PRIVATE_RUN_DIRECTORY [modality|ami|ami-reversal|gemma|gemma-e01]' >&2
     exit 2
     ;;
 esac
 root=$(cd "$(dirname "$0")/../.." && pwd)
 artifact_mode=none
-if [[ ${3:-modality} == gemma ]]; then
+if [[ ${3:-modality} == gemma || ${3:-modality} == gemma-e01 ]]; then
   artifact_mode=private-ssh
 fi
 if [[ ${3:-modality} == ami-reversal ]]; then

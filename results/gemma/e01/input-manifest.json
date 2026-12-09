@@ -1,0 +1,3221 @@
+{
+  "protocol": {
+    "experiment": "gemma-e01-ami-chronological",
+    "seeds": [
+      42,
+      43
+    ],
+    "checkpoints": [
+      0,
+      50,
+      100,
+      200,
+      320
+    ],
+    "training": "Gemma G1 settings and raw BOS/EOS; one chronological window per AdamW step",
+    "smoke": {
+      "windows": 4,
+      "cut": 2,
+      "comparison": "exact",
+      "peak_reserved_limit_gib": 18
+    },
+    "evaluation": {
+      "attention": "sdpa",
+      "batch_size": 16,
+      "long_decode": {
+        "subset": "experiments/ami/reversal/subset.json",
+        "limits": [
+          64,
+          256
+        ],
+        "checkpoints": [
+          "base",
+          "seed-42-final",
+          "seed-43-final"
+        ]
+      }
+    },
+    "estimated_reserved_gib": 12.0,
+    "authority": "Private CC BY 4.0 AMI manual transcripts and the original held-out windows"
+  },
+  "foundation": {
+    "id": "google/gemma-4-E2B-it",
+    "revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+    "dtype": "bfloat16",
+    "licence": "Apache-2.0"
+  },
+  "original_manifest_sha256": "1e170d9f78acd5acc9c9eac048ae1f407132b48d58f118c0dfb06b7be786704b",
+  "original_files": {
+    "schedule.json": "8594c9c6a035ceb42289d1dda95f0e10cc82aedab7f48288d967c555a366edbe",
+    "heldout.json": "e6280cae59c2479d86c305a9a37cfb0af891d200670ae8939379dbc606d90671"
+  },
+  "archive_sha256": "b56e5babb2496b8795deeeda7e71178d7fbc9963f94276cf2a3f4b56ebbc9f9d",
+  "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusAnnotations/ami_public_manual_1.6.2.zip",
+  "source_licence": "https://groups.inf.ed.ac.uk/ami/corpus/license.shtml",
+  "attribution": "AMI Meeting Corpus, AMI Consortium",
+  "scope": "private transcript research training",
+  "source_transform": "NXT transcriber segments sliced by word start; fragments sorted by start and speaker; speaker channel labels",
+  "target_cap": 256,
+  "model_context": 131072,
+  "bos": 2,
+  "eos": 1,
+  "protocol_files": {
+    "experiments/gemma/protocol.json": "b38b51eb15831976a77fea0767872fad7db64297c2570784e7ef1a95a3e89503",
+    "experiments/gemma/e01/protocol.json": "7df79e42caf9c9191b845234b78094437a8784277454d593756a88ae0fb6b538",
+    "experiments/ami/reversal/subset.json": "061284d88f167244b1a30c811d03d1dad431cb34202765c05d94b940aedcbabe",
+    "/home/kerem/Desktop/Personal Projects/reelgpt/experiments/ami/probes.json": "5bc505479165fd04f3ae8d5c2b212e77dc84cc7d503ac848f5b4847509872ac3",
+    "infra/gemma/model.sha256": "5e608a8036422f9f67f55a2eaea27c306436665c6b0499c80436aa92406bdff2"
+  },
+  "run_ids": [
+    "gemma-e01-ami-chronological-s42",
+    "gemma-e01-ami-chronological-s43"
+  ],
+  "training_order": [
+    {
+      "id": "ami-EN2001a-00060",
+      "source_position": 1,
+      "source_text_sha256": "ba09a9ca50ed19e1ed98e2e089635d336a5413e1138fecc05021f40408bdc4a1",
+      "sequence_tokens": 134,
+      "supervised_tokens": 133,
+      "cumulative_supervised_tokens": 133,
+      "tokens_sha256": "765c1e96d2802180bf1886a02999a89ccb47f1ea246e37f9c8aa7cd0fc033ec7"
+    },
+    {
+      "id": "ami-EN2001a-00210",
+      "source_position": 2,
+      "source_text_sha256": "26253a48617329bf29795dfe27614422f1f56132fda62037a52cbd8e8ecf07fe",
+      "sequence_tokens": 132,
+      "supervised_tokens": 131,
+      "cumulative_supervised_tokens": 264,
+      "tokens_sha256": "2fa775b684de0125bf26558d2489b878578a959203069fbfa7abafab3b665848"
+    },
+    {
+      "id": "ami-EN2001a-00510",
+      "source_position": 3,
+      "source_text_sha256": "5b898281d96b4c489b2e9c7a2453acbfe8f24a10066f5ffe90f7d8a8ce7fc282",
+      "sequence_tokens": 104,
+      "supervised_tokens": 103,
+      "cumulative_supervised_tokens": 367,
+      "tokens_sha256": "8e4597c9be6172f8a974c9e584115eb459e459fe5a6cacf68eb4ac132d1f5fde"
+    },
+    {
+      "id": "ami-EN2001a-00600",
+      "source_position": 4,
+      "source_text_sha256": "9bd4d7341db995aa55e3b31bb191f7077b069418df9db05f2034140dabf1fb5c",
+      "sequence_tokens": 137,
+      "supervised_tokens": 136,
+      "cumulative_supervised_tokens": 503,
+      "tokens_sha256": "325014980c37dd4305f2208a8b1ea08809b17b41dea1e9be1da657a19ad9d902"
+    },
+    {
+      "id": "ami-EN2001a-00930",
+      "source_position": 5,
+      "source_text_sha256": "dce5bf7523f7733480c5b4dd8ceb77b63568f8d0716c4b81d89bf8ebdaebce4d",
+      "sequence_tokens": 149,
+      "supervised_tokens": 148,
+      "cumulative_supervised_tokens": 651,
+      "tokens_sha256": "ea43c95d6e7f974845a404651d41fe9d1588b3e48fd8a08b70f206fa69fd72d1"
+    },
+    {
+      "id": "ami-EN2001a-01110",
+      "source_position": 6,
+      "source_text_sha256": "0e478d25cbbc008ae254616b5b3be871a40c114f2694b391661c36acad024591",
+      "sequence_tokens": 100,
+      "supervised_tokens": 99,
+      "cumulative_supervised_tokens": 750,
+      "tokens_sha256": "2ee6e20d64073aeaad86a0125942021d1a4bfd8c15b4ef5ddaea3192342fbb95"
+    },
+    {
+      "id": "ami-EN2001a-01290",
+      "source_position": 7,
+      "source_text_sha256": "27afd10c1721f2a9ed3ee4ab6d03ab4904e309baf31b0b02adb0f20887f50542",
+      "sequence_tokens": 127,
+      "supervised_tokens": 126,
+      "cumulative_supervised_tokens": 876,
+      "tokens_sha256": "0e07559371f2983fadbcea6574f4af068f565080782369059ca225d5e4535f42"
+    },
+    {
+      "id": "ami-EN2001a-01500",
+      "source_position": 8,
+      "source_text_sha256": "1f69b826e9759d7fe1aaccf3f77d083081e0b84cd9b887f56f3a36d214a0e7ec",
+      "sequence_tokens": 146,
+      "supervised_tokens": 145,
+      "cumulative_supervised_tokens": 1021,
+      "tokens_sha256": "2f0b3d1519fa2c4510d501bab2ec5d0697071d4de507ed09a8346e7382867ea3"
+    },
+    {
+      "id": "ami-EN2001a-01710",
+      "source_position": 9,
+      "source_text_sha256": "e2689477f68a795a6e6d9251aa26bece627966ba8258219a3e85d9aa6b1ed78a",
+      "sequence_tokens": 107,
+      "supervised_tokens": 106,
+      "cumulative_supervised_tokens": 1127,
+      "tokens_sha256": "f330b912554f511902db167225b2474868e2073c201c3d8b0253e49516430d83"
+    },
+    {
+      "id": "ami-EN2001a-01860",
+      "source_position": 10,
+      "source_text_sha256": "7147cdf6c4cd384e4f9969d1a692a6cbdbf0f6197be118ae48a3246fccf37278",
+      "sequence_tokens": 127,
+      "supervised_tokens": 126,
+      "cumulative_supervised_tokens": 1253,
+      "tokens_sha256": "a99ac227c22ddc7c8d877a8703e6b845f63e5e7f2e07850fe9e17b422cd05730"
+    },
+    {
+      "id": "ami-EN2001a-02040",
+      "source_position": 11,
+      "source_text_sha256": "51c71d5a4829e0c71a119d8f4e4435aa740581db017d124fa15d05e31bc93296",
+      "sequence_tokens": 152,
+      "supervised_tokens": 151,
+      "cumulative_supervised_tokens": 1404,
+      "tokens_sha256": "7927c8e0b71ed7911f494f40c5ebfe5e4013cbf57a98a0b6c6d28acfbf4fc3bf"
+    },
+    {
+      "id": "ami-EN2001a-02310",
+      "source_position": 12,
+      "source_text_sha256": "bd6f98d22bd4d485a4580ce381c45e0710d8080354d196b11c30a14f4a3fc136",
+      "sequence_tokens": 160,
+      "supervised_tokens": 159,
+      "cumulative_supervised_tokens": 1563,
+      "tokens_sha256": "44d9b9531e0eeba38837b1c0fdd6f83cbc5356d8c78af508e95ed0d5edd58468"
+    },
+    {
+      "id": "ami-EN2001a-02580",
+      "source_position": 13,
+      "source_text_sha256": "33d922e992c3593c5970f6bea305bda51a33712c273b802376f5867acdeff936",
+      "sequence_tokens": 91,
+      "supervised_tokens": 90,
+      "cumulative_supervised_tokens": 1653,
+      "tokens_sha256": "7cae5ebcca0188ca26057e52b50ebcfe5a644463c7c3dcf061ba31e201977963"
+    },
+    {
+      "id": "ami-EN2001a-03240",
+      "source_position": 14,
+      "source_text_sha256": "5c35e7ce1f4543f748c361eb66bf409f0d910d401a42c9ca689692ad7c358499",
+      "sequence_tokens": 133,
+      "supervised_tokens": 132,
+      "cumulative_supervised_tokens": 1785,
+      "tokens_sha256": "45506e974f34cf8f7d1d2c8375eda3ade0e513b978c5cc4680b356d43a51cdea"
+    },
+    {
+      "id": "ami-EN2001a-03420",
+      "source_position": 15,
+      "source_text_sha256": "3ae35db3a530e6bda4b11280c752b4c85d9978a5eb39dee2889c1f9a69c60af2",
+      "sequence_tokens": 153,
+      "supervised_tokens": 152,
+      "cumulative_supervised_tokens": 1937,
+      "tokens_sha256": "77b6ebedc3035b235a2ccf5f7717aff38faaff6545cf56d548d92ee715e77762"
+    },
+    {
+      "id": "ami-EN2001a-03630",
+      "source_position": 16,
+      "source_text_sha256": "5567179cafdf771853a0410683c1657a8188d7cc85c078ddda8c41acf3b57942",
+      "sequence_tokens": 90,
+      "supervised_tokens": 89,
+      "cumulative_supervised_tokens": 2026,
+      "tokens_sha256": "370aa735531f1bbf1d41a0fbecf9add0d79e2ffb650f397d97fa0f48b57daca2"
+    },
+    {
+      "id": "ami-EN2001a-03870",
+      "source_position": 17,
+      "source_text_sha256": "f0f546aac2e15b6e88dc7cae2c17cca704c7d13b6ece3bc97edba6be7b2aed77",
+      "sequence_tokens": 123,
+      "supervised_tokens": 122,
+      "cumulative_supervised_tokens": 2148,
+      "tokens_sha256": "0d0e898fd2130ae5b083df62161d4198cc90478c9124ddcaa5a1876dc95a5218"
+    },
+    {
+      "id": "ami-EN2001a-03990",
+      "source_position": 18,
+      "source_text_sha256": "9643aa3a5e33767d108e97804fd62a80cbfd17f37369a3f7d12a8b76c7a56fa4",
+      "sequence_tokens": 121,
+      "supervised_tokens": 120,
+      "cumulative_supervised_tokens": 2268,
+      "tokens_sha256": "a7e20f9c96e878a22b6e1d76f2c2a72963ae10e382cc2ebd5b7baa19a527f0b0"
+    },
+    {
+      "id": "ami-EN2001a-04260",
+      "source_position": 19,
+      "source_text_sha256": "aea4be97fb21a40322a9282dea91d0e53ad5a2533ab67f6a8286ec709875d881",
+      "sequence_tokens": 108,
+      "supervised_tokens": 107,
+      "cumulative_supervised_tokens": 2375,
+      "tokens_sha256": "b7f477c7425191dc9b1e91be3abed5cdc52df4264889326607dbd085fe6910a9"
+    },
+    {
+      "id": "ami-EN2001a-04590",
+      "source_position": 20,
+      "source_text_sha256": "1c7e58da834a98d1bfa7b2be15756ebb39223fb920dd9caeef263801cbdcd61e",
+      "sequence_tokens": 149,
+      "supervised_tokens": 148,
+      "cumulative_supervised_tokens": 2523,
+      "tokens_sha256": "8e08d43aa1f1a724d97428a4cb48611046d54e1880652eb0cc0b975d408a079e"
+    },
+    {
+      "id": "ami-EN2001a-05070",
+      "source_position": 21,
+      "source_text_sha256": "087ac01e500f9354a4ae3f2495a93f648e069ce3772622479c0e577452267b30",
+      "sequence_tokens": 90,
+      "supervised_tokens": 89,
+      "cumulative_supervised_tokens": 2612,
+      "tokens_sha256": "afaf2e9823df6b645d771dec505dc782fd3acd8aa1436dcaf634530b8e567c15"
+    },
+    {
+      "id": "ami-EN2001b-00150",
+      "source_position": 22,
+      "source_text_sha256": "46e4bd880bc1bc8ec23ec0a479a42c92c94d133eb7382d4a15800d5d9abb9e9f",
+      "sequence_tokens": 90,
+      "supervised_tokens": 89,
+      "cumulative_supervised_tokens": 2701,
+      "tokens_sha256": "2051fc5d7ba7d78db238bf0bb8c517d5d4e339f21257f38dbc6cffa6a70aec8e"
+    },
+    {
+      "id": "ami-EN2001b-00360",
+      "source_position": 23,
+      "source_text_sha256": "a2c1bd3379f250773c00816ef3a878a6b065045e69536a27278c021cf7ec7736",
+      "sequence_tokens": 98,
+      "supervised_tokens": 97,
+      "cumulative_supervised_tokens": 2798,
+      "tokens_sha256": "e291bd88b21fb0c55e1565c674b87af6f0ab70be8a8801318348084450de0cb9"
+    },
+    {
+      "id": "ami-EN2001b-00450",
+      "source_position": 24,
+      "source_text_sha256": "b49983d32e70bb58c71b52611133824213cc1cd013b9f05eb4d742829e97ca63",
+      "sequence_tokens": 158,
+      "supervised_tokens": 157,
+      "cumulative_supervised_tokens": 2955,
+      "tokens_sha256": "5eae3135e7f3650cf66442e9a6ee03a749ad7bf392b892774506abe7f847f845"
+    },
+    {
+      "id": "ami-EN2001b-00660",
+      "source_position": 25,
+      "source_text_sha256": "9b8e2f0e1b351a908459f48af0744f10d0751a124a6f44aff156fd0046dc031b",
+      "sequence_tokens": 127,
+      "supervised_tokens": 126,
+      "cumulative_supervised_tokens": 3081,
+      "tokens_sha256": "c2dbdca6e85f06c0f425ba9b766601e80dfd758930368b684f42f18f9aa80dd4"
+    },
+    {
+      "id": "ami-EN2001b-00750",
+      "source_position": 26,
+      "source_text_sha256": "32c38252676d0de6a144312c1100834cc32aa01d3ea9d7dd7133db6e4933eb8c",
+      "sequence_tokens": 94,
+      "supervised_tokens": 93,
+      "cumulative_supervised_tokens": 3174,
+      "tokens_sha256": "fff478b0d4e31fb52d30025a17dadd4694afb97a11ae6c0de09539246aec603f"
+    },
+    {
+      "id": "ami-EN2001b-01050",
+      "source_position": 27,
+      "source_text_sha256": "6df47612d8538ecd302a2528f8c81ec9916fb2e794875e1b2e837e43f162647b",
+      "sequence_tokens": 124,
+      "supervised_tokens": 123,
+      "cumulative_supervised_tokens": 3297,
+      "tokens_sha256": "f75e20125cfa38c0f34690171ea5ad81f1b2e82e21586fb4fcfe47703bcac142"
+    },
+    {
+      "id": "ami-EN2001b-01140",
+      "source_position": 28,
+      "source_text_sha256": "fcbd3c0aa187612c312c0e034aedcb83b1f184ddb249dbafd2b6195e1805b07c",
+      "sequence_tokens": 103,
+      "supervised_tokens": 102,
+      "cumulative_supervised_tokens": 3399,
+      "tokens_sha256": "1dfcb4697c450d3efb277c07c8c4771e5e38aa46eaa7a104bbf26119d8b4467e"
+    },
+    {
+      "id": "ami-EN2001b-01320",
+      "source_position": 29,
+      "source_text_sha256": "ee1d9e78a3c6f6a09ee670484d8ba81110d000c873b0861322b18278e27b3d9a",
+      "sequence_tokens": 136,
+      "supervised_tokens": 135,
+      "cumulative_supervised_tokens": 3534,
+      "tokens_sha256": "556c1205570bd67bb10b0901b2643ef4ba144e322773f27e8f80228425a4f432"
+    },
+    {
+      "id": "ami-EN2001b-01440",
+      "source_position": 30,
+      "source_text_sha256": "e7478ae9fb987ba470c9f62ff003c2e72aee8c1250e0398a5677aa479a74a6c7",
+      "sequence_tokens": 120,
+      "supervised_tokens": 119,
+      "cumulative_supervised_tokens": 3653,
+      "tokens_sha256": "9cd494ce7d35142cbadeb9463030b7587176b90cf86a30a9eb02e7223f75e96f"
+    },
+    {
+      "id": "ami-EN2001b-01680",
+      "source_position": 31,
+      "source_text_sha256": "d6dfab37128ef43fc980f850689bb7e66a0fdaac501af8cdb460daf617f38f39",
+      "sequence_tokens": 143,
+      "supervised_tokens": 142,
+      "cumulative_supervised_tokens": 3795,
+      "tokens_sha256": "9c99c2f99eabb1c37b6b7d1ec7f9ce803a7a92fb88dfcc86127d1180024b1040"
+    },
+    {
+      "id": "ami-EN2001b-01830",
+      "source_position": 32,
+      "source_text_sha256": "a57c67506873c7a0adb399e40c473b8e5e8aaa7ff5007253e40554b0710616b4",
+      "sequence_tokens": 150,
+      "supervised_tokens": 149,
+      "cumulative_supervised_tokens": 3944,
+      "tokens_sha256": "d43a7eee4dde1f974244451ed70593135ede9cdc3b44a3d85cc6d9b8c7e06f20"
+    },
+    {
+      "id": "ami-EN2001b-01950",
+      "source_position": 33,
+      "source_text_sha256": "b7ec2a72d1c25ea1b7232848df3e772e641a336abb0cfa07971bdf96f503dce7",
+      "sequence_tokens": 151,
+      "supervised_tokens": 150,
+      "cumulative_supervised_tokens": 4094,
+      "tokens_sha256": "c7705570f71879714b8734d8606c3ce7f0c6666e06ff03163dd218d8bd4583cf"
+    },
+    {
+      "id": "ami-EN2001b-02190",
+      "source_position": 34,
+      "source_text_sha256": "5211f99cd6b03c72e7c53c2611d15c72e15dddb344899976731f898c58906c77",
+      "sequence_tokens": 112,
+      "supervised_tokens": 111,
+      "cumulative_supervised_tokens": 4205,
+      "tokens_sha256": "9c170a5a2c24ead856ba3752be937697c6d6dac88c0e29b18ed7aa47aac62e8e"
+    },
+    {
+      "id": "ami-EN2001b-02340",
+      "source_position": 35,
+      "source_text_sha256": "9facd951a80054a808ed067742470414ad555a9e664f0211ee2bf95cc8a8ba45",
+      "sequence_tokens": 138,
+      "supervised_tokens": 137,
+      "cumulative_supervised_tokens": 4342,
+      "tokens_sha256": "5e0b3d741db334e13be396aa47693b94336c09d8b7db31708d6f603be18aebb2"
+    },
+    {
+      "id": "ami-EN2001b-02460",
+      "source_position": 36,
+      "source_text_sha256": "3c2ebdd47982a8514cb9e49c9c633cf67eba86db61295e834e811ee18d32b11e",
+      "sequence_tokens": 98,
+      "supervised_tokens": 97,
+      "cumulative_supervised_tokens": 4439,
+      "tokens_sha256": "8a81afcfdb8692a9e44eef1509215826a976d4eed205b1683ca87cbfdecbeeac"
+    },
+    {
+      "id": "ami-EN2001b-02610",
+      "source_position": 37,
+      "source_text_sha256": "73f66401bfd3e072d7c8efc87256d8c59438ad581b5da21862514d0f33f6cc40",
+      "sequence_tokens": 99,
+      "supervised_tokens": 98,
+      "cumulative_supervised_tokens": 4537,
+      "tokens_sha256": "6c0dedc2698e2e9edc8b4476c75c8232d71c8c94a36fa0cd5011ed4e73c5dcb6"
+    },
+    {
+      "id": "ami-EN2001b-02700",
+      "source_position": 38,
+      "source_text_sha256": "755494bbe670c6d549a8231ec3747decd90cfaedf6ded9303a0d3f7cc64ae94b",
+      "sequence_tokens": 149,
+      "supervised_tokens": 148,
+      "cumulative_supervised_tokens": 4685,
+      "tokens_sha256": "f9fc06bc215de151a90863564211092efc703c884f539e6f01a03601755cb1fb"
+    },
+    {
+      "id": "ami-EN2001b-02880",
+      "source_position": 39,
+      "source_text_sha256": "e342bd736a3bcb20c21d75813009bc8bdc124b6b146b9fee6a0b635de045ba53",
+      "sequence_tokens": 149,
+      "supervised_tokens": 148,
+      "cumulative_supervised_tokens": 4833,
+      "tokens_sha256": "133176307205d494fcc15979a80d8bb21817f361be02e15ecf68ebc6d12b3e06"
+    },
+    {
+      "id": "ami-EN2001b-02970",
+      "source_position": 40,
+      "source_text_sha256": "b7ba871fe03ce514f40a395b558970373914069e1f7e9c3655b97868863117f7",
+      "sequence_tokens": 162,
+      "supervised_tokens": 161,
+      "cumulative_supervised_tokens": 4994,
+      "tokens_sha256": "80c37ffd0e9ac2a1481ec252457b0dbbf6f121cfdbeb74759e684833eafb930e"
+    },
+    {
+      "id": "ami-EN2001b-03360",
+      "source_position": 41,
+      "source_text_sha256": "6f26d693f82357a1d4fbf67b3b4ba9dcef72806272f1f02252ee1c712a73af1a",
+      "sequence_tokens": 153,
+      "supervised_tokens": 152,
+      "cumulative_supervised_tokens": 5146,
+      "tokens_sha256": "63bf3ffb2ee1166318c67eb37bdd4d2d8487ca7273035921a6a4d72ff3c90813"
+    },
+    {
+      "id": "ami-EN2004a-00030",
+      "source_position": 42,
+      "source_text_sha256": "9850ad1e683e1ae41d1421486caa90844f77b02258402f92d9381ee6fc5745c2",
+      "sequence_tokens": 84,
+      "supervised_tokens": 83,
+      "cumulative_supervised_tokens": 5229,
+      "tokens_sha256": "340fb26ad7cd541e9ad3dab132cdac0444294a763ffbfec068592b446c67737c"
+    },
+    {
+      "id": "ami-EN2004a-00120",
+      "source_position": 43,
+      "source_text_sha256": "cd8578e59097085545af89e3b19f48406969d6edfb1168a98293ae255a8d5dac",
+      "sequence_tokens": 103,
+      "supervised_tokens": 102,
+      "cumulative_supervised_tokens": 5331,
+      "tokens_sha256": "b70f8a6f060fa9fb36bf9f8d73de1e76bc67e152af618bb946edba3a2cd076ec"
+    },
+    {
+      "id": "ami-EN2004a-00150",
+      "source_position": 44,
+      "source_text_sha256": "4042a31fb20ada9b039f649c752787287546039a02cbc699df557d889c5e3da3",
+      "sequence_tokens": 135,
+      "supervised_tokens": 134,
+      "cumulative_supervised_tokens": 5465,
+      "tokens_sha256": "649798217c5eefdd65eccaeaea4fd11fa2176f2059a12e60e49bfcf906ffb4bc"
+    },
+    {
+      "id": "ami-EN2004a-00240",
+      "source_position": 45,
+      "source_text_sha256": "a91c53fb78b7906a202c13d3d11c2b40446d6c499d35918b165539d1c7057194",
+      "sequence_tokens": 98,
+      "supervised_tokens": 97,
+      "cumulative_supervised_tokens": 5562,
+      "tokens_sha256": "2e0ff7aad0a196ea85f4a0095a211b64a1672c4499b5223673e693e0c8662687"
+    },
+    {
+      "id": "ami-EN2004a-00270",
+      "source_position": 46,
+      "source_text_sha256": "8540b794b7c4f8dc1a220449401b47a8cc9686f4c8b0a99fc97e9029f63dcb73",
+      "sequence_tokens": 137,
+      "supervised_tokens": 136,
+      "cumulative_supervised_tokens": 5698,
+      "tokens_sha256": "0d58171fed291d22901d0fc7f60f1fa2535a38d5d01765e5f264774daef27bcb"
+    },
+    {
+      "id": "ami-EN2004a-00330",
+      "source_position": 47,
+      "source_text_sha256": "0ea476cfb14fef68e0ff8ffeeb527204ac5bbdff6e439ad72c0f799159829208",
+      "sequence_tokens": 136,
+      "supervised_tokens": 135,
+      "cumulative_supervised_tokens": 5833,
+      "tokens_sha256": "432aee41416fce626603c9da01c1f417e556a2fe97d95be72393851ea902462f"
+    },
+    {
+      "id": "ami-EN2004a-00540",
+      "source_position": 48,
+      "source_text_sha256": "4687e0ccd9e4d82ffa217515b9ab84328198b11923db8f776848ccd0c5f6d429",
+      "sequence_tokens": 110,
+      "supervised_tokens": 109,
+      "cumulative_supervised_tokens": 5942,
+      "tokens_sha256": "7442b96c7d6389e5c2ec0065ebb6185feac274e660e343e79d13dd2abccaaede"
+    },
+    {
+      "id": "ami-EN2004a-00690",
+      "source_position": 49,
+      "source_text_sha256": "e07965ff2728aecb39ecc358a57ab1a900c7d70c934782daf740806c2418072c",
+      "sequence_tokens": 155,
+      "supervised_tokens": 154,
+      "cumulative_supervised_tokens": 6096,
+      "tokens_sha256": "0c961dc327aef9f792d8d5cf9500fbdbc8d3b917033f462f4d9946e083eb3f2f"
+    },
+    {
+      "id": "ami-EN2004a-00840",
+      "source_position": 50,
+      "source_text_sha256": "f1c246bdd4ca9e10d9141ab746f57efd7f98314115cdd2c32685fe58fd1c6e04",
+      "sequence_tokens": 166,
+      "supervised_tokens": 165,
+      "cumulative_supervised_tokens": 6261,
+      "tokens_sha256": "f279f3597e13d27c49cac1eed7f9deef7dbe8393cfecb033f1471eb53701ebba"
+    },
+    {
+      "id": "ami-EN2004a-00900",
+      "source_position": 51,
+      "source_text_sha256": "a9db623dd5c77fa496935e603cc41420245ea3749ebe296cb86cab708a0e3f28",
+      "sequence_tokens": 168,
+      "supervised_tokens": 167,
+      "cumulative_supervised_tokens": 6428,
+      "tokens_sha256": "26b514c2e4030fb3ec90891bacdf2420573e2769a2505bf4e5ea62e83d7f337b"
+    },
+    {
+      "id": "ami-EN2004a-01170",
+      "source_position": 52,
+      "source_text_sha256": "3e918fb6095a3a184824a86e7a50f44ae530fe44c9f014fea50cff1bd3000efc",
+      "sequence_tokens": 90,
+      "supervised_tokens": 89,
+      "cumulative_supervised_tokens": 6517,
+      "tokens_sha256": "1b1441ca0ef493481251b78496331365a84bf6fea531975515b10b83ca98c0d1"
+    },
+    {
+      "id": "ami-EN2004a-01230",
+      "source_position": 53,
+      "source_text_sha256": "ed01e45cf61d908a3613ec7459037771ea93c8cefd45f5ffea3e56fef6162a39",
+      "sequence_tokens": 152,
+      "supervised_tokens": 151,
+      "cumulative_supervised_tokens": 6668,
+      "tokens_sha256": "995cfc7062241e9301131cfcd9ea8efb027f0e3226496b260ad381fb381e6f1f"
+    },
+    {
+      "id": "ami-EN2004a-01770",
+      "source_position": 54,
+      "source_text_sha256": "cbd99a36996c672b5ebc3283c63388aa9b4c66538d325c14f39c296b13f736f1",
+      "sequence_tokens": 149,
+      "supervised_tokens": 148,
+      "cumulative_supervised_tokens": 6816,
+      "tokens_sha256": "4a59988158b2f21befba3eae595a88674e9f162b5a3e24c13e319ca3b07249c1"
+    },
+    {
+      "id": "ami-EN2004a-01830",
+      "source_position": 55,
+      "source_text_sha256": "1bef4d88746288aa5b7c3ecffa3bebc01e732e65b92e6f5eeb6e569c0634b355",
+      "sequence_tokens": 96,
+      "supervised_tokens": 95,
+      "cumulative_supervised_tokens": 6911,
+      "tokens_sha256": "a261b09ef0e0e67844d72e5a16dc6e3d5b0789629922b86d4507b6e66d2d0c57"
+    },
+    {
+      "id": "ami-EN2004a-01950",
+      "source_position": 56,
+      "source_text_sha256": "39483519c20d2db001413e7b99a7da46bf7c7f0310c805a4e87e7410b892f65d",
+      "sequence_tokens": 95,
+      "supervised_tokens": 94,
+      "cumulative_supervised_tokens": 7005,
+      "tokens_sha256": "de51744bcd7193d40b9e56fadcd25a79f8eb261afcdf994d099f18667755adc8"
+    },
+    {
+      "id": "ami-EN2004a-02460",
+      "source_position": 57,
+      "source_text_sha256": "bb9fbedb73f90c0023bfb8eb4e52c5680686df4cd45a67f07b47e4011248c922",
+      "sequence_tokens": 153,
+      "supervised_tokens": 152,
+      "cumulative_supervised_tokens": 7157,
+      "tokens_sha256": "c1da5e554db97406b165741a02e8babf8c5cef3fcadb169d0214985baa03948f"
+    },
+    {
+      "id": "ami-EN2004a-02580",
+      "source_position": 58,
+      "source_text_sha256": "fd683e095b676f3f011ac278c485147fd948ca5ea5ee573ad31e6e325d6f948f",
+      "sequence_tokens": 55,
+      "supervised_tokens": 54,
+      "cumulative_supervised_tokens": 7211,
+      "tokens_sha256": "dd4a1b019caa2d2ae62b352baff300c1bbea5845b19631b90ea11ff744e1bab9"
+    },
+    {
+      "id": "ami-EN2004a-02640",
+      "source_position": 59,
+      "source_text_sha256": "d215b7e97e9c25f9b6eb86580fc6b8dd190ae35ef08189e58182df5cc246af3f",
+      "sequence_tokens": 69,
+      "supervised_tokens": 68,
+      "cumulative_supervised_tokens": 7279,
+      "tokens_sha256": "5d766d93d05cffff12b96c4b02ad545a74ea72d7b732f6562424009ee5c0641a"
+    },
+    {
+      "id": "ami-EN2004a-02850",
+      "source_position": 60,
+      "source_text_sha256": "ffda22075c4cbc183be438ee3943b7852beb4bde166e715852a5d6c4cdf3b621",
+      "sequence_tokens": 124,
+      "supervised_tokens": 123,
+      "cumulative_supervised_tokens": 7402,
+      "tokens_sha256": "c9df9530659cb4bf5a2ac24bd4fe03bb2ef504bf29ced6bac1624ccfc3874647"
+    },
+    {
+      "id": "ami-EN2004a-03180",
+      "source_position": 61,
+      "source_text_sha256": "c89fa75144b75b707f00074b2a70e6f2431d3733c04c93d9b699e41510a75887",
+      "sequence_tokens": 123,
+      "supervised_tokens": 122,
+      "cumulative_supervised_tokens": 7524,
+      "tokens_sha256": "2152e776f8d68270f01bcf69f26f91d2e891e62e7c83d8ceb334ec5ef08ad02d"
+    },
+    {
+      "id": "ami-EN2001d-00180",
+      "source_position": 62,
+      "source_text_sha256": "ebca547d1beca1c1162914eaeaa94865cda5d0093e211ebe55a8e43d577ff8de",
+      "sequence_tokens": 74,
+      "supervised_tokens": 73,
+      "cumulative_supervised_tokens": 7597,
+      "tokens_sha256": "210c65ed5852fd7320760195b58801eb904bf5894f6a683e2dd98fc3a601bd72"
+    },
+    {
+      "id": "ami-EN2001d-00330",
+      "source_position": 63,
+      "source_text_sha256": "85ea57120b957658ba332755f53a99856ed999b2c9089b2709849dc443c35804",
+      "sequence_tokens": 119,
+      "supervised_tokens": 118,
+      "cumulative_supervised_tokens": 7715,
+      "tokens_sha256": "ec94faa93cab4d859db1474bd8e34f2c57ae4267b02a96c65f92272caad8a0b6"
+    },
+    {
+      "id": "ami-EN2001d-00450",
+      "source_position": 64,
+      "source_text_sha256": "0a867d17a4accf13e50fad05fb8343396e5436ecea36c610ab4ef8c5779768bb",
+      "sequence_tokens": 106,
+      "supervised_tokens": 105,
+      "cumulative_supervised_tokens": 7820,
+      "tokens_sha256": "1e4cfd51fbfca2a0e538647b88676f00822dc7f41d65cc575f242c65ddaaca12"
+    },
+    {
+      "id": "ami-EN2001d-00540",
+      "source_position": 65,
+      "source_text_sha256": "1957549d5c8100c2a1bda78b0068e08804f1dc78d7d5122f52c5c6145274bff4",
+      "sequence_tokens": 134,
+      "supervised_tokens": 133,
+      "cumulative_supervised_tokens": 7953,
+      "tokens_sha256": "ddd4877136213b28c945274936de9f651d272ba3a8f48c25663d0eb66f8e1419"
+    },
+    {
+      "id": "ami-EN2001d-00690",
+      "source_position": 66,
+      "source_text_sha256": "38637efc23b992f6b0ac498109ec5ed8b0d9fb3825d5e6a0935229aef6639f5d",
+      "sequence_tokens": 157,
+      "supervised_tokens": 156,
+      "cumulative_supervised_tokens": 8109,
+      "tokens_sha256": "0e3ce60b99596b6f7f509dd7420aa2d7a97c5ac9d4fe8189574e405e0146fb26"
+    },
+    {
+      "id": "ami-EN2001d-00750",
+      "source_position": 67,
+      "source_text_sha256": "dfe37e74e7f9dd9790d530027402ca841af844d31429aad30486032fa7acc7e0",
+      "sequence_tokens": 83,
+      "supervised_tokens": 82,
+      "cumulative_supervised_tokens": 8191,
+      "tokens_sha256": "ef08577d08144f1b5d5174856cebcf89112f19abadb3681296f16aa1005d0fbb"
+    },
+    {
+      "id": "ami-EN2001d-00930",
+      "source_position": 68,
+      "source_text_sha256": "c83f89e4b2a07efe5d9660cbc6d8582a7f17254fa259d99b1b94ae99e8c0b3ac",
+      "sequence_tokens": 127,
+      "supervised_tokens": 126,
+      "cumulative_supervised_tokens": 8317,
+      "tokens_sha256": "a4930724afaf6f07e8700003a9e8333534f34cfc01276719709d8cac408f0013"
+    },
+    {
+      "id": "ami-EN2001d-00990",
+      "source_position": 69,
+      "source_text_sha256": "238b9ac93e63bdb890bc509709a00379103904b9d45e2815a228899311b86076",
+      "sequence_tokens": 130,
+      "supervised_tokens": 129,
+      "cumulative_supervised_tokens": 8446,
+      "tokens_sha256": "75e86fd71167af2e8b39a63d86aefdf7ec6d46abd953b986e37f07dcef88596a"
+    },
+    {
+      "id": "ami-EN2001d-01080",
+      "source_position": 70,
+      "source_text_sha256": "ea2b42eab5f427f8466f93de1731b5d9e020214b046015734326329ec308b898",
+      "sequence_tokens": 150,
+      "supervised_tokens": 149,
+      "cumulative_supervised_tokens": 8595,
+      "tokens_sha256": "f033660a2299b3d65897178a6a7c1c6765bf2dc70b67ffd3109e1dd9920ce483"
+    },
+    {
+      "id": "ami-EN2001d-01230",
+      "source_position": 71,
+      "source_text_sha256": "460c1b7b8468fa9568f40dc6d6993960c7a3bce348895856c3c1d4f1665f4291",
+      "sequence_tokens": 145,
+      "supervised_tokens": 144,
+      "cumulative_supervised_tokens": 8739,
+      "tokens_sha256": "960971dda33e8dff5b8dacba64d608d4e5f4f9643016e77de25f483ab9bb617b"
+    },
+    {
+      "id": "ami-EN2001d-01410",
+      "source_position": 72,
+      "source_text_sha256": "0bcec75cd483cde2d7d8f1d10e91f473146904436da612b4ab97ec5cb4814b60",
+      "sequence_tokens": 192,
+      "supervised_tokens": 191,
+      "cumulative_supervised_tokens": 8930,
+      "tokens_sha256": "f40c909392a6af0cb56072cccbf2979164c5f340f80d0bd861608eff3c152ecb"
+    },
+    {
+      "id": "ami-EN2001d-01530",
+      "source_position": 73,
+      "source_text_sha256": "37d86cb3112ae8d59fd393b6fe6ed9c1d74b6914a095faf48b4393d13ca2ef20",
+      "sequence_tokens": 132,
+      "supervised_tokens": 131,
+      "cumulative_supervised_tokens": 9061,
+      "tokens_sha256": "126ee8ffdb9a97b97d6712cb507079892efd4b7dc6346e3b6bfe6df68263adc7"
+    },
+    {
+      "id": "ami-EN2001d-01590",
+      "source_position": 74,
+      "source_text_sha256": "159d559ddbd36fec468abbadb96a58214b4e3d0f9a127070b7285d2d9ae517d8",
+      "sequence_tokens": 123,
+      "supervised_tokens": 122,
+      "cumulative_supervised_tokens": 9183,
+      "tokens_sha256": "17015e97f21c511047f7211c0fe8ea4654aba63ae746743b2bb51910ce525c6d"
+    },
+    {
+      "id": "ami-EN2001d-01650",
+      "source_position": 75,
+      "source_text_sha256": "7a642df1223ba893f3a096ff7501c59943ae4ffb73daefb3b0958082fa95be79",
+      "sequence_tokens": 95,
+      "supervised_tokens": 94,
+      "cumulative_supervised_tokens": 9277,
+      "tokens_sha256": "4a144261954d8cb9b46abf639412715ad55fb2cd7a341cc14770797aa9a34f9f"
+    },
+    {
+      "id": "ami-EN2001d-02040",
+      "source_position": 76,
+      "source_text_sha256": "72688d9c32c4bcd841d8cf3f7cef5aa7c0e667cd03976ba3d52ccd7b763b4140",
+      "sequence_tokens": 106,
+      "supervised_tokens": 105,
+      "cumulative_supervised_tokens": 9382,
+      "tokens_sha256": "e40d6b44f63afd57fc996d67c14c3b28bec721d7bde64ec9062d2eb0ac9cba14"
+    },
+    {
+      "id": "ami-EN2001d-02220",
+      "source_position": 77,
+      "source_text_sha256": "c10ec40793ad3efa200ae2cc97a8004b8d7d1263494b548d77b33c78f4256669",
+      "sequence_tokens": 101,
+      "supervised_tokens": 100,
+      "cumulative_supervised_tokens": 9482,
+      "tokens_sha256": "1e04f033039955b0a591c73da530d7b9883353082621980f419d241b568d1468"
+    },
+    {
+      "id": "ami-EN2001d-02730",
+      "source_position": 78,
+      "source_text_sha256": "44ffb7beb6d3b5a02b8b4a86a8f1fc5a1e75b59e62fe4eb2503db38e86b99eef",
+      "sequence_tokens": 145,
+      "supervised_tokens": 144,
+      "cumulative_supervised_tokens": 9626,
+      "tokens_sha256": "d9544b82206205a63c92782d08dbce08268da295acd6b3116a334ef9447090ee"
+    },
+    {
+      "id": "ami-EN2001d-02880",
+      "source_position": 79,
+      "source_text_sha256": "ae844870e94d6e3cfac707c80cf07439bdb2bd6a18ce337b5a7aee3a98fb8132",
+      "sequence_tokens": 143,
+      "supervised_tokens": 142,
+      "cumulative_supervised_tokens": 9768,
+      "tokens_sha256": "c58b1765db0b10360603d915d15b73e8f48dcfb4dd23d20b1554442c5932035c"
+    },
+    {
+      "id": "ami-EN2001d-03090",
+      "source_position": 80,
+      "source_text_sha256": "f1885b36db678bda5eb04b171f2d3b60c4d9ea51a20083aa1e203d9870d9a972",
+      "sequence_tokens": 149,
+      "supervised_tokens": 148,
+      "cumulative_supervised_tokens": 9916,
+      "tokens_sha256": "330a25de325d6a5b26b3ab28002b224ea296c8c947981d4c5a3ae9bef83208ef"
+    },
+    {
+      "id": "ami-EN2001d-03210",
+      "source_position": 81,
+      "source_text_sha256": "2dfeb8a8cacdc83b4cf06db2f4266ae3099328d356588b744ae3810003445505",
+      "sequence_tokens": 154,
+      "supervised_tokens": 153,
+      "cumulative_supervised_tokens": 10069,
+      "tokens_sha256": "a16d0c944cd904b64d42e82eb7dee4a243f0bb486294249fc38a81231a3fc6e4"
+    },
+    {
+      "id": "ami-EN2001e-00120",
+      "source_position": 82,
+      "source_text_sha256": "37533fa4bea86566b0f51cc7ea7cdc9325f507053c9c5e59162215544e66582c",
+      "sequence_tokens": 92,
+      "supervised_tokens": 91,
+      "cumulative_supervised_tokens": 10160,
+      "tokens_sha256": "50d56a2a07340c533c61f8f2942372990642f73a1039bb7cfe6e911246051ca3"
+    },
+    {
+      "id": "ami-EN2001e-00300",
+      "source_position": 83,
+      "source_text_sha256": "c914a24b1e691942e26d430fbf792a2712ec9d683fbdc11bc092e3fcc9142aa5",
+      "sequence_tokens": 81,
+      "supervised_tokens": 80,
+      "cumulative_supervised_tokens": 10240,
+      "tokens_sha256": "c0302fc3644ad1c54303c423a29a1893fb1555a0d0265f905a5a7f48176efa6e"
+    },
+    {
+      "id": "ami-EN2001e-00540",
+      "source_position": 84,
+      "source_text_sha256": "3043f5366a02aca48e5961cae5d8ff9dc08a7c62f70edc6a6179db7eef1e0937",
+      "sequence_tokens": 110,
+      "supervised_tokens": 109,
+      "cumulative_supervised_tokens": 10349,
+      "tokens_sha256": "e7e3b37da3b8b8bb9bb4316430e0eaa33d415b6471a95b5642770f90607e9e1e"
+    },
+    {
+      "id": "ami-EN2001e-00690",
+      "source_position": 85,
+      "source_text_sha256": "7774e6990f691d70b93733786672630e680cbfe00d1c37247c22bd22c06a4559",
+      "sequence_tokens": 176,
+      "supervised_tokens": 175,
+      "cumulative_supervised_tokens": 10524,
+      "tokens_sha256": "2b2f4d50fc86057d4f4a8e3d55d0ecc75a4e40bb313d5f020fecbf2c8d680941"
+    },
+    {
+      "id": "ami-EN2001e-00960",
+      "source_position": 86,
+      "source_text_sha256": "da13a9670c798bed78a91809617764d14c0882ee92633a9a7e9424155ee91f86",
+      "sequence_tokens": 193,
+      "supervised_tokens": 192,
+      "cumulative_supervised_tokens": 10716,
+      "tokens_sha256": "e63bcb5fc3f0c5afdfbd3ffd05e000d185f3a0458fa5cfb4d52d0a52bf3f9579"
+    },
+    {
+      "id": "ami-EN2001e-01140",
+      "source_position": 87,
+      "source_text_sha256": "d7ead400956cbe334d9ec22a668536f9935f779a94ea5d57c965429a4b4ddd52",
+      "sequence_tokens": 123,
+      "supervised_tokens": 122,
+      "cumulative_supervised_tokens": 10838,
+      "tokens_sha256": "431df656c2fac348dcfa6cae9a34424ce7ec28f33d35a5e468c9ba9a2d231f3d"
+    },
+    {
+      "id": "ami-EN2001e-01470",
+      "source_position": 88,
+      "source_text_sha256": "dc60d4c86cf67f62b37b92b74812cef4897e45cd6a1197533900a16f2328b2f9",
+      "sequence_tokens": 153,
+      "supervised_tokens": 152,
+      "cumulative_supervised_tokens": 10990,
+      "tokens_sha256": "1c35bb98b0aaf7d6929ee5c7b4646154b751eecbf0aa8ccd692e66b82cccc5d8"
+    },
+    {
+      "id": "ami-EN2001e-01650",
+      "source_position": 89,
+      "source_text_sha256": "904447fd4fcd1e825a389b3bded9ad8d7a8f023ab13e72611c6b31b7b9ce2ae8",
+      "sequence_tokens": 150,
+      "supervised_tokens": 149,
+      "cumulative_supervised_tokens": 11139,
+      "tokens_sha256": "d4699d9eefe8ca5a28b571a18b7b78dce071d0923266347f3212e3d879f0cf5a"
+    },
+    {
+      "id": "ami-EN2001e-01770",
+      "source_position": 90,
+      "source_text_sha256": "f04efd1945aa3c1876793c69cdf240fcf2ba2355804668383903d1e6840e73b5",
+      "sequence_tokens": 108,
+      "supervised_tokens": 107,
+      "cumulative_supervised_tokens": 11246,
+      "tokens_sha256": "c2eb0e36e85f613696e01064fa400d0898bb54c17cbe2b9958006af5cc687b19"
+    },
+    {
+      "id": "ami-EN2001e-02010",
+      "source_position": 91,
+      "source_text_sha256": "803b1782ea69cc21ce9d8665af64b2bd88ed763d5f36e298179491d51089152d",
+      "sequence_tokens": 80,
+      "supervised_tokens": 79,
+      "cumulative_supervised_tokens": 11325,
+      "tokens_sha256": "4c567a0aca781523fba773375c7b20478777d4a9457e00134a22eb8753b06c97"
+    },
+    {
+      "id": "ami-EN2001e-02100",
+      "source_position": 92,
+      "source_text_sha256": "d7f89bc266fcd3696d588ff3b044bcba3b78ee7ba4da587dfbbd5b1880f125b4",
+      "sequence_tokens": 84,
+      "supervised_tokens": 83,
+      "cumulative_supervised_tokens": 11408,
+      "tokens_sha256": "9f2b3f33d8a83a9860e8130ecfa6c770a58a7ce9d053397bedfd8e9800a68c9c"
+    },
+    {
+      "id": "ami-EN2001e-02340",
+      "source_position": 93,
+      "source_text_sha256": "692cbbac90a99d11b3adb3e3ca97701281066a8896f0cf69f56ccf1a9089db38",
+      "sequence_tokens": 123,
+      "supervised_tokens": 122,
+      "cumulative_supervised_tokens": 11530,
+      "tokens_sha256": "1ec78c2d5801968e57394aadfbae27bc12823ad64d4dbe2e9118d30dbd7d8db9"
+    },
+    {
+      "id": "ami-EN2001e-02460",
+      "source_position": 94,
+      "source_text_sha256": "6456c91e02d73f36d96b1d13ae3f1eb65a7411823a67fd8c7b28545797e1e885",
+      "sequence_tokens": 126,
+      "supervised_tokens": 125,
+      "cumulative_supervised_tokens": 11655,
+      "tokens_sha256": "e77ce364bef660b62a165c497a985e365e13f73c2a9363dd0157b9454f402236"
+    },
+    {
+      "id": "ami-EN2001e-02580",
+      "source_position": 95,
+      "source_text_sha256": "089ee4953350a3af05eb85e58fa6c7038b18388a4800d19e64ba44a0d124f184",
+      "sequence_tokens": 150,
+      "supervised_tokens": 149,
+      "cumulative_supervised_tokens": 11804,
+      "tokens_sha256": "bf715e3ade451327aa179bb3dac4b0cc5779e8ffb7b9176af82b84dedbc6e42a"
+    },
+    {
+      "id": "ami-EN2001e-02730",
+      "source_position": 96,
+      "source_text_sha256": "0193fc89fd9bba3e5316dfcc5dd49532067366b113c897ac124ba747fcadb395",
+      "sequence_tokens": 138,
+      "supervised_tokens": 137,
+      "cumulative_supervised_tokens": 11941,
+      "tokens_sha256": "4b9309c85831846d9110844b27652545e49f0334bd9f5e2312db3586b844fd52"
+    },
+    {
+      "id": "ami-EN2001e-02970",
+      "source_position": 97,
+      "source_text_sha256": "586e1cbf3f5df87498d7b58c78519155f36a70a62ba2b0470a62d604ba5b8432",
+      "sequence_tokens": 112,
+      "supervised_tokens": 111,
+      "cumulative_supervised_tokens": 12052,
+      "tokens_sha256": "c3c125f31b26c66fa5c777f22cd123124500d4c797daabe43a8b5b5f2422a99c"
+    },
+    {
+      "id": "ami-EN2001e-03060",
+      "source_position": 98,
+      "source_text_sha256": "8bbed974324370baddd443efb1df60804d526ccea1f2a3d571979193d7114d66",
+      "sequence_tokens": 163,
+      "supervised_tokens": 162,
+      "cumulative_supervised_tokens": 12214,
+      "tokens_sha256": "3b1854b480f884cd261cb17cc0058becbdd33e51b7d957ab37d683143a57cf09"
+    },
+    {
+      "id": "ami-EN2001e-03600",
+      "source_position": 99,
+      "source_text_sha256": "da9dee72fce53938dafeb3526bfb71eda2fcb7099b62b0fb955cacd13be3ac4d",
+      "sequence_tokens": 143,
+      "supervised_tokens": 142,
+      "cumulative_supervised_tokens": 12356,
+      "tokens_sha256": "61a08bb3b6bc7efb7ea6efc63c4ca6519602f863a13a34a25b355862e57a4465"
+    },
+    {
+      "id": "ami-EN2001e-03750",
+      "source_position": 100,
+      "source_text_sha256": "b23d65b7c705b66ed44db82a7ce7333b10da3d4e70cab727801e466251f6881d",
+      "sequence_tokens": 136,
+      "supervised_tokens": 135,
+      "cumulative_supervised_tokens": 12491,
+      "tokens_sha256": "00d7f64ec44d69af4ea502414139a0876cb0ef61b84811b4f9c96aee3ff3d2ac"
+    },
+    {
+      "id": "ami-EN2001e-03870",
+      "source_position": 101,
+      "source_text_sha256": "75dccc2dbea99cda7136c43b1dde012b85ee1b8e097c3cf1a40eac5603bee51a",
+      "sequence_tokens": 155,
+      "supervised_tokens": 154,
+      "cumulative_supervised_tokens": 12645,
+      "tokens_sha256": "b5ee35012930558e94e70126c4f10e29ff4f81fb767731408fe870c62989cce3"
+    },
+    {
+      "id": "ami-EN2005a-00150",
+      "source_position": 102,
+      "source_text_sha256": "6f6374c329dd5595964e62e92b4bbb6e26e2bd3d3b20d882767d1880fac89ca1",
+      "sequence_tokens": 107,
+      "supervised_tokens": 106,
+      "cumulative_supervised_tokens": 12751,
+      "tokens_sha256": "bc0e4e297a3be717bfe03af5b87a8a637a919fc9279ddba4002ab49af3798dd5"
+    },
+    {
+      "id": "ami-EN2005a-00300",
+      "source_position": 103,
+      "source_text_sha256": "5a0f4c39ad42be280b61c626d50c394acec7c98f7a60cb88b9850637da596da2",
+      "sequence_tokens": 68,
+      "supervised_tokens": 67,
+      "cumulative_supervised_tokens": 12818,
+      "tokens_sha256": "732ea58512735c7c4a106399ef19c901e24cb98d68886ca6bce5c9f016c2d17e"
+    },
+    {
+      "id": "ami-EN2005a-00420",
+      "source_position": 104,
+      "source_text_sha256": "f7fd2b6a6f331be229ce970493f53907a14b773c0b3b01a51f88d725905b14fc",
+      "sequence_tokens": 74,
+      "supervised_tokens": 73,
+      "cumulative_supervised_tokens": 12891,
+      "tokens_sha256": "dee8b1fcf948c2d2e21125612db23b0a36e2287c3f45aaaccc4acea85794887d"
+    },
+    {
+      "id": "ami-EN2005a-00810",
+      "source_position": 105,
+      "source_text_sha256": "f1116e20056f7affe5c1610efa67979850081a65eedb1003604786e943b38e7f",
+      "sequence_tokens": 83,
+      "supervised_tokens": 82,
+      "cumulative_supervised_tokens": 12973,
+      "tokens_sha256": "df9307fc4e4259f6018c769a29cf0c59bb3199017afcb2e49a6963a2275db293"
+    },
+    {
+      "id": "ami-EN2005a-01140",
+      "source_position": 106,
+      "source_text_sha256": "4c1f114294ce7424f5e21e5d586d789ded41cd88d0909af87d518e9b26bc850c",
+      "sequence_tokens": 100,
+      "supervised_tokens": 99,
+      "cumulative_supervised_tokens": 13072,
+      "tokens_sha256": "6be1866558e353b7e041a9b9a09b13eebbbfca2f0f598113fdd9e5cee1d89160"
+    },
+    {
+      "id": "ami-EN2005a-01530",
+      "source_position": 107,
+      "source_text_sha256": "29c1afbc6dcb5694fd5cc5893f7bba507c17d92c2fa7a05f92c428d8b9566993",
+      "sequence_tokens": 109,
+      "supervised_tokens": 108,
+      "cumulative_supervised_tokens": 13180,
+      "tokens_sha256": "0a8af23bf0132fc1c043d8e0f6d8ab6519caa5102f51b309315afbf2e5a6177b"
+    },
+    {
+      "id": "ami-EN2005a-01650",
+      "source_position": 108,
+      "source_text_sha256": "0376794c50b95b4245434a3eb1d995f05afa00cab76ee51bd073e160ac700fd5",
+      "sequence_tokens": 60,
+      "supervised_tokens": 59,
+      "cumulative_supervised_tokens": 13239,
+      "tokens_sha256": "639f8413f01f77f5a203370b18df7584e1a95d5be0b4ae7030b591bb2b8f026d"
+    },
+    {
+      "id": "ami-EN2005a-01800",
+      "source_position": 109,
+      "source_text_sha256": "918a3727d6dd5157be617be60a2e82ac8004aaf8f5e0ca6d96a02c4fc2801f97",
+      "sequence_tokens": 118,
+      "supervised_tokens": 117,
+      "cumulative_supervised_tokens": 13356,
+      "tokens_sha256": "8a19a0ad0f2570269e71e22067671024956af5447d32ee9f019812e6348cd4fa"
+    },
+    {
+      "id": "ami-EN2005a-01950",
+      "source_position": 110,
+      "source_text_sha256": "f9180dad58750adfea0f7eee5ab8ca5566a22fd1c6afc6a7a85c62585f5dd21d",
+      "sequence_tokens": 77,
+      "supervised_tokens": 76,
+      "cumulative_supervised_tokens": 13432,
+      "tokens_sha256": "464844154d284f2310baeaa8cb6a6ddf5bdc34cc8e673068f706f386a1f57649"
+    },
+    {
+      "id": "ami-EN2005a-02130",
+      "source_position": 111,
+      "source_text_sha256": "596910728fbd8b1cd618c724032423a46d5d0e6d639dff704dd8307939966625",
+      "sequence_tokens": 102,
+      "supervised_tokens": 101,
+      "cumulative_supervised_tokens": 13533,
+      "tokens_sha256": "c0ad06dc744880e3b37e15077104a2cbc4af3276652e5f06d4d5e8db4bbe853a"
+    },
+    {
+      "id": "ami-EN2005a-02310",
+      "source_position": 112,
+      "source_text_sha256": "5b748e0e633334478c2e51936c39e285092bb27ca6ce35498b2e69c30c35a18c",
+      "sequence_tokens": 86,
+      "supervised_tokens": 85,
+      "cumulative_supervised_tokens": 13618,
+      "tokens_sha256": "dbe79da473bee25e213228e7cd3728ad5ad35673de54b18f926cb05358c29ca1"
+    },
+    {
+      "id": "ami-EN2005a-02460",
+      "source_position": 113,
+      "source_text_sha256": "b345c0749682885be10ecd835e0c06ecf4bca9681f24ba9bbebfbafcdf7d21cd",
+      "sequence_tokens": 155,
+      "supervised_tokens": 154,
+      "cumulative_supervised_tokens": 13772,
+      "tokens_sha256": "c37a15d57aea0f973ebaf1902b14c381cd9934cb9ef980ad4575d3eea39c239c"
+    },
+    {
+      "id": "ami-EN2005a-02730",
+      "source_position": 114,
+      "source_text_sha256": "dc1b14bdbc2a96e40d1ca38bba57c2436056d9a54d920bf984043f7c1492f53e",
+      "sequence_tokens": 147,
+      "supervised_tokens": 146,
+      "cumulative_supervised_tokens": 13918,
+      "tokens_sha256": "50f9140363582b2469f6e4bd5ef61f48a045068beb9f8b4d10da91a19377c1b7"
+    },
+    {
+      "id": "ami-EN2005a-02970",
+      "source_position": 115,
+      "source_text_sha256": "0fad36d0dda4eaf89530e1501dbf3869a4830793378e2fe87556a61936f5c542",
+      "sequence_tokens": 134,
+      "supervised_tokens": 133,
+      "cumulative_supervised_tokens": 14051,
+      "tokens_sha256": "c2188db251f97e3c217498d692125e061809b73f286277ee4290a8b00098cd6e"
+    },
+    {
+      "id": "ami-EN2005a-03060",
+      "source_position": 116,
+      "source_text_sha256": "fc080d36710796d5a4f5839ae531db5eb36eab84972b19bfaba467c368c4c7fe",
+      "sequence_tokens": 123,
+      "supervised_tokens": 122,
+      "cumulative_supervised_tokens": 14173,
+      "tokens_sha256": "d8256708885a16b4dece22f27dd4b79c0a381554b0e74d453183f7a4ec7e2101"
+    },
+    {
+      "id": "ami-EN2005a-03240",
+      "source_position": 117,
+      "source_text_sha256": "60df7644bc8cd28aa347ef7e08727cb7e204e43ea8768d3ecf119a4d4d0a044f",
+      "sequence_tokens": 141,
+      "supervised_tokens": 140,
+      "cumulative_supervised_tokens": 14313,
+      "tokens_sha256": "36f8466f6a1e01f4df7c3371390f5cf248fbad95d0d625a9ea1885b2f1937375"
+    },
+    {
+      "id": "ami-EN2005a-03570",
+      "source_position": 118,
+      "source_text_sha256": "473c257dea6ddd08560f2f51a3fa9fb5021b0133526f492328bb47c045f0278b",
+      "sequence_tokens": 144,
+      "supervised_tokens": 143,
+      "cumulative_supervised_tokens": 14456,
+      "tokens_sha256": "783b7bdf10aa09f1bc5c9928e77da0bb95cce630ecac0c10af92b8c15d80d71d"
+    },
+    {
+      "id": "ami-EN2005a-03900",
+      "source_position": 119,
+      "source_text_sha256": "3f5b466ccd8a3be17412794f87403169a7f8da80a914753005a6b45e31138de9",
+      "sequence_tokens": 147,
+      "supervised_tokens": 146,
+      "cumulative_supervised_tokens": 14602,
+      "tokens_sha256": "745d52a20d9e6b7a155718da6927d6f32229b94a44e9288be8831b4a2d5cffea"
+    },
+    {
+      "id": "ami-EN2005a-04800",
+      "source_position": 120,
+      "source_text_sha256": "1e75e3a04ba61499734ca21dbaae428a6e931f5e0d606579069b68885f05d7cd",
+      "sequence_tokens": 202,
+      "supervised_tokens": 201,
+      "cumulative_supervised_tokens": 14803,
+      "tokens_sha256": "cdf4f4fe3fed42aa6f3360daabc84bebe5c25cf8ed648f39a44abc5b06b2049d"
+    },
+    {
+      "id": "ami-EN2005a-05130",
+      "source_position": 121,
+      "source_text_sha256": "67ddaa7beb2e87bc3e4d62126d34f1c6120ccb1e17bf16239f9e5ceb025cc6d0",
+      "sequence_tokens": 100,
+      "supervised_tokens": 99,
+      "cumulative_supervised_tokens": 14902,
+      "tokens_sha256": "c20192355d8c734a92f1381fa260de8941e59b8c7d86eb22379c77d11f990ba7"
+    },
+    {
+      "id": "ami-EN2006a-00030",
+      "source_position": 122,
+      "source_text_sha256": "c3193031345b56e9ddac6f38beac4d8e887269e1b0b63ab6e45bcd89f92332da",
+      "sequence_tokens": 186,
+      "supervised_tokens": 185,
+      "cumulative_supervised_tokens": 15087,
+      "tokens_sha256": "0346b8241f40960771b8bb360042097621f36bfd6c81e69b27fee2714a172999"
+    },
+    {
+      "id": "ami-EN2006a-00060",
+      "source_position": 123,
+      "source_text_sha256": "4048b23c714a26ca84b42998c635fd51cc2cbe986855bc7ac63ba2c7399414f8",
+      "sequence_tokens": 173,
+      "supervised_tokens": 172,
+      "cumulative_supervised_tokens": 15259,
+      "tokens_sha256": "98956966a34284eedd07bb38e5f103ed4e7d3647a4bf47757f17ee7e01f7407f"
+    },
+    {
+      "id": "ami-EN2006a-00180",
+      "source_position": 124,
+      "source_text_sha256": "defa5cd7574264e6ee0bd9ccb14ed4f4d2e15c44450e129b5e7fc0bcd0686221",
+      "sequence_tokens": 160,
+      "supervised_tokens": 159,
+      "cumulative_supervised_tokens": 15418,
+      "tokens_sha256": "953c45aebd2256ca751509728f20fbb5fec37b419ca590e4f13652ff382a6d40"
+    },
+    {
+      "id": "ami-EN2006a-00300",
+      "source_position": 125,
+      "source_text_sha256": "80d432c6cb4ebc886a4e1a5ddd8a2cc0546ae5e961f50e52e41802d9bf1114b7",
+      "sequence_tokens": 127,
+      "supervised_tokens": 126,
+      "cumulative_supervised_tokens": 15544,
+      "tokens_sha256": "dfa58b7bccb221afc4bbcea9fefd3b0f362df4b27af013158d631dfaaa77e25b"
+    },
+    {
+      "id": "ami-EN2006a-00630",
+      "source_position": 126,
+      "source_text_sha256": "2f992d4191dbc66b7398d3b03a351dce331abf417da0e3ae970ea67bed85c690",
+      "sequence_tokens": 133,
+      "supervised_tokens": 132,
+      "cumulative_supervised_tokens": 15676,
+      "tokens_sha256": "4a4a361f77b9a1ab9daab10612e2ecba340ac20a0994c6d98f76be0b361a1117"
+    },
+    {
+      "id": "ami-EN2006a-01050",
+      "source_position": 127,
+      "source_text_sha256": "6e06d90eae86ede985de5f6b18e6620900f758e7e738a7ebf4633b4fca127d49",
+      "sequence_tokens": 160,
+      "supervised_tokens": 159,
+      "cumulative_supervised_tokens": 15835,
+      "tokens_sha256": "7b259f99c286ee32d0fd93a90dc5f87da57d70e41d0a98720863adb9f83e414c"
+    },
+    {
+      "id": "ami-EN2006a-01290",
+      "source_position": 128,
+      "source_text_sha256": "fde6deed196467982020b7a17a59a52ca3558dd31d739a769f293cead13941bb",
+      "sequence_tokens": 142,
+      "supervised_tokens": 141,
+      "cumulative_supervised_tokens": 15976,
+      "tokens_sha256": "258275a8119551484ce0d7d0adb580f613b03836a4abfe0c791763c0d94e1683"
+    },
+    {
+      "id": "ami-EN2006a-02070",
+      "source_position": 129,
+      "source_text_sha256": "835d7bd334215a73e6ed07066c118050dc10fdd515e1b2732af54a784fbe6ac1",
+      "sequence_tokens": 87,
+      "supervised_tokens": 86,
+      "cumulative_supervised_tokens": 16062,
+      "tokens_sha256": "8f413a44bb64d40a9af93a3142c228be433e2351fcf4e29cb46056d3facdc45c"
+    },
+    {
+      "id": "ami-EN2006a-02940",
+      "source_position": 130,
+      "source_text_sha256": "eaafee3953f7b31ddfbaa6422bb12098cedc764f75ebf05b5d914f626b652ffd",
+      "sequence_tokens": 157,
+      "supervised_tokens": 156,
+      "cumulative_supervised_tokens": 16218,
+      "tokens_sha256": "c88d97736272286eff3f3e15ec4e31c5a1b59a3637204a5d700e245efbea3ac7"
+    },
+    {
+      "id": "ami-EN2006a-03120",
+      "source_position": 131,
+      "source_text_sha256": "9be0ea3498d380e3bccdec7b21146007239029843c4406f6b3d368d9cc3bc75c",
+      "sequence_tokens": 175,
+      "supervised_tokens": 174,
+      "cumulative_supervised_tokens": 16392,
+      "tokens_sha256": "d6607488d009347e69564f6c31a12a24720d210025541df71f3e5f19660c4bfd"
+    },
+    {
+      "id": "ami-EN2006a-03210",
+      "source_position": 132,
+      "source_text_sha256": "10f0d5965dcb1913e0245ec41aa047475547602ef48779dfeade57d531825837",
+      "sequence_tokens": 69,
+      "supervised_tokens": 68,
+      "cumulative_supervised_tokens": 16460,
+      "tokens_sha256": "1e1a927bbc2e9fcf27b630681ddf697f3f68cf286bac9cd19e2059549eac69cf"
+    },
+    {
+      "id": "ami-EN2006a-03330",
+      "source_position": 133,
+      "source_text_sha256": "03530195e828cd5e872060b443138e3170312d7e4f2875608a391e056a981184",
+      "sequence_tokens": 158,
+      "supervised_tokens": 157,
+      "cumulative_supervised_tokens": 16617,
+      "tokens_sha256": "c2c2eee9ddc2275cbad53744f8ca3e97d9327b6ef2762038cfa7844e3b71ab15"
+    },
+    {
+      "id": "ami-EN2006b-00960",
+      "source_position": 134,
+      "source_text_sha256": "24910a4a900f017221d595512df414d6359d25dd93fcfa715f638b4adbeff673",
+      "sequence_tokens": 79,
+      "supervised_tokens": 78,
+      "cumulative_supervised_tokens": 16695,
+      "tokens_sha256": "ca819372848854d226ac4b820392c4e52405e16e04e1cce444cd3136b841a4d2"
+    },
+    {
+      "id": "ami-EN2006b-01080",
+      "source_position": 135,
+      "source_text_sha256": "287fae841d39c872cd52fe1c2e5945c3f6588ea297112b8f476a62b0a6520f7a",
+      "sequence_tokens": 93,
+      "supervised_tokens": 92,
+      "cumulative_supervised_tokens": 16787,
+      "tokens_sha256": "0b690ca07ffff59170558cb0f70ee43a2e497253a3d330ab8af7a5bc802dfe51"
+    },
+    {
+      "id": "ami-EN2006b-02070",
+      "source_position": 136,
+      "source_text_sha256": "b357368b7769a51f845b773c9c099829413d5cc44d1a9bd7e15b5e56777afaca",
+      "sequence_tokens": 138,
+      "supervised_tokens": 137,
+      "cumulative_supervised_tokens": 16924,
+      "tokens_sha256": "9b2af239769db715a991337141cba60f9f3aa486eb53d0faae7cd8e040b0f04e"
+    },
+    {
+      "id": "ami-EN2006b-02220",
+      "source_position": 137,
+      "source_text_sha256": "a9c5a469ec3086294a44d41918068018dc9df68989f2598b5e1c17e0f041147a",
+      "sequence_tokens": 87,
+      "supervised_tokens": 86,
+      "cumulative_supervised_tokens": 17010,
+      "tokens_sha256": "8790e25b0a4bafe28b7d60b33b50ba298b0b43829b96634cba7f307dc200d66e"
+    },
+    {
+      "id": "ami-EN2006b-02250",
+      "source_position": 138,
+      "source_text_sha256": "1ddc618c7c46f00ced6df29e95926a2346ea282a62a2dcffc28ef6bb1966fc4b",
+      "sequence_tokens": 251,
+      "supervised_tokens": 250,
+      "cumulative_supervised_tokens": 17260,
+      "tokens_sha256": "3717fe451b293492accbaa7343067b0cb16e7f39dd92d4a9c713565db1d51f5a"
+    },
+    {
+      "id": "ami-EN2006b-02370",
+      "source_position": 139,
+      "source_text_sha256": "e4df4fc2a13335ce34b00c18fe5f6c8f5d425df741602f82af6397c48cae298a",
+      "sequence_tokens": 116,
+      "supervised_tokens": 115,
+      "cumulative_supervised_tokens": 17375,
+      "tokens_sha256": "353d43a5122f130d32ae1eeb5f0af98a20464655a62e7f89dec770e21a799907"
+    },
+    {
+      "id": "ami-EN2006b-02580",
+      "source_position": 140,
+      "source_text_sha256": "9dc5324c0ed7180347658735c4fba4b127b84c1e8e30bdec2e26e1a54827c8b5",
+      "sequence_tokens": 117,
+      "supervised_tokens": 116,
+      "cumulative_supervised_tokens": 17491,
+      "tokens_sha256": "6ce18f4ab8ceeabb015447d546686626efa42f07847c21c072efde749fdf8e11"
+    },
+    {
+      "id": "ami-EN2006b-02610",
+      "source_position": 141,
+      "source_text_sha256": "ded296fd808bc53e52e2b6b9717889f6cc2898022b9d12e1e21bde35f478b7b9",
+      "sequence_tokens": 122,
+      "supervised_tokens": 121,
+      "cumulative_supervised_tokens": 17612,
+      "tokens_sha256": "6c616259f3abb997e4fc72a733832c8526e8daf030aea47447fc1e348421024e"
+    },
+    {
+      "id": "ami-IN1002-00030",
+      "source_position": 142,
+      "source_text_sha256": "19b64c592de4771a3c92ca63b2714161c853635eb02ed994c6aaf3c091deb905",
+      "sequence_tokens": 85,
+      "supervised_tokens": 84,
+      "cumulative_supervised_tokens": 17696,
+      "tokens_sha256": "2ba625071bc7c2088d776ab484a41b6b2d617329406956db83cc71e22af98bcf"
+    },
+    {
+      "id": "ami-IN1002-00060",
+      "source_position": 143,
+      "source_text_sha256": "ff740245e1dae262071f1e71a8f60a87d7ba33ae9b8290307942067f0a9885eb",
+      "sequence_tokens": 110,
+      "supervised_tokens": 109,
+      "cumulative_supervised_tokens": 17805,
+      "tokens_sha256": "e4b7854cfe1287505c0c6b821e2b5f877e852e7ed8c45949a4bf91349811b419"
+    },
+    {
+      "id": "ami-IN1002-00090",
+      "source_position": 144,
+      "source_text_sha256": "0c08fd4c8db9a6f747f708a762be59464bdd89066123e44d437031eab56a5153",
+      "sequence_tokens": 70,
+      "supervised_tokens": 69,
+      "cumulative_supervised_tokens": 17874,
+      "tokens_sha256": "f271ab38ee492cb76d7fb37b4ccfc86dc1f0148c26eca7e8cd1a67967fe6d752"
+    },
+    {
+      "id": "ami-IN1002-00180",
+      "source_position": 145,
+      "source_text_sha256": "88aa787074545a910a016ddd4ec468b9459324d4dc0d9d96d684834131f5935c",
+      "sequence_tokens": 84,
+      "supervised_tokens": 83,
+      "cumulative_supervised_tokens": 17957,
+      "tokens_sha256": "e217837f6c35427755caca4271e8b0b4bf0e4a95db1e7ed58900ebd23fba1cf7"
+    },
+    {
+      "id": "ami-IN1002-00210",
+      "source_position": 146,
+      "source_text_sha256": "ffe4e4455de60b71d38b892b291984f45dc6991358aff79d76a6397036b61f5e",
+      "sequence_tokens": 102,
+      "supervised_tokens": 101,
+      "cumulative_supervised_tokens": 18058,
+      "tokens_sha256": "07d1834d000c3122e2544a0287111f72d1ded7691913a269956dd103fa3d6c6a"
+    },
+    {
+      "id": "ami-IN1002-00240",
+      "source_position": 147,
+      "source_text_sha256": "8f88a1868e28efb15c5e8d0b40f0680179cf17999c75bbc262f9d53b7cdbe2e2",
+      "sequence_tokens": 82,
+      "supervised_tokens": 81,
+      "cumulative_supervised_tokens": 18139,
+      "tokens_sha256": "4d1055146ad59c3b022a5bd70ebddaf2e321bb97197bf430eec69acaf182083c"
+    },
+    {
+      "id": "ami-IN1002-00270",
+      "source_position": 148,
+      "source_text_sha256": "a00c17829e8da0b216c50251b4d5b891ba902c20f38d4acf2622edb7524d4ae1",
+      "sequence_tokens": 92,
+      "supervised_tokens": 91,
+      "cumulative_supervised_tokens": 18230,
+      "tokens_sha256": "3c6b832a95eca524564131624020e0c207b41107d9f9f223da8145c3136a45ba"
+    },
+    {
+      "id": "ami-IN1002-00300",
+      "source_position": 149,
+      "source_text_sha256": "73747c91c7f9edee7b9a9dbe9a438541a71e0491bcc20e2a22bbf9aabb4fff6a",
+      "sequence_tokens": 66,
+      "supervised_tokens": 65,
+      "cumulative_supervised_tokens": 18295,
+      "tokens_sha256": "ed1295e9653282ebbef03914baca955eddfd42f58be3ed837b4c875a2108de7c"
+    },
+    {
+      "id": "ami-IN1002-00360",
+      "source_position": 150,
+      "source_text_sha256": "ec8bdce5a2f739b65655f75ce83f797997f91374b22a9150d39fbfe8e47a731b",
+      "sequence_tokens": 72,
+      "supervised_tokens": 71,
+      "cumulative_supervised_tokens": 18366,
+      "tokens_sha256": "acbee9ff7421c44c7a83878788c5d1cfde7ce831eb1cf87132f0ddda518f317f"
+    },
+    {
+      "id": "ami-IN1002-00450",
+      "source_position": 151,
+      "source_text_sha256": "d3419b17cf43f0e54e3b9311bee485a8355b32c142de7c3e5002891c3566ad52",
+      "sequence_tokens": 80,
+      "supervised_tokens": 79,
+      "cumulative_supervised_tokens": 18445,
+      "tokens_sha256": "4b50699442410a553d2a4951e2b7eddae880df52a36598a30a91071d16cb4114"
+    },
+    {
+      "id": "ami-IN1002-00510",
+      "source_position": 152,
+      "source_text_sha256": "30ba481320b04f5dda556c80fca51a2ce3c09703dc3ec1f03a2444ab4447af2c",
+      "sequence_tokens": 159,
+      "supervised_tokens": 158,
+      "cumulative_supervised_tokens": 18603,
+      "tokens_sha256": "f43620421a74b125db80ca1e3a46dd8d35a70645995e68ad55c30f1d9e3c96e6"
+    },
+    {
+      "id": "ami-IN1002-00630",
+      "source_position": 153,
+      "source_text_sha256": "c3acbc76afc2b9b0783668d0fa138fde23d2167ffc39bcbc1bc69e398f0487c2",
+      "sequence_tokens": 162,
+      "supervised_tokens": 161,
+      "cumulative_supervised_tokens": 18764,
+      "tokens_sha256": "b9e6ffa84feaeb6178f5708fcb6390a5a0a839fcd85bd2c3df7684397eaaf823"
+    },
+    {
+      "id": "ami-IN1002-01200",
+      "source_position": 154,
+      "source_text_sha256": "250a5da77ee57be9c1ab335a8deac70c019b60f261d86cc7a01e79178765f405",
+      "sequence_tokens": 133,
+      "supervised_tokens": 132,
+      "cumulative_supervised_tokens": 18896,
+      "tokens_sha256": "d1213dd72695874dfde988e511fb8d19ba78df67eaf5f9651693c29c8e017e8e"
+    },
+    {
+      "id": "ami-IN1002-01320",
+      "source_position": 155,
+      "source_text_sha256": "bd25d23c123877ef8a18e1b08eb9cc3b6842388d79f39bb966169d8aa28ce98e",
+      "sequence_tokens": 149,
+      "supervised_tokens": 148,
+      "cumulative_supervised_tokens": 19044,
+      "tokens_sha256": "9706d7f10824f71178b1e4ef3b8f84dae4935873a14d1d333822f308f9ecbd3f"
+    },
+    {
+      "id": "ami-IN1002-01380",
+      "source_position": 156,
+      "source_text_sha256": "358eae63f2c4bf91a04d7111e8a1c9f2855fda6b65ed34793b2d26d0c6c9f7cf",
+      "sequence_tokens": 114,
+      "supervised_tokens": 113,
+      "cumulative_supervised_tokens": 19157,
+      "tokens_sha256": "286ab1c5e9f2968cfb81cc510cdf50f85b1e6f317942faba1f39be3d8dbb022b"
+    },
+    {
+      "id": "ami-IN1002-01470",
+      "source_position": 157,
+      "source_text_sha256": "84c560dc9aed636cd29b1dd5c674107a81608ebf0630d5d43a498523b9d234a3",
+      "sequence_tokens": 207,
+      "supervised_tokens": 206,
+      "cumulative_supervised_tokens": 19363,
+      "tokens_sha256": "7f4be75b22ab491c8877720c7c3a977ca46247161f545dfb0dd1796b0453bf00"
+    },
+    {
+      "id": "ami-IN1002-01650",
+      "source_position": 158,
+      "source_text_sha256": "c959ffba9f05c466df3ebead036b03b6b8c5aa6b8c02a832a84124349c273fab",
+      "sequence_tokens": 132,
+      "supervised_tokens": 131,
+      "cumulative_supervised_tokens": 19494,
+      "tokens_sha256": "2c32a92c0c399e4c07eff27de66824473af8b5a9bbc780e55e81815214eba2ad"
+    },
+    {
+      "id": "ami-IN1002-02190",
+      "source_position": 159,
+      "source_text_sha256": "70ffcc6bf8a0ef10a8ca4984239915bff9c951ebb88572ed1e0c9111c0d9879e",
+      "sequence_tokens": 174,
+      "supervised_tokens": 173,
+      "cumulative_supervised_tokens": 19667,
+      "tokens_sha256": "d1683c92038ffc0ab56f51c350ad7adb5a262705452d54ff8af4c378e340d1ac"
+    },
+    {
+      "id": "ami-IN1002-02220",
+      "source_position": 160,
+      "source_text_sha256": "0fb87f5a32af751bd1c703fa8886381c74f0f353c8f717ee0583f3aba0c1a425",
+      "sequence_tokens": 115,
+      "supervised_tokens": 114,
+      "cumulative_supervised_tokens": 19781,
+      "tokens_sha256": "54df9a1f3440098e2f6473420f24ed391e5b0a7ea025844460926adf816e17ab"
+    },
+    {
+      "id": "ami-IN1002-02340",
+      "source_position": 161,
+      "source_text_sha256": "c404c918ae7fdffb36f6649af7684ecd90dbbf12eec36a29b61b5043ab2fc577",
+      "sequence_tokens": 151,
+      "supervised_tokens": 150,
+      "cumulative_supervised_tokens": 19931,
+      "tokens_sha256": "9cfdf28a8ce7c760fe0ef8cab6ef6bce395d9333953a3aa9ea6923f04991325d"
+    },
+    {
+      "id": "ami-IN1005-00090",
+      "source_position": 162,
+      "source_text_sha256": "894e0541f16ce967d4f8ae6c5018d9008665ecb52528124038ef57a1d5d2da25",
+      "sequence_tokens": 138,
+      "supervised_tokens": 137,
+      "cumulative_supervised_tokens": 20068,
+      "tokens_sha256": "7e8f28a1bb309621b4c6d1caf6dd7feb0cc4417397abca227572bebbf5cf6980"
+    },
+    {
+      "id": "ami-IN1005-00150",
+      "source_position": 163,
+      "source_text_sha256": "3c83919cfd884fbf4ff0b5a2224f22eb9dbd510abfaa10a8ad2ec6e9cfe04133",
+      "sequence_tokens": 129,
+      "supervised_tokens": 128,
+      "cumulative_supervised_tokens": 20196,
+      "tokens_sha256": "83bc29ee0d9bd55fd197cbf9b59050d5109e85feeca3e55f192e441e1868cae7"
+    },
+    {
+      "id": "ami-IN1005-00330",
+      "source_position": 164,
+      "source_text_sha256": "8e8b835e2087c9cbd994b89f0f0e862f09bc66597dc20922a919a2aec012d546",
+      "sequence_tokens": 142,
+      "supervised_tokens": 141,
+      "cumulative_supervised_tokens": 20337,
+      "tokens_sha256": "59a2ef366c2b37c41bcbcecc908d073182417c125974deed50d987eb4147993f"
+    },
+    {
+      "id": "ami-IN1005-00540",
+      "source_position": 165,
+      "source_text_sha256": "5f829f3573b8960642cdea345bf96edd6bf20985401cefd5b4ec1118e2b39abe",
+      "sequence_tokens": 154,
+      "supervised_tokens": 153,
+      "cumulative_supervised_tokens": 20490,
+      "tokens_sha256": "8a5ce41f94ce10f844ef0ab89e49e16dfb999e5f6b26935255d6d418fd3927a1"
+    },
+    {
+      "id": "ami-IN1005-00660",
+      "source_position": 166,
+      "source_text_sha256": "70143df53fbf16c3e7be7aca27ca58869adb5fef0c613943d0951f0b35ab6bfa",
+      "sequence_tokens": 110,
+      "supervised_tokens": 109,
+      "cumulative_supervised_tokens": 20599,
+      "tokens_sha256": "9ac032c53d04484e917736ce8fd875cac994122e813cecf4c87db4f09c2250f7"
+    },
+    {
+      "id": "ami-IN1005-00780",
+      "source_position": 167,
+      "source_text_sha256": "3c050c68c36722f674360c8952aa654e71b53d95be5aa2e118a6f00a704cb6ae",
+      "sequence_tokens": 86,
+      "supervised_tokens": 85,
+      "cumulative_supervised_tokens": 20684,
+      "tokens_sha256": "28c54b6d002cfc82052fbb2cb769521fc2fc3f04211a20b7cea5b157c22ba47a"
+    },
+    {
+      "id": "ami-IN1005-00840",
+      "source_position": 168,
+      "source_text_sha256": "2729d446817eca4ee98af2c0d89f2f86014604357c4d6fc56f0f0c8776397247",
+      "sequence_tokens": 139,
+      "supervised_tokens": 138,
+      "cumulative_supervised_tokens": 20822,
+      "tokens_sha256": "3cf2b3961e0ff0ae1beab978a1331a445bd295b989b27f525e5eb7c373b86bb0"
+    },
+    {
+      "id": "ami-IN1005-00960",
+      "source_position": 169,
+      "source_text_sha256": "e00e119fd53153457eeafb8590fcdd2d410d572fab047708fb87cf3f69bb32b6",
+      "sequence_tokens": 168,
+      "supervised_tokens": 167,
+      "cumulative_supervised_tokens": 20989,
+      "tokens_sha256": "0fd6248449940e35f2e4870afeb085a62ee7a64af5c1d7cd4041b2850f211677"
+    },
+    {
+      "id": "ami-IN1005-01170",
+      "source_position": 170,
+      "source_text_sha256": "fcbc94de0191b33650ccd53f40bcf6ada2c887dbac8f3c7c8210f9986e7811eb",
+      "sequence_tokens": 140,
+      "supervised_tokens": 139,
+      "cumulative_supervised_tokens": 21128,
+      "tokens_sha256": "ad884e61abde3c857db5c4e8915a7ca642deb2c3cbcd1087f06a7dd250983887"
+    },
+    {
+      "id": "ami-IN1005-01350",
+      "source_position": 171,
+      "source_text_sha256": "96067dae23b5fd205942102afcf9fceae3f210d9d4234f1c7e118770df4d1937",
+      "sequence_tokens": 135,
+      "supervised_tokens": 134,
+      "cumulative_supervised_tokens": 21262,
+      "tokens_sha256": "ca4cd639f205132a1f4f5e48057912c223ac54259c1b89921a8876b0e73abda2"
+    },
+    {
+      "id": "ami-IN1005-01500",
+      "source_position": 172,
+      "source_text_sha256": "365a0f01a710e802c8b6cf9b87482443a7301095d010f77d8d6b3e7258c07917",
+      "sequence_tokens": 108,
+      "supervised_tokens": 107,
+      "cumulative_supervised_tokens": 21369,
+      "tokens_sha256": "adac7b7ece2e3b5f5d8c7026762f6a753ff3a4eca9f0a4aa834f497b4d69c562"
+    },
+    {
+      "id": "ami-IN1005-01590",
+      "source_position": 173,
+      "source_text_sha256": "0b004e8b830fcedb99b4942d97cb23dbc56447253a7049ac69d4b500db3fca56",
+      "sequence_tokens": 144,
+      "supervised_tokens": 143,
+      "cumulative_supervised_tokens": 21512,
+      "tokens_sha256": "166bab66ff7b23df08aff4c93b47df7ed3666a3bda810ab8d3df214449eeeb8b"
+    },
+    {
+      "id": "ami-IN1005-01680",
+      "source_position": 174,
+      "source_text_sha256": "c9a250978f7dd607a26b4187bb27ac07250863e85856676cb5dcd8d3bfa3a211",
+      "sequence_tokens": 134,
+      "supervised_tokens": 133,
+      "cumulative_supervised_tokens": 21645,
+      "tokens_sha256": "80ab6d4232af2e3121c06b0050c9f75afa60aec2e545c78e7a76c7322f4773de"
+    },
+    {
+      "id": "ami-IN1005-01740",
+      "source_position": 175,
+      "source_text_sha256": "b656eff6848ed49535a3434e94ff74490cf67a8f1ffc9e2176663b3440223357",
+      "sequence_tokens": 201,
+      "supervised_tokens": 200,
+      "cumulative_supervised_tokens": 21845,
+      "tokens_sha256": "02abb8ef81081cc27680f68a1b7b989d96d81e8352137b103c47123bba02757e"
+    },
+    {
+      "id": "ami-IN1005-01830",
+      "source_position": 176,
+      "source_text_sha256": "56966f1c8fc48a16fa687a8d6ae88973833f5778b583d05a774d2b9e0b15b138",
+      "sequence_tokens": 147,
+      "supervised_tokens": 146,
+      "cumulative_supervised_tokens": 21991,
+      "tokens_sha256": "5bbfe797ef4cc44d00257008a82558f3f8a1e50432dbb27d7ae7f0898ae25dd5"
+    },
+    {
+      "id": "ami-IN1005-01950",
+      "source_position": 177,
+      "source_text_sha256": "989094f5cc507afc500ebca78d24c727b3a65b685866ef0895082ea6227884c5",
+      "sequence_tokens": 127,
+      "supervised_tokens": 126,
+      "cumulative_supervised_tokens": 22117,
+      "tokens_sha256": "1292b914a002e5f6e0eb9677072d4aa61df9b06ffd612c7ab7afb6dd97b5cf7a"
+    },
+    {
+      "id": "ami-IN1005-02100",
+      "source_position": 178,
+      "source_text_sha256": "32d916eeec025b9a164bb208d82d5d1c060cf86ff6ecbd08d6b545d0a0feec04",
+      "sequence_tokens": 123,
+      "supervised_tokens": 122,
+      "cumulative_supervised_tokens": 22239,
+      "tokens_sha256": "a3802873581e2cc86910917ef1e99df936e45090e8222417dcc64a1bb737ef1a"
+    },
+    {
+      "id": "ami-IN1005-02160",
+      "source_position": 179,
+      "source_text_sha256": "94ec73c796da749a22e8a220e7b9af2fca71ded42d7d3206e5c5fc2bffe66c16",
+      "sequence_tokens": 157,
+      "supervised_tokens": 156,
+      "cumulative_supervised_tokens": 22395,
+      "tokens_sha256": "90d23b90c79ff6ace74572e9f498f888c11fa76aaebc30c457f4687852e0ca9d"
+    },
+    {
+      "id": "ami-IN1005-02310",
+      "source_position": 180,
+      "source_text_sha256": "e750b186196319ac078df9d233c145d555c4f00014140fb416780bb723966ec7",
+      "sequence_tokens": 146,
+      "supervised_tokens": 145,
+      "cumulative_supervised_tokens": 22540,
+      "tokens_sha256": "c38483b4db785b3f58ae6e5ab392c4e5a3b72d842659f83b4d0d2b103525baef"
+    },
+    {
+      "id": "ami-IN1005-02610",
+      "source_position": 181,
+      "source_text_sha256": "bff4c73913d7780b4c5578b37f85e9d91173e5f4bd925ec1cab6d1f3c290aa11",
+      "sequence_tokens": 100,
+      "supervised_tokens": 99,
+      "cumulative_supervised_tokens": 22639,
+      "tokens_sha256": "53107d72b7c8bb7e31b715adf50543fc05665d52976ff94f0966a52bd2a2a1f9"
+    },
+    {
+      "id": "ami-IN1014-00150",
+      "source_position": 182,
+      "source_text_sha256": "957027972f1daadf3f3e5df1c4e977d35dcbb25123f78def614327c7a57e6704",
+      "sequence_tokens": 129,
+      "supervised_tokens": 128,
+      "cumulative_supervised_tokens": 22767,
+      "tokens_sha256": "8ca7cad54cf9584086ae3860e93a63ea98f2a863155e2634403d59024b7a81b0"
+    },
+    {
+      "id": "ami-IN1014-00480",
+      "source_position": 183,
+      "source_text_sha256": "8e3efe5480729f605b561fbbc720e71f840a37c879ea91ea9106d0bd5db65ee5",
+      "sequence_tokens": 104,
+      "supervised_tokens": 103,
+      "cumulative_supervised_tokens": 22870,
+      "tokens_sha256": "fbbf9904a043dd9f19dba50efa8475dff918f3022ccab1e968b99edc143ad4c4"
+    },
+    {
+      "id": "ami-IN1014-00630",
+      "source_position": 184,
+      "source_text_sha256": "3e4955041bc0bce6a947bfb469a9598164b2a0d09a5bad247505d657d50e9952",
+      "sequence_tokens": 136,
+      "supervised_tokens": 135,
+      "cumulative_supervised_tokens": 23005,
+      "tokens_sha256": "895107f30ec5faba790b9c722e87a4057a6213606488c68b444e3240025cd735"
+    },
+    {
+      "id": "ami-IN1014-00690",
+      "source_position": 185,
+      "source_text_sha256": "8ba68ea7888b118ce7ac91c6fd2b67f34b00bdb4c75656715e79b1ecb8bda1c7",
+      "sequence_tokens": 132,
+      "supervised_tokens": 131,
+      "cumulative_supervised_tokens": 23136,
+      "tokens_sha256": "d572566b7f6f591df0b50c093415d523943df12935509559050fa49db15ae29c"
+    },
+    {
+      "id": "ami-IN1014-00870",
+      "source_position": 186,
+      "source_text_sha256": "d3e687bfd61d5ee17e61f6edbce71cf55dcd995e59bf4f86c86100796a4d7eae",
+      "sequence_tokens": 126,
+      "supervised_tokens": 125,
+      "cumulative_supervised_tokens": 23261,
+      "tokens_sha256": "35847f6873a57fc0bdeefe4bffc8626be58b2db08d029f95e28cfb39e8664522"
+    },
+    {
+      "id": "ami-IN1014-00930",
+      "source_position": 187,
+      "source_text_sha256": "88e42ba304e4de81b8277ad4ac80d7e4bf4640e57eea21da811f14e5c09d5005",
+      "sequence_tokens": 127,
+      "supervised_tokens": 126,
+      "cumulative_supervised_tokens": 23387,
+      "tokens_sha256": "e7afa1226a2e0f00f8200823bbc7c7960289391b84d46f22854c48a52d3ea259"
+    },
+    {
+      "id": "ami-IN1014-00960",
+      "source_position": 188,
+      "source_text_sha256": "da136057b6ead1910690223fb155cacdaa2818a502e1a43045e1ea91cf02d782",
+      "sequence_tokens": 168,
+      "supervised_tokens": 167,
+      "cumulative_supervised_tokens": 23554,
+      "tokens_sha256": "f0f9338c93fcddb5b182c6ee324106f9fea13b67cfc5120534c54e774b3f3a7d"
+    },
+    {
+      "id": "ami-IN1014-01110",
+      "source_position": 189,
+      "source_text_sha256": "0cd4802825d22d0c2292e385bc294c8911aee37dd0ef6f99a66533bda481a920",
+      "sequence_tokens": 81,
+      "supervised_tokens": 80,
+      "cumulative_supervised_tokens": 23634,
+      "tokens_sha256": "594f0c33fcb0381136243914283bf53b040e438caca330da0e59e954ab7fc377"
+    },
+    {
+      "id": "ami-IN1014-01530",
+      "source_position": 190,
+      "source_text_sha256": "3e139b952f8f131041f58b561d7e042384830ab80a661fdd993b4d52fcf917e3",
+      "sequence_tokens": 131,
+      "supervised_tokens": 130,
+      "cumulative_supervised_tokens": 23764,
+      "tokens_sha256": "2345a4ee5ec658b1ae43a36a4a425abb95f148001f33d297e0e01a4a8b9f1518"
+    },
+    {
+      "id": "ami-IN1014-01560",
+      "source_position": 191,
+      "source_text_sha256": "9b2bca46dcbf6a3e3f7ee36e5662e969ff903c4a3161daca266fb4dc7a3fc27e",
+      "sequence_tokens": 144,
+      "supervised_tokens": 143,
+      "cumulative_supervised_tokens": 23907,
+      "tokens_sha256": "e9f268ea458a6ebd0bbb1859fc02d447769a32b466aba5d4363a56d6bc751acc"
+    },
+    {
+      "id": "ami-IN1014-01710",
+      "source_position": 192,
+      "source_text_sha256": "dc01e3d5fcd6459291943c986f91632ab55e353db7df02920ccaaad7f8bc43b5",
+      "sequence_tokens": 133,
+      "supervised_tokens": 132,
+      "cumulative_supervised_tokens": 24039,
+      "tokens_sha256": "d725999ee42eb105a21cda5fdff51ca5f50a10310ad81f5c37c4029d9500c294"
+    },
+    {
+      "id": "ami-IN1014-01800",
+      "source_position": 193,
+      "source_text_sha256": "6e3154d80c333db9e9572c630fb79b6333b475d654ec44add8e9032c97f30879",
+      "sequence_tokens": 89,
+      "supervised_tokens": 88,
+      "cumulative_supervised_tokens": 24127,
+      "tokens_sha256": "314c3db61c7935a92f36791889c479df24cdb5c4441a30e9e987293759f9aed5"
+    },
+    {
+      "id": "ami-IN1014-02100",
+      "source_position": 194,
+      "source_text_sha256": "4874413eb74f408b7789134c7fc623f7b3ee943b62502139dd4759867557efb7",
+      "sequence_tokens": 151,
+      "supervised_tokens": 150,
+      "cumulative_supervised_tokens": 24277,
+      "tokens_sha256": "89a900bf29ed60f841acc1cc40bc7718b08fe2d9251afc24029e75d13f135657"
+    },
+    {
+      "id": "ami-IN1014-02730",
+      "source_position": 195,
+      "source_text_sha256": "e0e7a2c3b04196f6a7effbe942f53d2ad9278115432f6fa7e4ef8b3afd6d245c",
+      "sequence_tokens": 146,
+      "supervised_tokens": 145,
+      "cumulative_supervised_tokens": 24422,
+      "tokens_sha256": "a7e6fae11d0e04f12281c6f1c72efbf3c4e70a34b88425c8ea05c65f4b30f40a"
+    },
+    {
+      "id": "ami-IN1014-02760",
+      "source_position": 196,
+      "source_text_sha256": "d96d63579e1c5c64f024663267ba8ea0ea834dcbbe8ae006edf0a55573c570a8",
+      "sequence_tokens": 153,
+      "supervised_tokens": 152,
+      "cumulative_supervised_tokens": 24574,
+      "tokens_sha256": "453efc6c664d53ffbd89eb1d32e80ec8f08ede8a1fcfce9fa689581b96d0654c"
+    },
+    {
+      "id": "ami-IN1014-03180",
+      "source_position": 197,
+      "source_text_sha256": "df88f0ff4ef6ce43f629aa4179bcdb0e71680505fb5cb613fb4c6a23e6abac56",
+      "sequence_tokens": 156,
+      "supervised_tokens": 155,
+      "cumulative_supervised_tokens": 24729,
+      "tokens_sha256": "8fcd04a915d911cd1f65c2fbdadedbf538cc5ca55cd97525171460b4d75c444b"
+    },
+    {
+      "id": "ami-IN1014-03360",
+      "source_position": 198,
+      "source_text_sha256": "f50619d5e16f4c15e7aaa5d397a65b38e68398a743acd108a0ee234b5bc6277c",
+      "sequence_tokens": 131,
+      "supervised_tokens": 130,
+      "cumulative_supervised_tokens": 24859,
+      "tokens_sha256": "1ecdc8d4749958c9897d4aba26d369d631e310e38cd4db9df17c284b564146b1"
+    },
+    {
+      "id": "ami-IN1014-03390",
+      "source_position": 199,
+      "source_text_sha256": "c8c21e4b369df6ca320f602fc4ecdd3dd233a04d7cfd2c8e91146b69f504c228",
+      "sequence_tokens": 144,
+      "supervised_tokens": 143,
+      "cumulative_supervised_tokens": 25002,
+      "tokens_sha256": "749579df7998a0442da10e1edc72d8510c2e7368012a62a93e8d619b02323ae7"
+    },
+    {
+      "id": "ami-IN1014-03480",
+      "source_position": 200,
+      "source_text_sha256": "abeaff9f32ca403a2f7d5bf47919342cba51989ebcfb6b29c35236722c179c56",
+      "sequence_tokens": 137,
+      "supervised_tokens": 136,
+      "cumulative_supervised_tokens": 25138,
+      "tokens_sha256": "78fb24c20adb8a0e49e54fd6487af6cad98c05439b1e59657880ab8e19043f58"
+    },
+    {
+      "id": "ami-IN1014-03630",
+      "source_position": 201,
+      "source_text_sha256": "8b6ce450569277843dfdb45304dbe485e9c7b8ef139c146d153354a0a575edc5",
+      "sequence_tokens": 142,
+      "supervised_tokens": 141,
+      "cumulative_supervised_tokens": 25279,
+      "tokens_sha256": "37a0f43cc635b0ba27ae43b1a4324c2cac3fd180e8df2cf323fe7459cdf3de10"
+    },
+    {
+      "id": "ami-IN1016-00120",
+      "source_position": 202,
+      "source_text_sha256": "8088f138c55750541ad90e41b9b426abfc11284e6e14433a9f1eccdfd0bcd866",
+      "sequence_tokens": 96,
+      "supervised_tokens": 95,
+      "cumulative_supervised_tokens": 25374,
+      "tokens_sha256": "95ad26f1cfe28b8dad962c5a91bdb360e219c91a085b3988f2b6d6eede65aca1"
+    },
+    {
+      "id": "ami-IN1016-00210",
+      "source_position": 203,
+      "source_text_sha256": "8b5e331f40e2b6f957abf61748c9237504e5d38335c562999d31674f25db1adc",
+      "sequence_tokens": 137,
+      "supervised_tokens": 136,
+      "cumulative_supervised_tokens": 25510,
+      "tokens_sha256": "fee8464c3dc1b6e902919b961447188dc33cc28c00ef1d4b71981cff4059e030"
+    },
+    {
+      "id": "ami-IN1016-00360",
+      "source_position": 204,
+      "source_text_sha256": "07e35788b52ebf84a24bd0a5850881d0c0b836e6dd7dac7a028f03d21c74d2a6",
+      "sequence_tokens": 109,
+      "supervised_tokens": 108,
+      "cumulative_supervised_tokens": 25618,
+      "tokens_sha256": "37945378e139b0bb2506de11db6831a49b3307cf203158777b90b286ea45732a"
+    },
+    {
+      "id": "ami-IN1016-00540",
+      "source_position": 205,
+      "source_text_sha256": "09fd269d017de48777916d6990123a53e9764ebde5cb5f10782b9533943d61bc",
+      "sequence_tokens": 145,
+      "supervised_tokens": 144,
+      "cumulative_supervised_tokens": 25762,
+      "tokens_sha256": "688afb193208a40b05e4a9ac6482354a2273d7de61d81c116b4b3cabe7824bf7"
+    },
+    {
+      "id": "ami-IN1016-00570",
+      "source_position": 206,
+      "source_text_sha256": "4b9db282918147e1d54e1c452f3377a5784062f4d131ec6587327426c409a269",
+      "sequence_tokens": 145,
+      "supervised_tokens": 144,
+      "cumulative_supervised_tokens": 25906,
+      "tokens_sha256": "2cf5a341fa5280a43c6edb5ab5f8d0698d504aee3eb6dc8bc5fe7ef5beabc641"
+    },
+    {
+      "id": "ami-IN1016-00930",
+      "source_position": 207,
+      "source_text_sha256": "98c8def0ac8a419fc59828ecbcdb31161fa90ac8c47cbafdbda53f2e2cd7e7b2",
+      "sequence_tokens": 137,
+      "supervised_tokens": 136,
+      "cumulative_supervised_tokens": 26042,
+      "tokens_sha256": "8dca9d3de9c21cb47dfa11a296e718f0b0698671db724718e46b01075f250c1a"
+    },
+    {
+      "id": "ami-IN1016-01050",
+      "source_position": 208,
+      "source_text_sha256": "4b7efe4e6f27aed0e420d55be6d66b0adae083e5071cf6accb4186731286079b",
+      "sequence_tokens": 131,
+      "supervised_tokens": 130,
+      "cumulative_supervised_tokens": 26172,
+      "tokens_sha256": "765075190bc765aee5d75a6906e07b87fa73daf23587bdfa3196bf9442f3ae0f"
+    },
+    {
+      "id": "ami-IN1016-01200",
+      "source_position": 209,
+      "source_text_sha256": "e46e904c89d2405fa7d072f86e7fd7be8c5b9a5d6bb4405c0a77ecd702c52e15",
+      "sequence_tokens": 145,
+      "supervised_tokens": 144,
+      "cumulative_supervised_tokens": 26316,
+      "tokens_sha256": "e64486e796611809649f88a57427e7cbf76cda749733f8946457b5f65e7e620f"
+    },
+    {
+      "id": "ami-IN1016-01260",
+      "source_position": 210,
+      "source_text_sha256": "609da61c35a941f0f5d82883841bfdced903217220c305036cead348a87ac4b9",
+      "sequence_tokens": 139,
+      "supervised_tokens": 138,
+      "cumulative_supervised_tokens": 26454,
+      "tokens_sha256": "d4df63eb9f68122fb684ddaf983eb8e5892c502b8e90d849a31909ce37f19fcb"
+    },
+    {
+      "id": "ami-IN1016-01350",
+      "source_position": 211,
+      "source_text_sha256": "9771f4b41a9b71580a01aae6165301ee3fa0fddff482961014aa4d605dbbe277",
+      "sequence_tokens": 142,
+      "supervised_tokens": 141,
+      "cumulative_supervised_tokens": 26595,
+      "tokens_sha256": "06d40aa366696f94982c092959eda6b5485c67425257a545f7c86cff72d43d0a"
+    },
+    {
+      "id": "ami-IN1016-01440",
+      "source_position": 212,
+      "source_text_sha256": "4bd37c35af74861f93589d2003b67b7d5d6e5ce181e6187c279e4af86469f1e2",
+      "sequence_tokens": 183,
+      "supervised_tokens": 182,
+      "cumulative_supervised_tokens": 26777,
+      "tokens_sha256": "cb92f72c9a3348366d5373d101dda777bea68af918a8456ca8cfb481faeae14f"
+    },
+    {
+      "id": "ami-IN1016-01620",
+      "source_position": 213,
+      "source_text_sha256": "ee1335f99d0b513fdf98568087ddc8305e4f739dacc84281706f2d68faa0307b",
+      "sequence_tokens": 119,
+      "supervised_tokens": 118,
+      "cumulative_supervised_tokens": 26895,
+      "tokens_sha256": "dd44204b89b2033173521c81b6195efbf9cff51434a92e6f7ab5b47a405a8d2b"
+    },
+    {
+      "id": "ami-IN1016-01650",
+      "source_position": 214,
+      "source_text_sha256": "e5060764c938e85273117936543d313c2003effc123fa9523bc43092063241a6",
+      "sequence_tokens": 116,
+      "supervised_tokens": 115,
+      "cumulative_supervised_tokens": 27010,
+      "tokens_sha256": "fd64c10f4276dfe4c075cff8ed1460a5c89b81369e536c7c411a343bdef526d6"
+    },
+    {
+      "id": "ami-IN1016-01770",
+      "source_position": 215,
+      "source_text_sha256": "c30740871954c1d5246c21707697cd4b60e4bbde93ba243bd4253af14abc39ca",
+      "sequence_tokens": 163,
+      "supervised_tokens": 162,
+      "cumulative_supervised_tokens": 27172,
+      "tokens_sha256": "33fd8401458394b3ce51f7f094e563df10b9c07d9541941e9561930baa46f31f"
+    },
+    {
+      "id": "ami-IN1016-02010",
+      "source_position": 216,
+      "source_text_sha256": "2ed712e9efb8f3de81aebb1ca461a5eb9c7d888e05b12b99b53da9c95e45b5bd",
+      "sequence_tokens": 130,
+      "supervised_tokens": 129,
+      "cumulative_supervised_tokens": 27301,
+      "tokens_sha256": "74b24774c482410028e13be76261135f11923d8a838d6c53e7459041eaebe5a4"
+    },
+    {
+      "id": "ami-IN1016-02190",
+      "source_position": 217,
+      "source_text_sha256": "e222b6aef79d0329e5dfaf81a949c103bb193b02b97b3ad3e975f1e8a73419cb",
+      "sequence_tokens": 139,
+      "supervised_tokens": 138,
+      "cumulative_supervised_tokens": 27439,
+      "tokens_sha256": "863c464ac8f3a06d62cdcbbeb7a5c8040a3bbfa4d5de5ad36c70a38778a80353"
+    },
+    {
+      "id": "ami-IN1016-02400",
+      "source_position": 218,
+      "source_text_sha256": "8022a577aeb10e465817ffaf6e778027614228a017c9bc4abb56af726817a729",
+      "sequence_tokens": 116,
+      "supervised_tokens": 115,
+      "cumulative_supervised_tokens": 27554,
+      "tokens_sha256": "672cf85021b503f6dfb42a7bbc1e0d256097e510af067a29f57cde60b3adb072"
+    },
+    {
+      "id": "ami-IN1016-02490",
+      "source_position": 219,
+      "source_text_sha256": "d7b7f07b609e441cf24c7e599a354c89c03cdf9b20ca3ef6659ae4bf25a19966",
+      "sequence_tokens": 152,
+      "supervised_tokens": 151,
+      "cumulative_supervised_tokens": 27705,
+      "tokens_sha256": "8d8d83887e93d3ad947b28ca89e503561b9cbd6dfdd8dc9c359faf1dc8e16d27"
+    },
+    {
+      "id": "ami-IN1016-02760",
+      "source_position": 220,
+      "source_text_sha256": "fa4c05f758eb6e35a835bf633664b72d930e558de9be6a061383211bd046cc36",
+      "sequence_tokens": 94,
+      "supervised_tokens": 93,
+      "cumulative_supervised_tokens": 27798,
+      "tokens_sha256": "b88ea4180b30cc5b4c6ccbcb2855340a5c11f4278d1aaa9f014d09b30f325c96"
+    },
+    {
+      "id": "ami-IN1016-03240",
+      "source_position": 221,
+      "source_text_sha256": "a89b80466eefbdad26bae2239c1b7241b440027587ebc2e9de51f60fcb61f8f5",
+      "sequence_tokens": 178,
+      "supervised_tokens": 177,
+      "cumulative_supervised_tokens": 27975,
+      "tokens_sha256": "50a56aaa4e884536b5c43a65a0e6107f5787f1f119c08ed96d00d02ad6771957"
+    },
+    {
+      "id": "ami-IN1007-00000",
+      "source_position": 222,
+      "source_text_sha256": "d423dfba8604de8ed466a8c5ef511975aecdca4a93c972cd66ab3a42cd281d74",
+      "sequence_tokens": 97,
+      "supervised_tokens": 96,
+      "cumulative_supervised_tokens": 28071,
+      "tokens_sha256": "dd2b313873d01aa9b0491aa9b0d2e29cdb21dc0834c526cc8f1cf6751b117323"
+    },
+    {
+      "id": "ami-IN1007-00270",
+      "source_position": 223,
+      "source_text_sha256": "24eface62d9e4b2834235223bac6821812178c5ba78b087c546bcb01d4aa6117",
+      "sequence_tokens": 151,
+      "supervised_tokens": 150,
+      "cumulative_supervised_tokens": 28221,
+      "tokens_sha256": "427bccb4b42b6fbc83d4391b2f554805a3aea097940fecc56159bdaf0ef44269"
+    },
+    {
+      "id": "ami-IN1007-00750",
+      "source_position": 224,
+      "source_text_sha256": "11e72daddecdfff15643b3d2c2a9305acb7c6527602cecdd243c421f23cea20d",
+      "sequence_tokens": 207,
+      "supervised_tokens": 206,
+      "cumulative_supervised_tokens": 28427,
+      "tokens_sha256": "d1257a6dad6c993938de7577822148053bfa62dde49db2c5268d759601172621"
+    },
+    {
+      "id": "ami-IN1007-00960",
+      "source_position": 225,
+      "source_text_sha256": "6d203a9102d7a00426bbef9ed83e60245b9a9b5efbc3e92d0684ea246de8e1de",
+      "sequence_tokens": 139,
+      "supervised_tokens": 138,
+      "cumulative_supervised_tokens": 28565,
+      "tokens_sha256": "8c335d420b212143855a64bebbada1309478d3c3ba8bb5b90ba64a2823c687ef"
+    },
+    {
+      "id": "ami-IN1007-00990",
+      "source_position": 226,
+      "source_text_sha256": "791d43948b426e8432813a81fa691b6341b4e52779969c03ddf1a1e12bc74a9f",
+      "sequence_tokens": 175,
+      "supervised_tokens": 174,
+      "cumulative_supervised_tokens": 28739,
+      "tokens_sha256": "3deb2abaa8edb309451c38c900cedb97aca3668a291442943ca7d8baeae039fb"
+    },
+    {
+      "id": "ami-IN1007-01890",
+      "source_position": 227,
+      "source_text_sha256": "57bd49fc7bfaa1050dae4fe9d5b0b03516427955336e0b146c247939cccccecd",
+      "sequence_tokens": 131,
+      "supervised_tokens": 130,
+      "cumulative_supervised_tokens": 28869,
+      "tokens_sha256": "c383221d20041e7689be5e1e54be50d1daced4d27c0cf94c1a0979539d876676"
+    },
+    {
+      "id": "ami-IN1007-02310",
+      "source_position": 228,
+      "source_text_sha256": "2fd69d9f21d401855348cf761a7ad69d72608974afc76e7e859c6f09512450a8",
+      "sequence_tokens": 117,
+      "supervised_tokens": 116,
+      "cumulative_supervised_tokens": 28985,
+      "tokens_sha256": "72812e91b712e756de5f306f04beb5f33b2e9bf136feae19ecae4b4187a4d954"
+    },
+    {
+      "id": "ami-IN1008-00090",
+      "source_position": 229,
+      "source_text_sha256": "6550ba768f583600859484324f352e7a0734fe86a5504a8934834383451b80a0",
+      "sequence_tokens": 79,
+      "supervised_tokens": 78,
+      "cumulative_supervised_tokens": 29063,
+      "tokens_sha256": "dacbfe1e9ed73a232e77e7661f496797e7259cbc1bede85e0ec0da94f40bb824"
+    },
+    {
+      "id": "ami-IN1008-00360",
+      "source_position": 230,
+      "source_text_sha256": "03d93025fc54f3935907c7dbc0556c4c0745b38eed82bdb811443e6a77cbe027",
+      "sequence_tokens": 118,
+      "supervised_tokens": 117,
+      "cumulative_supervised_tokens": 29180,
+      "tokens_sha256": "3ba3da860a32aa8ea80f3e31d61efc653950fcac5f0e08f3b2433a671c528dc4"
+    },
+    {
+      "id": "ami-IN1008-00540",
+      "source_position": 231,
+      "source_text_sha256": "fdf2eea415db88e69d1ce57947128a4301dd0a7ead661c52c5b8555ee4311e77",
+      "sequence_tokens": 100,
+      "supervised_tokens": 99,
+      "cumulative_supervised_tokens": 29279,
+      "tokens_sha256": "c2f0dece1fe6a327d3889b6392a860d1c3506d777be74b28d573c22ae737f779"
+    },
+    {
+      "id": "ami-IN1008-00780",
+      "source_position": 232,
+      "source_text_sha256": "c9f5b544a05aea66820ea713e5c387e9db8f0a7f2b75dae42f2d0f502599c3a5",
+      "sequence_tokens": 110,
+      "supervised_tokens": 109,
+      "cumulative_supervised_tokens": 29388,
+      "tokens_sha256": "b87b51211c4e4e8d50b656b3d622156f796744c5a32982f41614ecacfa36d619"
+    },
+    {
+      "id": "ami-IN1008-01020",
+      "source_position": 233,
+      "source_text_sha256": "23de39588869a75f18dd1a4b3d5e3f4954a0bca91b45e1c5f3e3350cac2f7afb",
+      "sequence_tokens": 98,
+      "supervised_tokens": 97,
+      "cumulative_supervised_tokens": 29485,
+      "tokens_sha256": "a492543f42d215f07cf18db6c12b1cb71d2c84d75e88f67c3d5df8e5db4e893d"
+    },
+    {
+      "id": "ami-IN1008-01170",
+      "source_position": 234,
+      "source_text_sha256": "ace659349d93f16070c69d7861305f15f4f8b1ec42383982ce0bcc6e04c09470",
+      "sequence_tokens": 100,
+      "supervised_tokens": 99,
+      "cumulative_supervised_tokens": 29584,
+      "tokens_sha256": "22509bb1b395840aabc1a8583d21f4f0847d23248e4af2a6fc81847a6cb67316"
+    },
+    {
+      "id": "ami-IN1008-01560",
+      "source_position": 235,
+      "source_text_sha256": "bd15ceea2590f61863df7f51e846ca0c8dcde9d9f193e4b698510bc120b27783",
+      "sequence_tokens": 123,
+      "supervised_tokens": 122,
+      "cumulative_supervised_tokens": 29706,
+      "tokens_sha256": "55365fb3a761a705fe6d32f46d49ca79ca89eeff5bcbb26a1610477c55ee47dc"
+    },
+    {
+      "id": "ami-IN1008-01770",
+      "source_position": 236,
+      "source_text_sha256": "a4d45777b7100a7c7a7eeb83af221fe4a065d8810175fc0eac12d01423a6a1e1",
+      "sequence_tokens": 111,
+      "supervised_tokens": 110,
+      "cumulative_supervised_tokens": 29816,
+      "tokens_sha256": "49351df5faf4249b6065b0079df9a7bc8d44495d90215a4a8ed13e2af43f418e"
+    },
+    {
+      "id": "ami-IN1008-01920",
+      "source_position": 237,
+      "source_text_sha256": "23656a9231a136216eb43776fbeb5dfe0415045a3061247b0d48dcc6b7ea64d7",
+      "sequence_tokens": 113,
+      "supervised_tokens": 112,
+      "cumulative_supervised_tokens": 29928,
+      "tokens_sha256": "3fdd4afd5333f1ff5d7e9a5e0d657d28fc6945b19c9e06c8d44374df3989eca7"
+    },
+    {
+      "id": "ami-IN1008-02160",
+      "source_position": 238,
+      "source_text_sha256": "d21022b64889bd0b4286ff7d4f36832380452aaa150997e1063065a13d4d205a",
+      "sequence_tokens": 97,
+      "supervised_tokens": 96,
+      "cumulative_supervised_tokens": 30024,
+      "tokens_sha256": "47743dbc77b69b907ba20f2f5c21518b9db651eb76a1b1fff946a2f11a55f961"
+    },
+    {
+      "id": "ami-IN1008-02220",
+      "source_position": 239,
+      "source_text_sha256": "0dde9ff69aef1e183b8055a02567a38538444e55e4633a7d26830cd8bf15c8f2",
+      "sequence_tokens": 88,
+      "supervised_tokens": 87,
+      "cumulative_supervised_tokens": 30111,
+      "tokens_sha256": "c6f243da9eea23d02966129d91f701e80e179375cf1e92bce69cbf2b89b9c510"
+    },
+    {
+      "id": "ami-IN1008-02430",
+      "source_position": 240,
+      "source_text_sha256": "b1e1f838c2b2689fa4f09b2157a57802a0e1ae979a7f68efdcb352af6eca81b8",
+      "sequence_tokens": 95,
+      "supervised_tokens": 94,
+      "cumulative_supervised_tokens": 30205,
+      "tokens_sha256": "10f8667589bf469290b4b1b3bca2df3233e407dd4147feffb5ada18e6be3d821"
+    },
+    {
+      "id": "ami-IN1008-02490",
+      "source_position": 241,
+      "source_text_sha256": "0f900ecd980b72f55fe472b4f1c2a8b42c08af6ff57e0ec4e107aefb7b5a1876",
+      "sequence_tokens": 116,
+      "supervised_tokens": 115,
+      "cumulative_supervised_tokens": 30320,
+      "tokens_sha256": "fd981ba1bb00175603e6b2100b8a78f8e1bcc27ecb7c3a8e32304a57dcc3a87c"
+    },
+    {
+      "id": "ami-IN1008-02520",
+      "source_position": 242,
+      "source_text_sha256": "91de02d6520bf5dd441f3a6ac46ba3e518f658dd217315e0c18ea60edf10463b",
+      "sequence_tokens": 109,
+      "supervised_tokens": 108,
+      "cumulative_supervised_tokens": 30428,
+      "tokens_sha256": "607b75852531d2222b07b9808643cf0ee9e8cbb063e4cb3609ddaf342221b30e"
+    },
+    {
+      "id": "ami-IN1008-02610",
+      "source_position": 243,
+      "source_text_sha256": "981ecc6cdb1545292859829d9d226719caa7735f93fe0993bdcbacfe4cedfbb6",
+      "sequence_tokens": 122,
+      "supervised_tokens": 121,
+      "cumulative_supervised_tokens": 30549,
+      "tokens_sha256": "faf56d5ac0bd6d1837ce28011e8919c960596df9fcb0fdd1d88840a70c37e98b"
+    },
+    {
+      "id": "ami-IN1008-02760",
+      "source_position": 244,
+      "source_text_sha256": "233bf16ebe5515fa7149e7b08d144ca75950c2e34b833fa9de3deef2cd89cf44",
+      "sequence_tokens": 112,
+      "supervised_tokens": 111,
+      "cumulative_supervised_tokens": 30660,
+      "tokens_sha256": "4948630121ae7b16ff5047ea9fc788835137366891949972af96c2d9e7936338"
+    },
+    {
+      "id": "ami-IN1008-02850",
+      "source_position": 245,
+      "source_text_sha256": "599a20a0e260140c8d8f789b5ba8b1f24be900f8a3e536dfedd672d31120f451",
+      "sequence_tokens": 83,
+      "supervised_tokens": 82,
+      "cumulative_supervised_tokens": 30742,
+      "tokens_sha256": "a7387e0de600d2aba0d3765503360ed13b833116ff8d67e7a98e5c004bc42163"
+    },
+    {
+      "id": "ami-IN1008-03030",
+      "source_position": 246,
+      "source_text_sha256": "38e9f82ef97cd48f1aff4c363013aaf1772d44ad4486e80e7b2946c02b261cba",
+      "sequence_tokens": 104,
+      "supervised_tokens": 103,
+      "cumulative_supervised_tokens": 30845,
+      "tokens_sha256": "51503c536838da62efd62580647434c615efc48f93e01d61c44fe71e5c13cc83"
+    },
+    {
+      "id": "ami-IN1008-03090",
+      "source_position": 247,
+      "source_text_sha256": "5ed49ccc47b9a57970b5bb42d95bded9e8b2c8df984ff19ec509b371955a091d",
+      "sequence_tokens": 127,
+      "supervised_tokens": 126,
+      "cumulative_supervised_tokens": 30971,
+      "tokens_sha256": "e11f2fc39d33a43acf1b240cd89735e9dc8ad7e3e1e1b2f2f18e8042696004bd"
+    },
+    {
+      "id": "ami-IN1008-03240",
+      "source_position": 248,
+      "source_text_sha256": "0c8ff89145cc2c6447961c31fc4836728f3994cfd6cc48918d0ac318c781110e",
+      "sequence_tokens": 106,
+      "supervised_tokens": 105,
+      "cumulative_supervised_tokens": 31076,
+      "tokens_sha256": "00a03735df1407632fc7b3faf3ba7d6186b486d929040070f02e09149020e1d5"
+    },
+    {
+      "id": "ami-IN1009-00030",
+      "source_position": 249,
+      "source_text_sha256": "08b5eb96f15cfeca885b0a264d2f2b9146ddff486f174cdf2d75aaac33f73290",
+      "sequence_tokens": 102,
+      "supervised_tokens": 101,
+      "cumulative_supervised_tokens": 31177,
+      "tokens_sha256": "62ef83f62f98ee71099e5768a1dddb452fe95384365bb1c3992dcf4938c6e5ab"
+    },
+    {
+      "id": "ami-IN1009-00060",
+      "source_position": 250,
+      "source_text_sha256": "bbf9224904e9a8785228ba77acf37bd77abd54dbecf4457491672192528afc3b",
+      "sequence_tokens": 59,
+      "supervised_tokens": 58,
+      "cumulative_supervised_tokens": 31235,
+      "tokens_sha256": "3fa5b411e4976bc44f8234b77b7b0f220663bb5944751af861e09f52503bd649"
+    },
+    {
+      "id": "ami-IN1009-00150",
+      "source_position": 251,
+      "source_text_sha256": "c6a8f32ea9f259618ca611445c3be2a4be8266b02740f880327593cdc831cce1",
+      "sequence_tokens": 158,
+      "supervised_tokens": 157,
+      "cumulative_supervised_tokens": 31392,
+      "tokens_sha256": "1abdaaffe3e52368916f9424ce1e484237c723a54d4207c36ebae5a7260cef4b"
+    },
+    {
+      "id": "ami-IN1009-00180",
+      "source_position": 252,
+      "source_text_sha256": "fc96c90113451fb2213e63fcd8d9591867c84bdda9b1607f2720cc480e1ed535",
+      "sequence_tokens": 136,
+      "supervised_tokens": 135,
+      "cumulative_supervised_tokens": 31527,
+      "tokens_sha256": "b9f411bd2b2b399cc5e8457bb28a9c59a320ddbde6b992f88fa318e7f5a92256"
+    },
+    {
+      "id": "ami-IN1009-00210",
+      "source_position": 253,
+      "source_text_sha256": "afd7fbac157c81c7c5e06311e974dbcee10d04ac26560268dfb9cbd972f5bb7a",
+      "sequence_tokens": 119,
+      "supervised_tokens": 118,
+      "cumulative_supervised_tokens": 31645,
+      "tokens_sha256": "88485fe8931dd51a9b3012ea4c1f2a23942067aa130e760baef615ea0de7609b"
+    },
+    {
+      "id": "ami-IN1009-00270",
+      "source_position": 254,
+      "source_text_sha256": "83bfb8cabbb671b8c4f029a642cbf6390dc873430d58b5a00fe4ee1cbab33235",
+      "sequence_tokens": 79,
+      "supervised_tokens": 78,
+      "cumulative_supervised_tokens": 31723,
+      "tokens_sha256": "eb1a826d879e2f74757f24700fd9e8751c6596861eeff98890f5ec5aa389c399"
+    },
+    {
+      "id": "ami-IN1009-00360",
+      "source_position": 255,
+      "source_text_sha256": "0b71afb15f2d2ece6001eb501438440236a0418fe26b1bb81650a3eecee0fd61",
+      "sequence_tokens": 130,
+      "supervised_tokens": 129,
+      "cumulative_supervised_tokens": 31852,
+      "tokens_sha256": "afbc9bb004590a548c88d13ce51e01bc513039e3357409439ca89d74cafcb866"
+    },
+    {
+      "id": "ami-IN1009-00390",
+      "source_position": 256,
+      "source_text_sha256": "0f6ce7ba3207650bbe5bf9fbdb89a63c97e6b1a6a3b3cd147a1bcb66898a3acf",
+      "sequence_tokens": 133,
+      "supervised_tokens": 132,
+      "cumulative_supervised_tokens": 31984,
+      "tokens_sha256": "10a48d4d209b5aa78c2dd2458d175eb2f93d2ce226ce6cda8a44d82b25c6dfd6"
+    },
+    {
+      "id": "ami-IN1009-00420",
+      "source_position": 257,
+      "source_text_sha256": "8ff7710b731710c842d3ce207c4ea30294edac13c5371fac0d4ab894984fb7bd",
+      "sequence_tokens": 133,
+      "supervised_tokens": 132,
+      "cumulative_supervised_tokens": 32116,
+      "tokens_sha256": "aeba030703ac339f97c464e703aecab15c49689ac52417627cabb376a263f95b"
+    },
+    {
+      "id": "ami-IN1009-00480",
+      "source_position": 258,
+      "source_text_sha256": "ef761c5c2de23f45c733bd58da94cc9e7bfec27dc34346ccaccd55c6603e6823",
+      "sequence_tokens": 93,
+      "supervised_tokens": 92,
+      "cumulative_supervised_tokens": 32208,
+      "tokens_sha256": "1f11d0c7345c191f12e20e758e3569ced716507f99014a9c3cdb0aa494003c79"
+    },
+    {
+      "id": "ami-IN1009-00540",
+      "source_position": 259,
+      "source_text_sha256": "8f3f6b2e64c84aa8b1fbb69ebd7ba3c0f651ef5abb66bf20398a2e7e6a6f5d21",
+      "sequence_tokens": 96,
+      "supervised_tokens": 95,
+      "cumulative_supervised_tokens": 32303,
+      "tokens_sha256": "501150f0dd3297f52dd13c6d65cdaf90a5244f1e938c6c5362e07aa6cc875191"
+    },
+    {
+      "id": "ami-IN1009-00570",
+      "source_position": 260,
+      "source_text_sha256": "29c75ae1bd4796c495f5cd7b3bf87cbec86642e7e72cd72d2d3ed82c3ea9fa0b",
+      "sequence_tokens": 114,
+      "supervised_tokens": 113,
+      "cumulative_supervised_tokens": 32416,
+      "tokens_sha256": "7293d601b9cdd3fe93ca47b5a2e76e85cc72ed7c4e0bd7cf3f8e46b9bf5ce7d1"
+    },
+    {
+      "id": "ami-IN1009-00600",
+      "source_position": 261,
+      "source_text_sha256": "ce824ed8052d7b47c27d287114f8abc659123e89efa2316e0d78309c94952afa",
+      "sequence_tokens": 114,
+      "supervised_tokens": 113,
+      "cumulative_supervised_tokens": 32529,
+      "tokens_sha256": "04332c8b05977fd36673bd791ca2eeba53e45053b2064766ce39b215dd520431"
+    },
+    {
+      "id": "ami-IN1009-00630",
+      "source_position": 262,
+      "source_text_sha256": "7121079415757d406d596c1f169fa0c8e6fc6450412989b7aa49d372fbfd5cc5",
+      "sequence_tokens": 95,
+      "supervised_tokens": 94,
+      "cumulative_supervised_tokens": 32623,
+      "tokens_sha256": "454b8fd55f16f124e4f2c5e0a5ad0b5636898856afffdb1bb7adca248a9248b2"
+    },
+    {
+      "id": "ami-IN1009-00660",
+      "source_position": 263,
+      "source_text_sha256": "fa32810fe48c5ee74befdeabe872ad73815474bf87a4d16eb7507718ccc3298a",
+      "sequence_tokens": 112,
+      "supervised_tokens": 111,
+      "cumulative_supervised_tokens": 32734,
+      "tokens_sha256": "fa37bb614d6dd1d0f6cd7a461fcf763de838d136364c69961afd6afff31ec39b"
+    },
+    {
+      "id": "ami-IN1009-00810",
+      "source_position": 264,
+      "source_text_sha256": "a1cc73e9a38643a1daa3bad88445ab9cd6f2aac1b42a8c484a8029cdd51401ac",
+      "sequence_tokens": 129,
+      "supervised_tokens": 128,
+      "cumulative_supervised_tokens": 32862,
+      "tokens_sha256": "9f336642e721c600255fbcd95c4bec6dcf9ab4421df7ed56bcbe8f7adbc5d1f4"
+    },
+    {
+      "id": "ami-IN1009-00840",
+      "source_position": 265,
+      "source_text_sha256": "0d5b5df52e0256de789960f645add412714069c65b0325adc2e8e39e5b9ea8de",
+      "sequence_tokens": 141,
+      "supervised_tokens": 140,
+      "cumulative_supervised_tokens": 33002,
+      "tokens_sha256": "3d19d77be2dacc0d063805a99729a4208eef8f2f88f15801632665c36ae758f2"
+    },
+    {
+      "id": "ami-IN1009-00900",
+      "source_position": 266,
+      "source_text_sha256": "fd1a3278c3a59d730b133a8ca20996db571e6b940e699495759dfee7c681d369",
+      "sequence_tokens": 77,
+      "supervised_tokens": 76,
+      "cumulative_supervised_tokens": 33078,
+      "tokens_sha256": "f8ee13dde60d59a3d4bd4e8d81356f47a69af94090fcbbe5cfa024ce84506407"
+    },
+    {
+      "id": "ami-IN1009-00930",
+      "source_position": 267,
+      "source_text_sha256": "342df55d8370480daef7d4f0ec7db081c0bcad9d97f2c26f9b40b44aa52db938",
+      "sequence_tokens": 99,
+      "supervised_tokens": 98,
+      "cumulative_supervised_tokens": 33176,
+      "tokens_sha256": "5126024cf66e77897679c8c1841f3f7891ba8ee87861e62c5ee69f057d0661cb"
+    },
+    {
+      "id": "ami-IN1009-01020",
+      "source_position": 268,
+      "source_text_sha256": "b4caaaf28b3bdf36dda6661bd3bf1354a96c2416e06b847cef5d9ede3e20ebb8",
+      "sequence_tokens": 125,
+      "supervised_tokens": 124,
+      "cumulative_supervised_tokens": 33300,
+      "tokens_sha256": "50e3c4eb161d98413fc953c1509ada9e2f695d4f3e85ba7743801f60142e5a7a"
+    },
+    {
+      "id": "ami-IN1012-00840",
+      "source_position": 269,
+      "source_text_sha256": "075bdcb5d3067dfc752375d8642eb249ef78fa2bd9ec2ecbb59eb6e9bd635e9e",
+      "sequence_tokens": 146,
+      "supervised_tokens": 145,
+      "cumulative_supervised_tokens": 33445,
+      "tokens_sha256": "3419c5cd27fa8460266b422442860fb3e20147e4212d445c232b31e469fda8a8"
+    },
+    {
+      "id": "ami-IN1012-00900",
+      "source_position": 270,
+      "source_text_sha256": "5a067cee5af9e897fe2c6afd8d2d4d90b010f3fdff0381272d87fce224d65e42",
+      "sequence_tokens": 116,
+      "supervised_tokens": 115,
+      "cumulative_supervised_tokens": 33560,
+      "tokens_sha256": "83aa98d7a672c40d520541e6af51b03c26b6b66f6a9f0d951e6116e7064790ff"
+    },
+    {
+      "id": "ami-IN1012-00960",
+      "source_position": 271,
+      "source_text_sha256": "6164ce121d07766bf8fce2032af208f69d0cfa8f3b51acb90502e8f491716612",
+      "sequence_tokens": 131,
+      "supervised_tokens": 130,
+      "cumulative_supervised_tokens": 33690,
+      "tokens_sha256": "babe7fa1c784b61dd8b8b4c3748de26f865ed7eb14e780247128b6186d47e66e"
+    },
+    {
+      "id": "ami-IN1012-01050",
+      "source_position": 272,
+      "source_text_sha256": "a1a75ca3e24bf86741c70ea392a4be8806ba566d8757d80e2207dd477fc9e849",
+      "sequence_tokens": 135,
+      "supervised_tokens": 134,
+      "cumulative_supervised_tokens": 33824,
+      "tokens_sha256": "b9ae15e24021e4073290fbedb953f2891daa818f27628fe722eb7949f9549762"
+    },
+    {
+      "id": "ami-IN1012-01110",
+      "source_position": 273,
+      "source_text_sha256": "0b7d6cd3fb293ce71770211dcb99415002fd2de981c44d55b13e5b818bd9035a",
+      "sequence_tokens": 106,
+      "supervised_tokens": 105,
+      "cumulative_supervised_tokens": 33929,
+      "tokens_sha256": "88f35aecfa95a4c8dce0fd672aab8144e01ac12c5dc87c85bb040ebb449670fa"
+    },
+    {
+      "id": "ami-IN1012-01350",
+      "source_position": 274,
+      "source_text_sha256": "68c65e77aedf5af846809a4f15b7d2199aebc09d9ed3947899d151319cb8a1c7",
+      "sequence_tokens": 132,
+      "supervised_tokens": 131,
+      "cumulative_supervised_tokens": 34060,
+      "tokens_sha256": "0458fe1a01876a4cd84e141d6fe8e7802804d3602e590adc12d3c3a101606c39"
+    },
+    {
+      "id": "ami-IN1012-01410",
+      "source_position": 275,
+      "source_text_sha256": "611a0e99ee2613d04ea36f15a842a15c244a3c7c6d7de17c1e0087288602e494",
+      "sequence_tokens": 138,
+      "supervised_tokens": 137,
+      "cumulative_supervised_tokens": 34197,
+      "tokens_sha256": "1a11b7f5381e650787dc462884aee91a19d727c4fcf8e7b7de4b44999abcc09c"
+    },
+    {
+      "id": "ami-IN1012-01440",
+      "source_position": 276,
+      "source_text_sha256": "14c3f9bdec0848a5724e69404ff168f3918a23e6af875e385496d5aa64e01efc",
+      "sequence_tokens": 170,
+      "supervised_tokens": 169,
+      "cumulative_supervised_tokens": 34366,
+      "tokens_sha256": "b47011dbda94ab318974eb599aba62c78834d5cb1e31ed40af668bfc07c61630"
+    },
+    {
+      "id": "ami-IN1012-01470",
+      "source_position": 277,
+      "source_text_sha256": "28af1eff964c23e5357745b8790d19422a005d5171aa1cd57ed21c4173059610",
+      "sequence_tokens": 139,
+      "supervised_tokens": 138,
+      "cumulative_supervised_tokens": 34504,
+      "tokens_sha256": "c8aeba33b7bdf7ffb24cd996e54b70d73bead65fbce7fc3d2456ac1d0fcce3aa"
+    },
+    {
+      "id": "ami-IN1012-01500",
+      "source_position": 278,
+      "source_text_sha256": "86751001337e1d0bea13f8257fc40ae7810ea10cb2e36ffc80394d6adcd167c6",
+      "sequence_tokens": 215,
+      "supervised_tokens": 214,
+      "cumulative_supervised_tokens": 34718,
+      "tokens_sha256": "46a2287ea65d2a6c9aeed054ba6cbb77309db7d1903b633a38ff44e89cb4e2da"
+    },
+    {
+      "id": "ami-IN1012-01650",
+      "source_position": 279,
+      "source_text_sha256": "1dec0ebb14873a9eeea35a5c39cbc29b7f55095c725c59379ae94d8716b43ef0",
+      "sequence_tokens": 133,
+      "supervised_tokens": 132,
+      "cumulative_supervised_tokens": 34850,
+      "tokens_sha256": "2cd8b580bd22be531fc18a566e0396c7c4e519746fe61b9724b268d34d93234a"
+    },
+    {
+      "id": "ami-IN1012-01710",
+      "source_position": 280,
+      "source_text_sha256": "fc064b11b5b26f871dca6a4c8bc8a7e86dd16f0536becc0061139a6eb2e0ec42",
+      "sequence_tokens": 141,
+      "supervised_tokens": 140,
+      "cumulative_supervised_tokens": 34990,
+      "tokens_sha256": "fa45b1b4bb2da3a3a913c966eef2a9967ae571efe2a27a9832460b8b1bab2eac"
+    },
+    {
+      "id": "ami-IN1012-01830",
+      "source_position": 281,
+      "source_text_sha256": "fbfedb1bd8408136a3f326514a232073b4d9c43ca1eb55ef047b5a92f24dad52",
+      "sequence_tokens": 167,
+      "supervised_tokens": 166,
+      "cumulative_supervised_tokens": 35156,
+      "tokens_sha256": "26ff06ec9b3f5d66161b23903a0dfea1328924f528b3ad0a2f264b08291fffec"
+    },
+    {
+      "id": "ami-IN1012-02790",
+      "source_position": 282,
+      "source_text_sha256": "48cc5165a1c2d6510bf4cddf4613afa981a246e72153a68b150fcb325ae19491",
+      "sequence_tokens": 170,
+      "supervised_tokens": 169,
+      "cumulative_supervised_tokens": 35325,
+      "tokens_sha256": "97bb84871cf6d1c51d83114cd8ef4e694e4b62c8884571e7cd86000e2805fe63"
+    },
+    {
+      "id": "ami-EN2009d-00180",
+      "source_position": 283,
+      "source_text_sha256": "7be2db32a3aa815cfeabb1fbd468fa1052978f26dba98a0c17887fbb66f3962e",
+      "sequence_tokens": 125,
+      "supervised_tokens": 124,
+      "cumulative_supervised_tokens": 35449,
+      "tokens_sha256": "a47d6213dd7f4ea1f2fcacfe37351af4ff73fad16be5c7bdfffc0008de153379"
+    },
+    {
+      "id": "ami-EN2009d-00330",
+      "source_position": 284,
+      "source_text_sha256": "81b72513d565a60b4bc42b15e10b52573e37b9a32e71fe4f8091f4a701f66da2",
+      "sequence_tokens": 126,
+      "supervised_tokens": 125,
+      "cumulative_supervised_tokens": 35574,
+      "tokens_sha256": "df7cffb9b085177c52a45bb9d2d7cf78606c71e0db9ab55a230fd0135e36a6b7"
+    },
+    {
+      "id": "ami-EN2009d-00510",
+      "source_position": 285,
+      "source_text_sha256": "8d7d5c8ebd57f9718e0cee004c6b207fbf45e74c6f0d9a5fff13fa7b0c7925fe",
+      "sequence_tokens": 161,
+      "supervised_tokens": 160,
+      "cumulative_supervised_tokens": 35734,
+      "tokens_sha256": "5391018b77e8d12fbaec9cde6d39b9561bc6196001e7370fa3f19d03ef35428f"
+    },
+    {
+      "id": "ami-EN2009d-00630",
+      "source_position": 286,
+      "source_text_sha256": "26118fa3066f87ea82cca791fc6e2253e0757f57bf9d37d5fa6e65a7c65cdf20",
+      "sequence_tokens": 159,
+      "supervised_tokens": 158,
+      "cumulative_supervised_tokens": 35892,
+      "tokens_sha256": "a1ffb137277eab92819682b8d66d31e35b92eaeb71e2aa8e3e080a06bbb60b25"
+    },
+    {
+      "id": "ami-EN2009d-01080",
+      "source_position": 287,
+      "source_text_sha256": "b3c875191a4efaa8a5b2bf3fa3cf54cb38749fa626921c2035da68c8b030b7c7",
+      "sequence_tokens": 142,
+      "supervised_tokens": 141,
+      "cumulative_supervised_tokens": 36033,
+      "tokens_sha256": "7450e8e3b68c9e23724e1b2c86fd849048e69a95bd86b3fcfca4237c57527a9d"
+    },
+    {
+      "id": "ami-EN2009d-01410",
+      "source_position": 288,
+      "source_text_sha256": "23153651b43f1d5087d24860a97005e08609c4bdcd6e62adc3c0bfca79557051",
+      "sequence_tokens": 142,
+      "supervised_tokens": 141,
+      "cumulative_supervised_tokens": 36174,
+      "tokens_sha256": "61dcea449b66b98e0d80c4002c266d040cb8f1ab3c3dfbab59656b1d5c4b71a3"
+    },
+    {
+      "id": "ami-EN2009d-01530",
+      "source_position": 289,
+      "source_text_sha256": "7c4be311ec14eadc83b7a3b08bcc5c6c2f6fed909f9f8a809de820f63358576d",
+      "sequence_tokens": 195,
+      "supervised_tokens": 194,
+      "cumulative_supervised_tokens": 36368,
+      "tokens_sha256": "5f56dee0bd17b936e09411cc4de092eb2c97249dfaf6210dde438d63eb84b9d0"
+    },
+    {
+      "id": "ami-EN2009d-01800",
+      "source_position": 290,
+      "source_text_sha256": "beed431b4c6f799926e8dd99f75969f0185c88b823f55222ead032c95a6505b9",
+      "sequence_tokens": 170,
+      "supervised_tokens": 169,
+      "cumulative_supervised_tokens": 36537,
+      "tokens_sha256": "a5a77da94770d7f42d319a53380434fd82ff39760893e492abb7fdfd2c82b630"
+    },
+    {
+      "id": "ami-EN2009d-02700",
+      "source_position": 291,
+      "source_text_sha256": "42157746f4cb5f9fb8fd8623750f17fda622b7123bd2df6442404ae02378868c",
+      "sequence_tokens": 145,
+      "supervised_tokens": 144,
+      "cumulative_supervised_tokens": 36681,
+      "tokens_sha256": "0d8f4973d2052cec801d49db4bd4f710b36b31dc58733f2713bcecc2f0e84576"
+    },
+    {
+      "id": "ami-EN2009d-03000",
+      "source_position": 292,
+      "source_text_sha256": "7a16c7d4c78a677a77fef1627d430466393f3ab281f3060f647eb9624555858e",
+      "sequence_tokens": 146,
+      "supervised_tokens": 145,
+      "cumulative_supervised_tokens": 36826,
+      "tokens_sha256": "df7a504aaf33f8a944e0eea98fc002bb01ddfae58ea9ff09030e4d72e2761450"
+    },
+    {
+      "id": "ami-EN2009d-03120",
+      "source_position": 293,
+      "source_text_sha256": "c1598eef9a3b0787d6a197c06ef52f55b410c30a993233ca8b1cad2b0f3d8824",
+      "sequence_tokens": 171,
+      "supervised_tokens": 170,
+      "cumulative_supervised_tokens": 36996,
+      "tokens_sha256": "bf55b95faf3f48dc3e5f80d147b98582773dd9d336ea6c993bfb6ed39c05b1c1"
+    },
+    {
+      "id": "ami-EN2009d-03450",
+      "source_position": 294,
+      "source_text_sha256": "476f4e47eecc101f44cf2f19f6af84d63760d3a1971e007b16944b8020a21e57",
+      "sequence_tokens": 177,
+      "supervised_tokens": 176,
+      "cumulative_supervised_tokens": 37172,
+      "tokens_sha256": "66418d93b8b946147ba8d9776487fdde73e6953074c370b7d8c07091074ced56"
+    },
+    {
+      "id": "ami-EN2009d-03600",
+      "source_position": 295,
+      "source_text_sha256": "f2436746310e271729ada15de8a749be11039f0488cdd6244b55c7357a2701cb",
+      "sequence_tokens": 150,
+      "supervised_tokens": 149,
+      "cumulative_supervised_tokens": 37321,
+      "tokens_sha256": "7dc00d925d522f14154250c63c5f8358913d66f45dc2eb9a19765794d3c6eeec"
+    },
+    {
+      "id": "ami-EN2009d-03750",
+      "source_position": 296,
+      "source_text_sha256": "15038fbbd78928220ae5766252715d595012e6eb96e5f7abfde83a672fd320be",
+      "sequence_tokens": 117,
+      "supervised_tokens": 116,
+      "cumulative_supervised_tokens": 37437,
+      "tokens_sha256": "b7d391f2adc31e5d84514a0452a0c4d3b69d068faa01e8f82def8e38c9f2eea9"
+    },
+    {
+      "id": "ami-EN2009d-03840",
+      "source_position": 297,
+      "source_text_sha256": "837c50574ceef1982d330f929b15477d1387f59f35485b3392c367bbb9c7de7d",
+      "sequence_tokens": 130,
+      "supervised_tokens": 129,
+      "cumulative_supervised_tokens": 37566,
+      "tokens_sha256": "e331e6666001bd712dd886564e8fec5ad6f684acfa9f55bb537a61f4c9e31d8c"
+    },
+    {
+      "id": "ami-EN2009d-03930",
+      "source_position": 298,
+      "source_text_sha256": "b99ec4afa58bccfc6196a5aa6b8c5714c1f2ebe5cc11d51954e32d1f9583227c",
+      "sequence_tokens": 152,
+      "supervised_tokens": 151,
+      "cumulative_supervised_tokens": 37717,
+      "tokens_sha256": "cac1e24c771e85c228744f5aae5fa13e8bc748b69a9cc8eb8f6dfcd7d47503ca"
+    },
+    {
+      "id": "ami-EN2009d-03990",
+      "source_position": 299,
+      "source_text_sha256": "04b5f2e8f37767849bbdab78bea69d2c3d696d438bb84091ce3cdf84b9658c41",
+      "sequence_tokens": 84,
+      "supervised_tokens": 83,
+      "cumulative_supervised_tokens": 37800,
+      "tokens_sha256": "93189fe311f1f1565a5329acc1bf71ee461fda2502d6d2f2f754f8346425f99a"
+    },
+    {
+      "id": "ami-EN2009d-04290",
+      "source_position": 300,
+      "source_text_sha256": "2c465ed912b701583a39a28c38f471a1f461a4b905d07f40adf0b4ee6d1e41ee",
+      "sequence_tokens": 135,
+      "supervised_tokens": 134,
+      "cumulative_supervised_tokens": 37934,
+      "tokens_sha256": "26ff91870878c4b28c0e2ec5cb77e914ba65901fa3f0fdfd648a1f3aab0105a9"
+    },
+    {
+      "id": "ami-EN2009d-04470",
+      "source_position": 301,
+      "source_text_sha256": "06dcb41a9131cd79e1b5f7a47141a296bf33844a8e8b0e50e657200615233d30",
+      "sequence_tokens": 170,
+      "supervised_tokens": 169,
+      "cumulative_supervised_tokens": 38103,
+      "tokens_sha256": "039cdcd774d95b8aa599b4b9fd911f24800edfc07510ae4a68ed506d301b5e5d"
+    },
+    {
+      "id": "ami-EN2009d-04890",
+      "source_position": 302,
+      "source_text_sha256": "6a89215dc8f6cabde07f5aac66c0132b46a4f96b23f6f8d97bf7ae1acb278e7c",
+      "sequence_tokens": 172,
+      "supervised_tokens": 171,
+      "cumulative_supervised_tokens": 38274,
+      "tokens_sha256": "8d20e893e7e5f8396afa385cb39f5a76745aadb209a9322d5c6b80809b34456b"
+    },
+    {
+      "id": "ami-IN1013-00090",
+      "source_position": 303,
+      "source_text_sha256": "37e1cb75d2e164c6a8e6034a635dfac668fc7a5d1c886360a53a54e598906686",
+      "sequence_tokens": 107,
+      "supervised_tokens": 106,
+      "cumulative_supervised_tokens": 38380,
+      "tokens_sha256": "73b9837e95df802d61238fe7b4e8bb5ced58d8c04569ac2097624662fd4a47f4"
+    },
+    {
+      "id": "ami-IN1013-00120",
+      "source_position": 304,
+      "source_text_sha256": "356b4cb92427bac58ad7ffced0f772ba7d443aea852f88fd83b4ca34609cb8e0",
+      "sequence_tokens": 158,
+      "supervised_tokens": 157,
+      "cumulative_supervised_tokens": 38537,
+      "tokens_sha256": "fb5c7fac2d00821da3362eb01d9d07056a8c50f9fcc1d804b4729c623f03f3f7"
+    },
+    {
+      "id": "ami-IN1013-00300",
+      "source_position": 305,
+      "source_text_sha256": "665084978cbbf61d789e2b6312187bc1087d3743834b42ef8fe192b18ce3c731",
+      "sequence_tokens": 107,
+      "supervised_tokens": 106,
+      "cumulative_supervised_tokens": 38643,
+      "tokens_sha256": "4d2708dad603778ee817a4ec962ef19facc0641c0ecc34734ddc1294b4081291"
+    },
+    {
+      "id": "ami-IN1013-00540",
+      "source_position": 306,
+      "source_text_sha256": "4aab6c46421e909c48f6b6a4b239a5af79bbe0c424ddebc023e1acc77742d96f",
+      "sequence_tokens": 204,
+      "supervised_tokens": 203,
+      "cumulative_supervised_tokens": 38846,
+      "tokens_sha256": "d9896d20ad4fbefb3e9f3d1ef6232cf103b79e0c8896d5368a5474649a33d3aa"
+    },
+    {
+      "id": "ami-IN1013-00900",
+      "source_position": 307,
+      "source_text_sha256": "fca02321d9cee7ca0213254ce3ca247574a0ddd90695cb987e1d1e67143c09b3",
+      "sequence_tokens": 152,
+      "supervised_tokens": 151,
+      "cumulative_supervised_tokens": 38997,
+      "tokens_sha256": "eb56055821e001633f162b8bc3979b748371d1c3f46bd11d66ad6baa50b2b88d"
+    },
+    {
+      "id": "ami-IN1013-00930",
+      "source_position": 308,
+      "source_text_sha256": "1a1cc7b064782991d79b15c1ca5680de870114cc896b3d97a4d2276b7ffd0b8e",
+      "sequence_tokens": 145,
+      "supervised_tokens": 144,
+      "cumulative_supervised_tokens": 39141,
+      "tokens_sha256": "c00fa61f2e18f52cd277ddf7fb174b9f2e5933ee45d27aadd95ead1732a8ed74"
+    },
+    {
+      "id": "ami-IN1013-01020",
+      "source_position": 309,
+      "source_text_sha256": "3cdbd3aacf2ad138c2b9a03115064eebb7bdef7c61747e4dd109ac8d03c2f970",
+      "sequence_tokens": 111,
+      "supervised_tokens": 110,
+      "cumulative_supervised_tokens": 39251,
+      "tokens_sha256": "d4aa45712409939ff616603f960bf8a4efe2b0543928083eb2530dfc9bff2c2b"
+    },
+    {
+      "id": "ami-IN1013-01140",
+      "source_position": 310,
+      "source_text_sha256": "4e415c6c2b9de6eeea71f230ae8c0562d5e025459c142ca7cca990c6ca5e80e9",
+      "sequence_tokens": 112,
+      "supervised_tokens": 111,
+      "cumulative_supervised_tokens": 39362,
+      "tokens_sha256": "96892bc8d10279514f1f50c17ec429cfc7c929102fa28ed08f5d2ca864c75441"
+    },
+    {
+      "id": "ami-IN1013-01380",
+      "source_position": 311,
+      "source_text_sha256": "2f2d971e9fe33661ac2f61adbdc63e6e59414e8428d1a720855c14960771e822",
+      "sequence_tokens": 148,
+      "supervised_tokens": 147,
+      "cumulative_supervised_tokens": 39509,
+      "tokens_sha256": "169d90cf5eafea4b3763e8878dd885496098d9cc551ad3b6f17e6506025b284a"
+    },
+    {
+      "id": "ami-IN1013-01590",
+      "source_position": 312,
+      "source_text_sha256": "ac2894e7ddf4f7f678ed8b5d7c7c4473880007aa542b10dbd3c2097c57890136",
+      "sequence_tokens": 155,
+      "supervised_tokens": 154,
+      "cumulative_supervised_tokens": 39663,
+      "tokens_sha256": "67454d3597644d22a58b2772c4512d2071865c2866b13c3f206005522ac14ec7"
+    },
+    {
+      "id": "ami-IN1013-01710",
+      "source_position": 313,
+      "source_text_sha256": "31173bd0ee31748e14c3ba082d574313cd750bf187a4c2fb16a6eaae0320b870",
+      "sequence_tokens": 190,
+      "supervised_tokens": 189,
+      "cumulative_supervised_tokens": 39852,
+      "tokens_sha256": "a02453be59efa813818d4a11c7f27e9adcf5dea216ef48785dd816d1d7f37adb"
+    },
+    {
+      "id": "ami-IN1013-01800",
+      "source_position": 314,
+      "source_text_sha256": "6d4810a66d34c636bdedfd41c606ebcaca097b84f2a85d676ea54915021a1c4d",
+      "sequence_tokens": 151,
+      "supervised_tokens": 150,
+      "cumulative_supervised_tokens": 40002,
+      "tokens_sha256": "7ef07df9ed8ef6df36236ea8d1758ad84f93500925e7cae5d06f9c95f6116235"
+    },
+    {
+      "id": "ami-IN1013-01830",
+      "source_position": 315,
+      "source_text_sha256": "c328011ee2f7ba15718e46c45f04fec452c191a10fd62d5e8121a33cbbaebd17",
+      "sequence_tokens": 138,
+      "supervised_tokens": 137,
+      "cumulative_supervised_tokens": 40139,
+      "tokens_sha256": "54ceed3663d473662d82f00c4d94967dc740b64ba696c442d0dd6a66dc8c328b"
+    },
+    {
+      "id": "ami-IN1013-01890",
+      "source_position": 316,
+      "source_text_sha256": "282d2301d723a7af84c1fd9d5059d5d470942c88b68dbd499ec036f53a8ea112",
+      "sequence_tokens": 204,
+      "supervised_tokens": 203,
+      "cumulative_supervised_tokens": 40342,
+      "tokens_sha256": "20968240fea68dfab2adc22f7c886cd41f227101a47e7b0053e037c122027145"
+    },
+    {
+      "id": "ami-IN1013-02040",
+      "source_position": 317,
+      "source_text_sha256": "d1852ed8ccd504955731dd5613f334dd0fa487be6e3cecbb27ea9c6b51886aa6",
+      "sequence_tokens": 169,
+      "supervised_tokens": 168,
+      "cumulative_supervised_tokens": 40510,
+      "tokens_sha256": "0af5d6ce9aae3347b3ca594a748d710f99405e0881f31a1ebcb9d9018ab05260"
+    },
+    {
+      "id": "ami-IN1013-02460",
+      "source_position": 318,
+      "source_text_sha256": "324a5e2ceacefc3375c4215e0cb7b6a1a8dec88ad2086f9e62445733116a9280",
+      "sequence_tokens": 173,
+      "supervised_tokens": 172,
+      "cumulative_supervised_tokens": 40682,
+      "tokens_sha256": "9c115d8e77bf78f65c03bcb9ea103b6c4478fd002621811c52a3ef1749d1f016"
+    },
+    {
+      "id": "ami-IN1013-02790",
+      "source_position": 319,
+      "source_text_sha256": "afe3bc44dcc46165b0d5bc0c1bc2a1ccaa17f7e7a355804bdcb949f21d4b79b2",
+      "sequence_tokens": 144,
+      "supervised_tokens": 143,
+      "cumulative_supervised_tokens": 40825,
+      "tokens_sha256": "c5fb183e7a88e613b6d9ed4fe9070c5ad569bd98d40f1c88e612c125d10aed26"
+    },
+    {
+      "id": "ami-IN1013-02820",
+      "source_position": 320,
+      "source_text_sha256": "dfe7188f5fd98f69b8318c45a559d69ba7d3c3ba17f4654783c716d752bae1ed",
+      "sequence_tokens": 202,
+      "supervised_tokens": 201,
+      "cumulative_supervised_tokens": 41026,
+      "tokens_sha256": "d5461c44af041ec5c96789278ca1265164c8442bcad0c2ec1a7aec10f07aa53c"
+    }
+  ],
+  "heldout_order": [
+    {
+      "id": "ami-EN2002a-00120",
+      "source_position": null,
+      "source_text_sha256": "7ff7dde7ed575accd696de8ad2954fe1f068d01eecf605003a135ad430f436a8",
+      "sequence_tokens": 144,
+      "supervised_tokens": 143,
+      "cumulative_supervised_tokens": 143,
+      "tokens_sha256": "fb5997545a29086831cd318354810b61d670327e99a7da1521491ad8cf83847b"
+    },
+    {
+      "id": "ami-EN2002a-00330",
+      "source_position": null,
+      "source_text_sha256": "a7c4c7541de93388b2cc5daca15221dd1e8e377ccea1e8c6cea613d6d3b91547",
+      "sequence_tokens": 183,
+      "supervised_tokens": 182,
+      "cumulative_supervised_tokens": 325,
+      "tokens_sha256": "4a5b57a18d4978dc15322e98f72f98f2ac2d4da37b86199e95b8eed45772cb30"
+    },
+    {
+      "id": "ami-EN2002a-00630",
+      "source_position": null,
+      "source_text_sha256": "8c158a777c8df6714f9eebeb7d1e0bb415e80fc5a572e8da61ff4ed8a61abeea",
+      "sequence_tokens": 203,
+      "supervised_tokens": 202,
+      "cumulative_supervised_tokens": 527,
+      "tokens_sha256": "6f02970c4e324a982c5c7bdb595dd6058ce3b238537cfeea337e88581ffd6376"
+    },
+    {
+      "id": "ami-EN2002a-01050",
+      "source_position": null,
+      "source_text_sha256": "0f104f163acb6d3f5a774a72dfaa51c27e96f6b595cc4cbbe527b843575fa02f",
+      "sequence_tokens": 170,
+      "supervised_tokens": 169,
+      "cumulative_supervised_tokens": 696,
+      "tokens_sha256": "d9dd6b1adb7841495ae7907969f113ac6183a086bebca3111bc93c441c057a96"
+    },
+    {
+      "id": "ami-EN2002a-01260",
+      "source_position": null,
+      "source_text_sha256": "8d935ea4821e72c8917e20754d59a4f2d9ca0eef80b2361af0a4803ab24e3070",
+      "sequence_tokens": 165,
+      "supervised_tokens": 164,
+      "cumulative_supervised_tokens": 860,
+      "tokens_sha256": "d53747a7f78ad6e4df94a98f1e32745cb3f38ca2178e4561f616766280c0ce87"
+    },
+    {
+      "id": "ami-EN2002a-01770",
+      "source_position": null,
+      "source_text_sha256": "c9b67112afab8a122f36d95f6f457b8dde94607d1fb05419bb1f3ad743cfbeec",
+      "sequence_tokens": 165,
+      "supervised_tokens": 164,
+      "cumulative_supervised_tokens": 1024,
+      "tokens_sha256": "7b0b5b0b21ba514a5a0a9a0a05586cc2778590a023b0cdafdea073e523946dec"
+    },
+    {
+      "id": "ami-EN2002b-00540",
+      "source_position": null,
+      "source_text_sha256": "d2a0f21f51ffc349c7ec1220fa2ed50caa18ba03df15839b8efbfe834509fa0a",
+      "sequence_tokens": 116,
+      "supervised_tokens": 115,
+      "cumulative_supervised_tokens": 1139,
+      "tokens_sha256": "ffbd0e728b901cf2252fec191344831da503a26a0614875a1b53231d5204cb60"
+    },
+    {
+      "id": "ami-EN2002b-01020",
+      "source_position": null,
+      "source_text_sha256": "4e12b3e453969c52e06620e491099aedd0c3e1da9361b3ebbe36ff9732733a6c",
+      "sequence_tokens": 158,
+      "supervised_tokens": 157,
+      "cumulative_supervised_tokens": 1296,
+      "tokens_sha256": "dd7ce7a4153807fd1133135d3ba7d60380cacf9ebc0104d8518a11a7d529d13e"
+    },
+    {
+      "id": "ami-EN2002b-01260",
+      "source_position": null,
+      "source_text_sha256": "a97a72aba9362a1f5347e57deb82f5d2799c866e1772c5f3645cf73aa508a9e5",
+      "sequence_tokens": 181,
+      "supervised_tokens": 180,
+      "cumulative_supervised_tokens": 1476,
+      "tokens_sha256": "c0d70135f408bc7c54848d44c3b33c78d46fa08d8542e3b404ceeeba433243ec"
+    },
+    {
+      "id": "ami-EN2002b-01410",
+      "source_position": null,
+      "source_text_sha256": "65b0c32b9897d47f419cea8c09383fe9ca0aafba374da5b01eb6792b06fb6862",
+      "sequence_tokens": 166,
+      "supervised_tokens": 165,
+      "cumulative_supervised_tokens": 1641,
+      "tokens_sha256": "7fa564606d9a4b73f991157bc2c37d824f8c2c4093003e576c067deb73e1af90"
+    },
+    {
+      "id": "ami-EN2002b-01530",
+      "source_position": null,
+      "source_text_sha256": "57a3ae3400f5863c1d783af133da48796ecaace2849d45219446e03b901ef21c",
+      "sequence_tokens": 129,
+      "supervised_tokens": 128,
+      "cumulative_supervised_tokens": 1769,
+      "tokens_sha256": "01c54270c20ef7082e2771c2a74ba3003c8502412e037bbaf73d28fff50e59ed"
+    },
+    {
+      "id": "ami-EN2002d-00450",
+      "source_position": null,
+      "source_text_sha256": "6db85044ccd2deaba1cb5acb1d640c37f354ff65af638b8bc8383914cd49b8b5",
+      "sequence_tokens": 150,
+      "supervised_tokens": 149,
+      "cumulative_supervised_tokens": 1918,
+      "tokens_sha256": "b6d36bb48165d4d41523d6b5d313808074746cc7960a7482eb8fdb530182bdbf"
+    },
+    {
+      "id": "ami-EN2002d-00660",
+      "source_position": null,
+      "source_text_sha256": "dc94436c407d4189da76c2406efd001cde517ee33b04e1dd0711706b87e91385",
+      "sequence_tokens": 219,
+      "supervised_tokens": 218,
+      "cumulative_supervised_tokens": 2136,
+      "tokens_sha256": "85757ff4b29b337660b61fbb9d344d92674a00b6f8ddb566858a5de4b7e9343b"
+    },
+    {
+      "id": "ami-EN2002d-01710",
+      "source_position": null,
+      "source_text_sha256": "0f0020653b851a08fe0688efd1980cc9868412cfcd699e4b464fae4fb1c018e5",
+      "sequence_tokens": 117,
+      "supervised_tokens": 116,
+      "cumulative_supervised_tokens": 2252,
+      "tokens_sha256": "28001626a74fa857ca82cb9ac1795c93dab7c8bb3320efb10ad509bfe627bf2a"
+    },
+    {
+      "id": "ami-EN2002d-01890",
+      "source_position": null,
+      "source_text_sha256": "0002b4cb3fdf1fc900d26ab527d2abb84b5ccdbd70921892733382eb5fc88038",
+      "sequence_tokens": 152,
+      "supervised_tokens": 151,
+      "cumulative_supervised_tokens": 2403,
+      "tokens_sha256": "c7301d00345db48fafa5c366297c1e7e80d7d2ad5392905ff0645a32456bf59e"
+    },
+    {
+      "id": "ami-EN2002d-01950",
+      "source_position": null,
+      "source_text_sha256": "4d7f6b17d6b56bc49bca228c6ed00c683245f8b2f5024b868f1b6c2a0f427d67",
+      "sequence_tokens": 137,
+      "supervised_tokens": 136,
+      "cumulative_supervised_tokens": 2539,
+      "tokens_sha256": "bac5fd5ea7cfad77516d0f1365b04df71701b4534ea1fcff274debd5bf1a5a0d"
+    }
+  ],
+  "training_tokens_sha256": "bd9c6f6e153956a193f454831f4fd4a44f8a7a67a1072718c80ad763c4fd72c3",
+  "heldout_tokens_sha256": "3eecd938efa69074a608dc0ec45a84726d6cd8664b45e7223aeebf53b1384ac2",
+  "audit": {
+    "training": {
+      "windows": 320,
+      "supervised_tokens": 41026,
+      "min": 55,
+      "median": 132.0,
+      "p95_nearest_rank": 177,
+      "max": 251,
+      "max_context_fraction": 0.00191497802734375,
+      "longest": [
+        {
+          "id": "ami-EN2006b-02250",
+          "source_position": 138,
+          "source_text_sha256": "1ddc618c7c46f00ced6df29e95926a2346ea282a62a2dcffc28ef6bb1966fc4b",
+          "sequence_tokens": 251,
+          "supervised_tokens": 250,
+          "cumulative_supervised_tokens": 17260,
+          "tokens_sha256": "3717fe451b293492accbaa7343067b0cb16e7f39dd92d4a9c713565db1d51f5a"
+        },
+        {
+          "id": "ami-IN1012-01500",
+          "source_position": 278,
+          "source_text_sha256": "86751001337e1d0bea13f8257fc40ae7810ea10cb2e36ffc80394d6adcd167c6",
+          "sequence_tokens": 215,
+          "supervised_tokens": 214,
+          "cumulative_supervised_tokens": 34718,
+          "tokens_sha256": "46a2287ea65d2a6c9aeed054ba6cbb77309db7d1903b633a38ff44e89cb4e2da"
+        },
+        {
+          "id": "ami-IN1002-01470",
+          "source_position": 157,
+          "source_text_sha256": "84c560dc9aed636cd29b1dd5c674107a81608ebf0630d5d43a498523b9d234a3",
+          "sequence_tokens": 207,
+          "supervised_tokens": 206,
+          "cumulative_supervised_tokens": 19363,
+          "tokens_sha256": "7f4be75b22ab491c8877720c7c3a977ca46247161f545dfb0dd1796b0453bf00"
+        },
+        {
+          "id": "ami-IN1007-00750",
+          "source_position": 224,
+          "source_text_sha256": "11e72daddecdfff15643b3d2c2a9305acb7c6527602cecdd243c421f23cea20d",
+          "sequence_tokens": 207,
+          "supervised_tokens": 206,
+          "cumulative_supervised_tokens": 28427,
+          "tokens_sha256": "d1257a6dad6c993938de7577822148053bfa62dde49db2c5268d759601172621"
+        },
+        {
+          "id": "ami-IN1013-00540",
+          "source_position": 306,
+          "source_text_sha256": "4aab6c46421e909c48f6b6a4b239a5af79bbe0c424ddebc023e1acc77742d96f",
+          "sequence_tokens": 204,
+          "supervised_tokens": 203,
+          "cumulative_supervised_tokens": 38846,
+          "tokens_sha256": "d9896d20ad4fbefb3e9f3d1ef6232cf103b79e0c8896d5368a5474649a33d3aa"
+        }
+      ],
+      "truncated": 0,
+      "padded": 0
+    },
+    "heldout": {
+      "windows": 16,
+      "supervised_tokens": 2539,
+      "min": 116,
+      "median": 161.5,
+      "p95_nearest_rank": 219,
+      "max": 219,
+      "max_context_fraction": 0.00167083740234375,
+      "longest": [
+        {
+          "id": "ami-EN2002d-00660",
+          "source_position": null,
+          "source_text_sha256": "dc94436c407d4189da76c2406efd001cde517ee33b04e1dd0711706b87e91385",
+          "sequence_tokens": 219,
+          "supervised_tokens": 218,
+          "cumulative_supervised_tokens": 2136,
+          "tokens_sha256": "85757ff4b29b337660b61fbb9d344d92674a00b6f8ddb566858a5de4b7e9343b"
+        },
+        {
+          "id": "ami-EN2002a-00630",
+          "source_position": null,
+          "source_text_sha256": "8c158a777c8df6714f9eebeb7d1e0bb415e80fc5a572e8da61ff4ed8a61abeea",
+          "sequence_tokens": 203,
+          "supervised_tokens": 202,
+          "cumulative_supervised_tokens": 527,
+          "tokens_sha256": "6f02970c4e324a982c5c7bdb595dd6058ce3b238537cfeea337e88581ffd6376"
+        },
+        {
+          "id": "ami-EN2002a-00330",
+          "source_position": null,
+          "source_text_sha256": "a7c4c7541de93388b2cc5daca15221dd1e8e377ccea1e8c6cea613d6d3b91547",
+          "sequence_tokens": 183,
+          "supervised_tokens": 182,
+          "cumulative_supervised_tokens": 325,
+          "tokens_sha256": "4a5b57a18d4978dc15322e98f72f98f2ac2d4da37b86199e95b8eed45772cb30"
+        },
+        {
+          "id": "ami-EN2002b-01260",
+          "source_position": null,
+          "source_text_sha256": "a97a72aba9362a1f5347e57deb82f5d2799c866e1772c5f3645cf73aa508a9e5",
+          "sequence_tokens": 181,
+          "supervised_tokens": 180,
+          "cumulative_supervised_tokens": 1476,
+          "tokens_sha256": "c0d70135f408bc7c54848d44c3b33c78d46fa08d8542e3b404ceeeba433243ec"
+        },
+        {
+          "id": "ami-EN2002a-01050",
+          "source_position": null,
+          "source_text_sha256": "0f104f163acb6d3f5a774a72dfaa51c27e96f6b595cc4cbbe527b843575fa02f",
+          "sequence_tokens": 170,
+          "supervised_tokens": 169,
+          "cumulative_supervised_tokens": 696,
+          "tokens_sha256": "d9dd6b1adb7841495ae7907969f113ac6183a086bebca3111bc93c441c057a96"
+        }
+      ],
+      "truncated": 0,
+      "padded": 0
+    }
+  }
+}

@@ -6,7 +6,14 @@ sha256sum --check bundle.sha256
 mkdir -p work payload results checkpoint
 tar -xzf source.tar.gz -C work
 tar -xzf payload.tar.gz -C payload
-cmp payload/manifest.json work/experiments/gemma/protocol.json
+if cmp -s payload/manifest.json work/experiments/gemma/protocol.json; then
+  module=experiments.gemma.validate
+  input=/payload/manifest.json
+else
+  test -s payload/schedule.json && test -s payload/heldout.json
+  module=experiments.gemma.e01.run
+  input=/payload
+fi
 cp source-revision bundle.sha256 results/
 cp work/infra/gemma/model.sha256 results/model.sha256
 cp payload/manifest.json results/input-manifest.json
@@ -37,4 +44,4 @@ sudo docker run --rm --network none --gpus device=0 --user "$(id -u):$(id -g)" -
   -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e OMP_NUM_THREADS=2 \
   -v "$PWD/work:/work:ro" -v "$PWD/checkpoint:/checkpoint:ro" \
   -v "$PWD/payload:/payload:ro" -v "$PWD/results:/results" \
-  reelgpt:gemma-validation python -m experiments.gemma.validate /checkpoint /payload/manifest.json /results
+  reelgpt:gemma-validation python -m "$module" /checkpoint "$input" /results

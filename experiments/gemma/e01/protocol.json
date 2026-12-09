@@ -1,0 +1,23 @@
+{
+  "experiment": "gemma-e01-ami-chronological",
+  "seeds": [42, 43],
+  "checkpoints": [0, 50, 100, 200, 320],
+  "training": "Gemma G1 settings and raw BOS/EOS; one chronological window per AdamW step",
+  "smoke": {
+    "windows": 4,
+    "cut": 2,
+    "comparison": "exact",
+    "peak_reserved_limit_gib": 18
+  },
+  "evaluation": {
+    "attention": "sdpa",
+    "batch_size": 16,
+    "long_decode": {
+      "subset": "experiments/ami/reversal/subset.json",
+      "limits": [64, 256],
+      "checkpoints": ["base", "seed-42-final", "seed-43-final"]
+    }
+  },
+  "estimated_reserved_gib": 12.0,
+  "authority": "Private CC BY 4.0 AMI manual transcripts and the original held-out windows"
+}
