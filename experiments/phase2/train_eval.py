@@ -11,12 +11,13 @@ import resource
 import subprocess
 import time
 from collections.abc import Callable
+from inspect import signature
 from pathlib import Path
 from typing import Any
 
 import torch
 from peft import LoraConfig, PeftModel, get_peft_model
-from transformers import AutoModelForCausalLM, AutoTokenizer, GenerationConfig
+from transformers import AutoModelForCausalLM, AutoTokenizer, GenerationConfig, GenerationMixin
 
 from experiments.longitudinal.train_eval import (
     CHAT_ASSOC_SUFFIX,
@@ -241,6 +242,10 @@ def generate_batch_phase2(
     preserve_raw: bool = False,
 ) -> list[dict[str, Any]]:
     results: list[dict[str, Any]] = []
+    # Transformers 5 removed the GenerationMixin argument used by the historical runtime.
+    generation_options = {}
+    if "use_model_defaults" in signature(GenerationMixin.generate).parameters:
+        generation_options["use_model_defaults"] = False
     prev_padding = tokenizer.padding_side
     pad_id = tokenizer.pad_token_id if tokenizer.pad_token_id is not None else tokenizer.eos_token_id
     try:
@@ -267,9 +272,9 @@ def generate_batch_phase2(
                 rng_devices = [device.index or 0] if device.type == "cuda" else []
                 with torch.random.fork_rng(devices=rng_devices):
                     torch.manual_seed(sample_seed + start)
-                    out = model.generate(**batch, generation_config=generation_config, use_model_defaults=False)
+                    out = model.generate(**batch, generation_config=generation_config, **generation_options)
             else:
-                out = model.generate(**batch, generation_config=generation_config, use_model_defaults=False)
+                out = model.generate(**batch, generation_config=generation_config, **generation_options)
             prompt_width = batch["input_ids"].shape[1]
             for completion in out[:, prompt_width:]:
                 results.append(_decode_completion(tokenizer, completion.tolist(), eos_ids, preserve_raw=preserve_raw))
