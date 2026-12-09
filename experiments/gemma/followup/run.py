@@ -12,10 +12,13 @@ from transformers import AutoProcessor, GenerationConfig
 from experiments.gemma.e01.prepare import G1, PROBES, SUBSET, verify_metadata
 from experiments.gemma.e01.run import GemmaChatTokenizer
 from experiments.gemma.followup.prepare import PROTOCOL, WORKER_NAMES
-from experiments.gemma.validate import check_trainables, inject_adapter, load_foundation, memory, read_json, sync_time
+from experiments.gemma.validate import (
+    adapter_digest, check_trainables, inject_adapter, load_foundation, memory, optimizer_snapshot, read_json, sync_time,
+)
 from experiments.longitudinal.train_eval import resolve_eos_ids
-from experiments.phase2.train_eval import generate_batch_phase2
+from experiments.phase2.train_eval import generate_batch_phase2, make_optimizer
 from reelgpt.run import digest, write_json
+from reelgpt.train import frozen_digest
 
 
 def followup_selection(prompts, model_rows, threshold):
@@ -64,61 +67,100 @@ def synthetic_sequence(tokenizer, fixture, length):
 
 
 def memory_diagnostic(model_dir, tokenizer, lock, spec, out, context):
-    if spec["optimizer_updates"] != 0:
-        raise ValueError("Shape preflight permits no optimiser updates")
+    if (spec["optimizer_updates_per_arm"], spec["batch_size"], spec["gradient_accumulation_steps"]) != (1, 1, 1):
+        raise ValueError("Expected one sequential update per shape")
     torch.manual_seed(spec["seed"])
     torch.use_deterministic_algorithms(True)
     torch.backends.cuda.matmul.allow_tf32 = False
     base, seconds = load_foundation(model_dir, spec["attention"])
-    if str(base.dtype) != "torch.bfloat16":
+    if str(base.dtype) != "torch.bfloat16" or spec["dtype"] != "bfloat16":
         raise ValueError("Unexpected foundation dtype")
     baseline = memory()
     g1 = read_json(G1)
     model, params = inject_adapter(base, g1["lora"], lock["foundation"]["revision"])
-    check_trainables(model, g1["lora"]["expected_trainable_parameters"])
+    trainable_names = check_trainables(model, g1["lora"]["expected_trainable_parameters"])
+    frozen_before = frozen_digest(model)
+    optimizer = make_optimizer(model, g1["training"]["learning_rate"])
     model.train()
     results = {}
+    completed_updates = 0
     for arm, shape in lock["shapes"].items():
         length = shape["sequence_tokens"]
         if length > context:
             raise ValueError(f"Arm {arm} exceeds the actual model context")
         ids, labels = synthetic_sequence(tokenizer, spec["fixture"], length)
-        model.zero_grad(set_to_none=True)
+        print(f"Measuring arm {arm}: {length} tokens", flush=True)
+        optimizer.zero_grad(set_to_none=True)
+        before = adapter_digest(model)
         torch.cuda.empty_cache()
         torch.cuda.reset_peak_memory_stats()
-        progress = {"forward_complete": False, "backward_complete": False}
+        progress = {"forward_complete": False, "backward_complete": False, "optimizer_step_complete": False}
+        phase = "input"
         loss = None
         x = torch.tensor([ids], device="cuda")
         y = torch.tensor([labels], device="cuda")
         try:
+            phase = "forward"
             start = sync_time()
             loss = model(input_ids=x, labels=y, use_cache=False).loss
-            progress["forward_s"] = sync_time() - start
+            after_forward = sync_time()
+            progress["forward_s"] = after_forward - start
             progress["forward_complete"] = True
+            progress["loss"] = loss.item()
+            if not math.isfinite(progress["loss"]):
+                progress["failure"] = "nonfinite_loss"
+                continue
+            phase = "backward"
             loss.backward()
-            progress["forward_backward_s"] = sync_time() - start
+            after_backward = sync_time()
+            progress["backward_s"] = after_backward - after_forward
             progress["backward_complete"] = True
-            progress["tokens_per_second"] = (length - 1) / progress["forward_backward_s"]
-            progress["finite_loss"] = math.isfinite(loss.item())
+            phase = "adamw_step"
+            optimizer.step()
+            after_step = sync_time()
+            progress["optimizer_step_s"] = after_step - after_backward
+            progress["optimizer_step_complete"] = True
+            progress["update_s"] = after_step - start
+            progress["tokens_per_second"] = (length - 1) / progress["update_s"]
+            completed_updates += 1
         except torch.OutOfMemoryError as exc:
             progress["oom"] = str(exc)
+            progress["failed_phase"] = phase
         finally:
+            peaks = memory()
+            moments = optimizer_snapshot(model, optimizer) if progress["optimizer_step_complete"] else None
             results[arm] = {
-                **shape, **progress, **memory(), "sequence_shape": list(x.shape),
+                **shape, **progress, **peaks, "sequence_shape": list(x.shape),
                 "supervised_tokens_in_fixture": length - 1, "pad_tokens": 0, "truncated_tokens": 0,
+                "adapter_changed": before != adapter_digest(model), "optimizer_state": moments,
+                "cumulative_completed_updates": completed_updates,
             }
             del loss, x, y
+            write_json(out / "shape-progress.json", results)
+        if progress.get("failed_phase") == "adamw_step":
+            # AdamW may have changed some tensors before failing.
+            break
+    frozen_after = frozen_digest(model)
     reserved = spec["reserved_limit_gib"] * 1024**3
     for row in results.values():
-        row["shape_gate"] = bool(row["backward_complete"] and row["finite_loss"]
-                                 and row["gpu_peak_reserved_bytes"] <= reserved)
+        state = row["optimizer_state"]
+        row["update_verified"] = bool(row["optimizer_step_complete"] and row["adapter_changed"] and state
+                                      and state["slots"] == len(trainable_names)
+                                      and state["steps"] == [row["cumulative_completed_updates"]])
+        row["shape_gate"] = row["update_verified"] and row["gpu_peak_reserved_bytes"] <= reserved
     write_json(out / "shape-memory.json", {
         "arm_results": results, "context_limit": context, "initial_load_s": seconds, "initial_memory": baseline,
-        "parameters": params, "settings": spec, "all_shape_gates_pass": all(r["shape_gate"] for r in results.values()),
+        "parameters": params, "settings": spec, "optimizer_class": type(optimizer).__name__,
+        "optimizer_config": optimizer.defaults, "foundation_sha256_before": frozen_before,
+        "foundation_sha256_after": frozen_after, "foundation_unchanged": frozen_before == frozen_after,
+        "all_shape_gates_pass": frozen_before == frozen_after and len(results) == len(lock["shapes"])
+                                and all(r["shape_gate"] for r in results.values()),
         "deterministic_algorithms": True, "tf32_matmul": False,
         "cublas_workspace_config": os.environ["CUBLAS_WORKSPACE_CONFIG"],
         "device": torch.cuda.get_device_name(), "torch": str(torch.__version__),
     })
+    if frozen_before != frozen_after:
+        raise RuntimeError("Synthetic probe changed frozen foundation weights")
 
 
 def generate_set(model, tokenizer, cases, ids, cap, batch, system):
@@ -183,6 +225,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("model_dir", "payload", "output"):
         parser.add_argument(name, type=Path)
+    parser.add_argument("--mode", required=True, choices=("decode", "memory"))
     args = parser.parse_args()
     os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
     torch.set_num_threads(2)
@@ -195,11 +238,12 @@ def main():
     tokenizer = GemmaChatTokenizer(AutoProcessor.from_pretrained(
         args.model_dir, local_files_only=True, trust_remote_code=False,
     ).tokenizer)
-    memory_diagnostic(args.model_dir, tokenizer, lock, protocol["memory"], args.output, context)
-    torch.cuda.empty_cache()
-    torch.use_deterministic_algorithms(False)
-    decode(args.model_dir, args.payload, lock, tokenizer, protocol["decode"], args.output, context)
+    if args.mode == "decode":
+        decode(args.model_dir, args.payload, lock, tokenizer, protocol["decode"], args.output, context)
+    else:
+        memory_diagnostic(args.model_dir, tokenizer, lock, protocol["memory"], args.output, context)
     write_json(args.output / "completed.json", {
+        "mode": args.mode,
         "source_revision": os.environ["REELGPT_SOURCE_REVISION"], "manifest_sha256": digest(args.payload / "manifest.json"),
     })
 

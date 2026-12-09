@@ -9,7 +9,7 @@ tar -xzf payload.tar.gz -C payload
 if cmp -s payload/manifest.json work/experiments/gemma/protocol.json; then
   module=experiments.gemma.validate
   input=/payload/manifest.json
-elif python3 -c 'import json, sys; sys.exit(json.load(open("payload/manifest.json")).get("experiment") != "gemma-e01-decode-e02-shape-preflight")'; then
+elif python3 -c 'import json, sys; sys.exit(json.load(open("payload/manifest.json")).get("experiment") != "gemma-e01-decode-e02-synthetic-update")'; then
   module=experiments.gemma.followup.run
   input=/payload
 else
@@ -42,9 +42,25 @@ wait "$build"
 wait "$fetch"
 sudo docker image inspect reelgpt:gemma-validation --format '{{.Id}}' > results/image-id.txt
 sudo docker run --rm --network none reelgpt:gemma-validation uv pip freeze > results/python-versions.txt
-sudo docker run --rm --network none --gpus device=0 --user "$(id -u):$(id -g)" -w /work \
+run_gemma() {
+  sudo docker run --rm --network none --gpus device=0 --user "$(id -u):$(id -g)" -w /work \
   -e "REELGPT_SOURCE_REVISION=$(cat source-revision)" -e HOME=/tmp \
   -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e OMP_NUM_THREADS=2 \
   -v "$PWD/work:/work:ro" -v "$PWD/checkpoint:/checkpoint:ro" \
   -v "$PWD/payload:/payload:ro" -v "$PWD/results:/results" \
-  reelgpt:gemma-validation python -m "$module" /checkpoint "$input" /results
+  reelgpt:gemma-validation python -m "$module" /checkpoint "$input" "$@"
+}
+if [[ $module == experiments.gemma.followup.run ]]; then
+  mkdir results/e01-decode results/e02-memory
+  status=0
+  echo 'Running E01 decoding'
+  run_gemma /results/e01-decode --mode decode > results/e01-decode/process.log 2>&1 || status=$?
+  printf '%s\n' "$status" > results/e01-decode/status
+  memory_status=0
+  echo 'Running E02 synthetic memory check'
+  run_gemma /results/e02-memory --mode memory > results/e02-memory/process.log 2>&1 || memory_status=$?
+  printf '%s\n' "$memory_status" > results/e02-memory/status
+  (( status == 0 && memory_status == 0 ))
+else
+  run_gemma /results
+fi

@@ -61,7 +61,7 @@ def prepare(previous, destination):
         "models": models,
         "shapes": longest_inputs(matrix),
         "context_limit": matrix["training"]["model_context"],
-        "scope": "E01 evaluation and E02 synthetic shape-only forward/backward diagnostics",
+        "scope": "E01 frozen evaluation and one synthetic forward/backward/AdamW update per E02 shape",
     })
 
 
