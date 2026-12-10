@@ -1,0 +1,51 @@
+{
+  "1410": {
+    "backbone": {
+      "gpu_peak_allocated_bytes": 11383706624,
+      "gpu_peak_reserved_bytes": 11521753088,
+      "host_peak_rss_bytes": 11959455744,
+      "live_allocated_bytes": 11288025088,
+      "output_dtype": "torch.bfloat16"
+    },
+    "head": {
+      "gpu_peak_allocated_bytes": 12028319744,
+      "gpu_peak_reserved_bytes": 12262047744,
+      "host_peak_rss_bytes": 11959455744,
+      "live_allocated_bytes": 12028319744,
+      "output_dtype": "torch.bfloat16"
+    },
+    "loss": {
+      "gpu_peak_allocated_bytes": 15725611520,
+      "gpu_peak_reserved_bytes": 15959326720,
+      "host_peak_rss_bytes": 11959455744,
+      "live_allocated_bytes": 14242725376
+    },
+    "backward": {
+      "gpu_peak_allocated_bytes": 17199697920,
+      "gpu_peak_reserved_bytes": 17437818880,
+      "host_peak_rss_bytes": 11959455744
+    }
+  },
+  "4969": {
+    "backbone": {
+      "gpu_peak_allocated_bytes": 17050673664,
+      "gpu_peak_reserved_bytes": 17869832192,
+      "host_peak_rss_bytes": 11959455744,
+      "live_allocated_bytes": 16192901120,
+      "output_dtype": "torch.bfloat16"
+    },
+    "head": {
+      "gpu_peak_allocated_bytes": 18798088192,
+      "gpu_peak_reserved_bytes": 20476592128,
+      "host_peak_rss_bytes": 11959455744,
+      "live_allocated_bytes": 18798088192,
+      "output_dtype": "torch.bfloat16"
+    },
+    "oom": "Traceback (most recent call last):\n  File \"/work/experiments/gemma/e02/memory_worker.py\", line 77, in reference_profile\n    result = model(**batch(ids, labels), use_cache=False)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1751, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1762, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.11/site-packages/peft/peft_model.py\", line 1923, in forward\n    return self.base_model(\n           ^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1751, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1762, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.11/site-packages/peft/tuners/tuners_utils.py\", line 311, in forward\n    return self.model.forward(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.11/site-packages/transformers/utils/generic.py\", line 911, in wrapper\n    output = func(self, *args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.11/site-packages/transformers/models/gemma4/modeling_gemma4.py\", line 2601, in forward\n    loss = self.loss_function(logits, labels, self.config.get_text_config().vocab_size, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.11/site-packages/transformers/loss/loss_utils.py\", line 59, in ForCausalLMLoss\n    logits = logits.float()\n             ^^^^^^^^^^^^^^\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.85 GiB. GPU 0 has a total capacity of 22.03 GiB of which 1.49 GiB is free. Including non-PyTorch memory, this process has 20.54 GiB memory in use. Of the allocated memory 19.93 GiB is allocated by PyTorch, and 334.25 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)\n",
+    "at_failure": {
+      "gpu_peak_allocated_bytes": 21403275264,
+      "gpu_peak_reserved_bytes": 23083352064,
+      "host_peak_rss_bytes": 11959455744
+    }
+  }
+}

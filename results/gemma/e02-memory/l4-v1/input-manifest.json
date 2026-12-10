@@ -1,0 +1,105 @@
+{
+  "experiment": "gemma-e02-chunked-loss",
+  "protocol_sha256": "e04b21ecd00f4a5c4277fbafef3bf5e4d0d51b7a41a9cb269d65206614d421a7",
+  "foundation": {
+    "id": "google/gemma-4-E2B-it",
+    "revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+    "dtype": "bfloat16",
+    "licence": "Apache-2.0"
+  },
+  "g1_sha256": "b38b51eb15831976a77fea0767872fad7db64297c2570784e7ef1a95a3e89503",
+  "matrix_sha256": "5d071ac0d3a9a8dbd3869cbc3c244c061cbbab5755846963fbb26b144c27989d",
+  "model_context": 131072,
+  "shapes": {
+    "A": {
+      "sequence_tokens": 1410,
+      "longest_ids": [
+        "pt-047-e4fe495e6cb6"
+      ],
+      "supervised_tokens_per_seed": 13522,
+      "synthetic_tokens_sha256": "c6944619752ef73b94814cd28e1fd1125fc92b407b37d58297c5ed9384876bf5",
+      "synthetic_formatting": {
+        "padding_words_in_caption": 589,
+        "retained_observations": {
+          "caption": 1,
+          "speech": 16,
+          "ocr": 170
+        },
+        "formatted_text_tokens": {
+          "A": 1408,
+          "B": 1423,
+          "C": 2495,
+          "D": 4292
+        }
+      }
+    },
+    "B": {
+      "sequence_tokens": 1425,
+      "longest_ids": [
+        "pt-047-e4fe495e6cb6"
+      ],
+      "supervised_tokens_per_seed": 14144,
+      "synthetic_tokens_sha256": "08103583de29daf7480626f893de4b70fdc7669e68b2a6354172c1b66b49b59e",
+      "synthetic_formatting": {
+        "padding_words_in_caption": 589,
+        "retained_observations": {
+          "caption": 1,
+          "speech": 16,
+          "ocr": 170
+        },
+        "formatted_text_tokens": {
+          "A": 1408,
+          "B": 1423,
+          "C": 2495,
+          "D": 4292
+        }
+      }
+    },
+    "C": {
+      "sequence_tokens": 3172,
+      "longest_ids": [
+        "pt-047-e4fe495e6cb6"
+      ],
+      "supervised_tokens_per_seed": 20318,
+      "synthetic_tokens_sha256": "777bfe43f39cfae1c90cf1572b1916eb5854d7c6aad69e8a33ba68ec9432946a",
+      "synthetic_formatting": {
+        "padding_words_in_caption": 1264,
+        "retained_observations": {
+          "caption": 1,
+          "speech": 16,
+          "ocr": 170
+        },
+        "formatted_text_tokens": {
+          "A": 2083,
+          "B": 2098,
+          "C": 3170,
+          "D": 4967
+        }
+      }
+    },
+    "D": {
+      "sequence_tokens": 4969,
+      "longest_ids": [
+        "pt-047-e4fe495e6cb6"
+      ],
+      "supervised_tokens_per_seed": 25884,
+      "synthetic_tokens_sha256": "b1e88796e093b4ea0154b0e8296715160feaa445b36b2327ff02497398852d87",
+      "synthetic_formatting": {
+        "padding_words_in_caption": 1264,
+        "retained_observations": {
+          "caption": 1,
+          "speech": 16,
+          "ocr": 170
+        },
+        "formatted_text_tokens": {
+          "A": 2083,
+          "B": 2098,
+          "C": 3170,
+          "D": 4967
+        }
+      }
+    }
+  },
+  "archived_timestamp_delta": 1797,
+  "training_corpus_authorized": false
+}
