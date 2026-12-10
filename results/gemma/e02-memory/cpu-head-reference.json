@@ -1,0 +1,38 @@
+{
+  "mode": "reference",
+  "sequence_length": 513,
+  "vocabulary": 262144,
+  "hidden_width": 32,
+  "torch": "2.7.1+cpu",
+  "loss": 12.657865524291992,
+  "forward_saved_vocab_tensors": [
+    {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        32,
+        262144
+      ],
+      "bytes": 16777216
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        513,
+        262144
+      ],
+      "bytes": 268959744
+    },
+    {
+      "dtype": "torch.float32",
+      "shape": [
+        513,
+        262144
+      ],
+      "bytes": 537919488
+    }
+  ],
+  "host_initial_peak_rss_bytes": 374595584,
+  "host_peak_rss_bytes": 2528890880,
+  "process_update_s": 13.104652078996878
+}

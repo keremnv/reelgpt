@@ -1,0 +1,2050 @@
+{
+  "matrix_sha256": "5d071ac0d3a9a8dbd3869cbc3c244c061cbbab5755846963fbb26b144c27989d",
+  "prior_classification_sha256": "8cd630dd5376974abba6e0a8fa68195df9dd9c0d6a7f28734e289fdbc16c5597",
+  "review_actions_sha256": "c7ea1a7e364588171c0982bdc0e33141a3ddec60cb2c1f7876fe7738c1f30902",
+  "classifications_preserved": {
+    "limited_private_scope": 8,
+    "missing_permission_evidence": 9,
+    "ambiguous_permission": 46,
+    "explicitly_prohibited": 0
+  },
+  "route_counts": {
+    "publisher_and_dependencies": 22,
+    "identified_source": 12,
+    "acquisition_risk": 21,
+    "scoped_review": 8
+  },
+  "explicit_training_grants_found": 0,
+  "data_ready": false,
+  "records": [
+    {
+      "experience_id": "pt-001-54a162f1fc06",
+      "source_url": "https://peertube.opencloud.lu/videos/watch/db2a63ae-76f8-4fdc-be6a-3a49bbc1f428",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://peertube.opencloud.lu/api/v1/videos/db2a63ae-76f8-4fdc-be6a-3a49bbc1f428",
+        "archive_claim": "Attribution",
+        "latest_origin_lookup": {
+          "id": "pt-001-54a162f1fc06",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "Document Foundation title and office UI identify the work. The Paolo mirror supplies an unversioned claim and the publisher grant for the exact promo and its retained screen text remains unresolved.",
+      "exclusion_reason": "Document Foundation title and office UI identify the work. The Paolo mirror supplies an unversioned claim and the publisher grant for the exact promo and its retained screen text remains unresolved.",
+      "resolution_route": "publisher_and_dependencies",
+      "evidence_needed": "Get a clip-specific grant from The Document Foundation for the exact promotional script and retained interface text, including any credited contributors; match the Paolo mirror to that release."
+    },
+    {
+      "experience_id": "pt-002-945a864a7d45",
+      "source_url": "https://tubefree.org/videos/watch/d8c1585a-0d11-496c-964c-28afb109ad01",
+      "classification_preserved": "missing_permission_evidence",
+      "source_licence_evidence": {
+        "origin_metadata": "https://tubefree.org/api/v1/videos/d8c1585a-0d11-496c-964c-28afb109ad01",
+        "archive_claim": "Attribution - Share Alike",
+        "latest_origin_lookup": {
+          "id": "pt-002-945a864a7d45",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "Likely first-person BrotherSoul caption. Resolve the version and scope of the channel's ShareAlike grant for the personal caption.",
+      "exclusion_reason": "Likely first-person BrotherSoul caption. Resolve the version and scope of the channel's ShareAlike grant for the personal caption.",
+      "resolution_route": "identified_source",
+      "evidence_needed": "Obtain BrotherSoul's exact grant for the retained first-person caption and confirmation of permission to store it and train privately."
+    },
+    {
+      "experience_id": "pt-003-b61dce10fcd9",
+      "source_url": "https://makertube.net/videos/watch/e21076a6-3dbc-4fc8-8e02-9f84b036ad58",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://makertube.net/api/v1/videos/e21076a6-3dbc-4fc8-8e02-9f84b036ad58",
+        "archive_claim": "Attribution - Share Alike",
+        "latest_origin_lookup": {
+          "id": "pt-003-b61dce10fcd9",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "Likely the maker's Friction tutorial. Confirm the unversioned ShareAlike grant and ownership or separate licensing of text in the demonstration scene.",
+      "exclusion_reason": "Likely the maker's Friction tutorial. Confirm the unversioned ShareAlike grant and ownership or separate licensing of text in the demonstration scene.",
+      "resolution_route": "publisher_and_dependencies",
+      "evidence_needed": "Obtain tonton's exact ShareAlike version and written coverage for the text in the nested demonstration scene, or document its separate grant."
+    },
+    {
+      "experience_id": "pt-004-acbe53257d24",
+      "source_url": "https://pony.tube/videos/watch/b7d50abd-bbe5-4f9b-ac23-73d87f6a29e1",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://pony.tube/api/v1/videos/b7d50abd-bbe5-4f9b-ac23-73d87f6a29e1",
+        "archive_claim": "Attribution",
+        "latest_origin_lookup": {
+          "id": "pt-004-acbe53257d24",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": true,
+          "uuid_matches": true,
+          "licence_label": "Attribution",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "An explicit rediscovered YouTube Poop reupload identifies underlying footage. The uploader's Attribution label cannot establish rights in the original footage or remix.",
+      "exclusion_reason": "An explicit rediscovered YouTube Poop reupload identifies underlying footage. The uploader's Attribution label cannot establish rights in the original footage or remix.",
+      "resolution_route": "acquisition_risk",
+      "evidence_needed": "Identify the original and edited sources, then obtain coverage for the original footage/text and the rediscovered remix from the parties who control them."
+    },
+    {
+      "experience_id": "pt-005-f9e6bbabf022",
+      "source_url": "https://tube.numerique.gouv.fr/videos/watch/d9342fa3-5e9d-4d06-a524-028f1c4e8f5c",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://tube.numerique.gouv.fr/api/v1/videos/d9342fa3-5e9d-4d06-a524-028f1c4e8f5c",
+        "archive_claim": "Attribution",
+        "latest_origin_lookup": {
+          "id": "pt-005-f9e6bbabf022",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": {
+          "url": "https://tchap.numerique.gouv.fr/cgu/",
+          "finding": "DINUM identifies the publisher and expressly allows links. These terms for the messaging application and website leave the exact presentation's reuse grant unresolved."
+        }
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "The DINUM website links the exact Tchap presentation and corroborates publisher identity. Its unversioned Attribution label does not identify the terms of the grant for the retained introduction and OCR.",
+      "exclusion_reason": "The DINUM website links the exact Tchap presentation and corroborates publisher identity. Its unversioned Attribution label does not identify the terms of the grant for the retained introduction and OCR.",
+      "resolution_route": "identified_source",
+      "evidence_needed": "Obtain a DINUM statement covering reuse of the exact presentation introduction and displayed subtitles beyond the website's linking permission."
+    },
+    {
+      "experience_id": "pt-006-a05b2b86934a",
+      "source_url": "https://diler.tube/videos/watch/8ded4a81-94cd-4a80-b2d7-f30d6f3b025c",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://diler.tube/api/v1/videos/8ded4a81-94cd-4a80-b2d7-f30d6f3b025c",
+        "archive_claim": "CC BY-SA 4.0",
+        "latest_origin_lookup": {
+          "id": "pt-006-a05b2b86934a",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "CC BY-SA 4.0",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "First-party DiLer video with CC BY-SA 4.0. OCR carries apparent names, messages and school account/grade fields. Evidence that these are dummy accounts and that reuse of the displayed text is covered is missing.",
+      "exclusion_reason": "First-party DiLer video with CC BY-SA 4.0. OCR carries apparent names, messages and school account/grade fields. Evidence that these are dummy accounts and that reuse of the displayed text is covered is missing.",
+      "resolution_route": "acquisition_risk",
+      "evidence_needed": "Establish that the rendered school names, messages and assessment fields are fictional. If real, obtain participant/data authority for all selected fields plus the use-specific grant."
+    },
+    {
+      "experience_id": "pt-007-f7f17749e60e",
+      "source_url": "https://peertube.opencloud.lu/videos/watch/05df2ca2-7d0a-4bb5-a90a-fc0202930fef",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://peertube.opencloud.lu/api/v1/videos/05df2ca2-7d0a-4bb5-a90a-fc0202930fef",
+        "archive_claim": "Attribution",
+        "latest_origin_lookup": {
+          "id": "pt-007-f7f17749e60e",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": {
+          "url": "https://blog.documentfoundation.org/blog/2025/08/22/video-new-features-in-libreoffice-25-8/",
+          "finding": "The publisher identifies the exact feature video and links a PeerTube edition. This post does not resolve the retained observations or separately credited soundtrack."
+        }
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "The Document Foundation links the exact 25.8 feature overview. The archived caption credits a separate Kevin MacLeod track, ASR contains artefacts, and the unversioned upload claim leaves the exact incorporated work and text scope unverified.",
+      "exclusion_reason": "The Document Foundation links the exact 25.8 feature overview. The archived caption credits a separate Kevin MacLeod track, ASR contains artefacts, and the unversioned upload claim leaves the exact incorporated work and text scope unverified.",
+      "resolution_route": "publisher_and_dependencies",
+      "evidence_needed": "Tie the archive to The Document Foundation's exact overview and ask it to identify the rights of the caption, speech and displayed text. Determine which of the separately credited audio is represented in any retained observation."
+    },
+    {
+      "experience_id": "pt-008-8dbd808d63ce",
+      "source_url": "https://video.hardlimit.com/videos/watch/a6cec89a-5ef5-40cf-9a32-efc517229e98",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://video.hardlimit.com/api/v1/videos/a6cec89a-5ef5-40cf-9a32-efc517229e98",
+        "archive_claim": "Attribution - Share Alike",
+        "latest_origin_lookup": {
+          "id": "pt-008-8dbd808d63ce",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "Creator's Minetest A.E.S. server run contains game and skin assets and soundtrack-like audio. The unversioned ShareAlike claim leaves speech/ASR and on-screen contributions unresolved.",
+      "exclusion_reason": "Creator's Minetest A.E.S. server run contains game and skin assets and soundtrack-like audio. The unversioned ShareAlike claim leaves speech/ASR and on-screen contributions unresolved.",
+      "resolution_route": "acquisition_risk",
+      "evidence_needed": "Separate the player's own text and speech from the server, skin and credited or unidentified soundtrack contributions. Verify authority for the retained strings and ASR."
+    },
+    {
+      "experience_id": "pt-009-2873dd9e05d8",
+      "source_url": "https://pony.tube/videos/watch/9b0693df-ecf8-4f9c-b8a1-32037ba63644",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://pony.tube/api/v1/videos/9b0693df-ecf8-4f9c-b8a1-32037ba63644",
+        "archive_claim": "Attribution - Share Alike",
+        "latest_origin_lookup": {
+          "id": "pt-009-2873dd9e05d8",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": true,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "The uploader describes an edited remake of an earlier video. The underlying pony material and the version and scope of the ShareAlike claim are unresolved.",
+      "exclusion_reason": "The uploader describes an edited remake of an earlier video. The underlying pony material and the version and scope of the ShareAlike claim are unresolved.",
+      "resolution_route": "acquisition_risk",
+      "evidence_needed": "Establish rights in the earlier original, the later edit and the underlying pony elements that produced the selected OCR and caption."
+    },
+    {
+      "experience_id": "pt-010-62db58ca1c0b",
+      "source_url": "https://tube-institutionnel.apps.education.fr/videos/watch/3914038e-0582-4bc9-a267-3db90b2ef292",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://tube-institutionnel.apps.education.fr/api/v1/videos/3914038e-0582-4bc9-a267-3db90b2ef292",
+        "archive_claim": "Attribution",
+        "latest_origin_lookup": {
+          "id": "pt-010-62db58ca1c0b",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "The official Mon Master publisher corroborates source identity. The unversioned Attribution label leaves the terms of the licence for the on-screen subtitles unresolved.",
+      "exclusion_reason": "The official Mon Master publisher corroborates source identity. The unversioned Attribution label leaves the terms of the licence for the on-screen subtitles unresolved.",
+      "resolution_route": "identified_source",
+      "evidence_needed": "Ask the official Mon Master publisher for exact written scope and version covering its introduction and on-screen subtitle text, with retention and training addressed."
+    },
+    {
+      "experience_id": "pt-011-ab35ecf7024b",
+      "source_url": "https://diler.tube/videos/watch/02ef760d-7a53-46ce-8004-77711c2e4150",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://diler.tube/api/v1/videos/02ef760d-7a53-46ce-8004-77711c2e4150",
+        "archive_claim": "CC BY 4.0",
+        "latest_origin_lookup": {
+          "id": "pt-011-ab35ecf7024b",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "CC BY 4.0",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": {
+          "url": "https://www.youtube.com/watch?v=uKw5kZzx_oU",
+          "finding": "The title and project description match the DigiKnow video. An applicable licence for the retained observations remains unresolved."
+        }
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "The caption credits Institut f\u00fcr Internet-Sicherheit and Westf\u00e4lische Hochschule. The exact DigiKnow release is corroborated, but the mirror's CC BY 4.0 label lacks a corroborating publisher grant for the retained text.",
+      "exclusion_reason": "The caption credits Institut f\u00fcr Internet-Sicherheit and Westf\u00e4lische Hochschule. The exact DigiKnow release is corroborated, but the mirror's CC BY 4.0 label lacks a corroborating publisher grant for the retained text.",
+      "resolution_route": "identified_source",
+      "evidence_needed": "Match the stored clip and OCR to the DigiKnow original and obtain its grant from the Institut f\u00fcr Internet-Sicherheit or Westf\u00e4lische Hochschule."
+    },
+    {
+      "experience_id": "pt-012-0b34e36e8efb",
+      "source_url": "https://peertube.opencloud.lu/videos/watch/939a9224-bf26-464b-b5ba-3a5942071c81",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://peertube.opencloud.lu/api/v1/videos/939a9224-bf26-464b-b5ba-3a5942071c81",
+        "archive_claim": "Attribution",
+        "latest_origin_lookup": {
+          "id": "pt-012-0b34e36e8efb",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "The mirror credits a Pixabay track and retains a separate Bulgarian subtitle track and software OCR. The 25.2 publisher grant and the separately contributed subtitle rights are unresolved.",
+      "exclusion_reason": "The mirror credits a Pixabay track and retains a separate Bulgarian subtitle track and software OCR. The 25.2 publisher grant and the separately contributed subtitle rights are unresolved.",
+      "resolution_route": "publisher_and_dependencies",
+      "evidence_needed": "Obtain the Document Foundation grant for this overview, verify the Bulgarian track's author and agency, and check whether credited audio introduces any independently licensed retained text."
+    },
+    {
+      "experience_id": "pt-013-a09cedce1c58",
+      "source_url": "https://peertube.zalasur.media/videos/watch/1ceb256c-cf0f-4582-8303-a1275ba4ae56",
+      "classification_preserved": "missing_permission_evidence",
+      "source_licence_evidence": {
+        "origin_metadata": "https://peertube.zalasur.media/api/v1/videos/1ceb256c-cf0f-4582-8303-a1275ba4ae56",
+        "archive_claim": "Attribution - Share Alike",
+        "latest_origin_lookup": {
+          "id": "pt-013-a09cedce1c58",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "Only the personal payment-processing vlog title survives. The source's unversioned ShareAlike claim has no corroborated scope for that caption.",
+      "exclusion_reason": "Only the personal payment-processing vlog title survives. The source's unversioned ShareAlike claim has no corroborated scope for that caption.",
+      "resolution_route": "identified_source",
+      "evidence_needed": "Confirm the identified vlogger wrote and can license the exact retained payment-processing caption and authorize retained private training copies."
+    },
+    {
+      "experience_id": "pt-014-40a0a7466ecb",
+      "source_url": "https://fair.tube/videos/watch/ab5f6304-26a3-4fec-9066-7a9fc110c328",
+      "classification_preserved": "limited_private_scope",
+      "source_licence_evidence": {
+        "origin_metadata": "https://fair.tube/api/v1/videos/ab5f6304-26a3-4fec-9066-7a9fc110c328",
+        "archive_claim": "CC BY-SA 4.0",
+        "latest_origin_lookup": {
+          "id": "pt-014-40a0a7466ecb",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "CC BY-SA 4.0",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": {
+          "creator": "fairkom",
+          "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "evidence": [
+            "https://fair.tube/api/v1/videos/ab5f6304-26a3-4fec-9066-7a9fc110c328"
+          ],
+          "reason": "The fairkom Tutorials origin and caption identify fairkom and CC BY-SA 4.0 for its own demo. Selected observations are its caption and OCR of product names and conventional screen-sharing controls. No speech or external subtitle track is selected."
+        },
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The earlier review ties the versioned licence and rights-holder evidence to these attributed selected observations. Preserve only the prior private scope.",
+      "documented_private_content_scope": [
+        "format selected archived text",
+        "private research training on selected text",
+        "retain attributed selected text and necessary checkpoints privately"
+      ],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "A training-specific grant was not located. Media and public release of text, outputs or checkpoints were outside the scoped project clearance.",
+      "exclusion_reason": null,
+      "resolution_route": "scoped_review",
+      "evidence_needed": "Retain fairkom credit and the exact CC BY-SA 4.0 terms. Obtain explicit clearance for the caption and captured product-control text to train and retain private adapters."
+    },
+    {
+      "experience_id": "pt-015-5d4e7ac892fe",
+      "source_url": "https://spook.tube/videos/watch/8dcfe153-de54-41b3-9b09-8936f6884abf",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://spook.tube/api/v1/videos/8dcfe153-de54-41b3-9b09-8936f6884abf",
+        "archive_claim": "Public Domain Dedication",
+        "latest_origin_lookup": {
+          "id": "pt-015-5d4e7ac892fe",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Public Domain Dedication",
+          "licence_id": 7,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "Public Domain Dedication comes from a Content Warning player. Other players' speech and game UI text enter the selected record and need separate clearance.",
+      "exclusion_reason": "Public Domain Dedication comes from a Content Warning player. Other players' speech and game UI text enter the selected record and need separate clearance.",
+      "resolution_route": "acquisition_risk",
+      "evidence_needed": "Obtain rights from the recorded players for retained dialogue and from the appropriate game publisher for the selected game text. Establish who made the generic dedication and its coverage."
+    },
+    {
+      "experience_id": "pt-016-2f64fcfc64ad",
+      "source_url": "https://peertube.musicstudio.pro/videos/watch/1bdfb347-f8c7-4841-9c76-73abf1a4903c",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://peertube.musicstudio.pro/api/v1/videos/1bdfb347-f8c7-4841-9c76-73abf1a4903c",
+        "archive_claim": "Attribution - Share Alike",
+        "latest_origin_lookup": {
+          "id": "pt-016-2f64fcfc64ad",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "Fourneau's Tasse de th\u00e9 lyrics appear in the retained caption and an external track exists. Confirm the exact performer/publisher grant for the lyrics, distinct from the recording.",
+      "exclusion_reason": "Fourneau's Tasse de th\u00e9 lyrics appear in the retained caption and an external track exists. Confirm the exact performer/publisher grant for the lyrics, distinct from the recording.",
+      "resolution_route": "publisher_and_dependencies",
+      "evidence_needed": "Get the precise licence for Tasse de th\u00e9 lyrics from Fourneau or the actual lyric holder; identify any selected sidecar contribution separately."
+    },
+    {
+      "experience_id": "pt-017-9ecf4413453e",
+      "source_url": "https://diler.tube/videos/watch/b48f054a-a656-48b7-bacf-db725e2d8424",
+      "classification_preserved": "limited_private_scope",
+      "source_licence_evidence": {
+        "origin_metadata": "https://diler.tube/api/v1/videos/b48f054a-a656-48b7-bacf-db725e2d8424",
+        "archive_claim": "CC BY 4.0",
+        "latest_origin_lookup": {
+          "id": "pt-017-9ecf4413453e",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "CC BY 4.0",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": {
+          "creator": "3sat/nano/medicine/Dunja Keuper/Johannes Kr\u00f6ger, Marius Jelonek/Catrin F\u00fcller",
+          "licence": "https://creativecommons.org/licenses/by/4.0/",
+          "evidence": [
+            "https://schule.zdf.de/video/psychologische-wirkung-von-werbung-auf-unser-gehirn-creative-commons-clip-100"
+          ],
+          "reason": "ZDF publishes the same title, synopsis and credit under CC BY 4.0. Selected OCR is logo fragments and the terms from the credited explanation. There is no selected sidecar or speech."
+        },
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The earlier review ties the versioned licence and rights-holder evidence to these attributed selected observations. Preserve only the prior private scope.",
+      "documented_private_content_scope": [
+        "format selected archived text",
+        "private research training on selected text",
+        "retain attributed selected text and necessary checkpoints privately"
+      ],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "A training-specific grant was not located. Media and public release of text, outputs or checkpoints were outside the scoped project clearance.",
+      "exclusion_reason": null,
+      "resolution_route": "scoped_review",
+      "evidence_needed": "Carry the exact ZDF/3sat clip, title, credit and CC BY 4.0 terms. Verify training-specific permission for the selected caption and OCR under the existing permitted private scope."
+    },
+    {
+      "experience_id": "pt-018-46a1419b12e6",
+      "source_url": "https://peertube.cpy.re/videos/watch/e2651856-4809-408a-99d4-b85b01fefb09",
+      "classification_preserved": "limited_private_scope",
+      "source_licence_evidence": {
+        "origin_metadata": "https://peertube.cpy.re/api/v1/videos/e2651856-4809-408a-99d4-b85b01fefb09",
+        "archive_claim": "Attribution",
+        "latest_origin_lookup": {
+          "id": "pt-018-46a1419b12e6",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": {
+          "creator": "Blender Foundation / Durian Open Movie Project",
+          "licence": "https://creativecommons.org/licenses/by/3.0/",
+          "evidence": [
+            "https://commons.wikimedia.org/wiki/File:Sintel_trailer-1080p.ogv",
+            "https://download.blender.org/durian/trailer/"
+          ],
+          "reason": "Commons identifies the 52-second official trailer from Blender's source and records CC BY 3.0. The retained title, credit, trailer dialogue and generic end-card text identify the same underlying work. Transcoded byte equivalence was not established."
+        },
+        "additional_public_evidence": {
+          "url": "https://durian.blender.org/about/",
+          "finding": "The project documents a CC BY 3.0 reuse grant. The trailer-specific recording and matching archived observations were reviewed in the earlier scoped determination. Neither source expressly addresses AI training."
+        }
+      },
+      "effective_scope": "The earlier review ties the versioned licence and rights-holder evidence to these attributed selected observations. Preserve only the prior private scope.",
+      "documented_private_content_scope": [
+        "format selected archived text",
+        "private research training on selected text",
+        "retain attributed selected text and necessary checkpoints privately"
+      ],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "A training-specific grant was not located. Media and public release of text, outputs or checkpoints were outside the scoped project clearance.",
+      "exclusion_reason": null,
+      "resolution_route": "scoped_review",
+      "evidence_needed": "Keep the Blender/Durian trailer identity evidence and CC BY 3.0 attribution. Obtain training-specific wording covering the selected dialogue and screen text and corroborate mismatch-free source scope for the mirror."
+    },
+    {
+      "experience_id": "pt-019-1929da90b9bb",
+      "source_url": "https://video.seasonsofjason.com/videos/watch/3f24158f-2dd4-4153-a14d-6a033fbe3394",
+      "classification_preserved": "missing_permission_evidence",
+      "source_licence_evidence": {
+        "origin_metadata": "https://video.seasonsofjason.com/api/v1/videos/3f24158f-2dd4-4153-a14d-6a033fbe3394",
+        "archive_claim": "Attribution - Share Alike",
+        "latest_origin_lookup": {
+          "id": "pt-019-1929da90b9bb",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "Seasonsofjason's Great Basin vlog appears first-party. The unversioned ShareAlike label lacks corroboration for continued training retention of the spoken narration.",
+      "exclusion_reason": "Seasonsofjason's Great Basin vlog appears first-party. The unversioned ShareAlike label lacks corroboration for continued training retention of the spoken narration.",
+      "resolution_route": "identified_source",
+      "evidence_needed": "Obtain the first-party vlogger's explicit grant for the exact Great Basin narration and caption, with transcript and checkpoint retention stated."
+    },
+    {
+      "experience_id": "pt-020-f825f1dfae3a",
+      "source_url": "https://video.seasonsofjason.com/videos/watch/3822de0c-8a5b-470a-b169-949a9a3551e7",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://video.seasonsofjason.com/api/v1/videos/3822de0c-8a5b-470a-b169-949a9a3551e7",
+        "archive_claim": "Attribution - Share Alike",
+        "latest_origin_lookup": {
+          "id": "pt-020-f825f1dfae3a",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "Seasonsofjason's camp breakfast vlog caption and narration appear original. Confirm the terms of the unversioned ShareAlike grant and the source of any incorporated speech.",
+      "exclusion_reason": "Seasonsofjason's camp breakfast vlog caption and narration appear original. Confirm the terms of the unversioned ShareAlike grant and the source of any incorporated speech.",
+      "resolution_route": "publisher_and_dependencies",
+      "evidence_needed": "Verify the breakfast vlog version and whether narration or quotes from another person enter the archived speech. Obtain the relevant grants."
+    },
+    {
+      "experience_id": "pt-021-152166daf3de",
+      "source_url": "https://peertube.musicstudio.pro/videos/watch/772e4c3b-a460-45f8-b7c0-78b1d605c7a8",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://peertube.musicstudio.pro/api/v1/videos/772e4c3b-a460-45f8-b7c0-78b1d605c7a8",
+        "archive_claim": "Attribution - Share Alike",
+        "latest_origin_lookup": {
+          "id": "pt-021-152166daf3de",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "Fourneau's \u00c0 l\u2019autre bout du monde lyrics are selected as caption text. The unversioned ShareAlike claim and author or publisher authority over those lyrics remain unresolved.",
+      "exclusion_reason": "Fourneau's \u00c0 l\u2019autre bout du monde lyrics are selected as caption text. The unversioned ShareAlike claim and author or publisher authority over those lyrics remain unresolved.",
+      "resolution_route": "publisher_and_dependencies",
+      "evidence_needed": "Identify the lyric and publishing interests for \u00c0 l\u2019autre bout du monde, get the exact ShareAlike grant and check selected caption/track rights independently of the performance recording."
+    },
+    {
+      "experience_id": "pt-022-8099f4be011c",
+      "source_url": "https://diler.tube/videos/watch/67f59627-1769-4f11-80b8-4848d0c2b813",
+      "classification_preserved": "limited_private_scope",
+      "source_licence_evidence": {
+        "origin_metadata": "https://diler.tube/api/v1/videos/67f59627-1769-4f11-80b8-4848d0c2b813",
+        "archive_claim": "CC BY 4.0",
+        "latest_origin_lookup": {
+          "id": "pt-022-8099f4be011c",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "CC BY 4.0",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": {
+          "creator": "ZDF/Terra X/Sabine Kemper/Martin Schaaf/Maximilian Mohr",
+          "licence": "https://creativecommons.org/licenses/by/4.0/",
+          "evidence": [
+            "https://schule.zdf.de/video/induktives-laden-creative-commons-clip-100"
+          ],
+          "reason": "ZDF publishes the exact title and matching synopsis and credit under CC BY 4.0. Selected OCR consists of basic electrical labels and logo fragments. There is no selected sidecar or speech."
+        },
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The earlier review ties the versioned licence and rights-holder evidence to these attributed selected observations. Preserve only the prior private scope.",
+      "documented_private_content_scope": [
+        "format selected archived text",
+        "private research training on selected text",
+        "retain attributed selected text and necessary checkpoints privately"
+      ],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "A training-specific grant was not located. Media and public release of text, outputs or checkpoints were outside the scoped project clearance.",
+      "exclusion_reason": null,
+      "resolution_route": "scoped_review",
+      "evidence_needed": "Retain the exact ZDF credit for the inductive charging clip. Obtain training-specific permission for the matched synopsis and extracted diagram text, including retention."
+    },
+    {
+      "experience_id": "pt-023-9bba5ecf19af",
+      "source_url": "https://diler.tube/videos/watch/4a8a41f0-9ddf-491b-9ed7-17d319232c3e",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://diler.tube/api/v1/videos/4a8a41f0-9ddf-491b-9ed7-17d319232c3e",
+        "archive_claim": "CC BY-SA 4.0",
+        "latest_origin_lookup": {
+          "id": "pt-023-9bba5ecf19af",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "CC BY-SA 4.0",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "The exact clip is versioned and names two authors. Confirm the punk arrangement and audiovisual contribution rights before treating the credit and selected sung/closing text as within the grant.",
+      "exclusion_reason": "The exact clip is versioned and names two authors. Confirm the punk arrangement and audiovisual contribution rights before treating the credit and selected sung/closing text as within the grant.",
+      "resolution_route": "publisher_and_dependencies",
+      "evidence_needed": "Obtain the two credited contributors' confirmation of rights to the punk arrangement and final screen copy, including exact text used by the learner."
+    },
+    {
+      "experience_id": "pt-024-41c494259ff5",
+      "source_url": "https://fair.tube/videos/watch/bdda77e3-8cba-4af2-b95e-9ec77cddaf7e",
+      "classification_preserved": "limited_private_scope",
+      "source_licence_evidence": {
+        "origin_metadata": "https://fair.tube/api/v1/videos/bdda77e3-8cba-4af2-b95e-9ec77cddaf7e",
+        "archive_claim": "CC BY-SA 4.0",
+        "latest_origin_lookup": {
+          "id": "pt-024-41c494259ff5",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "CC BY-SA 4.0",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": {
+          "creator": "fairkom",
+          "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "evidence": [
+            "https://fair.tube/api/v1/videos/bdda77e3-8cba-4af2-b95e-9ec77cddaf7e"
+          ],
+          "reason": "The fairkom Tutorials origin and caption identify fairkom and CC BY-SA 4.0. Retained text is its tutorial caption, conventional setting controls and fairkom's own end-card copy. No subtitle track or speech is selected."
+        },
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The earlier review ties the versioned licence and rights-holder evidence to these attributed selected observations. Preserve only the prior private scope.",
+      "documented_private_content_scope": [
+        "format selected archived text",
+        "private research training on selected text",
+        "retain attributed selected text and necessary checkpoints privately"
+      ],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "A training-specific grant was not located. Media and public release of text, outputs or checkpoints were outside the scoped project clearance.",
+      "exclusion_reason": null,
+      "resolution_route": "scoped_review",
+      "evidence_needed": "Retain fairkom's CC BY-SA 4.0 grant, matching background demo and end-card credit. Seek explicit training and retention scope for its caption and selected screen controls and end card."
+    },
+    {
+      "experience_id": "pt-025-c9ffbaba8b89",
+      "source_url": "https://makertube.net/videos/watch/a34ce634-9b3a-42be-a9cd-5a864eb92dcd",
+      "classification_preserved": "missing_permission_evidence",
+      "source_licence_evidence": {
+        "origin_metadata": "https://makertube.net/api/v1/videos/a34ce634-9b3a-42be-a9cd-5a864eb92dcd",
+        "archive_claim": "Attribution - Share Alike",
+        "latest_origin_lookup": {
+          "id": "pt-025-c9ffbaba8b89",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "Rocket League gameplay caption only. The uploader's ShareAlike metadata has no verified version or explicit scope for the retained creator caption.",
+      "exclusion_reason": "Rocket League gameplay caption only. The uploader's ShareAlike metadata has no verified version or explicit scope for the retained creator caption.",
+      "resolution_route": "identified_source",
+      "evidence_needed": "Ask the identified Rocket League uploader for exact scope on the sole selected caption. Review the source media independently if it is later needed."
+    },
+    {
+      "experience_id": "pt-026-716448fcd679",
+      "source_url": "https://peertube.musicstudio.pro/videos/watch/577decbe-b809-4f62-a587-ca473582d7f0",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://peertube.musicstudio.pro/api/v1/videos/577decbe-b809-4f62-a587-ca473582d7f0",
+        "archive_claim": "Attribution - Share Alike",
+        "latest_origin_lookup": {
+          "id": "pt-026-716448fcd679",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "Fourneau's Petit oiseau lyrics survive in the caption. Resolve the exact ShareAlike grant and performer or publisher rights over this text.",
+      "exclusion_reason": "Fourneau's Petit oiseau lyrics survive in the caption. Resolve the exact ShareAlike grant and performer or publisher rights over this text.",
+      "resolution_route": "publisher_and_dependencies",
+      "evidence_needed": "Verify the Petit oiseau lyric copyright and the version of the release covering the selected words, with any separately contributed text cleared separately."
+    },
+    {
+      "experience_id": "pt-027-69dd5c006c1b",
+      "source_url": "https://diler.tube/videos/watch/de94578e-1658-4840-91d7-57f06c5871ca",
+      "classification_preserved": "limited_private_scope",
+      "source_licence_evidence": {
+        "origin_metadata": "https://diler.tube/api/v1/videos/de94578e-1658-4840-91d7-57f06c5871ca",
+        "archive_claim": "CC BY 4.0",
+        "latest_origin_lookup": {
+          "id": "pt-027-69dd5c006c1b",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "CC BY 4.0",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": {
+          "creator": "ZDF/Terra X/Bilderfest/Julia N\u00f6lker/Tobias Bauer/Maximilian He\u00df",
+          "licence": "https://creativecommons.org/licenses/by/4.0/",
+          "evidence": [
+            "https://schule.zdf.de/video/wann-tritt-der-klinische-tod-ein-creative-commons-clip-100"
+          ],
+          "reason": "The same synopsis and complete ZDF credit identify the exact CC BY 4.0 clip. Selected OCR is partial branding. This new text-only training determination uses the public grant and retains the credit independently of the prior diagnostic scope."
+        },
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The earlier review ties the versioned licence and rights-holder evidence to these attributed selected observations. Preserve only the prior private scope.",
+      "documented_private_content_scope": [
+        "format selected archived text",
+        "private research training on selected text",
+        "retain attributed selected text and necessary checkpoints privately"
+      ],
+      "separate_diagnostic_authority": "Stage 1 documented limited private clip diagnostics for this exact ZDF item. That scope alone does not cover training.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "A training-specific grant was not located. Media and public release of text, outputs or checkpoints were outside the scoped project clearance.",
+      "exclusion_reason": null,
+      "resolution_route": "scoped_review",
+      "evidence_needed": "Retain the earlier limited private diagnostic record for the clip separately. Obtain explicit authority for training on the selected synopsis and branding fragments and keeping resulting private artefacts."
+    },
+    {
+      "experience_id": "pt-028-307f3657facc",
+      "source_url": "https://video.anartist.org/videos/watch/80176de3-7f45-4d6d-a26c-e312b6e856de",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://video.anartist.org/api/v1/videos/80176de3-7f45-4d6d-a26c-e312b6e856de",
+        "archive_claim": "Public Domain Dedication",
+        "latest_origin_lookup": {
+          "id": "pt-028-307f3657facc",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Public Domain Dedication",
+          "licence_id": 7,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "The creator links a list of other creators and sources. A generic Public Domain Dedication does not identify which on-screen material is covered or who made the dedication.",
+      "exclusion_reason": "The creator links a list of other creators and sources. A generic Public Domain Dedication does not identify which on-screen material is covered or who made the dedication.",
+      "resolution_route": "acquisition_risk",
+      "evidence_needed": "Use the creator's source list to identify all underlying text in the selections, then require grants from its actual contributors and a dated dedication or explicit use terms."
+    },
+    {
+      "experience_id": "pt-029-7cec562e7a9c",
+      "source_url": "https://diler.tube/videos/watch/5845290f-c69b-4d7c-b429-d092de192504",
+      "classification_preserved": "limited_private_scope",
+      "source_licence_evidence": {
+        "origin_metadata": "https://diler.tube/api/v1/videos/5845290f-c69b-4d7c-b429-d092de192504",
+        "archive_claim": "CC BY-SA 4.0",
+        "latest_origin_lookup": {
+          "id": "pt-029-7cec562e7a9c",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "CC BY-SA 4.0",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": {
+          "creator": "Gina Wittemann",
+          "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "evidence": [
+            "https://diler.tube/api/v1/videos/5845290f-c69b-4d7c-b429-d092de192504"
+          ],
+          "reason": "The Gina channel's exact versioned post names Gina Wittemann as author. Observations are the caption and ordinary spoken body-part vocabulary, with no external subtitle track or OCR."
+        },
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The earlier review ties the versioned licence and rights-holder evidence to these attributed selected observations. Preserve only the prior private scope.",
+      "documented_private_content_scope": [
+        "format selected archived text",
+        "private research training on selected text",
+        "retain attributed selected text and necessary checkpoints privately"
+      ],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "A training-specific grant was not located. Media and public release of text, outputs or checkpoints were outside the scoped project clearance.",
+      "exclusion_reason": null,
+      "resolution_route": "scoped_review",
+      "evidence_needed": "Carry Gina Wittemann's exact authored release and CC BY-SA 4.0 credit. Obtain explicit private training and retention authority for the caption and extracted spoken list."
+    },
+    {
+      "experience_id": "pt-030-aaca1489d9d6",
+      "source_url": "https://peertube.deadpilots.net/videos/watch/0e33d15b-1b4e-4b92-ba35-054b3717a6d3",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://peertube.deadpilots.net/api/v1/videos/0e33d15b-1b4e-4b92-ba35-054b3717a6d3",
+        "archive_claim": "Public Domain Dedication",
+        "latest_origin_lookup": {
+          "id": "pt-030-aaca1489d9d6",
+          "status": "unavailable_or_invalid_metadata"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "Hicks and Tama's Little Music Shop are credited in the caption. Neither the No Copyright headline nor the uploader dedication establishes the rights in the label promotional copy.",
+      "exclusion_reason": "Hicks and Tama's Little Music Shop are credited in the caption. Neither the No Copyright headline nor the uploader dedication establishes the rights in the label promotional copy.",
+      "resolution_route": "acquisition_risk",
+      "evidence_needed": "Get the record label or copy author's agreement covering Hicks's selected promotional text. Confirm the exact origin and copyright version once reachable."
+    },
+    {
+      "experience_id": "pt-031-384d8b78fba8",
+      "source_url": "https://peertube.uno/videos/watch/5f2f77cf-e0f5-4ac6-b7d9-146017407098",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://peertube.uno/api/v1/videos/5f2f77cf-e0f5-4ac6-b7d9-146017407098",
+        "archive_claim": "Attribution - Share Alike",
+        "latest_origin_lookup": {
+          "id": "pt-031-384d8b78fba8",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "Retained text credits Shraddha while the posting account is Jonny Go. Source caption authority and version of the ShareAlike claim remain unresolved.",
+      "exclusion_reason": "Retained text credits Shraddha while the posting account is Jonny Go. Source caption authority and version of the ShareAlike claim remain unresolved.",
+      "resolution_route": "acquisition_risk",
+      "evidence_needed": "Verify the source and authority of Shraddha and Jonny Go for the selected repost wording and locate the exact original grant."
+    },
+    {
+      "experience_id": "pt-032-4041f05f5033",
+      "source_url": "https://peertube.musicstudio.pro/videos/watch/65539b47-8db2-4a58-8c9f-1d7bf8e478ae",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://peertube.musicstudio.pro/api/v1/videos/65539b47-8db2-4a58-8c9f-1d7bf8e478ae",
+        "archive_claim": "Attribution - Share Alike",
+        "latest_origin_lookup": {
+          "id": "pt-032-4041f05f5033",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "Le grand timide lyrics and OCR remain selected. Resolve the precise licence version and the relevant lyric and on-screen contributions separately from the performance.",
+      "exclusion_reason": "Le grand timide lyrics and OCR remain selected. Resolve the precise licence version and the relevant lyric and on-screen contributions separately from the performance.",
+      "resolution_route": "publisher_and_dependencies",
+      "evidence_needed": "Get the Le grand timide lyric grant from the controlling party and obtain coverage for on-screen wording and any separate selected track contributions."
+    },
+    {
+      "experience_id": "pt-033-64d16644a733",
+      "source_url": "https://video.hardlimit.com/videos/watch/ed34dbce-d9f3-4def-9c2c-28936c63a073",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://video.hardlimit.com/api/v1/videos/ed34dbce-d9f3-4def-9c2c-28936c63a073",
+        "archive_claim": "Attribution",
+        "latest_origin_lookup": {
+          "id": "pt-033-64d16644a733",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "Published by M\u00f3nica G\u00f3mez with a matching outward profile link. Grant version and scope for retained title, caption and screen text are unresolved.",
+      "exclusion_reason": "Published by M\u00f3nica G\u00f3mez with a matching outward profile link. Grant version and scope for retained title, caption and screen text are unresolved.",
+      "resolution_route": "identified_source",
+      "evidence_needed": "Verify M\u00f3nica G\u00f3mez's licence version and whether its scope includes the selected recorded screen text and profile caption."
+    },
+    {
+      "experience_id": "pt-034-ff62dae29f1e",
+      "source_url": "https://framatube.org/videos/watch/d8643f89-4bea-47c4-9ba5-fb90fdd7ab88",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://framatube.org/api/v1/videos/d8643f89-4bea-47c4-9ba5-fb90fdd7ab88",
+        "archive_claim": "Attribution - Share Alike",
+        "latest_origin_lookup": {
+          "id": "pt-034-ff62dae29f1e",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "The FSF channel and interviewee are identified. The unversioned grant and the scope of the speaker's permission for retention/training on the exact selected dialogue remain unresolved.",
+      "exclusion_reason": "The FSF channel and interviewee are identified. The unversioned grant and the scope of the speaker's permission for retention/training on the exact selected dialogue remain unresolved.",
+      "resolution_route": "acquisition_risk",
+      "evidence_needed": "Get the FSF's exact licence for its discussion recording and verify speaker authority or participant permission for the retained dialogue and downstream private training."
+    },
+    {
+      "experience_id": "pt-035-dc2b19348553",
+      "source_url": "https://peertube.deadpilots.net/videos/watch/9ce86faa-b8c8-480a-8da5-7ae9509bb301",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://peertube.deadpilots.net/api/v1/videos/9ce86faa-b8c8-480a-8da5-7ae9509bb301",
+        "archive_claim": "Public Domain Dedication",
+        "latest_origin_lookup": {
+          "id": "pt-035-dc2b19348553",
+          "status": "unavailable_or_invalid_metadata"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "This dedication labels a flwrz recording and repeats the music label's promotional text. The uploader's authority over that retained wording is unresolved.",
+      "exclusion_reason": "This dedication labels a flwrz recording and repeats the music label's promotional text. The uploader's authority over that retained wording is unresolved.",
+      "resolution_route": "acquisition_risk",
+      "evidence_needed": "Verify the flwrz post origin and obtain the label's rights evidence for the exact repeat promotional copy in the retained caption."
+    },
+    {
+      "experience_id": "pt-036-b37ce267b9ec",
+      "source_url": "https://spook.tube/videos/watch/3aa58444-20df-4fbc-ac9d-d4557bd73619",
+      "classification_preserved": "missing_permission_evidence",
+      "source_licence_evidence": {
+        "origin_metadata": "https://spook.tube/api/v1/videos/3aa58444-20df-4fbc-ac9d-d4557bd73619",
+        "archive_claim": "Attribution",
+        "latest_origin_lookup": {
+          "id": "pt-036-b37ce267b9ec",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "The prosaic title does not establish rights. The selected audio transcription and anomalous OCR need an identified original work and grant.",
+      "exclusion_reason": "The prosaic title does not establish rights. The selected audio transcription and anomalous OCR need an identified original work and grant.",
+      "resolution_route": "acquisition_risk",
+      "evidence_needed": "Identify and verify the original work underlying the selected transcript and noisy OCR. Obtain the actual creator's scoped grant before any additional processing."
+    },
+    {
+      "experience_id": "pt-037-ad0c300d6959",
+      "source_url": "https://creemoseducacioninclusiva.uma.es/videos/watch/3ae356c1-4415-4809-a377-fdca95747c87",
+      "classification_preserved": "missing_permission_evidence",
+      "source_licence_evidence": {
+        "origin_metadata": "https://creemoseducacioninclusiva.uma.es/api/v1/videos/3ae356c1-4415-4809-a377-fdca95747c87",
+        "archive_claim": "Attribution - Share Alike",
+        "latest_origin_lookup": {
+          "id": "pt-037-ad0c300d6959",
+          "status": "unavailable_or_invalid_metadata"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "Origin metadata unavailable. Student testimony includes names and speech. Resolve the republication and participant permissions and the purported ShareAlike version.",
+      "exclusion_reason": "Origin metadata unavailable. Student testimony includes names and speech. Resolve the republication and participant permissions and the purported ShareAlike version.",
+      "resolution_route": "acquisition_risk",
+      "evidence_needed": "Recover the inaccessible institutional origin. Verify the selected student testimony and documented participant authority for ML processing and retention."
+    },
+    {
+      "experience_id": "pt-038-1bff00bee7a3",
+      "source_url": "https://peertube.deadpilots.net/videos/watch/7878efd8-bab6-4184-9364-7c42f24cd821",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://peertube.deadpilots.net/api/v1/videos/7878efd8-bab6-4184-9364-7c42f24cd821",
+        "archive_claim": "Public Domain Dedication",
+        "latest_origin_lookup": {
+          "id": "pt-038-1bff00bee7a3",
+          "status": "unavailable_or_invalid_metadata"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "The caption advertises moonboy and quotes common label copy. The dedication lacks a documented scope and chain of rights for that caption.",
+      "exclusion_reason": "The caption advertises moonboy and quotes common label copy. The dedication lacks a documented scope and chain of rights for that caption.",
+      "resolution_route": "acquisition_risk",
+      "evidence_needed": "Ask for evidence of rights in the retained moonboy/label promotional text and an exact verifiable original source; a recording dedication alone has insufficient scope."
+    },
+    {
+      "experience_id": "pt-039-a6dd12a8599b",
+      "source_url": "https://video.arghacademy.org/videos/watch/75b571b1-771c-4d5b-b262-8d0c07be014a",
+      "classification_preserved": "missing_permission_evidence",
+      "source_licence_evidence": {
+        "origin_metadata": "https://video.arghacademy.org/api/v1/videos/75b571b1-771c-4d5b-b262-8d0c07be014a",
+        "archive_claim": "Attribution - Share Alike",
+        "latest_origin_lookup": {
+          "id": "pt-039-a6dd12a8599b",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": true,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "Game tutorial retains only its title and author caption. The relationship to the game publisher is plausible, but the version and origin of the grant for those words are unresolved.",
+      "exclusion_reason": "Game tutorial retains only its title and author caption. The relationship to the game publisher is plausible, but the version and origin of the grant for those words are unresolved.",
+      "resolution_route": "identified_source",
+      "evidence_needed": "Have the game tutorial's author or publisher confirm the original caption and use terms for those exact retained words."
+    },
+    {
+      "experience_id": "pt-040-4174701daa60",
+      "source_url": "https://video.hardlimit.com/videos/watch/2ca9ab2e-c8c2-4f43-bb4d-92fc3ed1407c",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://video.hardlimit.com/api/v1/videos/2ca9ab2e-c8c2-4f43-bb4d-92fc3ed1407c",
+        "archive_claim": "Public Domain Dedication",
+        "latest_origin_lookup": {
+          "id": "pt-040-4174701daa60",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Public Domain Dedication",
+          "licence_id": 7,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "SolarNet.Hub announcement contains project product copy and interface text. Establish the origin and scope of the generic dedication and authority over those selected contributions.",
+      "exclusion_reason": "SolarNet.Hub announcement contains project product copy and interface text. Establish the origin and scope of the generic dedication and authority over those selected contributions.",
+      "resolution_route": "publisher_and_dependencies",
+      "evidence_needed": "Establish who can grant the SolarNet.Hub promotional and interface text and match those grants to the selected copy."
+    },
+    {
+      "experience_id": "pt-041-f174c3ec5e78",
+      "source_url": "https://pony.tube/videos/watch/bc0c0aa5-d12e-48d1-9cc4-6f84c7769617",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://pony.tube/api/v1/videos/bc0c0aa5-d12e-48d1-9cc4-6f84c7769617",
+        "archive_claim": "Public Domain Dedication",
+        "latest_origin_lookup": {
+          "id": "pt-041-f174c3ec5e78",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": true,
+          "uuid_matches": true,
+          "licence_label": "Public Domain Dedication",
+          "licence_id": 7,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "Fan animation uses an existing Fluttershy character and states it used TalkNet voice generation. The generic uploader dedication cannot establish a grant for all retained character-derived material.",
+      "exclusion_reason": "Fan animation uses an existing Fluttershy character and states it used TalkNet voice generation. The generic uploader dedication cannot establish a grant for all retained character-derived material.",
+      "resolution_route": "acquisition_risk",
+      "evidence_needed": "Trace character-derived screen text and other incorporated elements to the rights holders. Establish precisely what the uploader can dedicate for use in the selected observations."
+    },
+    {
+      "experience_id": "pt-042-3f1cb9dbf823",
+      "source_url": "https://makertube.net/videos/watch/240756c1-57bd-4aa7-a69b-d6c7243f9a9e",
+      "classification_preserved": "missing_permission_evidence",
+      "source_licence_evidence": {
+        "origin_metadata": "https://makertube.net/api/v1/videos/240756c1-57bd-4aa7-a69b-d6c7243f9a9e",
+        "archive_claim": "Public Domain Dedication",
+        "latest_origin_lookup": {
+          "id": "pt-042-3f1cb9dbf823",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Public Domain Dedication",
+          "licence_id": 7,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "Likely an original sewing tutorial and only its caption survives. The generic dedication lacks an identifiable instrument or affirmative creator grant for the caption.",
+      "exclusion_reason": "Likely an original sewing tutorial and only its caption survives. The generic dedication lacks an identifiable instrument or affirmative creator grant for the caption.",
+      "resolution_route": "identified_source",
+      "evidence_needed": "Obtain a versioned or explicit grant from the sewing tutorial creator covering the caption that survives. Require separate permission to process recording/audio later."
+    },
+    {
+      "experience_id": "pt-043-ff72c56cbfab",
+      "source_url": "https://tilvids.com/videos/watch/2e0b0c4f-e639-42e1-9bbd-f4836c9a282f",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://tilvids.com/api/v1/videos/2e0b0c4f-e639-42e1-9bbd-f4836c9a282f",
+        "archive_claim": "Attribution - Share Alike",
+        "latest_origin_lookup": {
+          "id": "pt-043-ff72c56cbfab",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "arthur.pizza appears to own the vlog. Confirm the version of the ShareAlike grant and the rights in the retained external subtitle track.",
+      "exclusion_reason": "arthur.pizza appears to own the vlog. Confirm the version of the ShareAlike grant and the rights in the retained external subtitle track.",
+      "resolution_route": "publisher_and_dependencies",
+      "evidence_needed": "Get the vlog creator's exact grant and identify who authored the separately retained subtitle track. Obtain coverage for both contributions."
+    },
+    {
+      "experience_id": "pt-044-05efa7be92c0",
+      "source_url": "https://spectra.video/videos/watch/19df28f8-b5c7-4f21-9ca1-23661e004458",
+      "classification_preserved": "limited_private_scope",
+      "source_licence_evidence": {
+        "origin_metadata": "https://spectra.video/api/v1/videos/19df28f8-b5c7-4f21-9ca1-23661e004458",
+        "archive_claim": "CC BY 4.0",
+        "latest_origin_lookup": {
+          "id": "pt-044-05efa7be92c0",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "CC BY 4.0",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": {
+          "creator": "Doctor Popular",
+          "licence": "https://creativecommons.org/licenses/by/4.0/",
+          "evidence": [
+            "https://spectra.video/api/v1/videos/19df28f8-b5c7-4f21-9ca1-23661e004458",
+            "https://doctorpopular.com/"
+          ],
+          "reason": "The docpop account and yo-yo channel assert a versioned licence for the creator's original trick tutorial. Selected observations are its original instructions and description plus two short OCR fragments. No external subtitle track is selected."
+        },
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The earlier review ties the versioned licence and rights-holder evidence to these attributed selected observations. Preserve only the prior private scope.",
+      "documented_private_content_scope": [
+        "format selected archived text",
+        "private research training on selected text",
+        "retain attributed selected text and necessary checkpoints privately"
+      ],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "A training-specific grant was not located. Media and public release of text, outputs or checkpoints were outside the scoped project clearance.",
+      "exclusion_reason": null,
+      "resolution_route": "scoped_review",
+      "evidence_needed": "Preserve Doctor Popular's first-party tutorial grant and version. Obtain training-specific scope for the caption, trick narration and short selected OCR strings."
+    },
+    {
+      "experience_id": "pt-045-5b01e0bc389e",
+      "source_url": "https://tube-langues-vivantes.apps.education.fr/videos/watch/e5befc97-c88c-4cae-97f9-c4a891172b5f",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://tube-langues-vivantes.apps.education.fr/api/v1/videos/e5befc97-c88c-4cae-97f9-c4a891172b5f",
+        "archive_claim": "Attribution",
+        "latest_origin_lookup": {
+          "id": "pt-045-5b01e0bc389e",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "The school language channel does not document the Clipchamp sources or who controls the retained speech and text. The Attribution label is versionless.",
+      "exclusion_reason": "The school language channel does not document the Clipchamp sources or who controls the retained speech and text. The Attribution label is versionless.",
+      "resolution_route": "acquisition_risk",
+      "evidence_needed": "Identify the school video's author, credited assets, speech contributors and the Clipchamp-derived selected material. Obtain documentary authority for processing or retaining them."
+    },
+    {
+      "experience_id": "pt-046-4fa403b010cc",
+      "source_url": "https://tube-sciences-technologies.apps.education.fr/videos/watch/e43b397f-c9c8-4cc7-9054-6b64108afd6c",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://tube-sciences-technologies.apps.education.fr/api/v1/videos/e43b397f-c9c8-4cc7-9054-6b64108afd6c",
+        "archive_claim": "Attribution - Share Alike",
+        "latest_origin_lookup": {
+          "id": "pt-046-4fa403b010cc",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "The volcano tutorial includes map/UI and English source prose in OCR. Verify origin and rights in those materials and the version of the uploader's ShareAlike claim.",
+      "exclusion_reason": "The volcano tutorial includes map/UI and English source prose in OCR. Verify origin and rights in those materials and the version of the uploader's ShareAlike claim.",
+      "resolution_route": "publisher_and_dependencies",
+      "evidence_needed": "Identify the volcano screen mapping/English text sources, separate them from the tutorial author's text and match each to exact grants."
+    },
+    {
+      "experience_id": "pt-047-e4fe495e6cb6",
+      "source_url": "https://videos.qwast-gis.com/videos/watch/d31387a3-4478-48b4-bc03-8854edc1e0d2",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://videos.qwast-gis.com/api/v1/videos/d31387a3-4478-48b4-bc03-8854edc1e0d2",
+        "archive_claim": "Attribution",
+        "latest_origin_lookup": {
+          "id": "pt-047-e4fe495e6cb6",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": {
+          "url": "https://www.youtube.com/watch?v=HptECoMY8ow",
+          "finding": "The matching tutorial is published by Mergin Maps. This corroborates original source identity. The mirror's licence version, underlying map text and exact sidecar scope remain unresolved."
+        }
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "Confirm terms and rights for the Mergin Maps tutorial, underlying map and external subtitles. This row holds the longest sequence in each arm.",
+      "exclusion_reason": "Confirm terms and rights for the Mergin Maps tutorial, underlying map and external subtitles. This row holds the longest sequence in each arm.",
+      "resolution_route": "publisher_and_dependencies",
+      "evidence_needed": "Request the exact Mergin Maps tutorial grant and match the sidecar's authorship, software interface text and displayed map data. Current app and plug-in code licences do not resolve this video and its selected observations."
+    },
+    {
+      "experience_id": "pt-048-92d5ec743963",
+      "source_url": "https://tube-arts-lettres-sciences-humaines.apps.education.fr/videos/watch/f578764a-9008-4709-8765-f6dde2bcf4b4",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://tube-arts-lettres-sciences-humaines.apps.education.fr/api/v1/videos/f578764a-9008-4709-8765-f6dde2bcf4b4",
+        "archive_claim": "Attribution",
+        "latest_origin_lookup": {
+          "id": "pt-048-92d5ec743963",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "College classroom production carries on-screen Viva Cuba text. Resolve underlying presentation and participants' permissions alongside the versionless institutional claim.",
+      "exclusion_reason": "College classroom production carries on-screen Viva Cuba text. Resolve underlying presentation and participants' permissions alongside the versionless institutional claim.",
+      "resolution_route": "acquisition_risk",
+      "evidence_needed": "Identify which participants and presentation creators control the selected classroom text. Get a versioned school grant and any relevant participant permissions."
+    },
+    {
+      "experience_id": "pt-049-40e6be690675",
+      "source_url": "https://videos.pair2jeux.tube/videos/watch/a7836de8-c152-4a07-a652-6df4ab3f3266",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://videos.pair2jeux.tube/api/v1/videos/a7836de8-c152-4a07-a652-6df4ab3f3266",
+        "archive_claim": "Attribution - Share Alike",
+        "latest_origin_lookup": {
+          "id": "pt-049-40e6be690675",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "Wildfire Games labels the video ShareAlike without a version. The licence for the game assets, build overlay and video are distinct and were not tied to these observations.",
+      "exclusion_reason": "Wildfire Games labels the video ShareAlike without a version. The licence for the game assets, build overlay and video are distinct and were not tied to these observations.",
+      "resolution_route": "publisher_and_dependencies",
+      "evidence_needed": "Identify the exact Wildfire Games release and grant applying to the development-build overlay, release caption and selected interface strings."
+    },
+    {
+      "experience_id": "pt-050-004ade7a9be5",
+      "source_url": "https://peertube.uno/videos/watch/755a07ff-c291-4195-b9c6-4e65db1d6402",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://peertube.uno/api/v1/videos/755a07ff-c291-4195-b9c6-4e65db1d6402",
+        "archive_claim": "Attribution - Share Alike",
+        "latest_origin_lookup": {
+          "id": "pt-050-004ade7a9be5",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "Multi-party karate clip with speech attributed only to a repost account in the archive. Confirm performer/recording authority and terms of the ShareAlike grant.",
+      "exclusion_reason": "Multi-party karate clip with speech attributed only to a repost account in the archive. Confirm performer/recording authority and terms of the ShareAlike grant.",
+      "resolution_route": "acquisition_risk",
+      "evidence_needed": "Identify the original karate recording and recorded speakers. Obtain grants for the selected caption and dialogue and verify the repost's chain of rights."
+    },
+    {
+      "experience_id": "pt-051-e7bd700ac247",
+      "source_url": "https://video.patiosocial.es/videos/watch/ea4a2fb0-b66a-4eff-9a0d-832c51089e3c",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://video.patiosocial.es/api/v1/videos/ea4a2fb0-b66a-4eff-9a0d-832c51089e3c",
+        "archive_claim": "CC BY-SA 4.0",
+        "latest_origin_lookup": {
+          "id": "pt-051-e7bd700ac247",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "CC BY-SA 4.0",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": {
+          "url": "https://t.me/s/lainvisible/3147",
+          "finding": "La Invisible's own feed forwards the matching wording from Sindicato de Inquilinas de M\u00e1laga and links the exact PeerTube post. Obtain the upstream campaign's grant or evidence the reposting account can license the words."
+        }
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "La Casa Invisible posts with explicit CC BY-SA 4.0. The retained caption is a cross-city campaign text. The account's authority over that collective copy is unresolved.",
+      "exclusion_reason": "La Casa Invisible posts with explicit CC BY-SA 4.0. The retained caption is a cross-city campaign text. The account's authority over that collective copy is unresolved.",
+      "resolution_route": "publisher_and_dependencies",
+      "evidence_needed": "Match the archived campaign caption to the Sindicato de Inquilinas de M\u00e1laga original and obtain the upstream grant or proof La Casa Invisible can grant it."
+    },
+    {
+      "experience_id": "pt-053-592568b1a8a2",
+      "source_url": "https://peertube.uno/videos/watch/afeafdf0-a0ac-4cb9-92fc-598952ccd044",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://peertube.uno/api/v1/videos/afeafdf0-a0ac-4cb9-92fc-598952ccd044",
+        "archive_claim": "Attribution - Share Alike",
+        "latest_origin_lookup": {
+          "id": "pt-053-592568b1a8a2",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "Jonny Go posts a karate step-by-step excerpt. Underlying authorship and exact ShareAlike grant for the retained repost caption are unresolved.",
+      "exclusion_reason": "Jonny Go posts a karate step-by-step excerpt. Underlying authorship and exact ShareAlike grant for the retained repost caption are unresolved.",
+      "resolution_route": "acquisition_risk",
+      "evidence_needed": "Find the original creator of the karate excerpt and obtain grant evidence for the selected repost text from the party who owns it."
+    },
+    {
+      "experience_id": "pt-054-0f801c8048b0",
+      "source_url": "https://spook.tube/videos/watch/b3241f30-7945-410f-a470-90d0b6b9284d",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://spook.tube/api/v1/videos/b3241f30-7945-410f-a470-90d0b6b9284d",
+        "archive_claim": "Attribution",
+        "latest_origin_lookup": {
+          "id": "pt-054-0f801c8048b0",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "The snails clip captures third-party gameplay/UI and multi-speaker dialogue. A versionless Attribution label by the uploader does not resolve these contributions.",
+      "exclusion_reason": "The snails clip captures third-party gameplay/UI and multi-speaker dialogue. A versionless Attribution label by the uploader does not resolve these contributions.",
+      "resolution_route": "acquisition_risk",
+      "evidence_needed": "Clear the voices separately and establish terms for the game's text and the recorded dialogue that reach the learner."
+    },
+    {
+      "experience_id": "pt-055-cfa44cdd9673",
+      "source_url": "https://peertube.musicstudio.pro/videos/watch/e45d01cf-f8e8-4e75-97b3-106795a2fb9f",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://peertube.musicstudio.pro/api/v1/videos/e45d01cf-f8e8-4e75-97b3-106795a2fb9f",
+        "archive_claim": "Attribution - Share Alike",
+        "latest_origin_lookup": {
+          "id": "pt-055-cfa44cdd9673",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "Fourneau's David caption names its lyric credits and the video contains OCR and an external track. Resolve exact rights over the retained lyrics and on-screen contributions.",
+      "exclusion_reason": "Fourneau's David caption names its lyric credits and the video contains OCR and an external track. Resolve exact rights over the retained lyrics and on-screen contributions.",
+      "resolution_route": "publisher_and_dependencies",
+      "evidence_needed": "Obtain the named lyric holders' exact grant for David and separate any selected screen or caption-track strings needing additional permissions."
+    },
+    {
+      "experience_id": "pt-056-50ad9ffd737b",
+      "source_url": "https://video.hardlimit.com/videos/watch/5e08833f-5596-4ae8-81c2-422dfb65d294",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://video.hardlimit.com/api/v1/videos/5e08833f-5596-4ae8-81c2-422dfb65d294",
+        "archive_claim": "Attribution",
+        "latest_origin_lookup": {
+          "id": "pt-056-50ad9ffd737b",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "M\u00f3nica G\u00f3mez is named by the exact profile link. Confirm the version and application of the Attribution licence to her retained caption and selected OCR.",
+      "exclusion_reason": "M\u00f3nica G\u00f3mez is named by the exact profile link. Confirm the version and application of the Attribution licence to her retained caption and selected OCR.",
+      "resolution_route": "identified_source",
+      "evidence_needed": "Locate M\u00f3nica G\u00f3mez's explicit version and terms for the exact titled caption and captured words in the source clip."
+    },
+    {
+      "experience_id": "pt-057-861dceba9ddb",
+      "source_url": "https://makertube.net/videos/watch/11c2afee-bf76-46a6-add1-9d6b19374a3b",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://makertube.net/api/v1/videos/11c2afee-bf76-46a6-add1-9d6b19374a3b",
+        "archive_claim": "Attribution - Share Alike",
+        "latest_origin_lookup": {
+          "id": "pt-057-861dceba9ddb",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "The app gallery tutorial OCR contains interface and service names. Confirm the uploader grant's version and the rights in the text from the filmed app and device.",
+      "exclusion_reason": "The app gallery tutorial OCR contains interface and service names. Confirm the uploader grant's version and the rights in the text from the filmed app and device.",
+      "resolution_route": "publisher_and_dependencies",
+      "evidence_needed": "Verify the tutorial creator's licence scope and clearance for text from the filmed device and other service interfaces that appears in selected OCR."
+    },
+    {
+      "experience_id": "pt-058-0f6585862214",
+      "source_url": "https://peertube.zalasur.media/videos/watch/162333ca-357f-425f-8648-6224242ec29e",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://peertube.zalasur.media/api/v1/videos/162333ca-357f-425f-8648-6224242ec29e",
+        "archive_claim": "Attribution - Share Alike",
+        "latest_origin_lookup": {
+          "id": "pt-058-0f6585862214",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "The canning clip appears first-party. The unversioned ShareAlike label and anomalous OCR do not establish the grant for the selected record.",
+      "exclusion_reason": "The canning clip appears first-party. The unversioned ShareAlike label and anomalous OCR do not establish the grant for the selected record.",
+      "resolution_route": "publisher_and_dependencies",
+      "evidence_needed": "Confirm the canning clip's grant version and use the archive to identify what the anomalous OCR comes from before deciding its rights scope."
+    },
+    {
+      "experience_id": "pt-059-d80d1e294501",
+      "source_url": "https://tube-numerique-educatif.apps.education.fr/videos/watch/f746029f-35c2-4220-ba73-9e2abc5b87b9",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://tube-numerique-educatif.apps.education.fr/api/v1/videos/f746029f-35c2-4220-ba73-9e2abc5b87b9",
+        "archive_claim": "Attribution",
+        "latest_origin_lookup": {
+          "id": "pt-059-d80d1e294501",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "The Educonnect tutorial shows school account workflows. Resolve exact licence and whether credential/account and pupil-related screen text is demonstrably fictional or otherwise permitted.",
+      "exclusion_reason": "The Educonnect tutorial shows school account workflows. Resolve exact licence and whether credential/account and pupil-related screen text is demonstrably fictional or otherwise permitted.",
+      "resolution_route": "acquisition_risk",
+      "evidence_needed": "Verify that account and pupil-related OCR is fictional or obtain exact applicable participant and data permission; obtain the publisher's grant for the selected workflow."
+    },
+    {
+      "experience_id": "pt-060-299c10b6aac6",
+      "source_url": "https://tube-sciences-technologies.apps.education.fr/videos/watch/4f6b48fb-6f15-4e3c-8df8-85cae889b1a8",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://tube-sciences-technologies.apps.education.fr/api/v1/videos/4f6b48fb-6f15-4e3c-8df8-85cae889b1a8",
+        "archive_claim": "Attribution - Share Alike",
+        "latest_origin_lookup": {
+          "id": "pt-060-299c10b6aac6",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "The teacher's OSM Om\u00e9ga video includes a recorded game's character and incorporated dialogue/assets. The uploader's unversioned claim does not clear those components.",
+      "exclusion_reason": "The teacher's OSM Om\u00e9ga video includes a recorded game's character and incorporated dialogue/assets. The uploader's unversioned claim does not clear those components.",
+      "resolution_route": "acquisition_risk",
+      "evidence_needed": "Establish teaching author and game rights including incorporated characters and dialogue, then verify their terms against the selected text."
+    },
+    {
+      "experience_id": "pt-061-2f86a16867f3",
+      "source_url": "https://tube.p2p.legal/videos/watch/a972f228-86c8-447b-a6f2-bd05f690f532",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://tube.p2p.legal/api/v1/videos/a972f228-86c8-447b-a6f2-bd05f690f532",
+        "archive_claim": "Public Domain Dedication",
+        "latest_origin_lookup": {
+          "id": "pt-061-2f86a16867f3",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Public Domain Dedication",
+          "licence_id": 7,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "Organiser event announcement uses a generic Public Domain Dedication. Verify its scope and whether the captured OCR is solely the organiser's material.",
+      "exclusion_reason": "Organiser event announcement uses a generic Public Domain Dedication. Verify its scope and whether the captured OCR is solely the organiser's material.",
+      "resolution_route": "publisher_and_dependencies",
+      "evidence_needed": "Identify an actual dedication from the event organiser and verify whether all selected signs or on-screen contributor text fall under it."
+    },
+    {
+      "experience_id": "pt-063-99d2744733b0",
+      "source_url": "https://tube-numerique-educatif.apps.education.fr/videos/watch/a8cad7a6-1481-468c-b3a4-9ef5ebe97cf1",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://tube-numerique-educatif.apps.education.fr/api/v1/videos/a8cad7a6-1481-468c-b3a4-9ef5ebe97cf1",
+        "archive_claim": "Attribution - Share Alike",
+        "latest_origin_lookup": {
+          "id": "pt-063-99d2744733b0",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "The ScratchJr tutorial contains recorded educational materials and ScratchJr UI. The uploader's unversioned ShareAlike claim alone does not establish rights in those retained words.",
+      "exclusion_reason": "The ScratchJr tutorial contains recorded educational materials and ScratchJr UI. The uploader's unversioned ShareAlike claim alone does not establish rights in those retained words.",
+      "resolution_route": "publisher_and_dependencies",
+      "evidence_needed": "Get the applicable licence for the tutorial narration/subtitles if selected and the shown education material, including the ScratchJr UI text as applicable."
+    },
+    {
+      "experience_id": "pt-064-e2911f3c24e6",
+      "source_url": "https://video.hardlimit.com/videos/watch/d66d26ae-8fd5-4e1f-b8f7-d2114ba17275",
+      "classification_preserved": "ambiguous_permission",
+      "source_licence_evidence": {
+        "origin_metadata": "https://video.hardlimit.com/api/v1/videos/d66d26ae-8fd5-4e1f-b8f7-d2114ba17275",
+        "archive_claim": "Attribution",
+        "latest_origin_lookup": {
+          "id": "pt-064-e2911f3c24e6",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "M\u00f3nica G\u00f3mez is plausibly the original presenter. Resolve the unversioned claim for the caption and the licensing scope of the Linux Mint interface text.",
+      "exclusion_reason": "M\u00f3nica G\u00f3mez is plausibly the original presenter. Resolve the unversioned claim for the caption and the licensing scope of the Linux Mint interface text.",
+      "resolution_route": "publisher_and_dependencies",
+      "evidence_needed": "Obtain M\u00f3nica G\u00f3mez's exact grant and establish which Linux Mint recorded interface wording needs or has a separate grant."
+    },
+    {
+      "experience_id": "pt-065-31c62385e5d7",
+      "source_url": "https://peertube.zalasur.media/videos/watch/f89ed287-3e40-4995-8f17-1b8861c5ca21",
+      "classification_preserved": "missing_permission_evidence",
+      "source_licence_evidence": {
+        "origin_metadata": "https://peertube.zalasur.media/api/v1/videos/f89ed287-3e40-4995-8f17-1b8861c5ca21",
+        "archive_claim": "Attribution - Share Alike",
+        "latest_origin_lookup": {
+          "id": "pt-065-31c62385e5d7",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        },
+        "matched_grant_in_prior_review": null,
+        "additional_public_evidence": null
+      },
+      "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
+      "documented_private_content_scope": [],
+      "separate_diagnostic_authority": "No separate item-specific private diagnostic authority established in this review.",
+      "explicit_training_authority": "No training-specific grant documented.",
+      "uncertainty": "The creator's iPad vlog introduction is caption-only. The unversioned ShareAlike grant lacks corroborating evidence for the exact caption and terms.",
+      "exclusion_reason": "The creator's iPad vlog introduction is caption-only. The unversioned ShareAlike grant lacks corroborating evidence for the exact caption and terms.",
+      "resolution_route": "identified_source",
+      "evidence_needed": "Confirm the vlog introduction's retained caption is the uploader's authored text and obtain its exact grant, including private training and retention."
+    }
+  ]
+}

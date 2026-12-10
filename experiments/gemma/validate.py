@@ -99,7 +99,9 @@ def save_state(model, optimizer, checkpoint, contract, next_ordinal):
     with tempfile.TemporaryDirectory(dir=checkpoint.parent) as folder:
         staged = Path(folder) / "state"
         save_checkpoint_snapshot(model, optimizer, staged)
-        torch.save({"cpu": torch.get_rng_state(), "cuda": torch.cuda.get_rng_state()}, staged / "rng.pt")
+        device = next(model.parameters()).device
+        torch.save({"cpu": torch.get_rng_state(),
+                    "cuda": torch.cuda.get_rng_state(device) if device.type == "cuda" else None}, staged / "rng.pt")
         files = {name: digest(staged / name) for name in sorted(STATE_FILES)}
         write_json(staged / "manifest.json", {
             "contract": contract, "next_ordinal": next_ordinal, "files": files,
@@ -259,7 +261,7 @@ def probe_logits(model, examples):
     rows = []
     model.eval()
     for ordinal in (0, len(examples) - 1):
-        ids = torch.tensor([examples[ordinal]["input_ids"][:8]], device="cuda")
+        ids = torch.tensor([examples[ordinal]["input_ids"][:8]], device=next(model.parameters()).device)
         logits = model(input_ids=ids, logits_to_keep=1, use_cache=False).logits
         rows.append(tensor_digest([("logits", logits)]))
     return rows
@@ -273,7 +275,7 @@ def snapshot(model, optimizer, examples):
     }
 
 
-def run_training(mode, base, processor, protocol, contract, output):
+def run_training(mode, base, processor, protocol, contract, output, *, loss_fn=None):
     spec = protocol["training"]
     cut = spec["cut"]
     examples = train_examples(processor.tokenizer, spec)
@@ -295,28 +297,33 @@ def run_training(mode, base, processor, protocol, contract, output):
     if not resumed and any(p.count_nonzero().item() for name, p in model.named_parameters() if ".lora_B." in name):
         raise RuntimeError("The untrained adapter does not start with a zero contribution")
     optimizer = make_optimizer(model, spec["learning_rate"])
+    device = next(model.parameters()).device
+    on_cuda = device.type == "cuda"
+    sample_time = sync_time if on_cuda else time.perf_counter
     if resumed:
         optimizer.load_state_dict(torch.load(checkpoint / "optimizer.pt", map_location="cpu", weights_only=True))
         rng = torch.load(checkpoint / "rng.pt", map_location="cpu", weights_only=True)
         torch.set_rng_state(rng["cpu"])
-        torch.cuda.set_rng_state(rng["cuda"])
+        if on_cuda:
+            torch.cuda.set_rng_state(rng["cuda"], device)
     frozen_before = frozen_digest(model)
     initial = snapshot(model, optimizer, examples)
     midpoint = initial if resumed else None
     start = cut if resumed else 0
     end = cut if mode == "save" else len(examples)
     steps = []
-    torch.cuda.reset_peak_memory_stats()
+    if on_cuda:
+        torch.cuda.reset_peak_memory_stats(device)
     for ordinal in range(start, end):
         model.train()
         example = examples[ordinal]
-        inputs = {key: torch.tensor([example[key]], device="cuda") for key in ("input_ids", "labels")}
-        t0 = sync_time()
+        inputs = {key: torch.tensor([example[key]], device=device) for key in ("input_ids", "labels")}
+        t0 = sample_time()
         optimizer.zero_grad(set_to_none=True)
-        loss = model(**inputs, use_cache=False).loss
+        loss = model(**inputs, use_cache=False).loss if loss_fn is None else loss_fn(model, **inputs)
         loss.backward()
         optimizer.step()
-        seconds = sync_time() - t0
+        seconds = sample_time() - t0
         value = loss.item()
         if not math.isfinite(value):
             raise RuntimeError(f"Non-finite training loss at exposure {ordinal + 1}")
@@ -325,7 +332,7 @@ def run_training(mode, base, processor, protocol, contract, output):
         del loss, inputs
         if ordinal + 1 == cut:
             midpoint = snapshot(model, optimizer, examples)
-    training_memory = memory()
+    training_memory = memory() if on_cuda else {"host_peak_rss_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024}
     final = snapshot(model, optimizer, examples)
     frozen_after = frozen_digest(model)
     if frozen_before != frozen_after:

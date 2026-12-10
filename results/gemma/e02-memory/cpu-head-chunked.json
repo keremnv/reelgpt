@@ -1,0 +1,12 @@
+{
+  "mode": "chunked",
+  "sequence_length": 513,
+  "vocabulary": 262144,
+  "hidden_width": 32,
+  "torch": "2.7.1+cpu",
+  "loss": 12.657865524291992,
+  "forward_saved_vocab_tensors": [],
+  "host_initial_peak_rss_bytes": 374562816,
+  "host_peak_rss_bytes": 851820544,
+  "process_update_s": 14.798157837998588
+}

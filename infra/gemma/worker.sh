@@ -9,6 +9,9 @@ tar -xzf payload.tar.gz -C payload
 if cmp -s payload/manifest.json work/experiments/gemma/protocol.json; then
   module=experiments.gemma.validate
   input=/payload/manifest.json
+elif python3 -c 'import json, sys; sys.exit(json.load(open("payload/manifest.json")).get("experiment") != "gemma-e02-chunked-loss")'; then
+  module=experiments.gemma.e02.memory_worker
+  input=/payload
 elif python3 -c 'import json, sys; sys.exit(json.load(open("payload/manifest.json")).get("experiment") != "gemma-e01-decode-e02-synthetic-update")'; then
   module=experiments.gemma.followup.run
   input=/payload
