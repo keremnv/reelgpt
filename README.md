@@ -2,7 +2,7 @@
 
 ReelGPT is an experimental AI pet: send it short-form media and chat with a model that gradually learns from the content. The game is to observe what a simple learning mechanism produces, not to train towards a prescribed personality. The initial research is text-first and interface-independent; Instagram DMs are the intended first external interface, subject to media access and platform approval.
 
-**Current direction (7 December 2026):** [Open-ended learning and the next research milestone](docs/decisions/0003-open-ended-learning.md). This records the accepted product decisions, provisional cheap LoRA baseline and offline pet-lifecycle research plan. See the [Phase 2 results](docs/phase2-results.md) for the evidence.
+**Current direction (10 December 2026)** · An experimental digital pet with a shared frozen Gemma 4 E2B IT foundation and individually learned adapters. [Decision 0003 and addendum](docs/decisions/0003-open-ended-learning.md#accepted-addendum--10-december-2026) · [Experiment index](docs/experiments.md#research-index)
 
 The proposed path from a submitted Reel to a model update is documented in [Experience store and training scheduler](docs/experience-store.md).
 

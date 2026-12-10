@@ -206,6 +206,19 @@ def _is_runaway_whisper_loop(text: str) -> bool:
         return True
     if len(words) >= 12 and unique_words <= 2:
         return True
+    # Detect runaway consecutive n-gram loops even after a brief non-repeating prefix.
+    for n, min_repeats in ((1, 8), (2, 6), (3, 5), (4, 4)):
+        if len(words) < n * min_repeats:
+            continue
+        for start in range(len(words) - n * min_repeats + 1):
+            gram = words[start : start + n]
+            repeats = 1
+            pos = start + n
+            while pos + n <= len(words) and words[pos : pos + n] == gram:
+                repeats += 1
+                pos += n
+                if repeats >= min_repeats:
+                    return True
     # Measure local repetition. Ordinary prose reuses a small alphabet as it grows.
     # Token matching can discard combining marks before this check (for example, Khmer Coeng).
     raw_words = unicodedata.normalize("NFKC", text).split()
@@ -812,6 +825,8 @@ def stage_video_item(
     external_subtitles_text: str | None = None,
     ocr_engine: RapidOCREngine | None = None,
     max_ocr_frames: int = 8,
+    extract_audio: bool = True,
+    extract_subtitles: bool = True,
 ) -> dict[str, Any]:
     """Run local FFmpeg + subtitle + RapidOCR + audio extraction prior to GPU/CPU ASR."""
     media_info = probe_media(video_path)
@@ -819,16 +834,16 @@ def stage_video_item(
 
     subtitles: list[dict[str, Any]] = []
     subtitle_source = "none"
-    if external_subtitles_text:
+    if extract_subtitles and external_subtitles_text:
         subtitles = parse_srt_or_vtt(external_subtitles_text)
         subtitle_source = "external_subtitles" if subtitles else "none"
-    if not subtitles and media_info["has_embedded_subtitles"]:
+    if extract_subtitles and not subtitles and media_info["has_embedded_subtitles"]:
         subtitles = extract_embedded_subtitles(video_path)
         if subtitles:
             subtitle_source = "embedded_stream"
 
     audio_rel = None
-    if media_info["has_audio"]:
+    if extract_audio and media_info["has_audio"]:
         wav_path = audio_dir / f"{experience_id}.wav"
         if extract_audio_file(video_path, wav_path):
             audio_rel = wav_path.name

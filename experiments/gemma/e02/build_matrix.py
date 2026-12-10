@@ -29,10 +29,10 @@ def observed_time(raw, duration):
     return Decimal(str(raw))
 
 
-def assemble(extraction, duration):
+def assemble(extraction, duration, *, legacy_containment=True):
     caption, speech, ocr = select_training_observations(
         extraction["caption"] or "", extraction["speech_merge"]["segments"], extraction["ocr"]["items"],
-        legacy_containment=True,
+        legacy_containment=legacy_containment,
     )
     groups = {
         "caption": [(caption, None)] if caption else [],

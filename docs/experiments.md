@@ -17,3 +17,18 @@ The runner sets `REELGPT_RUN` to the output directory and snapshots files before
 Fork independently from the same immutable base and compare its digest across runs. Record parent run and checkpoint hashes in config for sequential updates. Keep the optimizer/scheduler state and RNG state if exact mid-training resume matters. The smoke test verifies restoration for inference. To replay it outside pytest, supply `probes.json`, `base/config.json`, `base/model.safetensors`, `adapter/adapter_config.json` and `adapter/adapter_model.safetensors` as separate `--input` arguments and invoke `python -m reelgpt.smoke --evaluate-only`. It runs in a fresh process with held-out token prompts and no training dataset. Compare logits as well as decoded output because greedy output can stay unchanged.
 
 For future conversational evaluation, start each probe with a fresh chat and the same neutral template, no training clips, captions, examples, history, retrieval or prior replies. Keep probe categories for direct recall, paraphrase, unprompted transfer, retention after further learning, and general chat drift. Save raw outputs, and preregister scoring and generation seeds before comparing arms. GPU kernels can produce small cross-hardware or cross-version differences despite fixed seeds.
+
+## Research index
+
+| Track | Scope and status |
+| --- | --- |
+| Phase 2, longitudinal and association studies | Historical Qwen research. [Phase 2](phase2-results.md) · [Longitudinal](longitudinal-study.md) · [Associations](association-trials.md) |
+| Stage 1 modality | Eight privately permitted extraction/interpretation diagnostics, with a separate original learning fixture. [Corpus audit](stage1-corpus.md) · [Diagnostic results](stage1-diagnostic-results.md) |
+| Qwen 3 VL video smoke | Synthetic frames passed directly to the model in a diagnostic. [Smoke implementation](../experiments/video/smoke.py) |
+| AMI transcript and order control | Completed Qwen chronological and meeting-block reversal studies. [Chronological](ami-learning-results.md) · [Reversal](ami-order-reversal.md) |
+| Gemma G0/G1 and E01 | Runtime/recovery validation, chronological AMI baseline and longer decoding. [Validation](../results/gemma/summary.json) · [E01](gemma/e01-chronological-ami.md) · [Longer decoding](gemma/e01-e02-completion.md) |
+| Gemma PeerTube E02 | Four-arm comparison on the original 63 experiences. L4 synthetic validation passed. Item-level permission gate remains closed. [Protocol](gemma/e02-representations.md) · [Memory](gemma/e02-memory-results.md) · [Permissions](gemma/e02-permission-resolution.md) |
+| E03 | Ingestion, observation and deduplication audit. [Results and regression coverage](gemma/e03-ingestion-audit.md) |
+| Open video | Separate Commons/Netflix corpus-construction milestone and proposed Gemma text-exposure study. [Corpus and rights](open-video-corpus.md) · [Behavioural protocol](open-video-behaviour.md) |
+
+Implementation questions about cadence, waiting, fairness, representation, promotion and retention live in the [experience-store open-question register](experience-store.md#open-decisions). The accepted architecture is recorded in [Decision 0003's addendum](decisions/0003-open-ended-learning.md#accepted-addendum--10-december-2026).

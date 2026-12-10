@@ -1,7 +1,7 @@
 # 0003 · Open-ended learning and the next research milestone
 
 **Date:** 7 December 2026  
-**Status:** Product and research direction accepted; baseline implementation and research protocol provisional.  
+**Status:** Product and research direction accepted. The [10 December addendum](#accepted-addendum--10-december-2026) records the current foundation and learning decisions.  
 **Evidence:** [Phase 2 results](../phase2-results.md), [corpus audit](../phase2-corpus.md), [longitudinal study](../longitudinal-study.md), [learning methods](../learning.md).
 
 ## Product decision
@@ -72,3 +72,15 @@ Use existing Phase 2 broad-adapter reports as context. If effects justify anothe
 Review trajectories and usability with the project owner. Keep, adjust, or reject the baseline for practical reasons, not whether it adopts a pre-chosen persona. Once we have a credible learning loop, settle update cadence, state ownership, retention and the independent safety boundary, then evaluate Instagram access and build the first bridge.
 
 **Completion of this milestone:** a reproducible offline submission-to-learning-to-chat loop; validated checkpoint continuation and reset/rollback; an audited stream; documented trajectories and cost, with limitations; and a recommendation for the next experiment. No cloud spend or interface integration is authorised by this document.
+
+## Accepted addendum · 10 December 2026
+
+This addendum supersedes the provisional foundation, state ownership, replay follow-up and source-selection discussion above. The original Decision 0003, its Qwen measurements and subsequent AMI and PeerTube results remain part of the research record.
+
+- **Product.** ReelGPT is an experimental digital pet and game whose development is influenced by the media a user submits. Spontaneous associations, topic bleed, vocabulary, humour, changes in register, unexpected combinations, recency, interference and forgetting are phenomena to observe. The product has no prescribed personality or behavioural target.
+- **Learning.** Use a shared frozen Gemma 4 E2B IT foundation with a deterministically initialised, untrained LoRA adapter and persistent AdamW state for each user. Consume exposures in chronological order using sequential updates and immutable ordered bundles. No replay, including for future learning experiments. Store the adapter and optimiser with verified fresh-process continuation. Evaluate candidates independently, promote eligible candidates explicitly and support rollback. [Gemma validation](../gemma/e01-chronological-ami.md) · [Experience store design](../experience-store.md)
+- **Experience lifecycle.** Submission → Experience → Observations → Representation → Exposure → Training bundle. An accepted video is an experience. Caption, speech, subtitle and OCR observations carry individual provenance and eligibility. A useful channel can stand alone. Save raw observations separately from their versioned representations, and count actual exposures independently of submissions or experiences. Normally one experience yields one sequence; record genuine overflow and apply deterministic ordered segmentation preserving parent identity and source time ranges rather than silently truncating. Learning remains text-first (extracted captions, speech, subtitles and OCR), distinct from the historical Qwen3-VL direct-frame diagnostic (`experiments/video/smoke.py`); no direct audio or visual embedding training occurs in the initial research track. [Experience store design](../experience-store.md)
+- **Conversation and versions.** Keep bounded ephemeral context and allow the user to reset it. Training can proceed during a conversation. A generation uses one resolved promoted version; the next generation may use a newer version in the same live session. Durable chat history, session restoration and persistent conversational memory are outside the initial product.
+- **Research scope.** Instagram Reels may still be the primary product submission format. The separate open-video track uses text from individually reviewed Wikimedia Commons and Netflix Open Content assets to study the learner. It makes no claim about Reels, social-media representativeness or interface viability. The original four-arm PeerTube E02 remains permission-blocked. [Open-video track](../open-video-corpus.md) · [E02 rights](../gemma/e02-permission-resolution.md)
+
+The [open-question register](../experience-store.md#open-decisions) tracks operational implementation choices. This addendum does not authorise training or a cloud run.

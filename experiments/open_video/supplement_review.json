@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-10",
+  "purpose": "Supplementary Wikimedia Commons API review addressing documented coverage gaps in the 107-item historical archive: verified worldwide public-domain works, completed-review CC BY 3.0/4.0 spoken/subtitled works, and works longer than the legacy 90-second cap.",
+  "queries": [
+    ["supp_ccby4_science", "filetype:video incategory:\"CC-BY-4.0\" hastemplate:\"LicenseReview\" science"],
+    ["supp_ccby4_tutorial", "filetype:video incategory:\"CC-BY-4.0\" hastemplate:\"LicenseReview\" tutorial"],
+    ["supp_ccby4_doc", "filetype:video incategory:\"CC-BY-4.0\" hastemplate:\"LicenseReview\" documentary"],
+    ["supp_ccby3_nature", "filetype:video incategory:\"CC-BY-3.0\" hastemplate:\"LicenseReview\" nature"],
+    ["supp_ccby3_science", "filetype:video incategory:\"CC-BY-3.0\" hastemplate:\"LicenseReview\" science"],
+    ["supp_pd_old_70", "filetype:video hastemplate:\"PD-old-70-expired\""]
+  ],
+  "technical_bounds": {"min_duration_s": 40, "max_duration_s": 600, "max_size_bytes": 89128960, "max_per_query": 4},
+  "eligible": {
+    "201817726": [
+      "science",
+      ["asr"],
+      "en",
+      null,
+      "Completed named Commons LicenseReview (MZaplotnik, 2026-10-19) confirms The Royal Society's YouTube CC BY 4.0 publication. Restrict to invited adult mathematician Hannah Fry's on-record spoken commentary; exclude logos, graphics, hashtags and page copy."
+    ],
+    "73129063": [
+      "practical",
+      ["asr"],
+      "en",
+      null,
+      "Completed named Commons LicenceReview (Gone Postal, 2018-11-05) anchored to Wayback snapshot of Sustainable Heritage Network's CC BY 4.0 tutorial by Taren Ober. Restrict to spoken tutorial narration; exclude logos, graphics and catalogue text."
+    ],
+    "84023314": [
+      "documentary",
+      ["asr"],
+      "de",
+      null,
+      "Completed named Commons LicenseReview (De728631, 2020-07-09) anchored to ZDF Terra X's official CC BY 4.0 publication (schule.zdf.de). Restrict to ZDF's original German spoken narration and on-record scientist commentary; exclude user-edited TimedText, logos, graphics and catalogue copy."
+    ],
+    "57997731": [
+      "science",
+      ["asr"],
+      "en",
+      null,
+      "Completed named Commons LicenseReview (Daphne Lantier, 2017-04-20) confirms Complexity Academy's YouTube CC BY 3.0 release. Same creator as page IDs 57997632 and 57997631. Restrict to original spoken narration; exclude separate Korean TimedText, graphics and page text."
+    ],
+    "29070696": [
+      "technology",
+      ["asr"],
+      "en",
+      null,
+      "Completed named Commons LicenseReview (Yann, 2024-01-06) confirms PLOS Accelerating Science Award Program's YouTube CC BY 3.0 release. Restrict to on-record adult finalist interview speech; exclude logos, music, credits and catalogue metadata."
+    ],
+    "57997632": [
+      "science",
+      ["subtitles", "asr"],
+      "en",
+      "TimedText:Complexity Science- 1 Introduction.webm.en-gb.srt",
+      "Completed named Commons LicenseReview (Daphne Lantier, 2017-04-20) confirms Complexity Academy's YouTube CC BY 3.0 release. The Commons TimedText en-gb track imported by AmdrelBot matches Complexity Academy's own source transcription verbatim, establishing first-party CC BY 3.0 subtitles alongside spoken narration. Exclude separate Spanish TimedText, graphics and promotional links."
+    ],
+    "57997631": [
+      "science",
+      ["asr"],
+      "en",
+      null,
+      "Completed named Commons LicenseReview (Daphne Lantier, 2017-04-20) confirms Complexity Academy's YouTube CC BY 3.0 release. Same creator as page IDs 57997731 and 57997632. Restrict to original spoken narration; exclude graphics and page text."
+    ],
+    "106283179": [
+      "documentary",
+      ["ocr"],
+      "nl",
+      null,
+      "Verified worldwide public-domain silent industrial documentary (PD-old-70-expired, anonymous Nederlands Filmarchief series 1918–1925: pre-1929 US PD and >70 years post-publication in the EU). Restrict to original filmed Dutch intertitles via OCR; exclude modern archive marks and Commons page description."
+    ],
+    "77368834": [
+      "culture",
+      ["ocr"],
+      "und",
+      null,
+      "Verified worldwide public-domain 1898 silent trick film by Georges Méliès (d. 1938; PD-old-70-1923: pre-1929 US PD and >70 years post-mortem worldwide). Inspect via OCR for any original intertitles or confirm genuinely textless; exclude modern archive overlays and page metadata."
+    ]
+  },
+  "provisional": [
+    ["130418091", "Bare uncompleted {{LicenseReview}} template on Zenodo CC BY 4.0 conference recording; also requires verifying speaker/co-author permissions and embedded slide content."],
+    ["184426974", "Bare uncompleted {{LicenseReview}} template on TIB AV-Portal CC BY 4.0 explainer; verify completed license review and confirm no third-party graphics/music before training use."],
+    ["194861907", "Bare uncompleted {{LicenseReview}} template on YouTube CC BY 4.0 guitar lesson; also requires confirming musical riffs and brand visuals."],
+    ["189078894", "Bare uncompleted {{LicenseReview}} template on YouTube CC BY 4.0 Wikidata tutorial; wait for verified upstream license confirmation."],
+    ["169256936", "Bare uncompleted {{LicenseReview}} template alongside {{self|cc-by-4.0}} claim for IME-USP institutional tutorial; verify uploader authority before training use."],
+    ["126365349", "Bare uncompleted {{LicenseReview}} template on Natural Resources Wales YouTube CC BY 3.0 video; confirm review and third-party music/subtitles before use."],
+    ["126364622", "Bare uncompleted {{LicenseReview}} template on Natural Resources Wales YouTube CC BY 3.0 promo video; confirm review and presenter/music rights before use."],
+    ["43302312", "1901 silent dance film (PD-old-70-1923, Segundo de Chomón d. 1929), but Internet Archive transfer provenance and any modern restoration framing remain unverified and no text channel is established."]
+  ],
+  "held": [
+    ["154933010", "News agency press statement about a sensitive real-world incident and identifiable individual; agency CC BY 4.0 label does not resolve privacy, third-party speech or safety scope."],
+    ["182095497", "Bare uncompleted {{LicenseReview}} template on Iranian news/military documentary with unresolved archival footage, music and participant rights."],
+    ["75846818", "Commercial entertainment interview featuring a K-pop group ('Nature'); YouTube CC BY review does not settle music, performance, agency or personality rights."],
+    ["146157047", "Commercial music video (Category:Music videos, Edition Records); musical composition, recording and performance rights are separate and no spoken text channel is established."],
+    ["113958717", "1925 Theodore Case sound film (Gus Visser and His Singing Duck) performs the 1921 song 'Ma, He's Making Eyes at Me' (lyricist Sidney Clare d. 1972); song lyrics remain potentially protected outside the US under life+70 until 2042, and Commons TimedText is user-contributed."]
+  ]
+}

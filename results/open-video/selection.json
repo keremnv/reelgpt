@@ -1,0 +1,941 @@
+{
+  "seed": "reelgpt-open-video-2026-12-10-v1",
+  "quotas": {
+    "animation": 2,
+    "culture": 3,
+    "documentary": 3,
+    "nature": 3,
+    "practical": 3,
+    "science": 3,
+    "technology": 3
+  },
+  "selection_policy": "In-media channels (subtitles > asr > ocr) before caption-only; CC0/PD/CC BY before CC BY-SA; one work per creator; seeded SHA-256 tie-break and intake order.",
+  "candidate_pool": [
+    {
+      "id": "nf-cosmos-first-cycle-sdr",
+      "source": "Netflix Open Content",
+      "cohort": "netflix",
+      "asset_url": "https://s3.amazonaws.com/download.opencontent.netflix.com/TechblogAssets/CosmosLaundromat/encodes/CosmosLaundromat_2048x858_24fps_SDR.mp4",
+      "expected_sha256": null,
+      "expected_sha1": null,
+      "size_bytes": 491245034,
+      "rights_record_sha256": "df20faad5fe5044f1b21ca7da816adf237a004bb8652c199ff3cc47fd6c1550d",
+      "category": "animation",
+      "language": "en",
+      "owner": "\u00a9 blender foundation | gooseberry.blender.org. directed by mathieu auvray. hdr/sdr master and encode by netflix.",
+      "channels": [
+        "asr"
+      ],
+      "licence": "CC BY 3.0 / CC BY 4.0",
+      "licence_tier": 0,
+      "selection_hash": "495a8ad105e92472c08389aacc508c11ff6479179cdc996f51487154254f7bf1",
+      "selection": "selected"
+    },
+    {
+      "id": "wm-002-7485dd047498",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Rice_Cooking_on_a_gas_stove.webm",
+      "expected_sha256": "5b1c313d1c8e17ce50d151106b92b4ad63de60f7e4e126ad665207fcb9dd0b47",
+      "expected_sha1": "0ccaae4431431f5dce427ae4dd6e1fe6c071b478",
+      "size_bytes": 1536215,
+      "rights_record_sha256": "1627f4f39c46e6c7547a7de7ab731a5b46eef0be6a2e180f53856f574d658a6c",
+      "category": "practical",
+      "language": "en",
+      "owner": "shraddhahistory",
+      "channels": [
+        "caption"
+      ],
+      "licence": "CC BY-SA 4.0",
+      "licence_tier": 1,
+      "selection_hash": "5f4513133255fb662c8618477392e73498be5c5be558de78828aedb3c8e46a74",
+      "selection": "category_full"
+    },
+    {
+      "id": "wm-011-c79ead667ac2",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/CarAnimation1.webm",
+      "expected_sha256": "5752eafe60b8c9e652e49bec8b17a24314cc7fd07e734127e668181e9a4b8485",
+      "expected_sha1": "a5b22cd32c4476590f5f656768e8c60148f023b3",
+      "size_bytes": 272027,
+      "rights_record_sha256": "f66c05c69dab80869a68f18f23526298ed78f97b5b28f232e523b3355c860316",
+      "category": "animation",
+      "language": "en",
+      "owner": "danielt200",
+      "channels": [
+        "caption"
+      ],
+      "licence": "CC BY-SA 4.0",
+      "licence_tier": 1,
+      "selection_hash": "8b4cb177bf4091dc2a04f95352931299d9097c0c1133c5f525425eb0f5c8f319",
+      "selection": "same_creator"
+    },
+    {
+      "id": "wm-013-0ee8fe1d8aec",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Train_passing_liminka_station.webm",
+      "expected_sha256": "ea5a94f2c94d16d9fcb45041eeff57cb4dc061c054b3cc3310c8225d78a5b2ad",
+      "expected_sha1": "3c74a3ff328ce06fba38e4577871f57ea2f02b39",
+      "size_bytes": 2161194,
+      "rights_record_sha256": "9e41e854adbc56ecdd557094583b1d0f7e6d3ff41e3467008e7208c501ade273",
+      "category": "technology",
+      "language": "en",
+      "owner": "lkorhonen",
+      "channels": [
+        "caption"
+      ],
+      "licence": "CC BY-SA 4.0",
+      "licence_tier": 1,
+      "selection_hash": "4d5e91385efa4e4692810c37e48aaef2142b10aa08d71d6a0311c10283e21d4f",
+      "selection": "category_full"
+    },
+    {
+      "id": "wm-020-73ceeb6a8126",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/d/df/View_of_the_European_side_from_Moda_beach_20250405.webm",
+      "expected_sha256": "034d528203a4130f6417dd3007e65a2f120acce17a2ec78aaf06aa86c7d2ba2e",
+      "expected_sha1": "af4473a651b29543e5d2bf20b7bd396db4629a08",
+      "size_bytes": 3939690,
+      "rights_record_sha256": "e6f60103aefe44ed2694dd35f4bbec52529235ff2a7cec77419b34861ab0d8ad",
+      "category": "documentary",
+      "language": "tr",
+      "owner": "kurmanbek",
+      "channels": [
+        "caption"
+      ],
+      "licence": "CC BY-SA 4.0",
+      "licence_tier": 1,
+      "selection_hash": "096138e3fcc44497044527e45bffdd6a01e8a8a69a2235ccc1fa932ac0054682",
+      "selection": "selected"
+    },
+    {
+      "id": "wm-024-212207e3b2d4",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Physics_and_Astronomy_Labs_Parallax.webm",
+      "expected_sha256": "4c3778698f269aba0d7c8c8a051aa5dbc9eff0d6de950fc9fa4492b93eea5f7b",
+      "expected_sha1": "8b8cc1f0398512ead6d4b105bb573e0f4040303c",
+      "size_bytes": 1295871,
+      "rights_record_sha256": "01740217132b489cbedf4c6b7ea0eb160e166619c996df4210ff01b2fec20291",
+      "category": "science",
+      "language": "en",
+      "owner": "13hartc",
+      "channels": [
+        "caption"
+      ],
+      "licence": "CC BY-SA 4.0",
+      "licence_tier": 1,
+      "selection_hash": "cacb849290942b478eb33dcd6b5e3f027b2f1ed04ceed3566015ecdf48a684ae",
+      "selection": "category_full"
+    },
+    {
+      "id": "wm-025-99c5dc36de4f",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/CarAnimation_2Scenes.webm",
+      "expected_sha256": "cfcbd4db1159fd2e1a2a731e75af84171640ab9a763d83a210768cc0cd0b88f4",
+      "expected_sha1": "fe502b9fe5b83f6608de6e9a637ac968115cf259",
+      "size_bytes": 560745,
+      "rights_record_sha256": "2068256635fccb7f911fe815a2667d7e8fec82dfb3bb200887723842beaadc6c",
+      "category": "animation",
+      "language": "en",
+      "owner": "danielt200",
+      "channels": [
+        "caption"
+      ],
+      "licence": "CC BY-SA 4.0",
+      "licence_tier": 1,
+      "selection_hash": "5f5c901b386b560e2a8af95b805a7ec9677aede7e0b7ef6829d3b1b88f0deccc",
+      "selection": "same_creator"
+    },
+    {
+      "id": "wm-027-3eb2ea65583b",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/R211_Door_Closing.webm",
+      "expected_sha256": "bf941e67efc08ea625ce3a81cebc0ac6744d7774ca06c977815455cb6c1f232f",
+      "expected_sha1": "8d85bcfd26e4186b3ce336f8566ff823a0511180",
+      "size_bytes": 2276295,
+      "rights_record_sha256": "386d4555ec1d5d9d5701d6be8b130af6243a20c15dd60a9f5c9d28135d2652a4",
+      "category": "technology",
+      "language": "en",
+      "owner": "schvaxet",
+      "channels": [
+        "caption"
+      ],
+      "licence": "CC BY-SA 4.0",
+      "licence_tier": 1,
+      "selection_hash": "a5f29180360ec23bbdae5b4afbfbc252f6a3b02c8bef8fa3f9b98f52005dc70e",
+      "selection": "category_full"
+    },
+    {
+      "id": "wm-031-ba2762bbdaf6",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Milchkochen.webm",
+      "expected_sha256": "232fe540a75bc5e9d57d5462c903ce1d31181be3a04136c3e07ffd1615effda0",
+      "expected_sha1": "202dbdc6b01e43eabf8e7cf0666fc4392b08d89e",
+      "size_bytes": 2228962,
+      "rights_record_sha256": "f0c5585b5b4a20c286e353925546b808f643a6f7e24c2fb50f9902b3e5b60f61",
+      "category": "practical",
+      "language": "de",
+      "owner": "lulumara",
+      "channels": [
+        "caption"
+      ],
+      "licence": "CC0",
+      "licence_tier": 0,
+      "selection_hash": "5dc7c098fdfd54d8760a01c8486d2ddd6a428940c2466dadb567d1d137fb72b2",
+      "selection": "selected"
+    },
+    {
+      "id": "wm-038-9ab245d85863",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Biology_Robotics_Laboratories_in_Weizmann_Institute_MVI_8794.webm",
+      "expected_sha256": "de108ebb6d6f875df9c16b6e4df720f25708f1841aeeb37a0f521f3659346b99",
+      "expected_sha1": "8d83342eb9aec7843e4cc913fc79f6acec5cf93f",
+      "size_bytes": 1439961,
+      "rights_record_sha256": "a0132435b531adbf1eaf4975357ff2a7265c3b893fcddc089d24d289aeac7298",
+      "category": "science",
+      "language": "he",
+      "owner": "deror avi",
+      "channels": [
+        "caption"
+      ],
+      "licence": "CC BY-SA 3.0",
+      "licence_tier": 1,
+      "selection_hash": "bb85f7c617cee20398be2bc12462ad61ba2b55c1fb1f21efb360c9caeb2d1beb",
+      "selection": "category_full"
+    },
+    {
+      "id": "wm-043-0111f53db9ab",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/GeoGebra_tutorial_-_Factor_polynomial.webm",
+      "expected_sha256": "7cf24262ab0fff5c78471f3479812c36cc76306e855574df906eeacbac521e45",
+      "expected_sha1": "ba90a64df6c2fdf13a93f3c0a6984a65230b64f0",
+      "size_bytes": 1335903,
+      "rights_record_sha256": "383c741743567c19ecf0b5511dc3a436f948842f446d118a9804d260c749e2b7",
+      "category": "science",
+      "language": "en",
+      "owner": "rodrigo.morales.pe",
+      "channels": [
+        "caption",
+        "ocr"
+      ],
+      "licence": "CC0",
+      "licence_tier": 0,
+      "selection_hash": "fafe90d4ee4ddf41ecec3a43dab244bd139fcadcbb96383239e3cf8b2e95e095",
+      "selection": "category_full"
+    },
+    {
+      "id": "wm-045-4640a67ef086",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Mediterranean_Braised_Green_Beans_with_Mint_and_Feta%2C_by_America%27s_Test_Kitchen.webm",
+      "expected_sha256": "475c20c313572f55e804a6dfc3de7f1e7f3609d3ccd47130a0343c0713df300a",
+      "expected_sha1": "0c0631849fdf299d48207ea89017b97a660a38ad",
+      "size_bytes": 2647497,
+      "rights_record_sha256": "0ba99299953294a82940a0d530aaf2307236ad3d564c330a2df7ef0962b89c48",
+      "category": "practical",
+      "language": "en",
+      "owner": "le creuset",
+      "channels": [
+        "ocr"
+      ],
+      "licence": "CC BY 3.0",
+      "licence_tier": 0,
+      "selection_hash": "87bebbb6577ae80fd805f7d577690d4b877565b96c4b255e344f7259a8ab2845",
+      "selection": "selected"
+    },
+    {
+      "id": "wm-052-bcc3ee53fcaa",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Biology_Robotics_Laboratories_in_Weizmann_Institute_MVI_8797.webm",
+      "expected_sha256": "5108900023b47b05b365edd5b29bfc23b85967c98be28706570cf75802ad91fc",
+      "expected_sha1": "3d6882426303000b30447f9190f28fe1e6b28535",
+      "size_bytes": 1627688,
+      "rights_record_sha256": "95ab30fb904cb65f6843e6f202062e2247a4eb358dc724153a77443da3136818",
+      "category": "science",
+      "language": "he",
+      "owner": "deror avi",
+      "channels": [
+        "caption"
+      ],
+      "licence": "CC BY-SA 3.0",
+      "licence_tier": 1,
+      "selection_hash": "b3eb31ed0b759938a938d20027bdbd56ef9407ddda980de042a7e7f3a6f51a57",
+      "selection": "category_full"
+    },
+    {
+      "id": "wm-053-59332385ec54",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/BMWLoopAnimation.webm",
+      "expected_sha256": "c13d32fd53fca8d100b1dd1a5850b8d22e7292e185786badcfed9a56eeba5522",
+      "expected_sha1": "15afd9f7a8fb777e8b525696b905b9d839a64d1d",
+      "size_bytes": 971366,
+      "rights_record_sha256": "7fa3558003b785d20f0e87d5d21ecdc017484fa558a4287e4a52ebb8e50578a7",
+      "category": "animation",
+      "language": "en",
+      "owner": "danielt200",
+      "channels": [
+        "caption"
+      ],
+      "licence": "CC BY-SA 4.0",
+      "licence_tier": 1,
+      "selection_hash": "378904bf8318a3b77b8de0d85ebf7dc0ecaf2fa4023a6349dd356ff08128fd26",
+      "selection": "selected"
+    },
+    {
+      "id": "wm-055-d8a2ebb2075b",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Jakarta_MRT_train_departing.webm",
+      "expected_sha256": "ce9ccaf547472f7ff0a878b564642da6368eb11f5f46a3089591c41ca71e35f3",
+      "expected_sha1": "b26fddf47380d9dd15a621e0280600fb0814ce37",
+      "size_bytes": 4760307,
+      "rights_record_sha256": "e71027cec89774eaf7434504c7edbbc111a02a00702c9966ab285e0e74662e94",
+      "category": "technology",
+      "language": "en",
+      "owner": "vulcansphere",
+      "channels": [
+        "caption"
+      ],
+      "licence": "CC BY 4.0",
+      "licence_tier": 0,
+      "selection_hash": "8c42b005bda8de477d6bfcb80d24601fdade2a8ffed2e51ddb6b924c3d9192d7",
+      "selection": "selected"
+    },
+    {
+      "id": "wm-057-74d6b3fe192f",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/4/44/GeoGebra_tutorial_-_Expand_polynomial.webm",
+      "expected_sha256": "88b76fde7fb5b1fe1d5ed26864f15fff39dab87d910984d4e065eaff7ad1c7b4",
+      "expected_sha1": "798b5abda1055b9f900bcfbd16c025b317d92ed7",
+      "size_bytes": 2177252,
+      "rights_record_sha256": "338cf9611cd24252f5ef92cf6e72b49bf2753ff218745515d96b538b3b002ecc",
+      "category": "science",
+      "language": "en",
+      "owner": "rodrigo.morales.pe",
+      "channels": [
+        "caption",
+        "ocr"
+      ],
+      "licence": "CC0",
+      "licence_tier": 0,
+      "selection_hash": "ba88aebaef6e0bfa3fc6e24510d66d19406cdfaec6f9022bc2fd49010ab55534",
+      "selection": "category_full"
+    },
+    {
+      "id": "wm-061-c2c37d52fbaa",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Istanbul_before_sunrise.webm",
+      "expected_sha256": "1a1966dccd3ea13b207177f6f2d5119bc3fd097942b02a6d9224471f78cdd1b2",
+      "expected_sha1": "51f45c165a8eed4dd1c09e03ba77f2ca8d064090",
+      "size_bytes": 7820341,
+      "rights_record_sha256": "973db8ab6c837b3de5f3023229d40da55bb901b984aafa2a47424f169021d2ec",
+      "category": "documentary",
+      "language": "en",
+      "owner": "saalihafatima",
+      "channels": [
+        "caption"
+      ],
+      "licence": "CC BY-SA 4.0",
+      "licence_tier": 1,
+      "selection_hash": "2da13df6fa27413164fcf1a018dc730048bdd3c7b6b020ad55d34ffcac1b1f1a",
+      "selection": "category_full"
+    },
+    {
+      "id": "wm-065-709216418d5c",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Biology_Robotics_Laboratories_in_Weizmann_Institute_MVI_8795.webm",
+      "expected_sha256": "e652edf6e2658ee2d31b0e5047a37a64efc41c552cf4e3172dfb2cb33b6e7c3b",
+      "expected_sha1": "2cf47cba6039f1d273f60a3e7af5ec2d3401d5cd",
+      "size_bytes": 1890214,
+      "rights_record_sha256": "6f9de78bab137d7e66be3ff9eb47f8f19ae5b8bc26ea84d49eeaeab9ae52fc37",
+      "category": "science",
+      "language": "he",
+      "owner": "deror avi",
+      "channels": [
+        "caption"
+      ],
+      "licence": "CC BY-SA 3.0",
+      "licence_tier": 1,
+      "selection_hash": "f94b474ee8a9007ec9f5cad8964c6cb0653bd1b836e32787c6ed8c5d394dfb22",
+      "selection": "category_full"
+    },
+    {
+      "id": "wm-068-98c951f55880",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Osaka_metro_400_series_toy_running.webm",
+      "expected_sha256": "49b8d95dbf90816f5304a204a26ab468fb9b008a1b9fbf4bab92a4e48df6d16f",
+      "expected_sha1": "4230e7f70887248818b249fc4731fcb78ed3a5d5",
+      "size_bytes": 5219728,
+      "rights_record_sha256": "8a95afe42018ac6cc1950667e9cf894c546d28f0c20f1155f1f7720d0bf0c76b",
+      "category": "technology",
+      "language": "en",
+      "owner": "darrencycheung",
+      "channels": [
+        "caption"
+      ],
+      "licence": "CC BY-SA 4.0",
+      "licence_tier": 1,
+      "selection_hash": "f4046d89d44d9ec562302a1e1bd105dca8bf288158b1fde209d6ee4d1897bc5e",
+      "selection": "category_full"
+    },
+    {
+      "id": "wm-072-cf60b6998aa4",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Demonstration_of_26_Guitar_Picks.webm",
+      "expected_sha256": "fbeb8d5e2c282ccfcadae1984286be85cb0b0d5af99487f18c1cc228a7d23ecb",
+      "expected_sha1": "f85c38af85e4ac51ed5b0a6dd8b6845c8158cbe6",
+      "size_bytes": 5433559,
+      "rights_record_sha256": "c9d80e1680308dcc3199b34a880f2a489969e6195cc47c53f7ee60b42f211708",
+      "category": "technology",
+      "language": "en",
+      "owner": "drtrumpet",
+      "channels": [
+        "ocr"
+      ],
+      "licence": "CC BY-SA 4.0",
+      "licence_tier": 1,
+      "selection_hash": "b7454dc877b6dbf5d897e84309ccbfff04cfae2d6fd59e1a99cb3e16c4f842ba",
+      "selection": "selected"
+    },
+    {
+      "id": "wm-073-7fc4ecf8bbf7",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Cat_discovers_it_was_being_spied_on.webm",
+      "expected_sha256": "972c66c80a64b200fd4bcd67e67b43cbcdc7800d368da9d5c3bdac0044f27724",
+      "expected_sha1": "ea6f896654030df56bb1ef9985ac5e5e8fbc7607",
+      "size_bytes": 3856797,
+      "rights_record_sha256": "035e51f5d153958e561ed4d84551bcfcae8bc56460e4f4b822f2bc6a0e3ebf5e",
+      "category": "nature",
+      "language": "en",
+      "owner": "yourusernamewillbepublic2",
+      "channels": [
+        "caption"
+      ],
+      "licence": "CC0",
+      "licence_tier": 0,
+      "selection_hash": "73eb8534720b2bf83291131731fc8575a811acbbbdffd6dd0e81aca60c51e28c",
+      "selection": "selected"
+    },
+    {
+      "id": "wm-081-7a054bd3ffa7",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/A_cup_of_Kenyan_Coffee.webm",
+      "expected_sha256": "8ec9c0b030f6df28fcf48f615b3e89086fd490342f5f1b350f5d61c8e23d3b5c",
+      "expected_sha1": "76e5777403387f0c80776e37ebd430b0f6ce2a09",
+      "size_bytes": 3514069,
+      "rights_record_sha256": "8b9aff2ffba6e604608ef9d1e0e4fa6f5635e437af16e72656e1bef59f918a27",
+      "category": "practical",
+      "language": "en",
+      "owner": "queen asali",
+      "channels": [
+        "caption"
+      ],
+      "licence": "CC BY-SA 4.0",
+      "licence_tier": 1,
+      "selection_hash": "e4390e77cd13f1a69bcbf65bc7fa29fa61e8e6db6b81bbe4ac4264e5ee3edeac",
+      "selection": "category_full"
+    },
+    {
+      "id": "wm-091-e1e53db9be6b",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Rainfall_2.webm",
+      "expected_sha256": "714bff39922a5f49bf4b740436bfb5979c1e285eb789ee2adeb8297732cb1dd2",
+      "expected_sha1": "f958202497621c08aa85f1ec71829fe8af901f5d",
+      "size_bytes": 4169928,
+      "rights_record_sha256": "797e0ec67bc35427d82aaf8ad8f33d31242ef59229a855ec94cb01dd6d1a854e",
+      "category": "documentary",
+      "language": "en",
+      "owner": "swantata",
+      "channels": [
+        "caption"
+      ],
+      "licence": "CC BY-SA 4.0",
+      "licence_tier": 1,
+      "selection_hash": "a63e52e59e2c2df6a0275b8e96db6305aff9267078319bfbd4309f5ebdfe1ade",
+      "selection": "category_full"
+    },
+    {
+      "id": "wm-095-9640515d8f85",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/CAM_Video-_2018_Nobel_Laureate_Donna_Strickland.webm",
+      "expected_sha256": "87025efe099714ad65334a5ed425aa9ebbc46747823e294a4f0fc64cee7b68bc",
+      "expected_sha1": "55612c6bc17e9af49a7e1122977faf8936a230fa",
+      "size_bytes": 4636235,
+      "rights_record_sha256": "e5195cbfc4b930ad7c7ac56089e921d3bc3b320ef8c3e11fc0fd0cf148b486c5",
+      "category": "science",
+      "language": "en",
+      "owner": "opticalsociety",
+      "channels": [
+        "asr"
+      ],
+      "licence": "CC BY 3.0",
+      "licence_tier": 0,
+      "selection_hash": "d00feb5a42293ba5edaab6d73925bfbf7871bde9c69586d889e3eef2554276a6",
+      "selection": "selected"
+    },
+    {
+      "id": "wm-096-570ebb4397d6",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Idli_batter_%28cooking%29_2026.webm",
+      "expected_sha256": "1e839e997a52f7882bab8671a1f6e03b8442a5a7e281a1951338b68adecb4f12",
+      "expected_sha1": "c25b7940975b80ab5603ab3c8f1eed1204486623",
+      "size_bytes": 4971355,
+      "rights_record_sha256": "2ffc38c5e53579f7d4a8dbca3bcdd7f79881474dc89756e6fbec7b5b5ffa415e",
+      "category": "practical",
+      "language": "en",
+      "owner": "gpkp",
+      "channels": [
+        "caption"
+      ],
+      "licence": "CC BY-SA 4.0",
+      "licence_tier": 1,
+      "selection_hash": "a0b8d2f3c5861ca5789ff8d9eff697cb2e875f46d5cc0c6e305e820f3012588f",
+      "selection": "category_full"
+    },
+    {
+      "id": "wm-098-77810bfcd8be",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Dog_Stream_video_MRD.webm",
+      "expected_sha256": "4377441fa187ed0a6d9e6e085ccb436ec3dd1084fec98a0ea6eb368b266f79e9",
+      "expected_sha1": "b39e82755ee81ee7ecac8e6bd6c1aca930aa281f",
+      "size_bytes": 6724845,
+      "rights_record_sha256": "6bd191f07c5ccde9246b2a763b2c9ee7ba4d62dc77441127def4ecf482b46878",
+      "category": "nature",
+      "language": "en",
+      "owner": "mike dickison",
+      "channels": [
+        "caption"
+      ],
+      "licence": "CC BY 4.0",
+      "licence_tier": 0,
+      "selection_hash": "5f6f2049c968122ff2e0b0b76c267143375b9a6e529d0e7fd8e2a15ff2bb9288",
+      "selection": "selected"
+    },
+    {
+      "id": "wm-099-149f9838070a",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Timelapse_of_sunset_in_Konarka_%28original%29.webm",
+      "expected_sha256": "a60450f61677e6916867ef5ea0c29e3ad90fdadbd1dfe2f5546eb2b009fda5fb",
+      "expected_sha1": "55723aedd86913ed1b11630d7d21b7d61813aa5d",
+      "size_bytes": 3629776,
+      "rights_record_sha256": "55e878150270ef7cf650865f1e53f663d785bf873c25e20401ac0a59aec0ebf4",
+      "category": "nature",
+      "language": "en",
+      "owner": "subhashish panigrahi",
+      "channels": [
+        "caption"
+      ],
+      "licence": "CC BY-SA 4.0",
+      "licence_tier": 1,
+      "selection_hash": "a7e6f30a37b819bfd2a805a2b38df3f876e8e1a34dc0b37fee34a33ff4e9574c",
+      "selection": "category_full"
+    },
+    {
+      "id": "wm-103-2be54c0317dc",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Traditional_Ethiopian_Coffee_Roasting_Ceremony.webm",
+      "expected_sha256": "d2e7783750d688838e83e79a24b865e2e7789d2357353ce9b749467d52a9af2d",
+      "expected_sha1": "0a8930d4fe50dcc98bc792819540b0c4f9e2e850",
+      "size_bytes": 6112712,
+      "rights_record_sha256": "1f745d98187b7ef90336149107dab20cd33ee4546d8b276e2988d33b97fdc02e",
+      "category": "culture",
+      "language": "en",
+      "owner": "keria t",
+      "channels": [
+        "caption"
+      ],
+      "licence": "CC BY-SA 4.0",
+      "licence_tier": 1,
+      "selection_hash": "ac220fbb59d9b35b1a3c495f23a15e3432e13ef2057c2b70cb18f4ac6fffdacc",
+      "selection": "selected"
+    },
+    {
+      "id": "wm-107-8986d9c70a39",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/9/93/7_days_of_the_week_in_Tanzanian_Sign_Language_-_TSL.webm",
+      "expected_sha256": "d3535efff67076bf910789e6d0e5bbeca08f58605e2a8db977bd8f96b24af165",
+      "expected_sha1": "d7c70fdb7e57e38ea841313fda2407500b7fe880",
+      "size_bytes": 6883247,
+      "rights_record_sha256": "ee30237dd0aa6a68984d96a9619ee78582a805dbaf50e9167591a17e24063160",
+      "category": "culture",
+      "language": "en,sw",
+      "owner": "rwebogora",
+      "channels": [
+        "caption",
+        "ocr"
+      ],
+      "licence": "CC BY-SA 4.0",
+      "licence_tier": 1,
+      "selection_hash": "f82d408f71affae3caa78b37fcb5b1a28084dd2f4144e4feeb702874aad4ffff",
+      "selection": "selected"
+    },
+    {
+      "id": "wm-110-82ed9e367e8f",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Rain_and_downpour.webm",
+      "expected_sha256": "bc23ac158c77650f9618991030d49cacc710c11c8ba6f604e7bc94d0912a4627",
+      "expected_sha1": "9329f7fc3ae9cf64e1b9ecf7320dbcf6c507c699",
+      "size_bytes": 6878033,
+      "rights_record_sha256": "80ac1f2ce9da5e39fb5289fd3da0676693db303a5b9be52f7648983e29a47021",
+      "category": "documentary",
+      "language": "en",
+      "owner": "swantata",
+      "channels": [
+        "caption"
+      ],
+      "licence": "CC BY-SA 4.0",
+      "licence_tier": 1,
+      "selection_hash": "73fa6d3e830d1df99cecd332a919b00873179afd60b8c588105177a5e529ba60",
+      "selection": "category_full"
+    },
+    {
+      "id": "wm-111-8e5e1cc80145",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Timelapse_of_Bambu_Lab_X1_Carbon_printing_in_ABS_filament.webm",
+      "expected_sha256": "0040f513d91f5c0f2192d8c37e637040785c3ce643a3b1a6dee9603cdea1576b",
+      "expected_sha1": "fe1936d33124b522c87175d5ac906910d79c1b00",
+      "size_bytes": 4301955,
+      "rights_record_sha256": "37f77539bd085849dba35674833211618237f4c5ae706d66f2d54627925e05bb",
+      "category": "technology",
+      "language": "en",
+      "owner": "benlisquare",
+      "channels": [
+        "caption"
+      ],
+      "licence": "CC BY-SA 4.0",
+      "licence_tier": 1,
+      "selection_hash": "f978aeed75a2e249ee0e021674ab734eabf46eae6b3ea998746151e7f26ec0d4",
+      "selection": "category_full"
+    },
+    {
+      "id": "wm-121-e5b757e78471",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Pot_of_pasta_boiling.webm",
+      "expected_sha256": "5cf36241df2e9c3e096b9e159dd4bab3343aad7624c1e2eb76bf2cf549289b77",
+      "expected_sha1": "51e99109ccc32e6edda17b3459e31ad8376f681e",
+      "size_bytes": 7650381,
+      "rights_record_sha256": "127a1c26dcbdf5c33ce959c126a4f468243869997f157c455ebb9cb854872998",
+      "category": "practical",
+      "language": "en",
+      "owner": "anselm sch\u00fcler",
+      "channels": [
+        "caption"
+      ],
+      "licence": "CC BY-SA 4.0",
+      "licence_tier": 1,
+      "selection_hash": "16cd95b9c19e41dbc488ee86145d9bcfea389bbf504e633ee4ee03d3dc9cd005",
+      "selection": "category_full"
+    },
+    {
+      "id": "wm-122-29acb39c91de",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Kato_kaj_koko_en_Vjetnamio.webm",
+      "expected_sha256": "87c6aaed30c0b4302880aee95aea2481fbd4445db101a48ebf1d997a2e134c7c",
+      "expected_sha1": "220c70c54b4e08a80bc9a9137cd382716ae91796",
+      "size_bytes": 7501435,
+      "rights_record_sha256": "1b2124a2cd8f6a8f5b611d3c65081f6b04e878f7fae194e70432fb5083b98171",
+      "category": "nature",
+      "language": "eo",
+      "owner": "rg72",
+      "channels": [
+        "caption"
+      ],
+      "licence": "CC BY-SA 4.0",
+      "licence_tier": 1,
+      "selection_hash": "02732a7253298f9f0c8e655c75e53a0d29c5ffe8c9e51918deacd9b466421abf",
+      "selection": "selected"
+    },
+    {
+      "id": "wm-123-c6fb3f687a40",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Sunset_timelapse_Lake_Huron_looking_west_from_Port_Albert.webm",
+      "expected_sha256": "cb637c2ab9b4b147ce9be1eb05c270f929745827ad3c3c77c05ab909b47af41a",
+      "expected_sha1": "2ea69d6e8fe85eae0ca8cfaf96981a4a4d2971ec",
+      "size_bytes": 6869140,
+      "rights_record_sha256": "4c226fb534de47ac5bb9c1db24271a4a3103fadddda75d84c499e7cfed044e08",
+      "category": "nature",
+      "language": "en",
+      "owner": "ian furst",
+      "channels": [
+        "caption"
+      ],
+      "licence": "CC BY-SA 4.0",
+      "licence_tier": 1,
+      "selection_hash": "f1740ff0b81193738a10afa082c271e34badaad7a97e54933feb73fa0eade878",
+      "selection": "category_full"
+    },
+    {
+      "id": "wm-127-933464083d98",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Housecat_Grooming_Itself.webm",
+      "expected_sha256": "7b316bd3363236389587473f66b6711119818483f9eddc924c0989ca47767ea9",
+      "expected_sha1": "65938b81f00db9c206e0fad5179426e2539a603b",
+      "size_bytes": 8868199,
+      "rights_record_sha256": "5dfa13ab1e82ece81d2e92791f1a9527f59d254d578af8165cca25dc7df2f163",
+      "category": "nature",
+      "language": "en",
+      "owner": "thebombzen",
+      "channels": [
+        "caption"
+      ],
+      "licence": "CC BY-SA 4.0",
+      "licence_tier": 1,
+      "selection_hash": "ac09bb14ad17e8f96872203dd86e561f9da82a8433c3a2e7ae5fff2aab275568",
+      "selection": "category_full"
+    },
+    {
+      "id": "wm-131-19a4cc613156",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Rainfall_in_East_Legon_06.webm",
+      "expected_sha256": "a75e78136e54523474ea0d7ffeef1e1acb8a2f9b4235c32c95cd8157b6851630",
+      "expected_sha1": "f96f8f37a01a9b7a2083812236ffd880cbe46876",
+      "size_bytes": 9803532,
+      "rights_record_sha256": "63fca86ef9bc793151cf4a3f1494135366eaf4f073aec8094c122f6da9692ff2",
+      "category": "documentary",
+      "language": "en",
+      "owner": "ibnali1",
+      "channels": [
+        "caption"
+      ],
+      "licence": "CC BY-SA 4.0",
+      "licence_tier": 1,
+      "selection_hash": "7877ab3b1a22472cf57d85eabc02d50e8a2fa20812788df2e27736b247f0ecb2",
+      "selection": "category_full"
+    },
+    {
+      "id": "wm-supp-02-e41b93aea84c",
+      "source": "Wikimedia Commons",
+      "cohort": "supplementary",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Is_AI_better_at_maths_than_people%3F_-_Hannah_Fry_-science_-ai_-maths.webm",
+      "expected_sha256": null,
+      "expected_sha1": "e41b93aea84cbe329e6b5f0dd342e9887660ea8f",
+      "size_bytes": 72160699,
+      "rights_record_sha256": "f5f8d0a05a55fb0dc9f1e603cdb9c4c49591e540dba63a30f337f2bf45b8ecfc",
+      "category": "science",
+      "language": "en",
+      "owner": "the royal society",
+      "channels": [
+        "asr"
+      ],
+      "licence": "CC BY 4.0",
+      "licence_tier": 0,
+      "selection_hash": "cbeeed508f8cb1e9f68c47f721fbbb433422425116d1d407b100d59b32631da4",
+      "selection": "selected"
+    },
+    {
+      "id": "wm-supp-06-ca0e34fa49e4",
+      "source": "Wikimedia Commons",
+      "cohort": "supplementary",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Copystand_Equipment_and_Setup_%28Tutorial%29.webm",
+      "expected_sha256": null,
+      "expected_sha1": "ca0e34fa49e4f5a3f204841bb3d0e7b3d9c2c046",
+      "size_bytes": 31422405,
+      "rights_record_sha256": "79be1a9f47f4d787687be5a929f33ad9adbc5012384ea46fe8bd12baff4b7b95",
+      "category": "practical",
+      "language": "en",
+      "owner": "taren ober",
+      "channels": [
+        "asr"
+      ],
+      "licence": "CC BY 4.0",
+      "licence_tier": 0,
+      "selection_hash": "21f48188a7925090e3426d109fbc982db5effd2ef08a51b0678495f0d3ba689a",
+      "selection": "selected"
+    },
+    {
+      "id": "wm-supp-10-cc3bcc56343d",
+      "source": "Wikimedia Commons",
+      "cohort": "supplementary",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Die_wichtigsten_Klimafaktoren_%28ZDF%2C_Terra_X%29_720p_50FPS.webm",
+      "expected_sha256": null,
+      "expected_sha1": "cc3bcc56343ddfe085f90cfff5d2118d3aa0d644",
+      "size_bytes": 82278956,
+      "rights_record_sha256": "aaaf62950186d2638d80980f1b7a818f797db6bc161611b9e60eea3961182fb4",
+      "category": "documentary",
+      "language": "de",
+      "owner": "zdf/terra x/story house productions/gruppe 5/luise wagner, jonas sichert, andreas hougardy, rudi kirschen.hochgeladen von pantheraleo1359531",
+      "channels": [
+        "asr"
+      ],
+      "licence": "CC BY 4.0",
+      "licence_tier": 0,
+      "selection_hash": "7d485c0c0de8d6a2b8970309da8393a2092282dd2b0d486eafcc77bba0227e03",
+      "selection": "selected"
+    },
+    {
+      "id": "wm-supp-15-86de587f4768",
+      "source": "Wikimedia Commons",
+      "cohort": "supplementary",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Complexity_Science-_9_Earth_Systems_Science.webm",
+      "expected_sha256": null,
+      "expected_sha1": "86de587f476831044bf1173c0f656374f5aa3f14",
+      "size_bytes": 29566932,
+      "rights_record_sha256": "a6510fad026a9474b0f811ec5b0de39f60e869aac611ba87e2c09c56241b9aad",
+      "category": "science",
+      "language": "en",
+      "owner": "complexity academy",
+      "channels": [
+        "asr"
+      ],
+      "licence": "CC BY 3.0",
+      "licence_tier": 0,
+      "selection_hash": "6c300fbe709b0e7c252a8513805059996158111ba323fd8b9639c44de29a8c1f",
+      "selection": "same_creator"
+    },
+    {
+      "id": "wm-supp-16-32ef2f0716fa",
+      "source": "Wikimedia Commons",
+      "cohort": "supplementary",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Accelerating_Science_Award_Program_finalist_interviews_-_A_smartphone_becomes_a_microscope.ogv",
+      "expected_sha256": null,
+      "expected_sha1": "32ef2f0716faa8a5c75ec2aca97c3b65e514b251",
+      "size_bytes": 16629487,
+      "rights_record_sha256": "4069bd8d64dca638389f9fc23bf2a0d82f6caf9543bf312f33142cb1a3570295",
+      "category": "technology",
+      "language": "en",
+      "owner": "accelerating science award program",
+      "channels": [
+        "asr"
+      ],
+      "licence": "CC BY 3.0",
+      "licence_tier": 0,
+      "selection_hash": "d0abf725a14ad6b9f6be0455bf3e6f29f98f855f25e4b92c52e27b8582ae8016",
+      "selection": "selected"
+    },
+    {
+      "id": "wm-supp-17-e58de4114bfa",
+      "source": "Wikimedia Commons",
+      "cohort": "supplementary",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Complexity_Science-_1_Introduction.webm",
+      "expected_sha256": null,
+      "expected_sha1": "e58de4114bfa8cfc22ac8d6b33da0489c08ae758",
+      "size_bytes": 27413997,
+      "rights_record_sha256": "3dbcd49dc7efd6534c4bd89a3ddb10d7b9ec1ba64fe5a20dae55e5f8b73acb13",
+      "category": "science",
+      "language": "en",
+      "owner": "complexity academy",
+      "channels": [
+        "asr",
+        "subtitles"
+      ],
+      "licence": "CC BY 3.0",
+      "licence_tier": 0,
+      "selection_hash": "2bb4c2054ae502fa2019df69bd3a96c59c921acae08e57668328fab0c322d2a1",
+      "selection": "selected"
+    },
+    {
+      "id": "wm-supp-18-da2b0e9d3a9d",
+      "source": "Wikimedia Commons",
+      "cohort": "supplementary",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Complexity_Science-_2_Complexity_Theory.webm",
+      "expected_sha256": null,
+      "expected_sha1": "da2b0e9d3a9da2fee5b4aba15690b54799cf524b",
+      "size_bytes": 25936604,
+      "rights_record_sha256": "deede777f56ececc1acc5d73c45a83e729c42fa84e787617b759dbdba581dde6",
+      "category": "science",
+      "language": "en",
+      "owner": "complexity academy",
+      "channels": [
+        "asr"
+      ],
+      "licence": "CC BY 3.0",
+      "licence_tier": 0,
+      "selection_hash": "063f3333a88dcfc107e320281310ec12991ff160a638549c046e9c22cfbea561",
+      "selection": "same_creator"
+    },
+    {
+      "id": "wm-supp-20-105aea177f1a",
+      "source": "Wikimedia Commons",
+      "cohort": "supplementary",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/De_mergelindustrie.webm",
+      "expected_sha256": null,
+      "expected_sha1": "105aea177f1add7e996aafb6c3fee550fa193562",
+      "size_bytes": 10891172,
+      "rights_record_sha256": "ba6ffc3cb399ab2ff6d0e4db9d707cba74db8c911ecb68ef8a3367c842fa74cc",
+      "category": "documentary",
+      "language": "nl",
+      "owner": "unknown:wm-supp-20-105aea177f1a",
+      "channels": [
+        "ocr"
+      ],
+      "licence": "Public domain",
+      "licence_tier": 0,
+      "selection_hash": "108db07fd3ea8a9babdf3c8471384ef3d0c4d3b9b100c7a1c32e6fe81eee236f",
+      "selection": "selected"
+    },
+    {
+      "id": "wm-supp-22-a26c9b97dc76",
+      "source": "Wikimedia Commons",
+      "cohort": "supplementary",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Un_homme_de_t%C3%AAte_%281898%29.webm",
+      "expected_sha256": null,
+      "expected_sha1": "a26c9b97dc76864fcd0352d64c369cbea6bfd648",
+      "size_bytes": 66150989,
+      "rights_record_sha256": "3b03ff473b69b65fe71ac2be4c6ff38d7c12214b4a660701c0e8a1eb614d33d6",
+      "category": "culture",
+      "language": "und",
+      "owner": "georges m\u00e9li\u00e8s",
+      "channels": [
+        "ocr"
+      ],
+      "licence": "Public domain",
+      "licence_tier": 0,
+      "selection_hash": "31b26d0510a79cbe0f0ce39ae765bd57f9a80a9be89b507030915352c7fb3e0d",
+      "selection": "selected"
+    }
+  ],
+  "synthetic_intake_order": [
+    "wm-122-29acb39c91de",
+    "wm-020-73ceeb6a8126",
+    "wm-supp-20-105aea177f1a",
+    "wm-supp-06-ca0e34fa49e4",
+    "wm-supp-17-e58de4114bfa",
+    "wm-supp-22-a26c9b97dc76",
+    "wm-053-59332385ec54",
+    "nf-cosmos-first-cycle-sdr",
+    "wm-031-ba2762bbdaf6",
+    "wm-098-77810bfcd8be",
+    "wm-073-7fc4ecf8bbf7",
+    "wm-supp-10-cc3bcc56343d",
+    "wm-045-4640a67ef086",
+    "wm-055-d8a2ebb2075b",
+    "wm-103-2be54c0317dc",
+    "wm-072-cf60b6998aa4",
+    "wm-supp-02-e41b93aea84c",
+    "wm-095-9640515d8f85",
+    "wm-supp-16-32ef2f0716fa",
+    "wm-107-8986d9c70a39"
+  ]
+}

@@ -1,0 +1,2034 @@
+{
+  "selection_sha256": "f6865c401dc33e93af82ec1ffc83e22a340bf99d8ac2c7cbc9d3327e26254cad",
+  "rights_audit_hashes": {
+    "commons": "f64c8598073df00978fff618db8b044f7ab85f56a6738b82564368577a65c444",
+    "commons-supplement": "b7eb99a83c597b46fa4e4426442ff4dcebaf8a8a608261a90fe6e74695862fe1",
+    "netflix": "ece769c29f355a86af167b9cdf056400cffae4585dd50787ade29466b907c6c5"
+  },
+  "private_representations_sha256": "d91392ad0691a24fc8d01a4bdfdacc543bb4bb91f1da8bfb52120a1d2df45886",
+  "model": "google/gemma-4-E2B-it",
+  "revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+  "model_metadata_checksums_sha256": "5e608a8036422f9f67f55a2eaea27c306436665c6b0499c80436aa92406bdff2",
+  "context": 131072,
+  "validated_l4_envelope_tokens": 4969,
+  "sequence_policy": "BOS + full approved text + EOS; no padding, no silent truncation; deterministic ordered segmentation available if any sequence exceeds target envelope",
+  "extraction": {
+    "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+    "torch": "2.7.1+cpu",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "rapidocr": "1.4.4",
+    "onnxruntime": "1.32.0",
+    "whisper_id": "openai/whisper-small",
+    "whisper_revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+    "whisper_device": "cpu",
+    "whisper_precision": "float32",
+    "torch_threads": 4,
+    "ocr_threads": 2,
+    "max_ocr_frames": 8,
+    "min_ocr_confidence": 0.55,
+    "formatter": "E02 formats with E03 directional selection and consecutive n-gram ASR loop guard"
+  },
+  "arm_totals": {
+    "concat": {
+      "supervised_tokens": 4542,
+      "max_sequence_tokens": 1467,
+      "overflows_model_context": 0,
+      "overflows_validated_l4_envelope": 0
+    },
+    "labelled": {
+      "supervised_tokens": 4634,
+      "max_sequence_tokens": 1471,
+      "overflows_model_context": 0,
+      "overflows_validated_l4_envelope": 0
+    },
+    "temporal_order": {
+      "supervised_tokens": 5202,
+      "max_sequence_tokens": 1534,
+      "overflows_model_context": 0,
+      "overflows_validated_l4_envelope": 0
+    },
+    "temporal_timestamps": {
+      "supervised_tokens": 6089,
+      "max_sequence_tokens": 1614,
+      "overflows_model_context": 0,
+      "overflows_validated_l4_envelope": 0
+    }
+  },
+  "status_counts": {
+    "weakly_informative": 7,
+    "text_bearing": 12,
+    "textless": 1
+  },
+  "text_bearing_total": 19,
+  "proposed_exposure_order": [
+    "wm-122-29acb39c91de",
+    "wm-020-73ceeb6a8126",
+    "wm-supp-20-105aea177f1a",
+    "wm-supp-06-ca0e34fa49e4",
+    "wm-supp-17-e58de4114bfa",
+    "wm-053-59332385ec54",
+    "nf-cosmos-first-cycle-sdr",
+    "wm-031-ba2762bbdaf6",
+    "wm-098-77810bfcd8be",
+    "wm-073-7fc4ecf8bbf7",
+    "wm-supp-10-cc3bcc56343d",
+    "wm-045-4640a67ef086",
+    "wm-055-d8a2ebb2075b",
+    "wm-103-2be54c0317dc",
+    "wm-072-cf60b6998aa4",
+    "wm-supp-02-e41b93aea84c",
+    "wm-095-9640515d8f85",
+    "wm-supp-16-32ef2f0716fa",
+    "wm-107-8986d9c70a39"
+  ],
+  "records": [
+    {
+      "id": "wm-122-29acb39c91de",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "source_id": 98522060,
+      "title": "File:Kato kaj koko en Vjetnamio.webm",
+      "attribution": "RG72",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Kato_kaj_koko_en_Vjetnamio.webm",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Kato_kaj_koko_en_Vjetnamio.webm",
+      "license_name": "CC BY-SA 4.0",
+      "license_urls": [
+        "https://creativecommons.org/licenses/by-sa/4.0"
+      ],
+      "creator_caption_licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rights_status": "eligible",
+      "rights_record_sha256": "1b2124a2cd8f6a8f5b611d3c65081f6b04e878f7fae194e70432fb5083b98171",
+      "eligible_channels": [
+        "caption"
+      ],
+      "not_in_scope": [
+        "asr",
+        "ocr",
+        "subtitles"
+      ],
+      "category": "nature",
+      "media": {
+        "media_sha256": "87c6aaed30c0b4302880aee95aea2481fbd4445db101a48ebf1d997a2e134c7c",
+        "size_bytes": 7501435,
+        "duration_s": 28.337,
+        "has_video": true,
+        "has_audio": true,
+        "has_embedded_subtitles": false,
+        "video_codec": "vp8",
+        "audio_codec": "vorbis",
+        "width": 640,
+        "height": 480
+      },
+      "language": "eo",
+      "language_evidence": "eo",
+      "asr_language": null,
+      "private_observation_file_sha256": "1ca3e8b9b720a31b7f552ab94e6927136e8d3f035126ffbaaa2fff1b1786950f",
+      "channel_counts_before_cross_channel_dedup": {
+        "caption": 1,
+        "subtitles": 0,
+        "asr": 0,
+        "ocr": 0
+      },
+      "channels_in_representation": [
+        "caption"
+      ],
+      "speech_primary_source": "none",
+      "speech_suppressed_asr_overlaps": 0,
+      "asr_raw_segments": 0,
+      "asr_mean_confidence": null,
+      "asr_status": "outside_rights_scope",
+      "subtitle_source": "none",
+      "ocr_frames": 0,
+      "raw_ocr_detections": 0,
+      "ocr_detections_in_scope": 0,
+      "representations": {
+        "concat": {
+          "sha256": "455aad7a0edcd8f9edd5d18f4b4b17ba82b76bb4608239736d41628c9978db17",
+          "sequence_tokens": 11,
+          "supervised_tokens": 10,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "labelled": {
+          "sha256": "dd2755804c5ac0e52c1f3b7411294892daff6d93554b7d95a06816750e93d24c",
+          "sequence_tokens": 15,
+          "supervised_tokens": 14,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_order": {
+          "sha256": "dd2755804c5ac0e52c1f3b7411294892daff6d93554b7d95a06816750e93d24c",
+          "sequence_tokens": 15,
+          "supervised_tokens": 14,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_timestamps": {
+          "sha256": "dd2755804c5ac0e52c1f3b7411294892daff6d93554b7d95a06816750e93d24c",
+          "sequence_tokens": 15,
+          "supervised_tokens": 14,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        }
+      },
+      "source_text_tokens": 9,
+      "has_text": true,
+      "status": "weakly_informative",
+      "processing_reason": "eligible_text_under_20_tokens",
+      "accidental_duplicate_of": null
+    },
+    {
+      "id": "wm-020-73ceeb6a8126",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "source_id": 167164365,
+      "title": "File:View of the European side from Moda beach 20250405.webm",
+      "attribution": "Kurmanbek",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/d/df/View_of_the_European_side_from_Moda_beach_20250405.webm",
+      "source_page": "https://commons.wikimedia.org/wiki/File:View_of_the_European_side_from_Moda_beach_20250405.webm",
+      "license_name": "CC BY-SA 4.0",
+      "license_urls": [
+        "https://creativecommons.org/licenses/by-sa/4.0"
+      ],
+      "creator_caption_licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rights_status": "eligible",
+      "rights_record_sha256": "e6f60103aefe44ed2694dd35f4bbec52529235ff2a7cec77419b34861ab0d8ad",
+      "eligible_channels": [
+        "caption"
+      ],
+      "not_in_scope": [
+        "asr",
+        "ocr",
+        "subtitles"
+      ],
+      "category": "documentary",
+      "media": {
+        "media_sha256": "034d528203a4130f6417dd3007e65a2f120acce17a2ec78aaf06aa86c7d2ba2e",
+        "size_bytes": 3939690,
+        "duration_s": 6.392,
+        "has_video": true,
+        "has_audio": true,
+        "has_embedded_subtitles": false,
+        "video_codec": "vp9",
+        "audio_codec": "opus",
+        "width": 1920,
+        "height": 1080
+      },
+      "language": "tr",
+      "language_evidence": "tr",
+      "asr_language": null,
+      "private_observation_file_sha256": "e7b40359ec9dfc45c6f1876f6f3fae88e8aaac0d78ed470868b4aca36e9d9dc9",
+      "channel_counts_before_cross_channel_dedup": {
+        "caption": 1,
+        "subtitles": 0,
+        "asr": 0,
+        "ocr": 0
+      },
+      "channels_in_representation": [
+        "caption"
+      ],
+      "speech_primary_source": "none",
+      "speech_suppressed_asr_overlaps": 0,
+      "asr_raw_segments": 0,
+      "asr_mean_confidence": null,
+      "asr_status": "outside_rights_scope",
+      "subtitle_source": "none",
+      "ocr_frames": 0,
+      "raw_ocr_detections": 0,
+      "ocr_detections_in_scope": 0,
+      "representations": {
+        "concat": {
+          "sha256": "12081ebac5ae1555f277e273149fc7b9ea0be46517affe0548a459c2ecd534c0",
+          "sequence_tokens": 15,
+          "supervised_tokens": 14,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "labelled": {
+          "sha256": "aacba97bd09c628e87430e5f9b395b0151ab4b9b235ad2c36f8c97381fe95600",
+          "sequence_tokens": 19,
+          "supervised_tokens": 18,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_order": {
+          "sha256": "aacba97bd09c628e87430e5f9b395b0151ab4b9b235ad2c36f8c97381fe95600",
+          "sequence_tokens": 19,
+          "supervised_tokens": 18,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_timestamps": {
+          "sha256": "aacba97bd09c628e87430e5f9b395b0151ab4b9b235ad2c36f8c97381fe95600",
+          "sequence_tokens": 19,
+          "supervised_tokens": 18,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        }
+      },
+      "source_text_tokens": 13,
+      "has_text": true,
+      "status": "weakly_informative",
+      "processing_reason": "eligible_text_under_20_tokens",
+      "accidental_duplicate_of": null
+    },
+    {
+      "id": "wm-supp-20-105aea177f1a",
+      "source": "Wikimedia Commons",
+      "cohort": "supplementary",
+      "source_id": 106283179,
+      "title": "File:De mergelindustrie.webm",
+      "attribution": "Unknown authorUnknown author",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/De_mergelindustrie.webm",
+      "source_page": "https://commons.wikimedia.org/wiki/File:De_mergelindustrie.webm",
+      "license_name": "Public domain",
+      "license_urls": [
+        "https://creativecommons.org/publicdomain/mark/1.0/"
+      ],
+      "creator_caption_licence_url": null,
+      "rights_status": "eligible",
+      "rights_record_sha256": "ba6ffc3cb399ab2ff6d0e4db9d707cba74db8c911ecb68ef8a3367c842fa74cc",
+      "eligible_channels": [
+        "ocr"
+      ],
+      "not_in_scope": [
+        "asr",
+        "caption",
+        "subtitles"
+      ],
+      "category": "documentary",
+      "media": {
+        "media_sha256": "e3b34e2d02ee9babb2530ae3a4182558dacd1b72baac1cc318fa31996d8b40ed",
+        "size_bytes": 10891172,
+        "duration_s": 117.003,
+        "has_video": true,
+        "has_audio": true,
+        "has_embedded_subtitles": false,
+        "video_codec": "vp8",
+        "audio_codec": "vorbis",
+        "width": 720,
+        "height": 576
+      },
+      "language": "nl",
+      "language_evidence": "nl",
+      "asr_language": null,
+      "private_observation_file_sha256": "54e7c8ea7e45be0821b9ab84af09d9f16a2848429f839ec86ae3c82e0376fa85",
+      "channel_counts_before_cross_channel_dedup": {
+        "caption": 0,
+        "subtitles": 0,
+        "asr": 0,
+        "ocr": 5
+      },
+      "channels_in_representation": [
+        "ocr"
+      ],
+      "speech_primary_source": "none",
+      "speech_suppressed_asr_overlaps": 0,
+      "asr_raw_segments": 0,
+      "asr_mean_confidence": null,
+      "asr_status": "outside_rights_scope",
+      "subtitle_source": "none",
+      "ocr_frames": 8,
+      "raw_ocr_detections": 5,
+      "ocr_detections_in_scope": 5,
+      "representations": {
+        "concat": {
+          "sha256": "b06247bf1af0ca3fb8f9da15f25a4654caa432c54c49d0b406878445a61498ad",
+          "sequence_tokens": 32,
+          "supervised_tokens": 31,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "labelled": {
+          "sha256": "d8da97cee8b4e5b3e46079df53a3b03859f64ee4e0619df643c9936aebb0c8a1",
+          "sequence_tokens": 39,
+          "supervised_tokens": 38,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_order": {
+          "sha256": "f0a4d5f2107f4712e098fafda01b3fecc18b5597c6450a5c6db24f41ce320711",
+          "sequence_tokens": 62,
+          "supervised_tokens": 61,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_timestamps": {
+          "sha256": "7bce1a9a00c1cc543d6bc20c48a85a6ebc56071f62c180bd7fc29719143f777f",
+          "sequence_tokens": 78,
+          "supervised_tokens": 77,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        }
+      },
+      "source_text_tokens": 30,
+      "has_text": true,
+      "status": "text_bearing",
+      "processing_reason": "eligible_text_extracted",
+      "accidental_duplicate_of": null
+    },
+    {
+      "id": "wm-supp-06-ca0e34fa49e4",
+      "source": "Wikimedia Commons",
+      "cohort": "supplementary",
+      "source_id": 73129063,
+      "title": "File:Copystand Equipment and Setup (Tutorial).webm",
+      "attribution": "Taren Ober",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Copystand_Equipment_and_Setup_%28Tutorial%29.webm",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Copystand_Equipment_and_Setup_(Tutorial).webm",
+      "license_name": "CC BY 4.0",
+      "license_urls": [
+        "https://creativecommons.org/licenses/by/4.0"
+      ],
+      "creator_caption_licence_url": null,
+      "rights_status": "eligible",
+      "rights_record_sha256": "79be1a9f47f4d787687be5a929f33ad9adbc5012384ea46fe8bd12baff4b7b95",
+      "eligible_channels": [
+        "asr"
+      ],
+      "not_in_scope": [
+        "caption",
+        "ocr",
+        "subtitles"
+      ],
+      "category": "practical",
+      "media": {
+        "media_sha256": "3dff1a2a32eacc35708cbe9336cd799af32d19e5f0dbba97df46c62fe0547860",
+        "size_bytes": 31422405,
+        "duration_s": 143.79,
+        "has_video": true,
+        "has_audio": true,
+        "has_embedded_subtitles": false,
+        "video_codec": "vp8",
+        "audio_codec": "vorbis",
+        "width": 1280,
+        "height": 720
+      },
+      "language": "en",
+      "language_evidence": "en",
+      "asr_language": "en",
+      "private_observation_file_sha256": "5113b370170ed70944b4c16f8e1f703c7dd87d2ccb5693f743faf6190ecfbd58",
+      "channel_counts_before_cross_channel_dedup": {
+        "caption": 0,
+        "subtitles": 0,
+        "asr": 6,
+        "ocr": 0
+      },
+      "channels_in_representation": [
+        "speech"
+      ],
+      "speech_primary_source": "asr",
+      "speech_suppressed_asr_overlaps": 0,
+      "asr_raw_segments": 6,
+      "asr_mean_confidence": 0.9469,
+      "asr_status": null,
+      "subtitle_source": "none",
+      "ocr_frames": 0,
+      "raw_ocr_detections": 0,
+      "ocr_detections_in_scope": 0,
+      "representations": {
+        "concat": {
+          "sha256": "ed590ef0e63a1d8a44b91ed3bdd5cf8c197dd8406c386476d5b4d6992fbdc0f8",
+          "sequence_tokens": 509,
+          "supervised_tokens": 508,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "labelled": {
+          "sha256": "80b38f8d4bbe12b848149cf7224eb8515e0b4ab29b6811cb2cac7266279c7b59",
+          "sequence_tokens": 513,
+          "supervised_tokens": 512,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_order": {
+          "sha256": "6120765272c0d618fbf098f27cd412204818834c84a7ca28af9154e08dd54a03",
+          "sequence_tokens": 532,
+          "supervised_tokens": 531,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_timestamps": {
+          "sha256": "a4511bf23da478bb6d749c0a21079ab5e46e07e19a393dd6a22c354e607f1ad0",
+          "sequence_tokens": 557,
+          "supervised_tokens": 556,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        }
+      },
+      "source_text_tokens": 507,
+      "has_text": true,
+      "status": "text_bearing",
+      "processing_reason": "eligible_text_extracted",
+      "accidental_duplicate_of": null
+    },
+    {
+      "id": "wm-supp-17-e58de4114bfa",
+      "source": "Wikimedia Commons",
+      "cohort": "supplementary",
+      "source_id": 57997632,
+      "title": "File:Complexity Science- 1 Introduction.webm",
+      "attribution": "Complexity Academy",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Complexity_Science-_1_Introduction.webm",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Complexity_Science-_1_Introduction.webm",
+      "license_name": "CC BY 3.0",
+      "license_urls": [
+        "https://creativecommons.org/licenses/by/3.0"
+      ],
+      "creator_caption_licence_url": null,
+      "rights_status": "eligible",
+      "rights_record_sha256": "3dbcd49dc7efd6534c4bd89a3ddb10d7b9ec1ba64fe5a20dae55e5f8b73acb13",
+      "eligible_channels": [
+        "asr",
+        "subtitles"
+      ],
+      "not_in_scope": [
+        "caption",
+        "ocr"
+      ],
+      "category": "science",
+      "media": {
+        "media_sha256": "c658326750197d1268e7273718c11ec7bf65c8fa3caeb604dbd5b9dc18fe3f92",
+        "size_bytes": 27413997,
+        "duration_s": 308.43,
+        "has_video": true,
+        "has_audio": true,
+        "has_embedded_subtitles": false,
+        "video_codec": "vp8",
+        "audio_codec": "vorbis",
+        "width": 1280,
+        "height": 720
+      },
+      "language": "en",
+      "language_evidence": "en",
+      "asr_language": "en",
+      "private_observation_file_sha256": "1b9868288a41ff0cbada2abefb329c359204b54da68d79af899e52fb546888e9",
+      "channel_counts_before_cross_channel_dedup": {
+        "caption": 0,
+        "subtitles": 61,
+        "asr": 12,
+        "ocr": 0
+      },
+      "channels_in_representation": [
+        "speech"
+      ],
+      "speech_primary_source": "subtitles",
+      "speech_suppressed_asr_overlaps": 12,
+      "asr_raw_segments": 13,
+      "asr_mean_confidence": 0.9408,
+      "asr_status": null,
+      "subtitle_source": "external_subtitles",
+      "ocr_frames": 0,
+      "raw_ocr_detections": 0,
+      "ocr_detections_in_scope": 0,
+      "representations": {
+        "concat": {
+          "sha256": "74b038c46ec497770529cb62b83090779c5da188b51899795a62a4b9b3550951",
+          "sequence_tokens": 838,
+          "supervised_tokens": 837,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "labelled": {
+          "sha256": "f861e340deca366f63d9995cb1314721252a17e97afae9da51554b6abdfbbca9",
+          "sequence_tokens": 842,
+          "supervised_tokens": 841,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_order": {
+          "sha256": "163359411576db42c16fb3c0c0bfa0c92d09025e4aa7a22b0b008b9940d23337",
+          "sequence_tokens": 1081,
+          "supervised_tokens": 1080,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_timestamps": {
+          "sha256": "7a44c5cec0eeeb8023c6af556252fc8ff3ab4e59c2b71dac31208532b2c3ee14",
+          "sequence_tokens": 1552,
+          "supervised_tokens": 1551,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        }
+      },
+      "source_text_tokens": 836,
+      "has_text": true,
+      "status": "text_bearing",
+      "processing_reason": "eligible_text_extracted",
+      "accidental_duplicate_of": null
+    },
+    {
+      "id": "wm-supp-22-a26c9b97dc76",
+      "source": "Wikimedia Commons",
+      "cohort": "supplementary",
+      "source_id": 77368834,
+      "title": "File:Un homme de t\u00eate (1898).webm",
+      "attribution": "Georges M\u00e9li\u00e8s",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Un_homme_de_t%C3%AAte_%281898%29.webm",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Un_homme_de_t%C3%AAte_(1898).webm",
+      "license_name": "Public domain",
+      "license_urls": [
+        "https://creativecommons.org/publicdomain/mark/1.0/"
+      ],
+      "creator_caption_licence_url": null,
+      "rights_status": "eligible",
+      "rights_record_sha256": "3b03ff473b69b65fe71ac2be4c6ff38d7c12214b4a660701c0e8a1eb614d33d6",
+      "eligible_channels": [
+        "ocr"
+      ],
+      "not_in_scope": [
+        "asr",
+        "caption",
+        "subtitles"
+      ],
+      "category": "culture",
+      "media": {
+        "media_sha256": "a6c3f14fddc9103b6c7e584cc2d4ebbd53bcfe821677435c41f0de13769acc41",
+        "size_bytes": 66150989,
+        "duration_s": 65.0,
+        "has_video": true,
+        "has_audio": false,
+        "has_embedded_subtitles": false,
+        "video_codec": "vp8",
+        "audio_codec": null,
+        "width": 720,
+        "height": 576
+      },
+      "language": "und",
+      "language_evidence": "und",
+      "asr_language": null,
+      "private_observation_file_sha256": "94632cea5698a0600eaa37f89e91fb8f1d20a6408550db9bae4d85729a11384a",
+      "channel_counts_before_cross_channel_dedup": {
+        "caption": 0,
+        "subtitles": 0,
+        "asr": 0,
+        "ocr": 0
+      },
+      "channels_in_representation": [],
+      "speech_primary_source": "none",
+      "speech_suppressed_asr_overlaps": 0,
+      "asr_raw_segments": 0,
+      "asr_mean_confidence": null,
+      "asr_status": "outside_rights_scope",
+      "subtitle_source": "none",
+      "ocr_frames": 8,
+      "raw_ocr_detections": 5,
+      "ocr_detections_in_scope": 0,
+      "representations": {},
+      "source_text_tokens": 0,
+      "has_text": false,
+      "status": "textless",
+      "processing_reason": "no_eligible_observation_extracted",
+      "accidental_duplicate_of": null
+    },
+    {
+      "id": "wm-053-59332385ec54",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "source_id": 112258979,
+      "title": "File:BMWLoopAnimation.webm",
+      "attribution": "DanielT200",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/BMWLoopAnimation.webm",
+      "source_page": "https://commons.wikimedia.org/wiki/File:BMWLoopAnimation.webm",
+      "license_name": "CC BY-SA 4.0",
+      "license_urls": [
+        "https://creativecommons.org/licenses/by-sa/4.0"
+      ],
+      "creator_caption_licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rights_status": "eligible",
+      "rights_record_sha256": "7fa3558003b785d20f0e87d5d21ecdc017484fa558a4287e4a52ebb8e50578a7",
+      "eligible_channels": [
+        "caption"
+      ],
+      "not_in_scope": [
+        "asr",
+        "ocr",
+        "subtitles"
+      ],
+      "category": "animation",
+      "media": {
+        "media_sha256": "c13d32fd53fca8d100b1dd1a5850b8d22e7292e185786badcfed9a56eeba5522",
+        "size_bytes": 971366,
+        "duration_s": 14.875,
+        "has_video": true,
+        "has_audio": false,
+        "has_embedded_subtitles": false,
+        "video_codec": "vp9",
+        "audio_codec": null,
+        "width": 1920,
+        "height": 1080
+      },
+      "language": "en",
+      "language_evidence": "en",
+      "asr_language": null,
+      "private_observation_file_sha256": "08af699364da4f099e03a391d45b6582c2721baf451bf3edffa99c3704bf6b61",
+      "channel_counts_before_cross_channel_dedup": {
+        "caption": 1,
+        "subtitles": 0,
+        "asr": 0,
+        "ocr": 0
+      },
+      "channels_in_representation": [
+        "caption"
+      ],
+      "speech_primary_source": "none",
+      "speech_suppressed_asr_overlaps": 0,
+      "asr_raw_segments": 0,
+      "asr_mean_confidence": null,
+      "asr_status": "outside_rights_scope",
+      "subtitle_source": "none",
+      "ocr_frames": 0,
+      "raw_ocr_detections": 0,
+      "ocr_detections_in_scope": 0,
+      "representations": {
+        "concat": {
+          "sha256": "719550ea5ad3294d81e28b7becb5df529b3a240f6e43e01aec408a8bdd95b8ee",
+          "sequence_tokens": 6,
+          "supervised_tokens": 5,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "labelled": {
+          "sha256": "e2a2af3244346a3c5a28cbfbe783e31e4320eb0c06e795a2f826592ed84a6396",
+          "sequence_tokens": 10,
+          "supervised_tokens": 9,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_order": {
+          "sha256": "e2a2af3244346a3c5a28cbfbe783e31e4320eb0c06e795a2f826592ed84a6396",
+          "sequence_tokens": 10,
+          "supervised_tokens": 9,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_timestamps": {
+          "sha256": "e2a2af3244346a3c5a28cbfbe783e31e4320eb0c06e795a2f826592ed84a6396",
+          "sequence_tokens": 10,
+          "supervised_tokens": 9,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        }
+      },
+      "source_text_tokens": 4,
+      "has_text": true,
+      "status": "weakly_informative",
+      "processing_reason": "eligible_text_under_20_tokens",
+      "accidental_duplicate_of": null
+    },
+    {
+      "id": "nf-cosmos-first-cycle-sdr",
+      "source": "Netflix Open Content",
+      "cohort": "netflix",
+      "source_id": "TechblogAssets/CosmosLaundromat/encodes/CosmosLaundromat_2048x858_24fps_SDR.mp4",
+      "title": "Cosmos Laundromat: First Cycle",
+      "attribution": "\u00a9 Blender Foundation | gooseberry.blender.org. Directed by Mathieu Auvray. HDR/SDR master and encode by Netflix.",
+      "asset_url": "https://s3.amazonaws.com/download.opencontent.netflix.com/TechblogAssets/CosmosLaundromat/encodes/CosmosLaundromat_2048x858_24fps_SDR.mp4",
+      "source_page": "https://studio.blender.org/projects/cosmos-laundromat/gallery/?asset=1537",
+      "license_name": "CC BY 3.0 / CC BY 4.0",
+      "license_urls": [
+        "https://creativecommons.org/licenses/by/3.0/",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "creator_caption_licence_url": null,
+      "rights_status": "eligible",
+      "rights_record_sha256": "df20faad5fe5044f1b21ca7da816adf237a004bb8652c199ff3cc47fd6c1550d",
+      "eligible_channels": [
+        "asr"
+      ],
+      "not_in_scope": [
+        "caption",
+        "ocr",
+        "subtitles"
+      ],
+      "category": "animation",
+      "media": {
+        "media_sha256": "96ace08a4d61878cfb7cc8b850b7f5aa7ba304de45017eaf832ccd3d52893130",
+        "size_bytes": 491245034,
+        "duration_s": 730.069,
+        "has_video": true,
+        "has_audio": true,
+        "has_embedded_subtitles": false,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "width": 2048,
+        "height": 858
+      },
+      "language": "en",
+      "language_evidence": "en",
+      "asr_language": "en",
+      "private_observation_file_sha256": "d0c3950312bf8f9a6924609f4075143bd4b2de4f4fe6529e9c43daa54e179ee1",
+      "channel_counts_before_cross_channel_dedup": {
+        "caption": 0,
+        "subtitles": 0,
+        "asr": 10,
+        "ocr": 0
+      },
+      "channels_in_representation": [
+        "speech"
+      ],
+      "speech_primary_source": "asr",
+      "speech_suppressed_asr_overlaps": 0,
+      "asr_raw_segments": 29,
+      "asr_mean_confidence": 0.8659,
+      "asr_status": null,
+      "subtitle_source": "none",
+      "ocr_frames": 0,
+      "raw_ocr_detections": 0,
+      "ocr_detections_in_scope": 0,
+      "representations": {
+        "concat": {
+          "sha256": "5c2bffd04ee451dbf2c1bd0f3a73bcdfbd2a59c65903c0beb49001a9092382b9",
+          "sequence_tokens": 480,
+          "supervised_tokens": 479,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "labelled": {
+          "sha256": "81f2d7bbaa88705d6b01e6967bf6487ddbd769f0a8223c7841bcb08b73dcca67",
+          "sequence_tokens": 484,
+          "supervised_tokens": 483,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_order": {
+          "sha256": "ebf678a58a129ecd9271d25744ec1a770a5ef72b97627d5357777d5b852b082f",
+          "sequence_tokens": 519,
+          "supervised_tokens": 518,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_timestamps": {
+          "sha256": "66770ffdb4a7090eba606f68fa6c9f7f0aa5085993eaf80c28fbb66a5062c986",
+          "sequence_tokens": 568,
+          "supervised_tokens": 567,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        }
+      },
+      "source_text_tokens": 478,
+      "has_text": true,
+      "status": "text_bearing",
+      "processing_reason": "eligible_text_extracted",
+      "accidental_duplicate_of": null
+    },
+    {
+      "id": "wm-031-ba2762bbdaf6",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "source_id": 159292454,
+      "title": "File:Milchkochen.webm",
+      "attribution": "Lulumara",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Milchkochen.webm",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Milchkochen.webm",
+      "license_name": "CC0",
+      "license_urls": [
+        "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      ],
+      "creator_caption_licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rights_status": "eligible",
+      "rights_record_sha256": "f0c5585b5b4a20c286e353925546b808f643a6f7e24c2fb50f9902b3e5b60f61",
+      "eligible_channels": [
+        "caption"
+      ],
+      "not_in_scope": [
+        "asr",
+        "ocr",
+        "subtitles"
+      ],
+      "category": "practical",
+      "media": {
+        "media_sha256": "232fe540a75bc5e9d57d5462c903ce1d31181be3a04136c3e07ffd1615effda0",
+        "size_bytes": 2228962,
+        "duration_s": 10.96,
+        "has_video": true,
+        "has_audio": true,
+        "has_embedded_subtitles": false,
+        "video_codec": "vp8",
+        "audio_codec": "vorbis",
+        "width": 1920,
+        "height": 1080
+      },
+      "language": "de",
+      "language_evidence": "de",
+      "asr_language": null,
+      "private_observation_file_sha256": "bdcad0cd76e153a8b272a4c0e680d50cf6a6da9be1da2d8a2bcc635ec5d0ad7b",
+      "channel_counts_before_cross_channel_dedup": {
+        "caption": 1,
+        "subtitles": 0,
+        "asr": 0,
+        "ocr": 0
+      },
+      "channels_in_representation": [
+        "caption"
+      ],
+      "speech_primary_source": "none",
+      "speech_suppressed_asr_overlaps": 0,
+      "asr_raw_segments": 0,
+      "asr_mean_confidence": null,
+      "asr_status": "outside_rights_scope",
+      "subtitle_source": "none",
+      "ocr_frames": 0,
+      "raw_ocr_detections": 0,
+      "ocr_detections_in_scope": 0,
+      "representations": {
+        "concat": {
+          "sha256": "6ac2342bfc51f8dcbec8fcdba9d1ad7b4a90e1ff15f245d4243ab7b76afb3835",
+          "sequence_tokens": 8,
+          "supervised_tokens": 7,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "labelled": {
+          "sha256": "b6fd3631a9ba596dbe57ab80c977e37cac8e015b9525bc4f48e82621368067ec",
+          "sequence_tokens": 12,
+          "supervised_tokens": 11,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_order": {
+          "sha256": "b6fd3631a9ba596dbe57ab80c977e37cac8e015b9525bc4f48e82621368067ec",
+          "sequence_tokens": 12,
+          "supervised_tokens": 11,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_timestamps": {
+          "sha256": "b6fd3631a9ba596dbe57ab80c977e37cac8e015b9525bc4f48e82621368067ec",
+          "sequence_tokens": 12,
+          "supervised_tokens": 11,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        }
+      },
+      "source_text_tokens": 6,
+      "has_text": true,
+      "status": "weakly_informative",
+      "processing_reason": "eligible_text_under_20_tokens",
+      "accidental_duplicate_of": null
+    },
+    {
+      "id": "wm-098-77810bfcd8be",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "source_id": 192907275,
+      "title": "File:Dog Stream video MRD.webm",
+      "attribution": "Mike Dickison",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Dog_Stream_video_MRD.webm",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Dog_Stream_video_MRD.webm",
+      "license_name": "CC BY 4.0",
+      "license_urls": [
+        "https://creativecommons.org/licenses/by/4.0"
+      ],
+      "creator_caption_licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rights_status": "eligible",
+      "rights_record_sha256": "6bd191f07c5ccde9246b2a763b2c9ee7ba4d62dc77441127def4ecf482b46878",
+      "eligible_channels": [
+        "caption"
+      ],
+      "not_in_scope": [
+        "asr",
+        "ocr",
+        "subtitles"
+      ],
+      "category": "nature",
+      "media": {
+        "media_sha256": "4377441fa187ed0a6d9e6e085ccb436ec3dd1084fec98a0ea6eb368b266f79e9",
+        "size_bytes": 6724845,
+        "duration_s": 4.334,
+        "has_video": true,
+        "has_audio": true,
+        "has_embedded_subtitles": false,
+        "video_codec": "vp9",
+        "audio_codec": "opus",
+        "width": 608,
+        "height": 1080
+      },
+      "language": "en",
+      "language_evidence": "en",
+      "asr_language": null,
+      "private_observation_file_sha256": "1fd78fb4b144051c6d26a408ba62d6bd89f4540130ef972a62ead81ec1394a9b",
+      "channel_counts_before_cross_channel_dedup": {
+        "caption": 1,
+        "subtitles": 0,
+        "asr": 0,
+        "ocr": 0
+      },
+      "channels_in_representation": [
+        "caption"
+      ],
+      "speech_primary_source": "none",
+      "speech_suppressed_asr_overlaps": 0,
+      "asr_raw_segments": 0,
+      "asr_mean_confidence": null,
+      "asr_status": "outside_rights_scope",
+      "subtitle_source": "none",
+      "ocr_frames": 0,
+      "raw_ocr_detections": 0,
+      "ocr_detections_in_scope": 0,
+      "representations": {
+        "concat": {
+          "sha256": "0f10dfa7b091b455c508e1580bb6e0802739228ca2d95c765166067392cbf2d9",
+          "sequence_tokens": 11,
+          "supervised_tokens": 10,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "labelled": {
+          "sha256": "e3fd0253a131b50b8019e88b56ced80001342122779b7082e54b4ebc61118207",
+          "sequence_tokens": 15,
+          "supervised_tokens": 14,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_order": {
+          "sha256": "e3fd0253a131b50b8019e88b56ced80001342122779b7082e54b4ebc61118207",
+          "sequence_tokens": 15,
+          "supervised_tokens": 14,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_timestamps": {
+          "sha256": "e3fd0253a131b50b8019e88b56ced80001342122779b7082e54b4ebc61118207",
+          "sequence_tokens": 15,
+          "supervised_tokens": 14,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        }
+      },
+      "source_text_tokens": 9,
+      "has_text": true,
+      "status": "weakly_informative",
+      "processing_reason": "eligible_text_under_20_tokens",
+      "accidental_duplicate_of": null
+    },
+    {
+      "id": "wm-073-7fc4ecf8bbf7",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "source_id": 164818502,
+      "title": "File:Cat discovers it was being spied on.webm",
+      "attribution": "Yourusernamewillbepublic2",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Cat_discovers_it_was_being_spied_on.webm",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Cat_discovers_it_was_being_spied_on.webm",
+      "license_name": "CC0",
+      "license_urls": [
+        "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      ],
+      "creator_caption_licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rights_status": "eligible",
+      "rights_record_sha256": "035e51f5d153958e561ed4d84551bcfcae8bc56460e4f4b822f2bc6a0e3ebf5e",
+      "eligible_channels": [
+        "caption"
+      ],
+      "not_in_scope": [
+        "asr",
+        "ocr",
+        "subtitles"
+      ],
+      "category": "nature",
+      "media": {
+        "media_sha256": "972c66c80a64b200fd4bcd67e67b43cbcdc7800d368da9d5c3bdac0044f27724",
+        "size_bytes": 3856797,
+        "duration_s": 7.901,
+        "has_video": true,
+        "has_audio": true,
+        "has_embedded_subtitles": false,
+        "video_codec": "vp9",
+        "audio_codec": "opus",
+        "width": 720,
+        "height": 1280
+      },
+      "language": "en",
+      "language_evidence": "en",
+      "asr_language": null,
+      "private_observation_file_sha256": "f938b00c53bdf9f968ab9f74f0516428d4c16fb4e985388364132466ac9f2fef",
+      "channel_counts_before_cross_channel_dedup": {
+        "caption": 1,
+        "subtitles": 0,
+        "asr": 0,
+        "ocr": 0
+      },
+      "channels_in_representation": [
+        "caption"
+      ],
+      "speech_primary_source": "none",
+      "speech_suppressed_asr_overlaps": 0,
+      "asr_raw_segments": 0,
+      "asr_mean_confidence": null,
+      "asr_status": "outside_rights_scope",
+      "subtitle_source": "none",
+      "ocr_frames": 0,
+      "raw_ocr_detections": 0,
+      "ocr_detections_in_scope": 0,
+      "representations": {
+        "concat": {
+          "sha256": "cd786c0ff31c21f58f77974712740543950c366b2b682a1b4341fb5a6fe6a995",
+          "sequence_tokens": 14,
+          "supervised_tokens": 13,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "labelled": {
+          "sha256": "80b581abc919551ec56368b6a3477c92fc2a7539211dce21c05b5b80ddea41a2",
+          "sequence_tokens": 18,
+          "supervised_tokens": 17,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_order": {
+          "sha256": "80b581abc919551ec56368b6a3477c92fc2a7539211dce21c05b5b80ddea41a2",
+          "sequence_tokens": 18,
+          "supervised_tokens": 17,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_timestamps": {
+          "sha256": "80b581abc919551ec56368b6a3477c92fc2a7539211dce21c05b5b80ddea41a2",
+          "sequence_tokens": 18,
+          "supervised_tokens": 17,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        }
+      },
+      "source_text_tokens": 12,
+      "has_text": true,
+      "status": "weakly_informative",
+      "processing_reason": "eligible_text_under_20_tokens",
+      "accidental_duplicate_of": null
+    },
+    {
+      "id": "wm-supp-10-cc3bcc56343d",
+      "source": "Wikimedia Commons",
+      "cohort": "supplementary",
+      "source_id": 84023314,
+      "title": "File:Die wichtigsten Klimafaktoren (ZDF, Terra X) 720p 50FPS.webm",
+      "attribution": "ZDF/Terra X/Story House Productions/Gruppe 5/Luise Wagner, Jonas Sichert, Andreas Hougardy, Rudi Kirschen.Hochgeladen von PantheraLeo1359531",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Die_wichtigsten_Klimafaktoren_%28ZDF%2C_Terra_X%29_720p_50FPS.webm",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Die_wichtigsten_Klimafaktoren_(ZDF,_Terra_X)_720p_50FPS.webm",
+      "license_name": "CC BY 4.0",
+      "license_urls": [
+        "https://creativecommons.org/licenses/by/4.0"
+      ],
+      "creator_caption_licence_url": null,
+      "rights_status": "eligible",
+      "rights_record_sha256": "aaaf62950186d2638d80980f1b7a818f797db6bc161611b9e60eea3961182fb4",
+      "eligible_channels": [
+        "asr"
+      ],
+      "not_in_scope": [
+        "caption",
+        "ocr",
+        "subtitles"
+      ],
+      "category": "documentary",
+      "media": {
+        "media_sha256": "083a86588a4e0478c9620a8a8eba2261bcec4208a82ce7c8df4961be533d9680",
+        "size_bytes": 82278956,
+        "duration_s": 434.807,
+        "has_video": true,
+        "has_audio": true,
+        "has_embedded_subtitles": false,
+        "video_codec": "vp9",
+        "audio_codec": "opus",
+        "width": 1280,
+        "height": 720
+      },
+      "language": "de",
+      "language_evidence": "de",
+      "asr_language": "de",
+      "private_observation_file_sha256": "02e409516d99d242c675673971af1d1acc18c109047d59f04aa54112d0a30310",
+      "channel_counts_before_cross_channel_dedup": {
+        "caption": 0,
+        "subtitles": 0,
+        "asr": 17,
+        "ocr": 0
+      },
+      "channels_in_representation": [
+        "speech"
+      ],
+      "speech_primary_source": "asr",
+      "speech_suppressed_asr_overlaps": 0,
+      "asr_raw_segments": 18,
+      "asr_mean_confidence": 0.9414,
+      "asr_status": null,
+      "subtitle_source": "none",
+      "ocr_frames": 0,
+      "raw_ocr_detections": 0,
+      "ocr_detections_in_scope": 0,
+      "representations": {
+        "concat": {
+          "sha256": "d40eb9f4d2949720ab2d239a7c1660c2a4756d6e62c48b6dbc6b7dbac56580c1",
+          "sequence_tokens": 1467,
+          "supervised_tokens": 1466,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "labelled": {
+          "sha256": "dcb562747aa0eadce17ff82cb3bee8106714467ede9c2eb6e67083e2e092a0bc",
+          "sequence_tokens": 1471,
+          "supervised_tokens": 1470,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_order": {
+          "sha256": "deb6d05aa8cd517a1c71cf8b3cd620b61384d4f5680c5464aeeac0be0df8ed7b",
+          "sequence_tokens": 1534,
+          "supervised_tokens": 1533,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_timestamps": {
+          "sha256": "d5c65027f6c6ef8b644e8cd616ec352405e93db25f1d46d7d31e18f13df322c3",
+          "sequence_tokens": 1614,
+          "supervised_tokens": 1613,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        }
+      },
+      "source_text_tokens": 1465,
+      "has_text": true,
+      "status": "text_bearing",
+      "processing_reason": "eligible_text_extracted",
+      "accidental_duplicate_of": null
+    },
+    {
+      "id": "wm-045-4640a67ef086",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "source_id": 156868640,
+      "title": "File:Mediterranean Braised Green Beans with Mint and Feta, by America's Test Kitchen.webm",
+      "attribution": "Le Creuset",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Mediterranean_Braised_Green_Beans_with_Mint_and_Feta%2C_by_America%27s_Test_Kitchen.webm",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Mediterranean_Braised_Green_Beans_with_Mint_and_Feta,_by_America%27s_Test_Kitchen.webm",
+      "license_name": "CC BY 3.0",
+      "license_urls": [
+        "https://creativecommons.org/licenses/by/3.0"
+      ],
+      "creator_caption_licence_url": null,
+      "rights_status": "eligible",
+      "rights_record_sha256": "0ba99299953294a82940a0d530aaf2307236ad3d564c330a2df7ef0962b89c48",
+      "eligible_channels": [
+        "ocr"
+      ],
+      "not_in_scope": [
+        "asr",
+        "caption",
+        "subtitles"
+      ],
+      "category": "practical",
+      "media": {
+        "media_sha256": "475c20c313572f55e804a6dfc3de7f1e7f3609d3ccd47130a0343c0713df300a",
+        "size_bytes": 2647497,
+        "duration_s": 17.393,
+        "has_video": true,
+        "has_audio": false,
+        "has_embedded_subtitles": false,
+        "video_codec": "vp9",
+        "audio_codec": null,
+        "width": 1080,
+        "height": 1080
+      },
+      "language": "en",
+      "language_evidence": "en",
+      "asr_language": null,
+      "private_observation_file_sha256": "7c4d98abd1e3e8978040dd6970afb1530ebb638dcfd9cb8f6d3f5eb10cee0dc9",
+      "channel_counts_before_cross_channel_dedup": {
+        "caption": 0,
+        "subtitles": 0,
+        "asr": 0,
+        "ocr": 7
+      },
+      "channels_in_representation": [
+        "ocr"
+      ],
+      "speech_primary_source": "none",
+      "speech_suppressed_asr_overlaps": 0,
+      "asr_raw_segments": 0,
+      "asr_mean_confidence": null,
+      "asr_status": "outside_rights_scope",
+      "subtitle_source": "none",
+      "ocr_frames": 8,
+      "raw_ocr_detections": 12,
+      "ocr_detections_in_scope": 8,
+      "representations": {
+        "concat": {
+          "sha256": "ec9a8e189e33a1eb0ed9a0ca03cbe422f499c5aea8209da977d1c08188f5ab93",
+          "sequence_tokens": 38,
+          "supervised_tokens": 37,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "labelled": {
+          "sha256": "ca241c459caff7b10e4cb8e2688119b17d6a6cccf9fe39986604483198e79de6",
+          "sequence_tokens": 45,
+          "supervised_tokens": 44,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_order": {
+          "sha256": "c13e5f2c3e1a8593452eaecb90a1f49c6b26c561694fe7fde3b22157e2b1e015",
+          "sequence_tokens": 79,
+          "supervised_tokens": 78,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_timestamps": {
+          "sha256": "72b75ef792dd3d9034f62f4e323b8ec2a0f0b0f7911a2d8fcdd328e5aa9f0862",
+          "sequence_tokens": 117,
+          "supervised_tokens": 116,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        }
+      },
+      "source_text_tokens": 36,
+      "has_text": true,
+      "status": "text_bearing",
+      "processing_reason": "eligible_text_extracted",
+      "accidental_duplicate_of": null
+    },
+    {
+      "id": "wm-055-d8a2ebb2075b",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "source_id": 77584426,
+      "title": "File:Jakarta MRT train departing.webm",
+      "attribution": "VulcanSphere",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Jakarta_MRT_train_departing.webm",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Jakarta_MRT_train_departing.webm",
+      "license_name": "CC BY 4.0",
+      "license_urls": [
+        "https://creativecommons.org/licenses/by/4.0"
+      ],
+      "creator_caption_licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rights_status": "eligible",
+      "rights_record_sha256": "e71027cec89774eaf7434504c7edbbc111a02a00702c9966ab285e0e74662e94",
+      "eligible_channels": [
+        "caption"
+      ],
+      "not_in_scope": [
+        "asr",
+        "ocr",
+        "subtitles"
+      ],
+      "category": "technology",
+      "media": {
+        "media_sha256": "ce9ccaf547472f7ff0a878b564642da6368eb11f5f46a3089591c41ca71e35f3",
+        "size_bytes": 4760307,
+        "duration_s": 20.965,
+        "has_video": true,
+        "has_audio": true,
+        "has_embedded_subtitles": false,
+        "video_codec": "vp9",
+        "audio_codec": "opus",
+        "width": 1920,
+        "height": 1080
+      },
+      "language": "en",
+      "language_evidence": "en",
+      "asr_language": null,
+      "private_observation_file_sha256": "41b8457839e09ca1f48bff7571e89b0563d2358aea8202f2dd420489e63bcb03",
+      "channel_counts_before_cross_channel_dedup": {
+        "caption": 1,
+        "subtitles": 0,
+        "asr": 0,
+        "ocr": 0
+      },
+      "channels_in_representation": [
+        "caption"
+      ],
+      "speech_primary_source": "none",
+      "speech_suppressed_asr_overlaps": 0,
+      "asr_raw_segments": 0,
+      "asr_mean_confidence": null,
+      "asr_status": "outside_rights_scope",
+      "subtitle_source": "none",
+      "ocr_frames": 0,
+      "raw_ocr_detections": 0,
+      "ocr_detections_in_scope": 0,
+      "representations": {
+        "concat": {
+          "sha256": "fdadd7aed6cbb9a2cb33e2280065923fb366f2fdfbadd2e6093a3f8b9cfa3b14",
+          "sequence_tokens": 6,
+          "supervised_tokens": 5,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "labelled": {
+          "sha256": "c2e32964091f2c6e3c8b05dcfe13cbafa54daeb4e627731ac5c0c4aa8cb0d1cc",
+          "sequence_tokens": 10,
+          "supervised_tokens": 9,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_order": {
+          "sha256": "c2e32964091f2c6e3c8b05dcfe13cbafa54daeb4e627731ac5c0c4aa8cb0d1cc",
+          "sequence_tokens": 10,
+          "supervised_tokens": 9,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_timestamps": {
+          "sha256": "c2e32964091f2c6e3c8b05dcfe13cbafa54daeb4e627731ac5c0c4aa8cb0d1cc",
+          "sequence_tokens": 10,
+          "supervised_tokens": 9,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        }
+      },
+      "source_text_tokens": 4,
+      "has_text": true,
+      "status": "weakly_informative",
+      "processing_reason": "eligible_text_under_20_tokens",
+      "accidental_duplicate_of": null
+    },
+    {
+      "id": "wm-103-2be54c0317dc",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "source_id": 188828736,
+      "title": "File:Traditional Ethiopian Coffee Roasting Ceremony.webm",
+      "attribution": "Keria T",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Traditional_Ethiopian_Coffee_Roasting_Ceremony.webm",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Traditional_Ethiopian_Coffee_Roasting_Ceremony.webm",
+      "license_name": "CC BY-SA 4.0",
+      "license_urls": [
+        "https://creativecommons.org/licenses/by-sa/4.0"
+      ],
+      "creator_caption_licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rights_status": "eligible",
+      "rights_record_sha256": "1f745d98187b7ef90336149107dab20cd33ee4546d8b276e2988d33b97fdc02e",
+      "eligible_channels": [
+        "caption"
+      ],
+      "not_in_scope": [
+        "asr",
+        "ocr",
+        "subtitles"
+      ],
+      "category": "culture",
+      "media": {
+        "media_sha256": "d2e7783750d688838e83e79a24b865e2e7789d2357353ce9b749467d52a9af2d",
+        "size_bytes": 6112712,
+        "duration_s": 30.066,
+        "has_video": true,
+        "has_audio": true,
+        "has_embedded_subtitles": false,
+        "video_codec": "vp9",
+        "audio_codec": "opus",
+        "width": 576,
+        "height": 1024
+      },
+      "language": "en",
+      "language_evidence": "en",
+      "asr_language": null,
+      "private_observation_file_sha256": "0e6cdf528ff9d187aa55d15169313dd7ebd8ac8074d8de080c9c71e6905d9f50",
+      "channel_counts_before_cross_channel_dedup": {
+        "caption": 1,
+        "subtitles": 0,
+        "asr": 0,
+        "ocr": 0
+      },
+      "channels_in_representation": [
+        "caption"
+      ],
+      "speech_primary_source": "none",
+      "speech_suppressed_asr_overlaps": 0,
+      "asr_raw_segments": 0,
+      "asr_mean_confidence": null,
+      "asr_status": "outside_rights_scope",
+      "subtitle_source": "none",
+      "ocr_frames": 0,
+      "raw_ocr_detections": 0,
+      "ocr_detections_in_scope": 0,
+      "representations": {
+        "concat": {
+          "sha256": "fe1b9d0f5e9026284f6c0eeb1e6fb50ec044efc1d58a436be392f7b6edd454a9",
+          "sequence_tokens": 55,
+          "supervised_tokens": 54,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "labelled": {
+          "sha256": "755ca001681478d5605570183d52d8eb9643246bae126d4adb51b81a68a57940",
+          "sequence_tokens": 59,
+          "supervised_tokens": 58,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_order": {
+          "sha256": "755ca001681478d5605570183d52d8eb9643246bae126d4adb51b81a68a57940",
+          "sequence_tokens": 59,
+          "supervised_tokens": 58,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_timestamps": {
+          "sha256": "755ca001681478d5605570183d52d8eb9643246bae126d4adb51b81a68a57940",
+          "sequence_tokens": 59,
+          "supervised_tokens": 58,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        }
+      },
+      "source_text_tokens": 53,
+      "has_text": true,
+      "status": "text_bearing",
+      "processing_reason": "eligible_text_extracted",
+      "accidental_duplicate_of": null
+    },
+    {
+      "id": "wm-072-cf60b6998aa4",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "source_id": 91863130,
+      "title": "File:Demonstration of 26 Guitar Picks.webm",
+      "attribution": "DrTrumpet",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Demonstration_of_26_Guitar_Picks.webm",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Demonstration_of_26_Guitar_Picks.webm",
+      "license_name": "CC BY-SA 4.0",
+      "license_urls": [
+        "https://creativecommons.org/licenses/by-sa/4.0"
+      ],
+      "creator_caption_licence_url": null,
+      "rights_status": "eligible",
+      "rights_record_sha256": "c9d80e1680308dcc3199b34a880f2a489969e6195cc47c53f7ee60b42f211708",
+      "eligible_channels": [
+        "ocr"
+      ],
+      "not_in_scope": [
+        "asr",
+        "caption",
+        "subtitles"
+      ],
+      "category": "technology",
+      "media": {
+        "media_sha256": "fbeb8d5e2c282ccfcadae1984286be85cb0b0d5af99487f18c1cc228a7d23ecb",
+        "size_bytes": 5433559,
+        "duration_s": 37.106,
+        "has_video": true,
+        "has_audio": true,
+        "has_embedded_subtitles": false,
+        "video_codec": "vp9",
+        "audio_codec": "opus",
+        "width": 1920,
+        "height": 1080
+      },
+      "language": "en",
+      "language_evidence": "en",
+      "asr_language": null,
+      "private_observation_file_sha256": "5a10ec43b45abb5ebe064c181c8ffcdd33b46957ad9cf78ef9c7053b11f58768",
+      "channel_counts_before_cross_channel_dedup": {
+        "caption": 0,
+        "subtitles": 0,
+        "asr": 0,
+        "ocr": 14
+      },
+      "channels_in_representation": [
+        "ocr"
+      ],
+      "speech_primary_source": "none",
+      "speech_suppressed_asr_overlaps": 0,
+      "asr_raw_segments": 0,
+      "asr_mean_confidence": null,
+      "asr_status": "outside_rights_scope",
+      "subtitle_source": "none",
+      "ocr_frames": 8,
+      "raw_ocr_detections": 58,
+      "ocr_detections_in_scope": 19,
+      "representations": {
+        "concat": {
+          "sha256": "bb7de98d438f5aafaa057900e3c9b70b4a876647cc1670b041ec96653319581b",
+          "sequence_tokens": 90,
+          "supervised_tokens": 89,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "labelled": {
+          "sha256": "accc83605c15bf4842102c5c8fc34898a7d218b34782aa4e27931608f0bcf57a",
+          "sequence_tokens": 97,
+          "supervised_tokens": 96,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_order": {
+          "sha256": "52d513655aece01a623ebdf559c2a522654f618e3c53c473a8da371cd940c732",
+          "sequence_tokens": 168,
+          "supervised_tokens": 167,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_timestamps": {
+          "sha256": "d3afccd27a9afe65ad0549aa588ce13d4d46a74bf5a07c32f3fb846eb6e7d6e0",
+          "sequence_tokens": 265,
+          "supervised_tokens": 264,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        }
+      },
+      "source_text_tokens": 88,
+      "has_text": true,
+      "status": "text_bearing",
+      "processing_reason": "eligible_text_extracted",
+      "accidental_duplicate_of": null
+    },
+    {
+      "id": "wm-supp-02-e41b93aea84c",
+      "source": "Wikimedia Commons",
+      "cohort": "supplementary",
+      "source_id": 201817726,
+      "title": "File:Is AI better at maths than people? - Hannah Fry -science -ai -maths.webm",
+      "attribution": "The Royal Society",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Is_AI_better_at_maths_than_people%3F_-_Hannah_Fry_-science_-ai_-maths.webm",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Is_AI_better_at_maths_than_people%3F_-_Hannah_Fry_-science_-ai_-maths.webm",
+      "license_name": "CC BY 4.0",
+      "license_urls": [
+        "https://creativecommons.org/licenses/by/4.0"
+      ],
+      "creator_caption_licence_url": null,
+      "rights_status": "eligible",
+      "rights_record_sha256": "f5f8d0a05a55fb0dc9f1e603cdb9c4c49591e540dba63a30f337f2bf45b8ecfc",
+      "eligible_channels": [
+        "asr"
+      ],
+      "not_in_scope": [
+        "caption",
+        "ocr",
+        "subtitles"
+      ],
+      "category": "science",
+      "media": {
+        "media_sha256": "ced1e5ae173823e06ddf0176dea5ace2a784c6c8fc0ca7fb38299db2753ed708",
+        "size_bytes": 72160699,
+        "duration_s": 87.228,
+        "has_video": true,
+        "has_audio": true,
+        "has_embedded_subtitles": false,
+        "video_codec": "av1",
+        "audio_codec": "opus",
+        "width": 2160,
+        "height": 3840
+      },
+      "language": "en",
+      "language_evidence": "en",
+      "asr_language": "en",
+      "private_observation_file_sha256": "8c64f1894f48bba7c51aead45184d41048892f35506d27ea14b3ad555ee7bde2",
+      "channel_counts_before_cross_channel_dedup": {
+        "caption": 0,
+        "subtitles": 0,
+        "asr": 3,
+        "ocr": 0
+      },
+      "channels_in_representation": [
+        "speech"
+      ],
+      "speech_primary_source": "asr",
+      "speech_suppressed_asr_overlaps": 0,
+      "asr_raw_segments": 4,
+      "asr_mean_confidence": 0.9273,
+      "asr_status": null,
+      "subtitle_source": "none",
+      "ocr_frames": 0,
+      "raw_ocr_detections": 0,
+      "ocr_detections_in_scope": 0,
+      "representations": {
+        "concat": {
+          "sha256": "71f89b4c09f6faec33948fe0dcec7ef91c66ce25bbe6a05f8c31a37cd7bf65db",
+          "sequence_tokens": 200,
+          "supervised_tokens": 199,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "labelled": {
+          "sha256": "ce71e98e2e3fd440b31ea5680c49451c0c255b84d11a413ad34fa23653b992d2",
+          "sequence_tokens": 204,
+          "supervised_tokens": 203,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_order": {
+          "sha256": "5e1fd390b4b990508bc1962cb52b3e16fad9bcbf01b7f9b65efa9d485328284c",
+          "sequence_tokens": 211,
+          "supervised_tokens": 210,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_timestamps": {
+          "sha256": "285d3793f66abd12d6a34abf8b0e64c4daf4b0accd02ec002563f68d877101aa",
+          "sequence_tokens": 223,
+          "supervised_tokens": 222,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        }
+      },
+      "source_text_tokens": 198,
+      "has_text": true,
+      "status": "text_bearing",
+      "processing_reason": "eligible_text_extracted",
+      "accidental_duplicate_of": null
+    },
+    {
+      "id": "wm-095-9640515d8f85",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "source_id": 73545466,
+      "title": "File:CAM Video- 2018 Nobel Laureate Donna Strickland.webm",
+      "attribution": "OpticalSociety",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/CAM_Video-_2018_Nobel_Laureate_Donna_Strickland.webm",
+      "source_page": "https://commons.wikimedia.org/wiki/File:CAM_Video-_2018_Nobel_Laureate_Donna_Strickland.webm",
+      "license_name": "CC BY 3.0",
+      "license_urls": [
+        "https://creativecommons.org/licenses/by/3.0"
+      ],
+      "creator_caption_licence_url": null,
+      "rights_status": "eligible",
+      "rights_record_sha256": "e5195cbfc4b930ad7c7ac56089e921d3bc3b320ef8c3e11fc0fd0cf148b486c5",
+      "eligible_channels": [
+        "asr"
+      ],
+      "not_in_scope": [
+        "caption",
+        "ocr",
+        "subtitles"
+      ],
+      "category": "science",
+      "media": {
+        "media_sha256": "87025efe099714ad65334a5ed425aa9ebbc46747823e294a4f0fc64cee7b68bc",
+        "size_bytes": 4636235,
+        "duration_s": 32.534,
+        "has_video": true,
+        "has_audio": true,
+        "has_embedded_subtitles": false,
+        "video_codec": "vp8",
+        "audio_codec": "vorbis",
+        "width": 1280,
+        "height": 720
+      },
+      "language": "en",
+      "language_evidence": "en",
+      "asr_language": "en",
+      "private_observation_file_sha256": "71e897a2af4ecd915e5f497abd9c3d8a2262533246752ca9bf0c719f1d4532d9",
+      "channel_counts_before_cross_channel_dedup": {
+        "caption": 0,
+        "subtitles": 0,
+        "asr": 2,
+        "ocr": 0
+      },
+      "channels_in_representation": [
+        "speech"
+      ],
+      "speech_primary_source": "asr",
+      "speech_suppressed_asr_overlaps": 0,
+      "asr_raw_segments": 2,
+      "asr_mean_confidence": 0.9028,
+      "asr_status": null,
+      "subtitle_source": "none",
+      "ocr_frames": 0,
+      "raw_ocr_detections": 0,
+      "ocr_detections_in_scope": 0,
+      "representations": {
+        "concat": {
+          "sha256": "7425b7d5e5ae789f987d43b3afde4da7aef8b16b2a9a4d033d6e86ea4155eb6e",
+          "sequence_tokens": 126,
+          "supervised_tokens": 125,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "labelled": {
+          "sha256": "b31eea0fb7016a8be81060dbd22054701c6d5754657fa0acc1801e19030463cd",
+          "sequence_tokens": 130,
+          "supervised_tokens": 129,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_order": {
+          "sha256": "9bc7064bea55b8688c161c32c6d3f726648e9813ade8f183b3dd8f473f59cce9",
+          "sequence_tokens": 133,
+          "supervised_tokens": 132,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_timestamps": {
+          "sha256": "0973a1298c246d5c28e7e77708aab2bc36f4263959103eccdde1907706b51131",
+          "sequence_tokens": 140,
+          "supervised_tokens": 139,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        }
+      },
+      "source_text_tokens": 124,
+      "has_text": true,
+      "status": "text_bearing",
+      "processing_reason": "eligible_text_extracted",
+      "accidental_duplicate_of": null
+    },
+    {
+      "id": "wm-supp-16-32ef2f0716fa",
+      "source": "Wikimedia Commons",
+      "cohort": "supplementary",
+      "source_id": 29070696,
+      "title": "File:Accelerating Science Award Program finalist interviews - A smartphone becomes a microscope.ogv",
+      "attribution": "Accelerating Science Award Program",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Accelerating_Science_Award_Program_finalist_interviews_-_A_smartphone_becomes_a_microscope.ogv",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Accelerating_Science_Award_Program_finalist_interviews_-_A_smartphone_becomes_a_microscope.ogv",
+      "license_name": "CC BY 3.0",
+      "license_urls": [
+        "https://creativecommons.org/licenses/by/3.0"
+      ],
+      "creator_caption_licence_url": null,
+      "rights_status": "eligible",
+      "rights_record_sha256": "4069bd8d64dca638389f9fc23bf2a0d82f6caf9543bf312f33142cb1a3570295",
+      "eligible_channels": [
+        "asr"
+      ],
+      "not_in_scope": [
+        "caption",
+        "ocr",
+        "subtitles"
+      ],
+      "category": "technology",
+      "media": {
+        "media_sha256": "4a4ca44c712603fbea145a7df40199b6a039f7b4f4062fb3b059de9bd211113d",
+        "size_bytes": 16629487,
+        "duration_s": 191.192,
+        "has_video": true,
+        "has_audio": true,
+        "has_embedded_subtitles": false,
+        "video_codec": "theora",
+        "audio_codec": "vorbis",
+        "width": 1440,
+        "height": 1080
+      },
+      "language": "en",
+      "language_evidence": "en",
+      "asr_language": "en",
+      "private_observation_file_sha256": "783a30e30d6dc7eff82a1d38eff3a2b85ad2808374e7e9a2e493b0de99c3628f",
+      "channel_counts_before_cross_channel_dedup": {
+        "caption": 0,
+        "subtitles": 0,
+        "asr": 7,
+        "ocr": 0
+      },
+      "channels_in_representation": [
+        "speech"
+      ],
+      "speech_primary_source": "asr",
+      "speech_suppressed_asr_overlaps": 0,
+      "asr_raw_segments": 7,
+      "asr_mean_confidence": 0.9173,
+      "asr_status": null,
+      "subtitle_source": "none",
+      "ocr_frames": 0,
+      "raw_ocr_detections": 0,
+      "ocr_detections_in_scope": 0,
+      "representations": {
+        "concat": {
+          "sha256": "5635f8eff9d3b35fd79c7c31dd1d4fe61a010f2b7ca683bd7b43909fc8217f3d",
+          "sequence_tokens": 595,
+          "supervised_tokens": 594,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "labelled": {
+          "sha256": "3a487ff57e28dce51ae2dff46fff5fd58d5397e5bd000568327c118676148a62",
+          "sequence_tokens": 599,
+          "supervised_tokens": 598,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_order": {
+          "sha256": "992e59b331e42f9e3bcfb0f53f13e14f52cc8f71665cc51a75c8c5c58add9649",
+          "sequence_tokens": 622,
+          "supervised_tokens": 621,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_timestamps": {
+          "sha256": "7dedb66ca7ab3b4649c08d2b0e213f015d745757c1c36c517987414d0a425ac4",
+          "sequence_tokens": 652,
+          "supervised_tokens": 651,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        }
+      },
+      "source_text_tokens": 593,
+      "has_text": true,
+      "status": "text_bearing",
+      "processing_reason": "eligible_text_extracted",
+      "accidental_duplicate_of": null
+    },
+    {
+      "id": "wm-107-8986d9c70a39",
+      "source": "Wikimedia Commons",
+      "cohort": "historical",
+      "source_id": 152702730,
+      "title": "File:7 days of the week in Tanzanian Sign Language - TSL.webm",
+      "attribution": "Rwebogora",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/9/93/7_days_of_the_week_in_Tanzanian_Sign_Language_-_TSL.webm",
+      "source_page": "https://commons.wikimedia.org/wiki/File:7_days_of_the_week_in_Tanzanian_Sign_Language_-_TSL.webm",
+      "license_name": "CC BY-SA 4.0",
+      "license_urls": [
+        "https://creativecommons.org/licenses/by-sa/4.0"
+      ],
+      "creator_caption_licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rights_status": "eligible",
+      "rights_record_sha256": "ee30237dd0aa6a68984d96a9619ee78582a805dbaf50e9167591a17e24063160",
+      "eligible_channels": [
+        "caption",
+        "ocr"
+      ],
+      "not_in_scope": [
+        "asr",
+        "subtitles"
+      ],
+      "category": "culture",
+      "media": {
+        "media_sha256": "d3535efff67076bf910789e6d0e5bbeca08f58605e2a8db977bd8f96b24af165",
+        "size_bytes": 6883247,
+        "duration_s": 25.411,
+        "has_video": true,
+        "has_audio": true,
+        "has_embedded_subtitles": false,
+        "video_codec": "vp8",
+        "audio_codec": "vorbis",
+        "width": 1920,
+        "height": 1080
+      },
+      "language": "en,sw",
+      "language_evidence": "en,sw",
+      "asr_language": null,
+      "private_observation_file_sha256": "1a6ff3998461fa5282f534c14448b591b48714cd5c3ccc156bd08ec9da6aec90",
+      "channel_counts_before_cross_channel_dedup": {
+        "caption": 1,
+        "subtitles": 0,
+        "asr": 0,
+        "ocr": 10
+      },
+      "channels_in_representation": [
+        "caption",
+        "ocr"
+      ],
+      "speech_primary_source": "none",
+      "speech_suppressed_asr_overlaps": 0,
+      "asr_raw_segments": 0,
+      "asr_mean_confidence": null,
+      "asr_status": "outside_rights_scope",
+      "subtitle_source": "none",
+      "ocr_frames": 8,
+      "raw_ocr_detections": 13,
+      "ocr_detections_in_scope": 10,
+      "representations": {
+        "concat": {
+          "sha256": "586b111ad3e2caaf0cb471bf5b213800e82f394783a65cf27cbf1f47539d87f9",
+          "sequence_tokens": 60,
+          "supervised_tokens": 59,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "labelled": {
+          "sha256": "a2ee2474577ab365883fa93824e75efecc54a04628bf1097c1e7777407a03559",
+          "sequence_tokens": 71,
+          "supervised_tokens": 70,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_order": {
+          "sha256": "6b690b9864afcd58759b1b6e3dc7dc9215904b30b0bd1547497a483171ce537a",
+          "sequence_tokens": 122,
+          "supervised_tokens": 121,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        },
+        "temporal_timestamps": {
+          "sha256": "d493c330f8066b747be524a24c6edcf97fff0870202295326605e78556179ab9",
+          "sequence_tokens": 184,
+          "supervised_tokens": 183,
+          "exceeds_model_context": false,
+          "exceeds_validated_l4_envelope": false,
+          "deterministic_segments_at_l4_envelope": 1
+        }
+      },
+      "source_text_tokens": 58,
+      "has_text": true,
+      "status": "text_bearing",
+      "processing_reason": "eligible_text_extracted",
+      "accidental_duplicate_of": null
+    }
+  ]
+}
