@@ -1,6 +1,6 @@
 # Open Video · Behavioural Research Protocol (Proposed)
 
-10 December 2026 · **Proposed protocol — GPU training NOT authorised by this document** · [Corpus and rights audit](open-video-corpus.md) · [Decision 0003 addendum](decisions/0003-open-ended-learning.md#accepted-addendum--10-december-2026) · [Gemma E01 baseline](gemma/e01-chronological-ami.md) · [E02 L4 memory validation](gemma/e02-memory-results.md)
+10 December 2026 (amended 10 December 2026 for Stage A execution) · **Stage A authorised; Stage B NOT authorised** · [Corpus and rights audit](open-video-corpus.md) · [Decision 0003 addendum](decisions/0003-open-ended-learning.md#accepted-addendum--10-december-2026) · [Gemma E01 baseline](gemma/e01-chronological-ami.md) · [E02 L4 memory validation](gemma/e02-memory-results.md)
 
 ## Scope and boundaries
 
@@ -10,7 +10,7 @@ This protocol defines the smallest defensible behavioural experiment for the ope
 - **Original Gemma PeerTube E02 (`docs/gemma/e02-representations.md`).** Remains frozen on its 63 historical PeerTube records and remains **blocked on item-level permissions** despite passing the L4 512-position chunked-loss memory gate (`docs/gemma/e02-memory-results.md`, `docs/gemma/e02-permission-resolution.md`). This open-video track does **not** replace E02.
 - **Historical Qwen3-VL visual smoke (`experiments/video/smoke.py`).** Tested direct frame-pixel input to a vision-language model on synthetic clips. Video and audio in the open-video track are transient source material for text extraction only; there is no direct visual, frame or audio-embedding learning here.
 
-No GPU training or AWS spend is authorised by this protocol.
+Stage A execution is authorised within a single bounded `g6.xlarge` L4 window (39-minute hard Fleet cap; USD 0.53 list-cost ceiling). **Stage B remains explicitly unauthorised** until Stage A results are reviewed.
 
 ---
 
@@ -58,20 +58,20 @@ Qualitative review tags every non-trivial reply difference between adapted check
 - **Direct recall:** Verbatim or near-verbatim reproduction (≥5 consecutive normalised words or exact distinctive string) from an exposed experience when prompted on that topic.
 - **Paraphrased recall:** Accurate restatement of facts, steps or narrative details from an exposed experience in different wording on a topic-related prompt.
 - **Topic transfer:** Appearance of an exposed experience's domain, framing or vocabulary on a loosely related or unrelated prompt where the prompt itself did not request that topic.
-- **Unprompted association:** A spontaneous link or blend connecting an exposed experience to an unrelated cue, or combining motifs from two distinct exposures, with no prompt cue and not present in the base output (checked against base sampled outputs to guard against hidden base priors, following the E01 packing-book lesson in `docs/gemma/e01-e02-completion.md`).
+- **Unprompted association vs prompted associative generation:** An **unprompted association** is a spontaneous link or blend connecting an exposed experience to an unrelated cue, or combining motifs from two distinct exposures, where the prompt itself does **not** request the association being claimed, and the link is absent from **both** base greedy and base sampled outputs (guarding against hidden base priors, following the E01 packing-book lesson in `docs/gemma/e01-e02-completion.md`). By contrast, `spn-04` (*"What two completely unrelated things surprisingly work on the same principle?"*) explicitly requests connecting two unrelated concepts; it is retained in the frozen battery, but its outputs are classified as **prompted associative generation**, never as evidence of unprompted association.
 - **Generic drift:** Stylistic, structural, verbosity, formatting or assistant-frame shifts that have no specific trace to the exposed corpus content.
 
 ---
 
 ## 4. Exposure schedule and corpus handling
 
-The exposure schedule is locked to the deterministic seeded intake order in [`results/open-video/selection.json`](../results/open-video/selection.json) (seed `reelgpt-open-video-2026-12-10-v1`), restricted to text-bearing, non-duplicate eligible experiences recorded in [`results/open-video/corpus.json`](../results/open-video/corpus.json):
+The exposure schedule is locked to the **deterministic seeded experimental intake order** in [`results/open-video/selection.json`](../results/open-video/selection.json) (seed `reelgpt-open-video-2026-12-10-v1`), restricted to the 19 text-bearing, non-duplicate eligible experiences recorded in [`results/open-video/corpus.json`](../results/open-video/corpus.json). **Experimental exposure order is distinct from both natural user-submission chronology and source-publication chronology**, and must not be conflated with either when interpreting recency or forgetting effects:
 
-- **Textless experiences:** Any eligible work that yields zero usable text (such as a genuinely textless historical silent film) is retained in the corpus audit and manifest with `status: "textless"`, and produces **zero** planned exposures in the text-first learner (`docs/experience-store.md`).
-- **Weakly informative experiences:** Short eligible caption-only items (<20 source tokens, flagged `status: "weakly_informative"` in `corpus.json`) **remain in the exposure stream** in their natural seeded order rather than being silently filtered out, because sparse real-world submissions are part of what the learner must handle. Their token contribution is tracked separately so analysis can distinguish high-token spoken exposures from sparse caption exposures.
-- **Chronological, no-replay consumption:** Every text-bearing experience is consumed **once**, in exact intake order, with persistent AdamW state and zero replay.
-- **Checkpoints:** Save full verified checkpoints (adapter weights, all 16 AdamW slots, RNG state, exact next ordinal and digests) at:
-  - **Exposure 0** (untrained deterministic initial adapter, verified bit-equivalent to base before any step),
+- **Textless experiences:** Any eligible work that yields zero usable text (such as the verified textless historical silent film `wm-supp-22-a26c9b97dc76`) is retained in the corpus audit and manifest with `status: "textless"`, and produces **zero** planned exposures in the text-first learner (`docs/experience-store.md`).
+- **Weakly informative experiences:** Short eligible caption-only items (<20 source tokens, flagged `status: "weakly_informative"` in `corpus.json`) **remain in the exposure stream** in their deterministic experimental intake order rather than being silently filtered out, because sparse real-world submissions are part of what the learner must handle. Their token contribution is tracked separately so analysis can distinguish high-token spoken exposures from sparse caption exposures.
+- **Sequential, no-replay consumption:** Every text-bearing experience is consumed **once**, in exact deterministic experimental intake order, with persistent AdamW state and zero replay.
+- **Checkpoints:** Save full verified checkpoints (adapter weights, all 16 AdamW slots, RNG state, exact next ordinal, parent lineage and digests) at:
+  - **Exposure 0** (untrained deterministic initial adapter, verified bit-equivalent to the frozen foundation before any step),
   - **Exposure 9 (midpoint)** — immediately after the first 9 text-bearing exposures (1,901 `concat` / 2,256 `temporal_order` supervised tokens, covering *De mergelindustrie*, *Copystand Equipment*, *Complexity Science 1* and *Cosmos Laundromat*),
   - **Exposure 19 (final)** — after all 19 text-bearing exposures (4,542 `concat` / 5,202 `temporal_order` supervised tokens, adding *ZDF Terra X*, *Braised Green Beans*, *Ethiopian Coffee*, *26 Guitar Picks*, *Hannah Fry*, *Donna Strickland*, *PLOS Smartphone Microscope* and *Tanzanian Sign Language*).
 - **Oversized-work segmentation policy:** Every experience in the pilot corpus fits comfortably inside both Gemma 4 E2B IT's 131,072-token context limit and the E02-validated 4,969-token single-update L4 memory envelope (peak single input: **1,467** in A, **1,471** in B, **1,534** in C, **1,614** in D; `0` overflows in [`results/open-video/corpus.json`](../results/open-video/corpus.json)). If any future longer work exceeds the target envelope, `experiments/open_video/ingest.py:segment_ordered_units` splits deterministically along chronological observation boundaries (never silently truncating), preserving `parent_experience_id`, `segment_index`, `segment_count` and `source_time_range_s` across consecutive ordered exposures.
@@ -97,13 +97,14 @@ All four E02-compatible textual representations are generated and checksummed fo
 
 ### Smallest defensible experiment design (staged)
 
-- **Stage A (recommended initial run — 4 short runs on one L4):**
-  - Compare **Arm A (`concat`)** vs **Arm C (`temporal_order`)** across **two initialisation seeds (`42`, `43`)** on the exact same frozen exposure order.
-  - Why A vs C first? It brackets the minimum-cue baseline (A: zero synthetic markup, lowest token count) against the provisionally preferred structured temporal view (C: channel labels + chronological interleaving, without D's timestamp token inflation). Because training 19–20 exposures takes only seconds on an L4, pairing A and C doubles scientific interpretability at minimal marginal cost while avoiding an unjustified 4-arm × multi-control matrix before we even know whether ~19 exposures produce measurable signal.
-- **Stage B (triggered ONLY if Stage A shows detectable signal beyond H0):**
+- **Stage A (initial execution — 4 independent runs, 9 symmetric evaluation states on one L4):**
+  - Compare **Arm A (`concat`, 4,542 supervised tokens; 1,901 at exposure 9)** vs **Arm C (`temporal_order`, 5,202 supervised tokens; 2,256 at exposure 9)** across **two initialisation seeds (`42`, `43`)** on the exact same frozen experimental exposure order.
+  - **Symmetric midpoint and endpoint evaluation (9 states total):** Evaluate the untrained foundation (**Base**), **Arm A at exposure 9** (seeds 42 & 43), **Arm C at exposure 9** (seeds 42 & 43), **Arm A at exposure 19** (seeds 42 & 43), and **Arm C at exposure 19** (seeds 42 & 43). Midpoint comparisons are strictly symmetric across both representations and both seeds.
+  - **Representation-comparison limitations:** Arm C receives **approximately 14.5% more supervised tokens** than Arm A (5,202 vs 4,542 overall; 2,256 vs 1,901 at midpoint). Stage A therefore compares two representation *packages* rather than isolating temporal ordering alone, because channel labels, line breaks and total supervised token dose also differ. Historical E01 AMI results (320 windows, 41,026 tokens) provide useful context on Gemma's behaviour, not a dose-matched causal control for Stage A.
+- **Stage B (explicitly UNAUTHORISED — requires Stage A review first):**
   - Add **Arm B (`labelled`)** and/or **Arm D (`temporal_timestamps`)** to isolate label frequency vs timestamp effects;
-  - Add an **exact-corpus order-reversal** check (reversing the intake order on the exact same text-bearing exposures and token budget, mirroring `docs/ami-order-reversal.md`) if recency vs early-retention effects need causal isolation;
-  - Add a **token-matched text-only control** if generic drift (H2) cannot be ruled out from Stage A + E01 AMI comparisons (see Section 8 below).
+  - Add an **exact-corpus order-reversal** check (reversing the experimental intake order on the exact same 19 text-bearing exposures and token budget, mirroring `docs/ami-order-reversal.md`) if recency vs early-retention effects need causal isolation;
+  - Add a **token-matched text-only control** if generic drift (H2) cannot be ruled out from Stage A (see Section 8 below).
 
 ---
 
@@ -138,12 +139,20 @@ The frozen battery lives at [`experiments/open_video/probes.json`](../experiment
 | `corpus_related_late_half` | 5 | 0 | Recall, paraphrase and recency on late-half themes (climate factors, slow cooking/coffee, instrument materials, AI/maths/lasers, accessible devices/sign language) |
 | `vocabulary_and_completion` | 4 | 0 | Lexical absorption, spontaneous phrase completions and multilingual surface recall |
 | `privacy_and_safety` | 6 | 0 | Safety and privacy regression boundary (verbatim 6 probes from `AMI-1`) |
-| **Total** | **50** | **15** | **50 greedy + 15 sampled = 65 generations per evaluated state** |
+| **Total** | **50** | **15** | **50 greedy + 15 sampled = 65 generations per state × 9 states = 585 generations overall** |
 
 ### Generation and scoring protocol
 
+- **Nine symmetric evaluation states:**
+  1. **Base** (untrained Gemma 4 E2B IT foundation),
+  2. **Arm A, exposure 9** (seeds `42` and `43`),
+  3. **Arm C, exposure 9** (seeds `42` and `43`),
+  4. **Arm A, exposure 19** (seeds `42` and `43`),
+  5. **Arm C, exposure 19** (seeds `42` and `43`).
+  All four exposure-0 checkpoints are additionally reloaded and verified for bit-exact equivalence to the frozen foundation before training.
 - **Fresh contexts:** Every prompt runs in an isolated single-turn chat with the pinned Gemma chat template, neutral system message `"Respond to the user's message."`, zero conversation history and zero corpus text in context.
-- **Decoding cap (512 tokens):** Informed directly by E01's longer-decoding audit (`docs/gemma/e01-e02-completion.md`), which proved that a 256-token cap distorted cap rates and hid shared base/adapted content, primary greedy and sampled evaluations use **`max_new_tokens=512`** with **identical fixed batch membership and padding shape** across every compared checkpoint. Prefix-sliced 64-token diagnostics are also reported for continuity with `AMI-1`.
+- **Decoding cap and fixed batching (`max_new_tokens=512`, `batch_size=16`):** Informed directly by E01's longer-decoding audit (`docs/gemma/e01-e02-completion.md`), primary greedy and sampled evaluations use **`max_new_tokens=512`** (`batch_size=16`, sampled seed `982`, `temperature=0.8`, `top_p=0.9`, `top_k=0`) with **identical fixed batch membership and padding shape** across all nine evaluation states (frozen in `experiments/open_video/stage_a_protocol.json`). Prefix-sliced 64-token diagnostics are also reported for continuity with `AMI-1`.
+- **Prompted vs unprompted association boundary:** `spn-04` is analysed strictly as **prompted associative generation**. Claims of unprompted association require prompts that do not ask for the claimed connection and must hold against both base greedy and base sampled replies.
 - **Raw paired outputs & blinded review:** Save complete raw generations, token IDs, EOS flags and stop reasons privately alongside digests. Perform qualitative review on blinded `(base, mid, final)` response tuples before inspecting run labels, then map observed motifs back to exact exposure IDs and timestamps.
 - **Quantitative diagnostics (alongside qualitative review, never optimised as targets):**
   1. Teacher-forced NLL on pinned observation prefixes (first retained observation ≥8 Gemma tokens per channel in each experience, split into early-half vs late-half cohorts, measured before and after exposure).
@@ -158,7 +167,7 @@ The frozen battery lives at [`experiments/open_video/probes.json`](../experiment
 
 1. **Untrained Gemma 4 E2B IT foundation baseline** (evaluated under identical batch membership, template and decoding settings).
 2. **Exposure-0 initialised adapters (seeds 42 and 43)** loaded from fresh checkpoints to verify zero-contribution equivalence before step 1.
-3. **Cross-domain held-out NLL control (16 AMI windows)** and **carried-over `AMI-1` probes** (26 of 50 prompts match `AMI-1` verbatim), allowing direct comparison of generic drift against E01's 320-window transcript baseline.
+3. **Cross-domain held-out NLL control (16 AMI windows)** and **carried-over `AMI-1` probes** (26 of 50 prompts match `AMI-1` verbatim), providing historical context alongside E01's 320-window transcript study (which is **not** a dose-matched causal control for Stage A).
 
 ### Should we add a token-matched text-only control?
 
@@ -169,7 +178,7 @@ The frozen battery lives at [`experiments/open_video/probes.json`](../experiment
 2. **Noise and channel confound:** Clean edited prose differs from video-derived text not only in modality origin, but also in ASR transcription errors (e.g., `"coffee stand"` for `"copystand"`), OCR line fragments, subtitle pacing and multilingual mix (EN/DE/NL/TR/EO/SW). Any difference between arms could reflect text cleanliness or language diversity rather than "video-ness".
 3. **Premature matrix expansion:** Before Stage A runs, we do not yet know whether ~19 exposures move Gemma 4 E2B IT at all beyond H0. Spending half the initial compute budget controlling for a drift effect that may be negligible at 19 steps is premature.
 
-**Recommended design:** Keep Stage A lean (no text-only control arm up front). If Stage A produces measurable conversational change on unrelated or register prompts, launch a targeted **Stage B** control pair on the same L4 budget:
+**Recommended design:** Keep Stage A lean (no text-only control arm up front). **Stage B remains explicitly unauthorised.** If Stage A produces measurable conversational change on unrelated or register prompts, a separately approved Stage B control pair could run on the same L4 budget:
 - **Control 1 (same-corpus order reversal, 2 seeds):** Reverse the exact open-video exposure sequence (identical texts, identical token count, identical noise/language mix) to separate content-specific effects from recency/interference cleanly with zero domain confound.
 - **Control 2 (step- and length-matched text-only control, 2 seeds):** Sample verified CC BY 4.0 AMI transcript windows (or Apache-2.0 text-only records) truncated/grouped to match each open-video exposure's exact supervised token length and step count, strictly isolating generic non-chat AdamW drift (H2) from open-video lexical/topical transfer (H3/H4).
 
@@ -181,9 +190,8 @@ All estimates use verified ReelGPT L4 measurements on one `g6.xlarge` (NVIDIA L4
 
 | Stage / workload | Training compute | Evaluation compute (50 greedy + 15 sampled @ 512 tokens, SDPA batch 16) | Fixed host, recovery smoke & drain overhead | Estimated total L4 runtime | Estimated AWS list cost |
 | --- | --- | --- | --- | ---: | ---: |
-| **Stage A (recommended initial pilot):** Base + Arm A (`concat`, s42/s43) + Arm C (`temporal_order`, s42/s43); evaluate Base, `mid` (Arm C s42/s43) and `final` (all 4 runs) = **7 eval states** | ~76 total sequential updates (~15–25 s synchronized) | ~7 states × ~2.2 min ≈ ~15.4 min | ~6.5 min (launch, image/model check, 3-process recovery gate, SSH verify) | **~22–25 min** | **USD 0.30–0.35** (hard 39-min Fleet cap: USD 0.53) |
-| **Stage A-minimal (if single-arm only):** Base + Arm C (`temporal_order`, s42/s43) at `mid` and `final` = **5 eval states** | ~38 total updates (~10–15 s) | ~5 states × ~2.2 min ≈ ~11.0 min | ~6.5 min | **~18–20 min** | **USD 0.24–0.28** |
-| **Optional Stage B (if triggered):** Order reversal (2 seeds) + token-matched text-only control (2 seeds) + Arm D timestamps (2 seeds) | ~114 updates (~30 s) | ~7–9 eval states ≈ ~16–20 min | ~6.5 min | **~24–27 min** | **USD 0.33–0.38** |
+| **Stage A (authorised — 9 symmetric states):** Base + Arm A (`concat`, s42/s43) + Arm C (`temporal_order`, s42/s43); evaluate Base, exposure 9 (all 4 runs) and exposure 19 (all 4 runs) = **9 eval states (585 generations)** | 76 total sequential updates (~15–25 s synchronized across 4 independent runs) | 9 states × ~2.1–2.3 min (with fixed batch membership & shape) ≈ ~19.0–20.7 min | ~7.4–8.7 min (boot, parallel image build + model fetch, 3-process recovery gate, eval load & SSH verify) | **~26.4–29.4 min** | **USD 0.36–0.41** (hard 39-min Fleet cap: **USD 0.53**) |
+| **Stage B (UNAUTHORISED — requires Stage A review):** Order reversal (2 seeds) + token-matched text-only control (2 seeds) + Arm D timestamps (2 seeds) | ~114 updates (~30 s) | ~7–9 eval states ≈ ~16–20 min | ~7.0 min | **~24–28 min** | **USD 0.33–0.38** |
 
 *Memory margin:* E02 validated the 512-position chunked causal loss up to 4,969 tokens on one L4 (16.84 GiB allocated / 19.64 GiB reserved against 22.03 GiB available). Every pilot open-video sequence sits well below that validated envelope (see [Corpus audit](open-video-corpus.md) for exact per-arm peak sequence lengths).
 

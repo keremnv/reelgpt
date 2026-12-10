@@ -27,15 +27,19 @@ def token_losses(hidden, labels, head, softcap, chunk_tokens=512):
     # Match the reference head geometry, including the final ignored row.
     states = hidden.reshape(-1, hidden.shape[-1])
     targets = F.pad(labels, (0, 1), value=IGNORE_INDEX)[:, 1:].reshape(-1)
-    return torch.cat([
-        checkpoint(block, x, y, use_reentrant=False, preserve_rng_state=False)
-        for x, y in zip(states.split(chunk_tokens), targets.split(chunk_tokens), strict=True)
-    ]).reshape_as(labels)[:, :-1]
+    if torch.is_grad_enabled():
+        chunks = [
+            checkpoint(block, x, y, use_reentrant=False, preserve_rng_state=False)
+            for x, y in zip(states.split(chunk_tokens), targets.split(chunk_tokens), strict=True)
+        ]
+    else:
+        chunks = [block(x, y) for x, y in zip(states.split(chunk_tokens), targets.split(chunk_tokens), strict=True)]
+    return torch.cat(chunks).reshape_as(labels)[:, :-1]
 
 
 def gemma_causal_losses(model, input_ids, labels, attention_mask=None, *, chunk_tokens=512):
     """Use the same Gemma text transformer, followed by the chunked loss."""
-    base = model.get_base_model()
+    base = model.get_base_model() if hasattr(model, "get_base_model") else model
     config = base.config.get_text_config()
     if base.config.model_type != "gemma4" or not isinstance(base.lm_head, torch.nn.Linear):
         raise ValueError("Expected the pinned Gemma 4 conditional model and linear head")

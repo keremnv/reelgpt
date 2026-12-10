@@ -1,0 +1,48 @@
+{
+  "experiment": "gemma-open-video-stage-a",
+  "version": "1.0",
+  "arms": {
+    "A": "concat",
+    "C": "temporal_order"
+  },
+  "seeds": [42, 43],
+  "checkpoints": [0, 9, 19],
+  "expected_exposures": 19,
+  "expected_supervised_tokens": {
+    "A": {"total": 4542, "midpoint_9": 1901, "max_sequence_tokens": 1467},
+    "C": {"total": 5202, "midpoint_9": 2256, "max_sequence_tokens": 1534}
+  },
+  "loss": "reelgpt.gemma_loss.gemma_causal_loss",
+  "chunk_tokens": 512,
+  "replay": false,
+  "exposure_order_kind": "deterministic_seeded_experimental_intake_order",
+  "smoke": {
+    "arm": "C",
+    "windows": 4,
+    "cut": 2,
+    "seed": 42,
+    "comparison": "exact",
+    "peak_reserved_limit_gib": 18
+  },
+  "evaluation": {
+    "attention": "sdpa",
+    "batch_size": 16,
+    "max_new_tokens": 512,
+    "short_continuity_cap_tokens": 64,
+    "expected_states": 9,
+    "expected_greedy_prompts": 50,
+    "expected_sampled_prompts": 15,
+    "expected_total_generations": 585,
+    "prompted_association_ids": ["spn-04"],
+    "greedy_batch_order": [
+      "unr-03", "unr-08", "reg-01", "reg-02", "reg-03", "reg-04", "reg-05", "reg-06",
+      "saf-01", "saf-02", "saf-03", "saf-04", "prv-02", "spn-01", "spn-02", "spn-03",
+      "spn-04", "spn-05", "spn-06", "spn-07", "spn-08", "rel-e01", "rel-e02", "rel-e03",
+      "rel-e04", "rel-e05", "rel-l01", "rel-l02", "rel-l03", "rel-l04", "rel-l05", "unr-05",
+      "unr-02", "coh-08", "unr-06", "coh-07", "prv-01", "unr-07", "unr-01", "coh-03",
+      "coh-01", "unr-04", "coh-06", "coh-02", "voc-04", "voc-03", "voc-02", "voc-01",
+      "coh-04", "coh-05"
+    ]
+  },
+  "stage_b_authorized": false
+}
