@@ -1,0 +1,195 @@
+{
+  "experiment": "gemma-open-video-stage-a",
+  "account_id": "394198294229",
+  "region": "us-east-1",
+  "artifact_mode": "private-ssh",
+  "rates_usd": {
+    "ec2_hourly": 0.8048,
+    "public_ipv4_hourly": 0.005,
+    "gp3_per_gib_month": 0.08,
+    "gp3_gib": 60,
+    "estimated_hours_per_month": 730
+  },
+  "aws_price_list_sku": "TPKUC6XYSUQ3VFK2",
+  "attempts": [
+    {
+      "run": "stage-a-run",
+      "selector": "gemma-open-video-stage-a",
+      "outcome": "exit_124_timeout_after_training_and_6_of_9_evals",
+      "exit_code": 124,
+      "instance_launched": true,
+      "availability_zone": "us-east-1c",
+      "instance_type": "g6.xlarge",
+      "ami": "ami-0b8f7c7154f9e8f8b",
+      "gpu": "NVIDIA L4, 580.178.04, 23034 MiB",
+      "docker_image_id": "sha256:79b38561669974c83643380a6f63884447183f0e7158106e46090fe94c4ebf34",
+      "source_revision": "7e8e21e7a22c8295101f5856c60b371561effccf",
+      "request_utc": "2026-12-10T16:29:59+00:00",
+      "launch_utc": "2026-12-10T16:33:47+00:00",
+      "deletion_utc": "2026-12-10T17:03:23+00:00",
+      "termination_verified_utc": "2026-12-10T17:10:09+00:00",
+      "capacity_wait_seconds": 228,
+      "launch_to_deletion_seconds": 1776,
+      "launch_to_termination_verified_seconds": 2182,
+      "cleanup": {
+        "active_hosts": 0,
+        "account_active_hosts": 0,
+        "volumes": 0,
+        "keys": 0,
+        "groups": 0,
+        "launch_templates": 0
+      },
+      "list_rate_estimate_launch_to_deletion_usd": {
+        "ec2": 0.397035,
+        "gp3": 0.003244,
+        "ipv4": 0.002467,
+        "total": 0.402745
+      },
+      "list_rate_estimate_upper_bound_usd": {
+        "ec2": 0.487798,
+        "gp3": 0.003985,
+        "ipv4": 0.003031,
+        "total": 0.494814
+      },
+      "verified_worker_output_files": 115,
+      "worker_output_manifest_sha256": "8e5ac314fe359f1836da11b8cb7cd8ebc95b225abd1552b0d64e6c96aa2eb904"
+    },
+    {
+      "run": "stage-a-run-2",
+      "selector": "gemma-open-video-stage-a-eval-resume",
+      "outcome": "insufficient_instance_capacity_all_5_azs_no_instance",
+      "exit_code": 1,
+      "instance_launched": false,
+      "availability_zone": null,
+      "instance_type": "g6.xlarge",
+      "ami": null,
+      "gpu": null,
+      "docker_image_id": null,
+      "source_revision": "f517a7c5997c021d53358854f073fb0d9e47fe2e",
+      "request_utc": "2026-12-10T17:42:23+00:00",
+      "launch_utc": null,
+      "deletion_utc": "2026-12-10T17:47:51+00:00",
+      "termination_verified_utc": null,
+      "capacity_wait_seconds": null,
+      "launch_to_deletion_seconds": 0,
+      "launch_to_termination_verified_seconds": 0,
+      "cleanup": {
+        "active_hosts": 0,
+        "account_active_hosts": 0,
+        "volumes": 0,
+        "keys": 0,
+        "groups": 0,
+        "launch_templates": 0
+      },
+      "list_rate_estimate_launch_to_deletion_usd": {
+        "ec2": 0.0,
+        "gp3": 0.0,
+        "ipv4": 0.0,
+        "total": 0.0
+      },
+      "list_rate_estimate_upper_bound_usd": {
+        "ec2": 0.0,
+        "gp3": 0.0,
+        "ipv4": 0.0,
+        "total": 0.0
+      },
+      "verified_worker_output_files": 0,
+      "worker_output_manifest_sha256": null
+    },
+    {
+      "run": "stage-a-run-3",
+      "selector": "gemma-open-video-stage-a-eval-resume",
+      "outcome": "insufficient_instance_capacity_all_5_azs_no_instance",
+      "exit_code": 1,
+      "instance_launched": false,
+      "availability_zone": null,
+      "instance_type": "g6.xlarge",
+      "ami": null,
+      "gpu": null,
+      "docker_image_id": null,
+      "source_revision": "f517a7c5997c021d53358854f073fb0d9e47fe2e",
+      "request_utc": "2026-12-10T17:59:27+00:00",
+      "launch_utc": null,
+      "deletion_utc": "2026-12-10T18:04:52+00:00",
+      "termination_verified_utc": null,
+      "capacity_wait_seconds": null,
+      "launch_to_deletion_seconds": 0,
+      "launch_to_termination_verified_seconds": 0,
+      "cleanup": {
+        "active_hosts": 0,
+        "account_active_hosts": 0,
+        "volumes": 0,
+        "keys": 0,
+        "groups": 0,
+        "launch_templates": 0
+      },
+      "list_rate_estimate_launch_to_deletion_usd": {
+        "ec2": 0.0,
+        "gp3": 0.0,
+        "ipv4": 0.0,
+        "total": 0.0
+      },
+      "list_rate_estimate_upper_bound_usd": {
+        "ec2": 0.0,
+        "gp3": 0.0,
+        "ipv4": 0.0,
+        "total": 0.0
+      },
+      "verified_worker_output_files": 0,
+      "worker_output_manifest_sha256": null
+    },
+    {
+      "run": "stage-a-run-4",
+      "selector": "gemma-open-video-stage-a-eval-resume",
+      "outcome": "completed_remaining_3_of_9_evals_exact_cross_worker_match",
+      "exit_code": 0,
+      "instance_launched": true,
+      "availability_zone": "us-east-1c",
+      "instance_type": "g6.xlarge",
+      "ami": "ami-0b8f7c7154f9e8f8b",
+      "gpu": "NVIDIA L4, 580.178.04, 23034 MiB",
+      "docker_image_id": "sha256:2c948686ec89e5b8c54435705b8956be982b9f1618392d0c19d023544227b366",
+      "source_revision": "f517a7c5997c021d53358854f073fb0d9e47fe2e",
+      "request_utc": "2026-12-10T18:15:44+00:00",
+      "launch_utc": "2026-12-10T18:17:12+00:00",
+      "deletion_utc": "2026-12-10T18:31:18+00:00",
+      "termination_verified_utc": "2026-12-10T18:38:01+00:00",
+      "capacity_wait_seconds": 88,
+      "launch_to_deletion_seconds": 846,
+      "launch_to_termination_verified_seconds": 1249,
+      "cleanup": {
+        "active_hosts": 0,
+        "account_active_hosts": 0,
+        "volumes": 0,
+        "keys": 0,
+        "groups": 0,
+        "launch_templates": 0
+      },
+      "list_rate_estimate_launch_to_deletion_usd": {
+        "ec2": 0.189128,
+        "gp3": 0.001545,
+        "ipv4": 0.001175,
+        "total": 0.191848
+      },
+      "list_rate_estimate_upper_bound_usd": {
+        "ec2": 0.279221,
+        "gp3": 0.002281,
+        "ipv4": 0.001735,
+        "total": 0.283237
+      },
+      "verified_worker_output_files": 16,
+      "worker_output_manifest_sha256": "fb74bf022d7b900b36b8e8b6bbc826ebc909b89e417da8db4e4e9721d9fdac4a"
+    }
+  ],
+  "totals": {
+    "attempts": 4,
+    "instances_launched": 2,
+    "launch_to_deletion_seconds": 2622,
+    "launch_to_termination_verified_seconds": 3431,
+    "estimated_cost_launch_to_deletion_usd": 0.5946,
+    "estimated_cost_upper_bound_usd": 0.7781,
+    "independent_zero_resource_verified_utc": "2026-12-10T18:38:51+00:00",
+    "all_cleanup_inventories_zero": true
+  },
+  "private_archive_sha256": "61a05cb4c22daaafd267f18ba6e507e27971125db81851f5daf350c132f9dea0"
+}

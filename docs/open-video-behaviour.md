@@ -1,6 +1,6 @@
 # Open Video · Behavioural Research Protocol (Proposed)
 
-10 December 2026 (amended 10 December 2026 for Stage A execution) · **Stage A authorised; Stage B NOT authorised** · [Corpus and rights audit](open-video-corpus.md) · [Decision 0003 addendum](decisions/0003-open-ended-learning.md#accepted-addendum--10-december-2026) · [Gemma E01 baseline](gemma/e01-chronological-ami.md) · [E02 L4 memory validation](gemma/e02-memory-results.md)
+10 December 2026 (amended 10 December 2026 for Stage A execution) · **Stage A completed; Stage B NOT authorised** · [Stage A results](open-video-stage-a-results.md) · [Corpus and rights audit](open-video-corpus.md) · [Decision 0003 addendum](decisions/0003-open-ended-learning.md#accepted-addendum--10-december-2026) · [Gemma E01 baseline](gemma/e01-chronological-ami.md) · [E02 L4 memory validation](gemma/e02-memory-results.md)
 
 ## Scope and boundaries
 

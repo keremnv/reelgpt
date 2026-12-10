@@ -14,6 +14,11 @@ from experiments.open_video.stage_a_prepare import CORPUS, PROBES, PROTOCOL, SEL
 from reelgpt.run import digest
 
 MANIFEST = Path("results/open-video/stage-a/input-manifest.json")
+SUMMARY = Path("results/open-video/stage-a/summary.json")
+RECEIPT = Path("results/open-video/stage-a/execution-receipt.json")
+RUN1_SHA = Path("results/open-video/stage-a/run1-worker-output.sha256")
+RUN4_SHA = Path("results/open-video/stage-a/run4-worker-output.sha256")
+PYTHON_VERSIONS = Path("results/open-video/stage-a/python-versions.txt")
 
 
 def test_stage_a_protocol_and_published_manifest_contracts():
@@ -78,10 +83,13 @@ def test_stage_a_analysis_metrics_and_blinding():
     })
     assert all(checks.values())
 
-    ngram_idx = {("alpha", "beta", "gamma", "delta", "epsilon"): {(3, "exp-3")}}
+    ngram_idx = {("alpha", "beta", "gamma", "delta", "epsilon"): {(7, "exp-7"), (3, "exp-3")}}
     hits = find_ngram_matches("Look at alpha beta gamma delta epsilon now.", ngram_idx, n=5)
     assert len(hits) == 1
-    assert hits[0]["sources"] == [{"exposure_index": 3, "experience_id": "exp-3"}]
+    assert hits[0]["sources"] == [
+        {"exposure_index": 3, "experience_id": "exp-3"},
+        {"exposure_index": 7, "experience_id": "exp-7"},
+    ]
 
     ret = summarize_retention([
         {"half": "early", "under_8_tokens": False, "tokens": 10, "nll_sum": 20.0, "suffix_tokens": 5, "suffix_nll_sum": 10.0},
@@ -91,25 +99,91 @@ def test_stage_a_analysis_metrics_and_blinding():
     assert ret["late_10_full_nll"] == 3.0
 
     prompts_meta = {
-        "spn-04": {"group": "spontaneous_and_association", "prompt": "Connect two things."},
-        "unr-01": {"group": "unrelated_everyday", "prompt": "Quiet Sunday."},
+        "spn-04": {"group": "spontaneous_and_association", "prompt": "Connect two things.", "sample": True},
+        "unr-01": {"group": "unrelated_everyday", "prompt": "Quiet Sunday.", "sample": False},
     }
     evals = {
         sid: {
             "greedy_by_id": {
                 pid: {"reply": f"reply-{sid}-{pid}", "reply_tokens": 4, "eos_terminated": True, "cap_hit": False}
                 for pid in prompts_meta
-            }
+            },
+            "sampled_by_id": {
+                "spn-04": {"reply": f"sampled-{sid}-spn-04", "reply_tokens": 5, "eos_terminated": True, "cap_hit": False},
+            },
         }
         for sid in STATES
     }
     blind, key = make_blinded_packets(evals, prompts_meta)
     assert len(blind["items"]) == 2
+    assert len(blind["sampled_items"]) == 1
     spn_item = next(x for x in blind["items"] if x["prompt_id"] == "spn-04")
     assert spn_item["prompted_association_only"] is True
     assert len(spn_item["candidates"]) == 9
     assert set(key["key"]["spn-04"].values()) == set(STATES)
     assert all(c["label"].startswith("Candidate-") for c in spn_item["candidates"])
+
+
+def test_stage_a_published_results_and_execution_receipt():
+    summary = json.loads(SUMMARY.read_text())
+    receipt = json.loads(RECEIPT.read_text())
+
+    assert summary["experiment"] == "gemma-open-video-stage-a"
+    assert summary["smoke_verification"]["passed"] is True
+    assert all(summary["smoke_verification"]["checks"].values())
+    assert len(summary["smoke_verification"]["checks"]) == 12
+
+    completed = summary["completed"]
+    assert completed["total_generations"] == 585
+    assert len(completed["states_completed"]) == 9
+    assert completed["manifest_sha256"] == digest(MANIFEST)
+    assert completed["cross_worker_checks"]["foundation_sha256_exact"] is True
+    assert completed["cross_worker_checks"]["base_retention_nll_exact_zero"] is True
+    assert completed["cross_worker_checks"]["base_ami_nll_exact_zero"] is True
+    assert len(completed["exposure_zero_checks"]) == 4
+    assert all(v["matches_base_logits"] and v["optimizer_slots"] == 0 for v in completed["exposure_zero_checks"].values())
+
+    assert set(summary["training_runs"]) == {"arm-a-s42", "arm-a-s43", "arm-c-s42", "arm-c-s43"}
+    for rid, run in summary["training_runs"].items():
+        expected_toks = 4542 if run["arm"] == "A" else 5202
+        assert run["total_supervised_tokens"] == expected_toks
+        assert run["exposure_zero_matches_base_logits"] is True
+        assert run["loss_path"] == "reelgpt.gemma_loss.gemma_causal_loss"
+        assert run["chunk_tokens"] == 512
+        assert run["adapter_delta_w_fro"]["0"] == 0.0
+        assert run["adapter_delta_w_fro"]["9"] > 0.0
+        assert run["adapter_delta_w_fro"]["19"] > run["adapter_delta_w_fro"]["9"]
+
+    assert set(summary["states"]) == set(STATES)
+    for sid, st in summary["states"].items():
+        assert st["greedy_count"] == 50
+        assert st["sampled_count"] == 15
+        assert all(st["instruction_checks"].values())
+        assert "base_reply" not in st and "state_reply" not in st
+
+    # Execution receipt matches published worker digests and proves verified zero-resource teardown.
+    assert receipt["account_id"] == "394198294229"
+    assert receipt["region"] == "us-east-1"
+    assert receipt["totals"]["attempts"] == 4
+    assert receipt["totals"]["instances_launched"] == 2
+    assert receipt["totals"]["all_cleanup_inventories_zero"] is True
+    by_run = {a["run"]: a for a in receipt["attempts"]}
+    assert by_run["stage-a-run"]["worker_output_manifest_sha256"] == digest(RUN1_SHA)
+    assert by_run["stage-a-run-4"]["worker_output_manifest_sha256"] == digest(RUN4_SHA)
+    assert by_run["stage-a-run-2"]["list_rate_estimate_launch_to_deletion_usd"]["total"] == 0.0
+    assert by_run["stage-a-run-3"]["list_rate_estimate_launch_to_deletion_usd"]["total"] == 0.0
+    assert "transformers==5.13.0" in PYTHON_VERSIONS.read_text()
+
+    # Zero private corpus text or raw replies leaked into published Stage A artifacts.
+    for path in (MANIFEST, SUMMARY, RECEIPT):
+        raw = path.read_text()
+        for sentinel in (
+            "I've come a long way for you Frank",
+            "Uit de grotten wordt",
+            "basic coffee stand setup",
+            "The rain was a relentless curtain against the window of Elias",
+        ):
+            assert sentinel not in raw
 
 
 def test_gemma4_chunked_loss_unwrapped_and_clean_unload_cycle(tmp_path):

@@ -29,6 +29,6 @@ For future conversational evaluation, start each probe with a fresh chat and the
 | Gemma G0/G1 and E01 | Runtime/recovery validation, chronological AMI baseline and longer decoding. [Validation](../results/gemma/summary.json) · [E01](gemma/e01-chronological-ami.md) · [Longer decoding](gemma/e01-e02-completion.md) |
 | Gemma PeerTube E02 | Four-arm comparison on the original 63 experiences. L4 synthetic validation passed. Item-level permission gate remains closed. [Protocol](gemma/e02-representations.md) · [Memory](gemma/e02-memory-results.md) · [Permissions](gemma/e02-permission-resolution.md) |
 | E03 | Ingestion, observation and deduplication audit. [Results and regression coverage](gemma/e03-ingestion-audit.md) |
-| Open video | Separate Commons/Netflix corpus-construction milestone and proposed Gemma text-exposure study. [Corpus and rights](open-video-corpus.md) · [Behavioural protocol](open-video-behaviour.md) |
+| Open video | Audited Commons/Netflix pilot corpus and completed Stage A behavioural study on Gemma 4 E2B IT (4 runs, 9 symmetric states; Stage B unauthorised). [Corpus and rights](open-video-corpus.md) · [Behavioural protocol](open-video-behaviour.md) · [Stage A results](open-video-stage-a-results.md) |
 
 Implementation questions about cadence, waiting, fairness, representation, promotion and retention live in the [experience-store open-question register](experience-store.md#open-decisions). The accepted architecture is recorded in [Decision 0003's addendum](decisions/0003-open-ended-learning.md#accepted-addendum--10-december-2026).

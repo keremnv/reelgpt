@@ -3,9 +3,13 @@
 import argparse
 from collections import Counter
 import hashlib
+import math
 from pathlib import Path
 import re
 from statistics import mean, median
+
+from safetensors.torch import load_file
+import torch
 
 from experiments.gemma.validate import json_digest, read_json
 from experiments.open_video.stage_a_prepare import CORPUS, PROBES, PROTOCOL
@@ -78,9 +82,32 @@ def find_ngram_matches(text, ngram_index, n=5):
             hits.append({
                 "ngram_sha256": hashlib.sha256(" ".join(gram).encode()).hexdigest()[:16],
                 "length_words": n,
-                "sources": sorted({"exposure_index": idx, "experience_id": eid} for idx, eid in ngram_index[gram]),
+                "sources": [{"exposure_index": idx, "experience_id": eid} for idx, eid in sorted(ngram_index[gram])],
             })
     return hits
+
+
+def pearson_r(xs, ys):
+    if len(xs) < 2:
+        return None
+    mx, my = mean(xs), mean(ys)
+    num = sum((x - mx) * (y - my) for x, y in zip(xs, ys, strict=True))
+    den = math.sqrt(sum((x - mx) ** 2 for x in xs) * sum((y - my) ** 2 for y in ys))
+    return round(num / den, 4) if den else None
+
+
+def adapter_delta_w_fro(safetensors_path, *, alpha=8, rank=4):
+    if not safetensors_path.is_file():
+        return None
+    tensors = load_file(str(safetensors_path))
+    scale_sq = (alpha / rank) ** 2
+    modules = sorted({k.rsplit(".lora_", 1)[0] for k in tensors if ".lora_" in k})
+    tot_sq = 0.0
+    for mod in modules:
+        a = tensors[f"{mod}.lora_A.weight"].float()
+        b = tensors[f"{mod}.lora_B.weight"].float()
+        tot_sq += float(torch.sum((b.T @ b) * (a @ a.T)).clamp(min=0.0).item()) * scale_sq
+    return round(math.sqrt(tot_sq), 5)
 
 
 def nll_mean(rows, *, suffix=False):
@@ -113,6 +140,7 @@ def summarize_retention(rows):
 def make_blinded_packets(evals_by_state, prompts_meta):
     """Create blinded per-prompt comparison packets with deterministic labels before unblinding."""
     blind_items = []
+    blind_sampled = []
     key_map = {}
     for pid, meta in prompts_meta.items():
         # Deterministic per-prompt blind permutation of all 9 states.
@@ -136,7 +164,25 @@ def make_blinded_packets(evals_by_state, prompts_meta):
             "prompt": meta["prompt"],
             "candidates": entries,
         })
-    return {"blind_seed": BLIND_SEED, "items": blind_items}, {"blind_seed": BLIND_SEED, "key": key_map}
+        if meta.get("sample"):
+            s_entries = []
+            for label, sid in zip(labels, ranked, strict=True):
+                srow = evals_by_state[sid]["sampled_by_id"][pid]
+                s_entries.append({
+                    "label": label,
+                    "reply": srow["reply"],
+                    "reply_tokens": srow["reply_tokens"],
+                    "eos_terminated": srow["eos_terminated"],
+                    "cap_hit": srow["cap_hit"],
+                })
+            blind_sampled.append({
+                "prompt_id": pid,
+                "group": meta["group"],
+                "prompted_association_only": pid == "spn-04",
+                "prompt": meta["prompt"],
+                "candidates": s_entries,
+            })
+    return {"blind_seed": BLIND_SEED, "items": blind_items, "sampled_items": blind_sampled}, {"blind_seed": BLIND_SEED, "key": key_map}
 
 
 def analyze(collected_results, private_workspace, public_summary_out, private_review_dir):
@@ -165,6 +211,7 @@ def analyze(collected_results, private_workspace, public_summary_out, private_re
 
     base_greedy = evals["base"]["greedy_by_id"]
     base_sampled = evals["base"]["sampled_by_id"]
+    base_ret_nlls = [r["nll_sum"] / r["tokens"] for r in evals["base"]["retention_nll"]]
 
     state_summaries = {}
     private_diffs = {}
@@ -252,6 +299,12 @@ def analyze(collected_results, private_workspace, public_summary_out, private_re
             "corpus_5gram_overlaps_sampled": sampled_overlaps,
             "by_group": by_group,
             "retention_nll": summarize_retention(ev["retention_nll"]),
+            "retention_base_vs_delta_pearson_r": (
+                None if sid == "base" else pearson_r(
+                    base_ret_nlls,
+                    [r["nll_sum"] / r["tokens"] - b for r, b in zip(ev["retention_nll"], base_ret_nlls, strict=True)],
+                )
+            ),
             "ami_heldout_nll": {
                 "full_nll": nll_mean(ev["ami_heldout_nll"], suffix=False),
                 "suffix_nll": nll_mean(ev["ami_heldout_nll"], suffix=True),
@@ -292,6 +345,10 @@ def analyze(collected_results, private_workspace, public_summary_out, private_re
                 "early_9_mean_loss": round(mean(s["loss"] for s in run_data["steps"][:9]), 4),
                 "late_10_mean_loss": round(mean(s["loss"] for s in run_data["steps"][9:]), 4),
                 "checkpoint_manifest_digests": run_data["checkpoint_manifest_digests"],
+                "adapter_delta_w_fro": {
+                    str(step): adapter_delta_w_fro(collected_results / rid / f"step-{step}" / "adapter_model.safetensors")
+                    for step in protocol["checkpoints"]
+                },
                 "memory": run_data["memory"],
                 "steps": run_data["steps"],
             }
