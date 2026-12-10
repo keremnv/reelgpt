@@ -56,7 +56,7 @@ def validate(output):
         labels = ids.clone()
         labels[0, 0] = -100
         attention = torch.ones_like(ids)
-        if case == 1:
+        if case in (1, 3):
             labels[0, 7:13] = -100
         if case == 2:
             ids[0, -8:] = 0

@@ -41,7 +41,7 @@ def gpu_equivalence(model, optimizer, tokenizer, spec, output):
     for index, length in enumerate(spec["comparison_lengths"]):
         ids, labels = synthetic_sequence(tokenizer, read_json(G1)["training"]["fixture"][index], length)
         attention = None
-        if index == 1:
+        if index in (1, 3):
             labels[7:13] = [-100] * 6
         if index == 2:
             ids[-9:] = [tokenizer.eos_token_id, *([tokenizer.pad_token_id] * 8)]
