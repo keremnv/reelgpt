@@ -36,7 +36,7 @@ def test_checkpoint_verification_fails_closed(tmp_path):
     checkpoint.mkdir()
     for name in STATE_FILES:
         (checkpoint / name).write_text(name)
-    contract = {"model_revision": "verified", "fixture_sha256": "fixed"}
+    contract = {"model_revision": "verified", "fixture_sha256": "fixed", "loss_path": "chunked", "chunk_tokens": 512}
     manifest = {
         "contract": contract, "next_ordinal": 3,
         "files": {name: digest(checkpoint / name) for name in STATE_FILES},
@@ -44,6 +44,10 @@ def test_checkpoint_verification_fails_closed(tmp_path):
     write_json(checkpoint / "manifest.json", manifest)
     assert verify_checkpoint(checkpoint, contract, 3) == manifest
     assert all(negative_checks(checkpoint, contract, 3).values())
+    with pytest.raises(ValueError, match="cursor mismatch"):
+        verify_checkpoint(checkpoint, {**contract, "loss_path": "reference"}, 3)
+    with pytest.raises(ValueError, match="cursor mismatch"):
+        verify_checkpoint(checkpoint, {**contract, "chunk_tokens": 128}, 3)
     with pytest.raises(ValueError, match="cursor mismatch"):
         verify_checkpoint(checkpoint, contract, 2)
     del manifest["files"]["rng.pt"]

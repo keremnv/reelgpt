@@ -1,0 +1,143 @@
+{
+  "arms": {
+    "A": {
+      "forward_complete": true,
+      "backward_complete": true,
+      "optimizer_step_complete": true,
+      "forward_s": 0.32800168099993243,
+      "loss": 0.502354621887207,
+      "forward_memory": {
+        "gpu_peak_allocated_bytes": 12664870400,
+        "gpu_peak_reserved_bytes": 13434355712,
+        "host_peak_rss_bytes": 12533764096
+      },
+      "backward_s": 0.19333526500008702,
+      "adamw_s": 0.003332901999897331,
+      "update_s": 0.5246698479999168,
+      "gpu_peak_allocated_bytes": 13204919808,
+      "gpu_peak_reserved_bytes": 14375976960,
+      "host_peak_rss_bytes": 12533764096,
+      "sequence_tokens": 1410,
+      "supervised_tokens": 1409,
+      "pad_tokens": 0,
+      "truncated_tokens": 0,
+      "adapter_changed": true,
+      "optimizer_state": {
+        "slots": 16,
+        "steps": [
+          1
+        ],
+        "step_sha256": "d2a79b8bb282af792c140ce0d059fe4c4b7e8c66c800e1eb4db12987c5dd083a",
+        "first_moments_sha256": "b402c87553cf6f44e6ccb43214d9d8d500b87d562c863aaa5f7166a4bbd5f4e4",
+        "second_moments_sha256": "ee78ddf8ef5eff3228f4793b46560b9b8453a9b1c6671956f6a805658b0a58e1"
+      },
+      "within_reserved_target": true,
+      "supervised_tokens_per_s": 2685.4983288466456
+    },
+    "B": {
+      "forward_complete": true,
+      "backward_complete": true,
+      "optimizer_step_complete": true,
+      "forward_s": 0.33555870400005006,
+      "loss": 0.48250651359558105,
+      "forward_memory": {
+        "gpu_peak_allocated_bytes": 12676929536,
+        "gpu_peak_reserved_bytes": 13436452864,
+        "host_peak_rss_bytes": 12533764096
+      },
+      "backward_s": 0.1977411899999879,
+      "adamw_s": 0.00045113999999557564,
+      "update_s": 0.5337510340000335,
+      "gpu_peak_allocated_bytes": 13217067520,
+      "gpu_peak_reserved_bytes": 14394851328,
+      "host_peak_rss_bytes": 12533764096,
+      "sequence_tokens": 1425,
+      "supervised_tokens": 1424,
+      "pad_tokens": 0,
+      "truncated_tokens": 0,
+      "adapter_changed": true,
+      "optimizer_state": {
+        "slots": 16,
+        "steps": [
+          2
+        ],
+        "step_sha256": "6baedf9c10bdc23bb612132e597a6f790f36229931c80096c965325ee99fd0d0",
+        "first_moments_sha256": "335d74e842efd0dc8b608e3053e9066afbc96d3abb0ba271cb3f63ec3bf589ce",
+        "second_moments_sha256": "aefe433ed91bfd8dfc113ce03b8a093d6611fb296b6947c97fb0740ae189b12d"
+      },
+      "within_reserved_target": true,
+      "supervised_tokens_per_s": 2667.9105224926093
+    },
+    "C": {
+      "forward_complete": true,
+      "backward_complete": true,
+      "optimizer_step_complete": true,
+      "forward_s": 0.9969474399999854,
+      "loss": 0.13376915454864502,
+      "forward_memory": {
+        "gpu_peak_allocated_bytes": 14670150656,
+        "gpu_peak_reserved_bytes": 15682502656,
+        "host_peak_rss_bytes": 12533764096
+      },
+      "backward_s": 0.48959648499999275,
+      "adamw_s": 0.0005080109999653359,
+      "update_s": 1.4870519359999435,
+      "gpu_peak_allocated_bytes": 15216170496,
+      "gpu_peak_reserved_bytes": 16219373568,
+      "host_peak_rss_bytes": 12533764096,
+      "sequence_tokens": 3172,
+      "supervised_tokens": 3171,
+      "pad_tokens": 0,
+      "truncated_tokens": 0,
+      "adapter_changed": true,
+      "optimizer_state": {
+        "slots": 16,
+        "steps": [
+          3
+        ],
+        "step_sha256": "b3e1885dc924173c90fb9586f83290f1afc12681a8e790e49bb8136eaab5ce2e",
+        "first_moments_sha256": "7b391b68532377e3113f3378b425b2dce84c54972c515459fb3643adfb2dfcfd",
+        "second_moments_sha256": "6f56a76a2688e26d3afc67a44c140954f26703f90595d59068d0018eba289cef"
+      },
+      "within_reserved_target": true,
+      "supervised_tokens_per_s": 2132.4070284523814
+    },
+    "D": {
+      "forward_complete": true,
+      "backward_complete": true,
+      "optimizer_step_complete": true,
+      "forward_s": 2.334363670000016,
+      "loss": 0.12911970913410187,
+      "forward_memory": {
+        "gpu_peak_allocated_bytes": 17535750656,
+        "gpu_peak_reserved_bytes": 18968739840,
+        "host_peak_rss_bytes": 12533764096
+      },
+      "backward_s": 0.8674527370000078,
+      "adamw_s": 0.0005300310000393438,
+      "update_s": 3.2023464380000632,
+      "gpu_peak_allocated_bytes": 18087316480,
+      "gpu_peak_reserved_bytes": 21086863360,
+      "host_peak_rss_bytes": 12533764096,
+      "sequence_tokens": 4969,
+      "supervised_tokens": 4968,
+      "pad_tokens": 0,
+      "truncated_tokens": 0,
+      "adapter_changed": true,
+      "optimizer_state": {
+        "slots": 16,
+        "steps": [
+          4
+        ],
+        "step_sha256": "8b3bf9635d44f6f6ebfa6f72f7347dab0ba05e41399a57d17efc02f1e377ecab",
+        "first_moments_sha256": "9204ac3dd11f5c8fd3a47a24c5aa2033a8b435c1b5ccce49fa7a5e96a902fa62",
+        "second_moments_sha256": "ac2b9a18b0ff73d1bd4c93946597c9addc8744654e2ca4ba1af7c2d29e492de3"
+      },
+      "within_reserved_target": false,
+      "supervised_tokens_per_s": 1551.3624450646967
+    }
+  },
+  "frozen_sha256": "407fd68823579321589edd686acae73d71fe0514671d459a065af427e9627cd2",
+  "foundation_unchanged": true,
+  "all_updates_verified": true
+}

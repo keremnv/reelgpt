@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "three_processes": true,
+    "foundation_frozen": true,
+    "reference_prefix": true,
+    "adapter_restored": true,
+    "adamw_restored": true,
+    "reference_suffix_exact": true,
+    "missing_checkpoint_rejected": true,
+    "incompatible_revision_rejected": true,
+    "missing_optimizer_rejected": true,
+    "incorrect_hash_rejected": true,
+    "different_loss_path_rejected": true
+  },
+  "passed": true,
+  "checkpoint_digests": {
+    "3": "2a09bce84d49ba793358f6eb0888ebe055da54aae3dfb9558bbc682dc14d1fcd",
+    "6": "436736fa1d9a2463c172c58db03f8eee9b3fcec90da67e6c2c348c94db1800c8"
+  }
+}

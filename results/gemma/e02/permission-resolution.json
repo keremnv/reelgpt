@@ -1,6 +1,11 @@
 {
   "matrix_sha256": "5d071ac0d3a9a8dbd3869cbc3c244c061cbbab5755846963fbb26b144c27989d",
   "prior_classification_sha256": "8cd630dd5376974abba6e0a8fa68195df9dd9c0d6a7f28734e289fdbc16c5597",
+  "resolution_origin_sha256": "820971149d74849995f6e3df0ee26b736a3fb31b0a290b02455c41fb36c17351",
+  "resolution_origin_counts": {
+    "metadata_observed": 59,
+    "unavailable_or_invalid_metadata": 4
+  },
   "review_actions_sha256": "c7ea1a7e364588171c0982bdc0e33141a3ddec60cb2c1f7876fe7738c1f30902",
   "classifications_preserved": {
     "limited_private_scope": 8,
@@ -37,7 +42,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-001-54a162f1fc06",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -68,7 +85,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-002-945a864a7d45",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -99,7 +128,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-003-b61dce10fcd9",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -130,7 +171,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-004-acbe53257d24",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": true,
+          "uuid_matches": true,
+          "licence_label": "Attribution",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -164,6 +217,18 @@
         "additional_public_evidence": {
           "url": "https://tchap.numerique.gouv.fr/cgu/",
           "finding": "DINUM identifies the publisher and expressly allows links. These terms for the messaging application and website leave the exact presentation's reuse grant unresolved."
+        },
+        "resolution_origin_lookup": {
+          "id": "pt-005-f9e6bbabf022",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
         }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
@@ -195,7 +260,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-006-a05b2b86934a",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "CC BY-SA 4.0",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -229,6 +306,18 @@
         "additional_public_evidence": {
           "url": "https://blog.documentfoundation.org/blog/2025/08/22/video-new-features-in-libreoffice-25-8/",
           "finding": "The publisher identifies the exact feature video and links a PeerTube edition. This post does not resolve the retained observations or separately credited soundtrack."
+        },
+        "resolution_origin_lookup": {
+          "id": "pt-007-f7f17749e60e",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
         }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
@@ -260,7 +349,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-008-8dbd808d63ce",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -291,7 +392,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-009-2873dd9e05d8",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": true,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -322,7 +435,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-010-62db58ca1c0b",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -356,6 +481,18 @@
         "additional_public_evidence": {
           "url": "https://www.youtube.com/watch?v=uKw5kZzx_oU",
           "finding": "The title and project description match the DigiKnow video. An applicable licence for the retained observations remains unresolved."
+        },
+        "resolution_origin_lookup": {
+          "id": "pt-011-ab35ecf7024b",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "CC BY 4.0",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
         }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
@@ -387,7 +524,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-012-0b34e36e8efb",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -418,7 +567,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-013-a09cedce1c58",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -456,7 +617,19 @@
           ],
           "reason": "The fairkom Tutorials origin and caption identify fairkom and CC BY-SA 4.0 for its own demo. Selected observations are its caption and OCR of product names and conventional screen-sharing controls. No speech or external subtitle track is selected."
         },
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-014-40a0a7466ecb",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "CC BY-SA 4.0",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The earlier review ties the versioned licence and rights-holder evidence to these attributed selected observations. Preserve only the prior private scope.",
       "documented_private_content_scope": [
@@ -491,7 +664,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-015-5d4e7ac892fe",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Public Domain Dedication",
+          "licence_id": 7,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -522,7 +707,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-016-2f64fcfc64ad",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -560,7 +757,19 @@
           ],
           "reason": "ZDF publishes the same title, synopsis and credit under CC BY 4.0. Selected OCR is logo fragments and the terms from the credited explanation. There is no selected sidecar or speech."
         },
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-017-9ecf4413453e",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "CC BY 4.0",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The earlier review ties the versioned licence and rights-holder evidence to these attributed selected observations. Preserve only the prior private scope.",
       "documented_private_content_scope": [
@@ -606,6 +815,18 @@
         "additional_public_evidence": {
           "url": "https://durian.blender.org/about/",
           "finding": "The project documents a CC BY 3.0 reuse grant. The trailer-specific recording and matching archived observations were reviewed in the earlier scoped determination. Neither source expressly addresses AI training."
+        },
+        "resolution_origin_lookup": {
+          "id": "pt-018-46a1419b12e6",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
         }
       },
       "effective_scope": "The earlier review ties the versioned licence and rights-holder evidence to these attributed selected observations. Preserve only the prior private scope.",
@@ -641,7 +862,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-019-1929da90b9bb",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -672,7 +905,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-020-f825f1dfae3a",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -703,7 +948,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-021-152166daf3de",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -741,7 +998,19 @@
           ],
           "reason": "ZDF publishes the exact title and matching synopsis and credit under CC BY 4.0. Selected OCR consists of basic electrical labels and logo fragments. There is no selected sidecar or speech."
         },
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-022-8099f4be011c",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "CC BY 4.0",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The earlier review ties the versioned licence and rights-holder evidence to these attributed selected observations. Preserve only the prior private scope.",
       "documented_private_content_scope": [
@@ -776,7 +1045,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-023-9bba5ecf19af",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "CC BY-SA 4.0",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -814,7 +1095,19 @@
           ],
           "reason": "The fairkom Tutorials origin and caption identify fairkom and CC BY-SA 4.0. Retained text is its tutorial caption, conventional setting controls and fairkom's own end-card copy. No subtitle track or speech is selected."
         },
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-024-41c494259ff5",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "CC BY-SA 4.0",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The earlier review ties the versioned licence and rights-holder evidence to these attributed selected observations. Preserve only the prior private scope.",
       "documented_private_content_scope": [
@@ -849,7 +1142,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-025-c9ffbaba8b89",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -880,7 +1185,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-026-716448fcd679",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -918,7 +1235,19 @@
           ],
           "reason": "The same synopsis and complete ZDF credit identify the exact CC BY 4.0 clip. Selected OCR is partial branding. This new text-only training determination uses the public grant and retains the credit independently of the prior diagnostic scope."
         },
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-027-69dd5c006c1b",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "CC BY 4.0",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The earlier review ties the versioned licence and rights-holder evidence to these attributed selected observations. Preserve only the prior private scope.",
       "documented_private_content_scope": [
@@ -953,7 +1282,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-028-307f3657facc",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Public Domain Dedication",
+          "licence_id": 7,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -991,7 +1332,19 @@
           ],
           "reason": "The Gina channel's exact versioned post names Gina Wittemann as author. Observations are the caption and ordinary spoken body-part vocabulary, with no external subtitle track or OCR."
         },
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-029-7cec562e7a9c",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "CC BY-SA 4.0",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The earlier review ties the versioned licence and rights-holder evidence to these attributed selected observations. Preserve only the prior private scope.",
       "documented_private_content_scope": [
@@ -1018,7 +1371,11 @@
           "status": "unavailable_or_invalid_metadata"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-030-aaca1489d9d6",
+          "status": "unavailable_or_invalid_metadata"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -1049,7 +1406,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-031-384d8b78fba8",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -1080,7 +1449,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-032-4041f05f5033",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -1111,7 +1492,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-033-64d16644a733",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -1142,7 +1535,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-034-ff62dae29f1e",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -1165,7 +1570,11 @@
           "status": "unavailable_or_invalid_metadata"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-035-dc2b19348553",
+          "status": "unavailable_or_invalid_metadata"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -1196,7 +1605,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-036-b37ce267b9ec",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -1219,7 +1640,11 @@
           "status": "unavailable_or_invalid_metadata"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-037-ad0c300d6959",
+          "status": "unavailable_or_invalid_metadata"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -1242,7 +1667,11 @@
           "status": "unavailable_or_invalid_metadata"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-038-1bff00bee7a3",
+          "status": "unavailable_or_invalid_metadata"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -1273,7 +1702,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-039-a6dd12a8599b",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": true,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -1304,7 +1745,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-040-4174701daa60",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Public Domain Dedication",
+          "licence_id": 7,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -1335,7 +1788,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-041-f174c3ec5e78",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": true,
+          "uuid_matches": true,
+          "licence_label": "Public Domain Dedication",
+          "licence_id": 7,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -1366,7 +1831,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-042-3f1cb9dbf823",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Public Domain Dedication",
+          "licence_id": 7,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -1397,7 +1874,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-043-ff72c56cbfab",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -1436,7 +1925,19 @@
           ],
           "reason": "The docpop account and yo-yo channel assert a versioned licence for the creator's original trick tutorial. Selected observations are its original instructions and description plus two short OCR fragments. No external subtitle track is selected."
         },
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-044-05efa7be92c0",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "CC BY 4.0",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The earlier review ties the versioned licence and rights-holder evidence to these attributed selected observations. Preserve only the prior private scope.",
       "documented_private_content_scope": [
@@ -1471,7 +1972,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-045-5b01e0bc389e",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -1502,7 +2015,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-046-4fa403b010cc",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -1536,6 +2061,18 @@
         "additional_public_evidence": {
           "url": "https://www.youtube.com/watch?v=HptECoMY8ow",
           "finding": "The matching tutorial is published by Mergin Maps. This corroborates original source identity. The mirror's licence version, underlying map text and exact sidecar scope remain unresolved."
+        },
+        "resolution_origin_lookup": {
+          "id": "pt-047-e4fe495e6cb6",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
         }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
@@ -1567,7 +2104,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-048-92d5ec743963",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -1598,7 +2147,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-049-40e6be690675",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -1629,7 +2190,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-050-004ade7a9be5",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -1663,6 +2236,18 @@
         "additional_public_evidence": {
           "url": "https://t.me/s/lainvisible/3147",
           "finding": "La Invisible's own feed forwards the matching wording from Sindicato de Inquilinas de M\u00e1laga and links the exact PeerTube post. Obtain the upstream campaign's grant or evidence the reposting account can license the words."
+        },
+        "resolution_origin_lookup": {
+          "id": "pt-051-e7bd700ac247",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "CC BY-SA 4.0",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
         }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
@@ -1694,7 +2279,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-053-592568b1a8a2",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -1725,7 +2322,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-054-0f801c8048b0",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -1756,7 +2365,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-055-cfa44cdd9673",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -1787,7 +2408,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-056-50ad9ffd737b",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -1818,7 +2451,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-057-861dceba9ddb",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -1849,7 +2494,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-058-0f6585862214",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -1880,7 +2537,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-059-d80d1e294501",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -1911,7 +2580,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-060-299c10b6aac6",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -1942,7 +2623,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-061-2f86a16867f3",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Public Domain Dedication",
+          "licence_id": 7,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -1973,7 +2666,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-063-99d2744733b0",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -2004,7 +2709,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-064-e2911f3c24e6",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution",
+          "licence_id": 1,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],
@@ -2035,7 +2752,19 @@
           "visibility_label": "Public"
         },
         "matched_grant_in_prior_review": null,
-        "additional_public_evidence": null
+        "additional_public_evidence": null,
+        "resolution_origin_lookup": {
+          "id": "pt-065-31c62385e5d7",
+          "status": "metadata_observed",
+          "published_host_differs_from_acquisition": false,
+          "uuid_matches": true,
+          "licence_label": "Attribution - Share Alike",
+          "licence_id": 2,
+          "label_matches_archive": true,
+          "id_matches_archive": true,
+          "download_enabled": true,
+          "visibility_label": "Public"
+        }
       },
       "effective_scope": "The recorded source claim identifies a potential basis. The unresolved authority, licence scope or contribution prevents relying on it for the exact selected text.",
       "documented_private_content_scope": [],

@@ -1,0 +1,20 @@
+{
+  "experiment": "gemma-e02-chunked-loss",
+  "loss": "full_vocabulary_token_chunks_v1",
+  "chunk_tokens": 128,
+  "seed": 42,
+  "reserved_limit_gib": 18,
+  "reference_profile_lengths": [1410, 4969],
+  "comparison_lengths": [41, 257, 513],
+  "tolerances": {
+    "mean_loss_abs": 0.008,
+    "token_loss_max_abs": 0.04,
+    "gradient_rel_l2": 0.025,
+    "gradient_rel_peak": 0.025,
+    "gradient_norm_rel": 0.02,
+    "update_rel_l2": 0.02,
+    "adapter_max_abs": 0.00015
+  },
+  "recovery": "exact",
+  "training_corpus_authorized": false
+}

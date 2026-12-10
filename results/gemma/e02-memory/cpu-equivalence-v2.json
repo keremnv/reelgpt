@@ -1,0 +1,173 @@
+{
+  "mode": "tiny_untrained_Gemma4_bfloat16_CPU",
+  "torch": "2.7.1+cpu",
+  "tolerances": {
+    "mean_loss_abs": 0.008,
+    "token_loss_max_abs": 0.04,
+    "gradient_rel_l2": 0.025,
+    "gradient_rel_peak": 0.025,
+    "gradient_norm_rel": 0.02,
+    "update_rel_l2": 0.02,
+    "adapter_max_abs": 0.00015
+  },
+  "foundation_unchanged": true,
+  "cases": [
+    {
+      "length": 41,
+      "reference_loss": 6.241031169891357,
+      "chunked_loss": 6.241030693054199,
+      "supervised_tokens": 40,
+      "mean_loss_abs": 4.76837158203125e-07,
+      "token_loss_max_abs": 9.5367431640625e-07,
+      "trainable_tensors": {
+        "base_model.model.model.language_model.layers.1.self_attn.q_proj.lora_A.default.weight": {
+          "gradient_rel_l2": 0.0,
+          "gradient_rel_peak": 0.0,
+          "gradient_norm_rel": 0.0,
+          "update_rel_l2": 0.0,
+          "adapter_max_abs": 0.0
+        },
+        "base_model.model.model.language_model.layers.1.self_attn.q_proj.lora_B.default.weight": {
+          "gradient_rel_l2": 0.0,
+          "gradient_rel_peak": 0.0,
+          "gradient_norm_rel": 0.0,
+          "update_rel_l2": 0.0,
+          "adapter_max_abs": 0.0
+        },
+        "base_model.model.model.language_model.layers.1.self_attn.o_proj.lora_A.default.weight": {
+          "gradient_rel_l2": 0.0,
+          "gradient_rel_peak": 0.0,
+          "gradient_norm_rel": 0.0,
+          "update_rel_l2": 0.0,
+          "adapter_max_abs": 0.0
+        },
+        "base_model.model.model.language_model.layers.1.self_attn.o_proj.lora_B.default.weight": {
+          "gradient_rel_l2": 0.0,
+          "gradient_rel_peak": 0.0,
+          "gradient_norm_rel": 0.0,
+          "update_rel_l2": 0.0,
+          "adapter_max_abs": 0.0
+        }
+      },
+      "passed": true
+    },
+    {
+      "length": 257,
+      "reference_loss": 6.254850387573242,
+      "chunked_loss": 6.254849910736084,
+      "supervised_tokens": 250,
+      "mean_loss_abs": 4.76837158203125e-07,
+      "token_loss_max_abs": 1.430511474609375e-06,
+      "trainable_tensors": {
+        "base_model.model.model.language_model.layers.1.self_attn.q_proj.lora_A.default.weight": {
+          "gradient_rel_l2": 0.0,
+          "gradient_rel_peak": 0.0,
+          "gradient_norm_rel": 0.0,
+          "update_rel_l2": 0.0,
+          "adapter_max_abs": 0.0
+        },
+        "base_model.model.model.language_model.layers.1.self_attn.q_proj.lora_B.default.weight": {
+          "gradient_rel_l2": 0.0,
+          "gradient_rel_peak": 0.0,
+          "gradient_norm_rel": 0.0,
+          "update_rel_l2": 0.0,
+          "adapter_max_abs": 0.0
+        },
+        "base_model.model.model.language_model.layers.1.self_attn.o_proj.lora_A.default.weight": {
+          "gradient_rel_l2": 0.0,
+          "gradient_rel_peak": 0.0,
+          "gradient_norm_rel": 0.0,
+          "update_rel_l2": 0.0,
+          "adapter_max_abs": 0.0
+        },
+        "base_model.model.model.language_model.layers.1.self_attn.o_proj.lora_B.default.weight": {
+          "gradient_rel_l2": 0.0,
+          "gradient_rel_peak": 0.0,
+          "gradient_norm_rel": 0.0,
+          "update_rel_l2": 0.0,
+          "adapter_max_abs": 0.0
+        }
+      },
+      "passed": true
+    },
+    {
+      "length": 513,
+      "reference_loss": 6.247927665710449,
+      "chunked_loss": 6.247927665710449,
+      "supervised_tokens": 504,
+      "mean_loss_abs": 0.0,
+      "token_loss_max_abs": 1.430511474609375e-06,
+      "trainable_tensors": {
+        "base_model.model.model.language_model.layers.1.self_attn.q_proj.lora_A.default.weight": {
+          "gradient_rel_l2": 0.0,
+          "gradient_rel_peak": 0.0,
+          "gradient_norm_rel": 0.0,
+          "update_rel_l2": 0.0,
+          "adapter_max_abs": 0.0
+        },
+        "base_model.model.model.language_model.layers.1.self_attn.q_proj.lora_B.default.weight": {
+          "gradient_rel_l2": 0.0,
+          "gradient_rel_peak": 0.0,
+          "gradient_norm_rel": 0.0,
+          "update_rel_l2": 0.0,
+          "adapter_max_abs": 0.0
+        },
+        "base_model.model.model.language_model.layers.1.self_attn.o_proj.lora_A.default.weight": {
+          "gradient_rel_l2": 0.0,
+          "gradient_rel_peak": 0.0,
+          "gradient_norm_rel": 0.0,
+          "update_rel_l2": 0.0,
+          "adapter_max_abs": 0.0
+        },
+        "base_model.model.model.language_model.layers.1.self_attn.o_proj.lora_B.default.weight": {
+          "gradient_rel_l2": 0.0,
+          "gradient_rel_peak": 0.0,
+          "gradient_norm_rel": 0.0,
+          "update_rel_l2": 0.0,
+          "adapter_max_abs": 0.0
+        }
+      },
+      "passed": true
+    },
+    {
+      "length": 769,
+      "reference_loss": 6.252654552459717,
+      "chunked_loss": 6.252655506134033,
+      "supervised_tokens": 762,
+      "mean_loss_abs": 9.5367431640625e-07,
+      "token_loss_max_abs": 1.430511474609375e-06,
+      "trainable_tensors": {
+        "base_model.model.model.language_model.layers.1.self_attn.q_proj.lora_A.default.weight": {
+          "gradient_rel_l2": 0.0,
+          "gradient_rel_peak": 0.0,
+          "gradient_norm_rel": 0.0,
+          "update_rel_l2": 0.0,
+          "adapter_max_abs": 0.0
+        },
+        "base_model.model.model.language_model.layers.1.self_attn.q_proj.lora_B.default.weight": {
+          "gradient_rel_l2": 0.0,
+          "gradient_rel_peak": 0.0,
+          "gradient_norm_rel": 0.0,
+          "update_rel_l2": 0.0,
+          "adapter_max_abs": 0.0
+        },
+        "base_model.model.model.language_model.layers.1.self_attn.o_proj.lora_A.default.weight": {
+          "gradient_rel_l2": 0.0,
+          "gradient_rel_peak": 0.0,
+          "gradient_norm_rel": 0.0,
+          "update_rel_l2": 0.0,
+          "adapter_max_abs": 0.0
+        },
+        "base_model.model.model.language_model.layers.1.self_attn.o_proj.lora_B.default.weight": {
+          "gradient_rel_l2": 0.0,
+          "gradient_rel_peak": 0.0,
+          "gradient_norm_rel": 0.0,
+          "update_rel_l2": 0.0,
+          "adapter_max_abs": 0.0
+        }
+      },
+      "passed": true
+    }
+  ],
+  "passed": true
+}

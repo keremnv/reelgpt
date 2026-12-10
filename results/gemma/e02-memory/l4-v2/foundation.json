@@ -1,0 +1,11 @@
+{
+  "load_s": 34.092763796999975,
+  "gpu_peak_allocated_bytes": 10209661440,
+  "gpu_peak_reserved_bytes": 10309599232,
+  "host_peak_rss_bytes": 12533764096,
+  "live_allocated_bytes": 10209640960,
+  "dtype": "torch.bfloat16",
+  "torch": "2.7.1+cu126",
+  "device": "NVIDIA L4",
+  "frozen_parameter_bytes": 10208595008
+}

@@ -13,6 +13,8 @@
 
 The route counts preserve the prior classifications of 46 ambiguous, nine missing sufficient evidence and eight with earlier scoped evidence. No reviewed grant expressly names model training. The route column records who or what evidence would resolve the case. It does not add licence permissions.
 
+The new public metadata check matched the archived UUID and licence claims on 59 origins. The origin lookups for `pt-030`, `pt-035`, `pt-037` and `pt-038` remain unavailable. The refreshed responses add traceability and leave the prior classifications intact. [New origin checks](../../results/gemma/e02/permission-resolution-origins.json)
+
 ## Scope checks
 
 - **Private diagnostic processing, training and release differ.** An attributable Creative Commons grant can cover copying or adaptation within its terms when the licensor controls the selected work. That does not establish authorization over additional contributors, nor does the label itself expressly approve model training. Preserve the eight existing scoped assessments as recorded. Seek unambiguous terms on handling the exact text, private fine-tuning, access to checkable intermediate copies and retention of adapters and optimiser state. Public redistribution and ShareAlike obligations need review as applicable. [Creative Commons guidance](https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/)

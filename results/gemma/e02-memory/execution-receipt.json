@@ -1,0 +1,157 @@
+{
+  "region": "us-east-1",
+  "account": "394198294229",
+  "profile": "reelgpt-alt",
+  "tag": "reelgpt-e02-memory-261210111123",
+  "fleets_created": 1,
+  "fleet_id": "fleet-eff9756e-69cb-4731-9d29-9414bc8b5ac5",
+  "fleet_request_utc": "2026-12-10T11:11:47.260211+00:00",
+  "expiry_utc": "2026-12-10T11:50:47.260211+00:00",
+  "dry_run_passed": true,
+  "preflight": {
+    "checked": "2026-12-10T11:11:45.056609+00:00",
+    "quota": 8.0,
+    "active_instances": 0,
+    "reservations": 0,
+    "rates": {
+      "compute_hour": 0.8048,
+      "gp3_gib_month": 0.08,
+      "ipv4_hour": 0.005
+    },
+    "estimate_39_min_usd": 0.5306
+  },
+  "priority_zones": [
+    "us-east-1d",
+    "us-east-1c",
+    "us-east-1a",
+    "us-east-1f",
+    "us-east-1b"
+  ],
+  "placement_history": [
+    {
+      "EventInformation": {
+        "EventSubType": "submitted"
+      },
+      "EventType": "fleetRequestChange",
+      "Timestamp": "2026-12-10 11:11:49+00:00"
+    },
+    {
+      "EventInformation": {
+        "EventSubType": "active"
+      },
+      "EventType": "fleetRequestChange",
+      "Timestamp": "2026-12-10 11:11:59+00:00"
+    },
+    {
+      "EventInformation": {
+        "EventDescription": "Repeated errors have occurred processing the launch specification \"g6.xlarge, ami-0b8f7c7154f9e8f8b, Linux/UNIX, us-east-1a while launching OnDemand instance\". It will not be retried for at least 15 minutes. Error message: We currently do not have sufficient g6.xlarge capacity in the Availability Zone you requested (us-east-1a). Our system will be working on provisioning additional capacity. You can currently get g6.xlarge capacity by not specifying an Availability Zone in your request or choosing us-east-1b, us-east-1c, us-east-1d, us-east-1f.",
+        "EventSubType": "launchSpecTemporarilyBlacklisted"
+      },
+      "EventType": "information",
+      "Timestamp": "2026-12-10 11:12:10+00:00"
+    }
+  ],
+  "instance_id": "i-0e1905b803fd11d68",
+  "instance_type": "g6.xlarge",
+  "availability_zone": "us-east-1f",
+  "gpu": "NVIDIA L4",
+  "launch_utc": "2026-12-10T11:13:12+00:00",
+  "monitoring_limits_min": {
+    "work": 33,
+    "artifact_drain": 35,
+    "guest_shutdown": 36,
+    "fleet_expiry": 39
+  },
+  "compute_bound_end_utc": "2026-12-10T11:26:47+00:00",
+  "compute_bound_end_source": "EC2 shutting-down transition",
+  "launch_to_compute_bound_seconds": 815,
+  "launch_to_verified_termination_seconds": 1288.167874,
+  "launch_to_zero_inventory_seconds": 1384.152305,
+  "aws_list_rate_estimate_usd": {
+    "ec2": 0.182198,
+    "gp3": 0.002528,
+    "public_ipv4": 0.001922,
+    "total": 0.186648
+  },
+  "cost_scope": "Startup, both candidates, GPU recovery and artifact retrieval through shutdown for compute. Root volume and IPv4 through final inventory. Public list rates, before taxes, discounts or any account-tier data transfer.",
+  "delete_request": {
+    "at": "2026-12-10T11:26:42.824435+00:00",
+    "result": {
+      "SuccessfulFleetDeletions": [
+        {
+          "CurrentFleetState": "deleted_terminating",
+          "PreviousFleetState": "active",
+          "FleetId": "fleet-eff9756e-69cb-4731-9d29-9414bc8b5ac5"
+        }
+      ],
+      "UnsuccessfulFleetDeletions": []
+    }
+  },
+  "first_terminated_observation": {
+    "at": "2026-12-10T11:34:40.167874+00:00",
+    "state": "terminated",
+    "reason": "User initiated (2026-12-10 11:26:47 GMT)",
+    "volumes": 0,
+    "interfaces": 1
+  },
+  "detached_interface": {
+    "at": "2026-12-10T11:35:08.310153+00:00",
+    "terminal_worker_state": "terminated",
+    "interface_id": "eni-0b2f542fbd2cd8094",
+    "removed_by_aws": true
+  },
+  "teardown": {
+    "at": "2026-12-10T11:36:08.680078+00:00",
+    "state": "terminated",
+    "reason": "User initiated (2026-12-10 11:26:47 GMT)",
+    "volumes": 0,
+    "interfaces": 0
+  },
+  "inventory": {
+    "at": "2026-12-10T11:36:16.152305+00:00",
+    "workers": 0,
+    "volumes": 0,
+    "keys": 0,
+    "groups": 0,
+    "templates": 0,
+    "addresses": 0,
+    "active_fleet_instances": 0
+  },
+  "force": {
+    "at": "2026-12-10T11:32:05.801668+00:00",
+    "result": [
+      {
+        "InstanceId": "i-0e1905b803fd11d68",
+        "CurrentState": {
+          "Code": 32,
+          "Name": "shutting-down"
+        },
+        "PreviousState": {
+          "Code": 32,
+          "Name": "shutting-down"
+        }
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "worker_source_revision": "062ebba13625a263d281980e313e2a78b065ada5",
+      "outcome": "CUDA equivalence gate stopped full updates",
+      "vision_or_peertube_content_processed": false,
+      "verified_artifact_count": 16,
+      "verified_utc": "2026-12-10T11:19:19+00:00",
+      "worker_output_sha256": "395b5e1904193562aad7915c253cf708ae04d15a1956677afb47b53be442c066"
+    },
+    {
+      "worker_source_revision": "fdd5ec08bd2813349b56289284d8e94c9f93c627",
+      "outcome": "Four full synthetic AdamW updates and exact fresh-process recovery",
+      "vision_or_peertube_content_processed": false,
+      "verified_artifact_count": 35,
+      "verified_utc": "2026-12-10T11:26:33+00:00",
+      "worker_output_sha256": "d76282f5df6694d5cbf3340b0e487845cace9e464ad188cca2f0073f1e88047a"
+    }
+  ],
+  "artifact_transport": "Private host-key-verified SSH",
+  "private_archive": ".local/gemma-e02-memory-private.tar.gz",
+  "private_archive_sha256": "b53416d47acc0de56f028bd13f01d94e9fad60c560dc2b857318e6c3b5127da7"
+}

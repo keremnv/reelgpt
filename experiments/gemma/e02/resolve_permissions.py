@@ -11,16 +11,18 @@ from reelgpt.run import digest, write_json
 
 ACTIONS = Path(__file__).with_name("resolution-actions.json")
 OUTPUT = Path("results/gemma/e02/permission-resolution.json")
+ORIGINS = Path("results/gemma/e02/permission-resolution-origins.json")
 
 
 def resolve():
-    audit, actions, matrix = map(read_json, (PRIOR, ACTIONS, MATRIX))
+    audit, actions, matrix, origins = map(read_json, (PRIOR, ACTIONS, MATRIX, ORIGINS))
     ids = [r["experience_id"] for r in audit["records"]]
     if (len(ids) != 63 or len(set(ids)) != 63 or ids != [r["id"] for r in matrix["ordered_experiences"]]
-            or audit["matrix_sha256"] != digest(MATRIX) or {key[3:6] for key in ids} != set(actions)):
+            or audit["matrix_sha256"] != digest(MATRIX) or {key[3:6] for key in ids} != set(actions)
+            or ids != [r["id"] for r in origins["records"]] or origins["source_sha256"] != matrix["corpus_sha256"]):
         raise ValueError("Resolution actions must cover the exact archived matrix")
     rows = []
-    for row in audit["records"]:
+    for row, origin in zip(audit["records"], origins["records"], strict=True):
         short = row["experience_id"][3:6]
         route, action = actions[short]
         scoped = row["prior_private_selected_text_training_clearance"]
@@ -30,7 +32,7 @@ def resolve():
         rows.append({
             "experience_id": row["experience_id"], "source_url": row["original_source"],
             "classification_preserved": row["classification"],
-            "source_licence_evidence": evidence,
+            "source_licence_evidence": {**evidence, "resolution_origin_lookup": origin},
             "effective_scope": (
                 "The earlier review ties the versioned licence and rights-holder evidence to these attributed selected observations. Preserve only the prior private scope."
                 if scoped else
@@ -47,6 +49,7 @@ def resolve():
         })
     return {
         "matrix_sha256": digest(MATRIX), "prior_classification_sha256": digest(PRIOR),
+        "resolution_origin_sha256": digest(ORIGINS), "resolution_origin_counts": origins["counts"],
         "review_actions_sha256": digest(ACTIONS), "classifications_preserved": audit["counts"],
         "route_counts": dict(Counter(r["resolution_route"] for r in rows)), "explicit_training_grants_found": 0,
         "data_ready": False, "records": rows,
