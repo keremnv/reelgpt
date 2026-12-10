@@ -15,6 +15,10 @@ elif python3 -c 'import json, sys; sys.exit(json.load(open("payload/manifest.jso
 elif python3 -c 'import json, sys; sys.exit(json.load(open("payload/manifest.json")).get("experiment") != "gemma-e01-decode-e02-synthetic-update")'; then
   module=experiments.gemma.followup.run
   input=/payload
+elif test -s payload/resume-manifest.json && python3 -c 'import json, sys; sys.exit(json.load(open("payload/resume-manifest.json")).get("experiment") != "gemma-open-video-stage-a-eval-resume")'; then
+  test -s payload/arms.json && test -s payload/heldout.json && test -d payload/checkpoints
+  module=experiments.open_video.stage_a_eval_resume
+  input=/payload
 elif python3 -c 'import json, sys; sys.exit(json.load(open("payload/manifest.json")).get("experiment") != "gemma-open-video-stage-a")'; then
   test -s payload/arms.json && test -s payload/heldout.json
   module=experiments.open_video.stage_a_run

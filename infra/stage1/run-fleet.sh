@@ -33,8 +33,15 @@ case "${3:-modality}" in
     drain_minutes=35
     capacity_attempts=50
     ;;
+  gemma-open-video-stage-a-eval-resume)
+    worker_entry=infra/gemma/worker.sh
+    export REELGPT_GUEST_MINUTES=22 REELGPT_FLEET_MINUTES=24
+    work_minutes=19
+    drain_minutes=21
+    capacity_attempts=50
+    ;;
   *)
-    echo 'Usage: run-fleet.sh PAYLOAD NEW_PRIVATE_RUN_DIRECTORY [modality|ami|ami-reversal|gemma|gemma-e01|gemma-followup|gemma-e02-memory|gemma-open-video-stage-a]' >&2
+    echo 'Usage: run-fleet.sh PAYLOAD NEW_PRIVATE_RUN_DIRECTORY [modality|ami|ami-reversal|gemma|gemma-e01|gemma-followup|gemma-e02-memory|gemma-open-video-stage-a|gemma-open-video-stage-a-eval-resume]' >&2
     exit 2
     ;;
 esac
