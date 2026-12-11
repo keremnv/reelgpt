@@ -32,6 +32,8 @@ def prepare_recovery_payload(
     base_payload: Path,
     run1_dir: Path,
     output: Path,
+    *,
+    skip_eval: bool = False,
 ):
     """Build recovery payload pinning Run 1 exact SHA-256s for all 48 checkpoints + b5b-s42 NLL parity."""
     run1_results = run1_dir / "collected" / "results"
@@ -62,6 +64,7 @@ def prepare_recovery_payload(
         "parity_check_state": "b5b-s42-step-32",
         "parity_check_refs": b5b_s42_refs,
         "target_eval_state": "b5b-s43-step-32",
+        "skip_eval": skip_eval,
     }
     write_json(output / "recover-manifest.json", recover_manifest)
     print(f"Prepared Stage B.1 recovery payload at {output} ({len(run1_sha)} pinned binary checkpoint hashes)")
@@ -236,10 +239,11 @@ def main():
     prep.add_argument("--base-payload", type=Path, default=Path(".local/open-video/stage-b1-payload"))
     prep.add_argument("--run1-dir", type=Path, default=Path(".local/open-video/stage-b1-run"))
     prep.add_argument("--output", type=Path, default=Path(".local/open-video/stage-b1-recover-payload"))
+    prep.add_argument("--skip-eval", action="store_true")
 
     if len(sys.argv) >= 2 and sys.argv[1] == "prepare":
         args = parser.parse_args()
-        prepare_recovery_payload(args.base_payload, args.run1_dir, args.output)
+        prepare_recovery_payload(args.base_payload, args.run1_dir, args.output, skip_eval=args.skip_eval)
         return
 
     wp = argparse.ArgumentParser(description=__doc__)
@@ -250,8 +254,10 @@ def main():
     if args.mode:
         run(**vars(args))
         return
+    rec = read_json(args.payload / "recover-manifest.json")
+    modes = ("train-recover",) if rec.get("skip_eval") else MODES
     env = dict(os.environ, CUBLAS_WORKSPACE_CONFIG=":4096:8")
-    for mode in MODES:
+    for mode in modes:
         print(f"Starting Stage B.1 recovery {mode}", flush=True)
         with (args.output / f"{mode}.log").open("w") as log:
             subprocess.run(

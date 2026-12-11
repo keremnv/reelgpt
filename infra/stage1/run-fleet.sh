@@ -218,22 +218,24 @@ printf '%s\n' "$artifact_mode" > artifact-mode.txt
 pull() {
   local mode=${1:-light}
   local file pull_secs remote_cmd dir
+  local -a dirs
   if [[ $mode == final && -n $pull_light_exclude_args ]]; then
     # 1. Always secure all JSON/log/metadata files first (fast, <10s).
     pull light || pull light
-    # 2. Stream each checkpoint directory independently (avoids monolithic timeout cliffs
-    #    and skips gzip CPU overhead on incompressible FP32 weights).
-    while IFS= read -r dir; do
+    # 2. Load checkpoint directories into an array first and always pass ssh -n so
+    #    SSH never consumes loop stdin; stream each checkpoint dir independently.
+    mapfile -t dirs < <(ssh -n "${ssh_opts[@]}" "$remote" \
+      "cd reelgpt-stage1 && find results -maxdepth 3 -type d \( -name 'step-*' -o -name 'smoke-checkpoint-*' \) | sort")
+    for dir in "${dirs[@]}"; do
       [[ -n $dir ]] || continue
       echo "[$(date -uIseconds)] Pulling checkpoint dir: $dir"
-      if ! (timeout "${final_pull_timeout}s" ssh "${ssh_opts[@]}" "$remote" \
+      if ! (timeout "${final_pull_timeout}s" ssh -n "${ssh_opts[@]}" "$remote" \
               "cd reelgpt-stage1 && tar -cf - '$dir'" | tar -xf - -C collected); then
         echo "[$(date -uIseconds)] Retrying checkpoint dir: $dir"
-        timeout "${final_pull_timeout}s" ssh "${ssh_opts[@]}" "$remote" \
+        timeout "${final_pull_timeout}s" ssh -n "${ssh_opts[@]}" "$remote" \
           "cd reelgpt-stage1 && tar -cf - '$dir'" | tar -xf - -C collected
       fi
-    done < <(ssh "${ssh_opts[@]}" "$remote" \
-      "cd reelgpt-stage1 && find results -maxdepth 3 -type d \( -name 'step-*' -o -name 'smoke-checkpoint-*' \) | sort")
+    done
     return 0
   fi
   file=$(mktemp)
@@ -244,7 +246,7 @@ pull() {
     pull_secs=45
     remote_cmd="cd reelgpt-stage1; tar --ignore-failed-read ${pull_light_exclude_args} -czf - worker.log results"
   fi
-  if timeout "${pull_secs}s" ssh "${ssh_opts[@]}" "$remote" "$remote_cmd" > "$file"; then
+  if timeout "${pull_secs}s" ssh -n "${ssh_opts[@]}" "$remote" "$remote_cmd" > "$file"; then
     tar -xzf "$file" -C collected
     rm -f "$file"
     return 0
