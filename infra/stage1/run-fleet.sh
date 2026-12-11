@@ -50,8 +50,18 @@ case "${3:-modality}" in
     drain_minutes=60
     capacity_attempts=90
     ;;
+  gemma-open-video-stage-a2)
+    worker_entry=infra/gemma/worker.sh
+    # Independent deadlines: 54m worker budget measured from worker start, 58m drain,
+    # 64m guest self-shutdown (starts on boot), and 84m absolute Fleet ValidUntil
+    # (allows up to 20m pre-launch capacity search without consuming worker runtime).
+    export REELGPT_GUEST_MINUTES=64 REELGPT_FLEET_MINUTES=84
+    work_minutes=54
+    drain_minutes=58
+    capacity_attempts=90
+    ;;
   *)
-    echo 'Usage: run-fleet.sh PAYLOAD NEW_PRIVATE_RUN_DIRECTORY [modality|ami|ami-reversal|gemma|gemma-e01|gemma-followup|gemma-e02-memory|gemma-open-video-stage-a|gemma-open-video-stage-a-eval-resume|gemma-open-video-stage-a1]' >&2
+    echo 'Usage: run-fleet.sh PAYLOAD NEW_PRIVATE_RUN_DIRECTORY [modality|ami|ami-reversal|gemma|gemma-e01|gemma-followup|gemma-e02-memory|gemma-open-video-stage-a|gemma-open-video-stage-a-eval-resume|gemma-open-video-stage-a1|gemma-open-video-stage-a2]' >&2
     exit 2
     ;;
 esac

@@ -117,6 +117,7 @@ A completed job registers a candidate version linked to its parent, bundle and c
 | Eligibility and representation | Decide how to qualify individual observations from partial extraction, handle untimed observations, resolve deliberate resubmission, set context limits and handle overflow. A cleared channel can stand alone, and previously consumed exposures do not enter new bundles. |
 | Promotion | Define the minimum safety and integrity gate, who can promote or roll back, and how to handle committed exposures whose candidate is held. |
 | Retention and withdrawal | Set separate lifetimes for source media, channel outputs, training views, receipts, bundles, checkpoints, evaluation outputs and backups. Define deletion verification and which metadata can remain after withdrawal. |
+| Adapter placement and capacity | Decide after reviewing Stage A.2 (thematic concentration) whether to authorise a controlled Gemma 4 LoRA architecture study comparing final-4 (`L31–34`) against early (`L00–03` / `L01–04`), middle KV-sharing hub (`L11–14`), final-4 all-linear (`L31–34` + double-wide MLP), and text-scoped all-35 all-linear (`205` modules, PLE and multimodal towers frozen). Accepted production/research config (`final4_qo_r4`, `131,072` params) remains unchanged until reviewed. [LoRA research](gemma/lora-architecture-research.md) · [Draft protocol](gemma/lora-architecture-protocol.md) |
 
 ## Recommended implementation sequence
 

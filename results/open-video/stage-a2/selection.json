@@ -1,0 +1,488 @@
+{
+  "experiment": "gemma-open-video-stage-a2",
+  "selection_seed": "reelgpt-open-video-stage-a2-2026-12-11-v1",
+  "min_spoken_tokens": 40,
+  "max_trigram_repeat": 0.65,
+  "max_per_creator": 8,
+  "raw_eligible_candidate_counts": {
+    "food": 77,
+    "scitech": 62
+  },
+  "valid_after_hygiene_and_creator_cap": {
+    "food": 39,
+    "scitech": 43
+  },
+  "selected_per_arm": 32,
+  "unique_selected_experiences": 64,
+  "exclusion_counts": {
+    "textless_empty": 42,
+    "non_english_detected": 9,
+    "minimal_speech_under_40_tokens": 1,
+    "creator_cap_max_8": 5,
+    "unselected_by_optimal_length_matching_cap": 18
+  },
+  "exclusions": [
+    {
+      "id": "wm-a2-food-03-4b269a116e",
+      "theme": "food",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2-scitech-05-1badd14b37",
+      "theme": "scitech",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2-food-09-be904e74e3",
+      "theme": "food",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2-food-19-85626f9702",
+      "theme": "food",
+      "language": "nl",
+      "reason": "non_english_detected"
+    },
+    {
+      "id": "wm-a2-scitech-24-a2df4a3fd2",
+      "theme": "scitech",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2-scitech-33-5123ff9667",
+      "theme": "scitech",
+      "language": "de",
+      "reason": "non_english_detected"
+    },
+    {
+      "id": "wm-a2-scitech-46-10968dc5e0",
+      "theme": "scitech",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2-scitech-48-1b4ba2efbb",
+      "theme": "scitech",
+      "language": "br",
+      "reason": "non_english_detected"
+    },
+    {
+      "id": "wm-a2-scitech-59-ff0336452c",
+      "theme": "scitech",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2-food-70-38b5540054",
+      "theme": "food",
+      "language": "ms",
+      "reason": "non_english_detected"
+    },
+    {
+      "id": "wm-a2-food-71-704d52993d",
+      "theme": "food",
+      "language": "zh",
+      "reason": "non_english_detected"
+    },
+    {
+      "id": "wm-a2-food-73-c946f63732",
+      "theme": "food",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2-food-84-ee8ecf5cc5",
+      "theme": "food",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2-food-85-08fb5b08e5",
+      "theme": "food",
+      "language": "ms",
+      "reason": "non_english_detected"
+    },
+    {
+      "id": "wm-a2-scitech-93-96d6feb333",
+      "theme": "scitech",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2-food-100-8cc5e42d77",
+      "theme": "food",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2-scitech-101-dab750a53d",
+      "theme": "scitech",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2-food-109-7a86f8bfb3",
+      "theme": "food",
+      "language": "ms",
+      "reason": "non_english_detected"
+    },
+    {
+      "id": "wm-a2b-food-01-a352a3ee89",
+      "theme": "food",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2b-food-02-af0b65a08a",
+      "theme": "food",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2b-food-03-e26dc36cb7",
+      "theme": "food",
+      "language": "nn",
+      "reason": "non_english_detected"
+    },
+    {
+      "id": "wm-a2b-food-04-824369da9d",
+      "theme": "food",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2b-scitech-06-5e31aa62b1",
+      "theme": "scitech",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2b-food-07-c16f006333",
+      "theme": "food",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2b-food-08-3c3c5895c1",
+      "theme": "food",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2b-food-09-cbf61ad54d",
+      "theme": "food",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2b-food-10-c52c76ca43",
+      "theme": "food",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2b-food-12-5da0e811a7",
+      "theme": "food",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2b-food-13-1293c372a5",
+      "theme": "food",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2b-food-14-c38c78a8e2",
+      "theme": "food",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2b-food-15-8bc819099e",
+      "theme": "food",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2b-food-16-fe784e0cb2",
+      "theme": "food",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2b-food-17-c21a98b8c1",
+      "theme": "food",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2b-food-19-91e74b83a6",
+      "theme": "food",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2b-food-20-7cf7bc8043",
+      "theme": "food",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2b-food-21-4c31bd5f67",
+      "theme": "food",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2b-food-22-4296580ef5",
+      "theme": "food",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2b-food-23-abc581bc11",
+      "theme": "food",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2b-food-25-210f6166b3",
+      "theme": "food",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2b-food-26-46e30e796d",
+      "theme": "food",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2b-food-27-9fef95b2ab",
+      "theme": "food",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2b-scitech-29-282b7dddfd",
+      "theme": "scitech",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2b-food-30-6d239309b8",
+      "theme": "food",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2b-food-40-e2991b8abf",
+      "theme": "food",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2b-scitech-41-abfb2c4379",
+      "theme": "scitech",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2b-scitech-42-a2e8de7ab6",
+      "theme": "scitech",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2b-scitech-49-24b916a7fa",
+      "theme": "scitech",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2b-scitech-50-24ec3f4764",
+      "theme": "scitech",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2b-food-51-f81257c57e",
+      "theme": "food",
+      "language": "nn",
+      "reason": "non_english_detected"
+    },
+    {
+      "id": "wm-a2b-food-52-6a2ef77db9",
+      "theme": "food",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-a2b-food-67-a001a5cc61",
+      "theme": "food",
+      "reason": "textless_empty"
+    },
+    {
+      "id": "wm-045-4640a67ef086",
+      "theme": "food",
+      "supervised_tokens": 37,
+      "reason": "minimal_speech_under_40_tokens"
+    },
+    {
+      "id": "wm-a2b-scitech-35-ee86405070",
+      "theme": "scitech",
+      "artist": "Complexity Academy",
+      "supervised_tokens": 869,
+      "reason": "creator_cap_max_8"
+    },
+    {
+      "id": "wm-a2b-scitech-32-f4f8355c09",
+      "theme": "scitech",
+      "artist": "Complexity Academy",
+      "supervised_tokens": 711,
+      "reason": "creator_cap_max_8"
+    },
+    {
+      "id": "wm-a2b-scitech-38-651316850c",
+      "theme": "scitech",
+      "artist": "Complexity Academy",
+      "supervised_tokens": 1077,
+      "reason": "creator_cap_max_8"
+    },
+    {
+      "id": "wm-supp-15-86de587f4768",
+      "theme": "scitech",
+      "artist": "Complexity Academy",
+      "supervised_tokens": 948,
+      "reason": "creator_cap_max_8"
+    },
+    {
+      "id": "wm-a2b-scitech-37-c311b1e0b8",
+      "theme": "scitech",
+      "artist": "Complexity Academy",
+      "supervised_tokens": 790,
+      "reason": "creator_cap_max_8"
+    },
+    {
+      "id": "wm-a2-food-99-3bc8f9e9cf",
+      "theme": "food",
+      "supervised_tokens": 258,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-a2-food-57-27107257f6",
+      "theme": "food",
+      "supervised_tokens": 88,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-a2-food-61-1f2dfa3d64",
+      "theme": "food",
+      "supervised_tokens": 225,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-a2-food-45-f7e4767a73",
+      "theme": "food",
+      "supervised_tokens": 230,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-a2-food-11-11af5691cb",
+      "theme": "food",
+      "supervised_tokens": 189,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-a2b-food-56-a09b8df7f5",
+      "theme": "food",
+      "supervised_tokens": 228,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-a2b-food-57-aa0b6beac3",
+      "theme": "food",
+      "supervised_tokens": 219,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-a2-scitech-26-74c1e5f550",
+      "theme": "scitech",
+      "supervised_tokens": 1150,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-supp-18-da2b0e9d3a9d",
+      "theme": "scitech",
+      "supervised_tokens": 1046,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-a2b-scitech-36-dc0af9d2dc",
+      "theme": "scitech",
+      "supervised_tokens": 1127,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-supp-17-e58de4114bfa",
+      "theme": "scitech",
+      "supervised_tokens": 837,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-a2b-scitech-54-0ba314c1f9",
+      "theme": "scitech",
+      "supervised_tokens": 784,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-a1-45-af9985d30812",
+      "theme": "scitech",
+      "supervised_tokens": 1522,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-a2-scitech-65-b02973a6d2",
+      "theme": "scitech",
+      "supervised_tokens": 1581,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-a2-scitech-88-5ac464f042",
+      "theme": "scitech",
+      "supervised_tokens": 1415,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-a1-67-33dc9f17c5dd",
+      "theme": "scitech",
+      "supervised_tokens": 841,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-a2-scitech-38-5c322b9da8",
+      "theme": "scitech",
+      "supervised_tokens": 1454,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-a1-12-ef5f4238dbf2",
+      "theme": "scitech",
+      "supervised_tokens": 974,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    }
+  ],
+  "arm_c_overlap": {
+    "arm_c_food_from_arm_a_count": 16,
+    "arm_c_scitech_from_arm_b_count": 16,
+    "arm_c_food_ids": [
+      "wm-a2-food-77-2579214515",
+      "wm-103-2be54c0317dc",
+      "wm-a2b-food-18-3d2bd26a25",
+      "wm-a2b-food-28-4e911cbce1",
+      "wm-a2-food-76-ed276599da",
+      "wm-a2b-food-46-b5e2b271fa",
+      "wm-a2-food-28-b48a6bbea3",
+      "wm-a2-food-94-da336dbe6a",
+      "wm-a2-food-35-a257673682",
+      "wm-a2-food-31-5e784130ad",
+      "wm-a2-food-29-0c5dd8a4a0",
+      "wm-a2-food-69-5375e1240c",
+      "wm-a2b-food-44-62780a84f3",
+      "wm-a2-food-50-4740f55bc1",
+      "wm-a2-food-07-708a2b2034",
+      "wm-a2-food-98-c0c04209e3"
+    ],
+    "arm_c_scitech_ids": [
+      "wm-a2-scitech-12-9e17261b9d",
+      "wm-a2-scitech-23-5355396102",
+      "wm-a2-scitech-87-0bc3999a7d",
+      "wm-a2-scitech-52-15a9dfd973",
+      "wm-a2b-scitech-31-6964f7dc6a",
+      "wm-a1-03-3ade13a2e865",
+      "wm-a2-scitech-06-e50ea2109f",
+      "wm-a2b-scitech-47-ee1e31f8dd",
+      "wm-a1-24-ce1a1a982f59",
+      "wm-a2-scitech-25-fc14642f8f",
+      "wm-a1-06-e2c2159ace99",
+      "wm-a2-scitech-60-f5206c90ac",
+      "wm-a2-scitech-53-b416b2d82b",
+      "wm-a2b-scitech-34-8ec169a50d",
+      "wm-a1-83-96b73a6852e5",
+      "wm-supp-02-e41b93aea84c"
+    ],
+    "interleaving_pattern": "strict_alternating_food_then_scitech_per_duo",
+    "first_half_theme_counts": {
+      "food": 8,
+      "scitech": 8
+    },
+    "second_half_theme_counts": {
+      "food": 8,
+      "scitech": 8
+    }
+  }
+}

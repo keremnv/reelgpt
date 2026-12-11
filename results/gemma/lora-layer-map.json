@@ -1,0 +1,2196 @@
+{
+  "model_id": "google/gemma-4-E2B-it",
+  "model_revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+  "transformers_version": "5.13.0",
+  "total_parameters": 5104297504,
+  "text_backbone_parameters": 4628569344,
+  "per_layer_embedding_table_parameters": 2348810240,
+  "per_layer_model_projection_parameters": 13762560,
+  "token_embedding_parameters_tied_lm_head": 402653184,
+  "text_architecture": {
+    "num_hidden_layers": 35,
+    "hidden_size": 1536,
+    "num_attention_heads": 8,
+    "num_key_value_heads": 1,
+    "head_dim_sliding": 256,
+    "head_dim_global": 512,
+    "sliding_window": 512,
+    "num_kv_shared_layers": 20,
+    "first_kv_shared_layer": 15,
+    "kv_broadcast_sources": {
+      "sliding_attention": 13,
+      "full_attention": 14
+    },
+    "mlp_intermediate_size_kv_computing_L00_L14": 6144,
+    "mlp_intermediate_size_kv_shared_L15_L34": 12288,
+    "use_double_wide_mlp": true,
+    "hidden_size_per_layer_input": 256,
+    "vocab_size": 262144
+  },
+  "layers": [
+    {
+      "layer_index": 0,
+      "layer_type": "sliding_attention",
+      "head_dim": 256,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": false,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": null,
+      "mlp_intermediate_size": 6144,
+      "double_wide_mlp": false,
+      "attention_modules": {
+        "q_proj": [
+          2048,
+          1536
+        ],
+        "k_proj": [
+          256,
+          1536
+        ],
+        "v_proj": [
+          256,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          2048
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          6144,
+          1536
+        ],
+        "up_proj": [
+          6144,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          6144
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 1,
+      "layer_type": "sliding_attention",
+      "head_dim": 256,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": false,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": null,
+      "mlp_intermediate_size": 6144,
+      "double_wide_mlp": false,
+      "attention_modules": {
+        "q_proj": [
+          2048,
+          1536
+        ],
+        "k_proj": [
+          256,
+          1536
+        ],
+        "v_proj": [
+          256,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          2048
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          6144,
+          1536
+        ],
+        "up_proj": [
+          6144,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          6144
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 2,
+      "layer_type": "sliding_attention",
+      "head_dim": 256,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": false,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": null,
+      "mlp_intermediate_size": 6144,
+      "double_wide_mlp": false,
+      "attention_modules": {
+        "q_proj": [
+          2048,
+          1536
+        ],
+        "k_proj": [
+          256,
+          1536
+        ],
+        "v_proj": [
+          256,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          2048
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          6144,
+          1536
+        ],
+        "up_proj": [
+          6144,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          6144
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 3,
+      "layer_type": "sliding_attention",
+      "head_dim": 256,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": false,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": null,
+      "mlp_intermediate_size": 6144,
+      "double_wide_mlp": false,
+      "attention_modules": {
+        "q_proj": [
+          2048,
+          1536
+        ],
+        "k_proj": [
+          256,
+          1536
+        ],
+        "v_proj": [
+          256,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          2048
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          6144,
+          1536
+        ],
+        "up_proj": [
+          6144,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          6144
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 4,
+      "layer_type": "full_attention",
+      "head_dim": 512,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": false,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": null,
+      "mlp_intermediate_size": 6144,
+      "double_wide_mlp": false,
+      "attention_modules": {
+        "q_proj": [
+          4096,
+          1536
+        ],
+        "k_proj": [
+          512,
+          1536
+        ],
+        "v_proj": [
+          512,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          4096
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          6144,
+          1536
+        ],
+        "up_proj": [
+          6144,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          6144
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 5,
+      "layer_type": "sliding_attention",
+      "head_dim": 256,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": false,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": null,
+      "mlp_intermediate_size": 6144,
+      "double_wide_mlp": false,
+      "attention_modules": {
+        "q_proj": [
+          2048,
+          1536
+        ],
+        "k_proj": [
+          256,
+          1536
+        ],
+        "v_proj": [
+          256,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          2048
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          6144,
+          1536
+        ],
+        "up_proj": [
+          6144,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          6144
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 6,
+      "layer_type": "sliding_attention",
+      "head_dim": 256,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": false,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": null,
+      "mlp_intermediate_size": 6144,
+      "double_wide_mlp": false,
+      "attention_modules": {
+        "q_proj": [
+          2048,
+          1536
+        ],
+        "k_proj": [
+          256,
+          1536
+        ],
+        "v_proj": [
+          256,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          2048
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          6144,
+          1536
+        ],
+        "up_proj": [
+          6144,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          6144
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 7,
+      "layer_type": "sliding_attention",
+      "head_dim": 256,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": false,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": null,
+      "mlp_intermediate_size": 6144,
+      "double_wide_mlp": false,
+      "attention_modules": {
+        "q_proj": [
+          2048,
+          1536
+        ],
+        "k_proj": [
+          256,
+          1536
+        ],
+        "v_proj": [
+          256,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          2048
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          6144,
+          1536
+        ],
+        "up_proj": [
+          6144,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          6144
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 8,
+      "layer_type": "sliding_attention",
+      "head_dim": 256,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": false,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": null,
+      "mlp_intermediate_size": 6144,
+      "double_wide_mlp": false,
+      "attention_modules": {
+        "q_proj": [
+          2048,
+          1536
+        ],
+        "k_proj": [
+          256,
+          1536
+        ],
+        "v_proj": [
+          256,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          2048
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          6144,
+          1536
+        ],
+        "up_proj": [
+          6144,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          6144
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 9,
+      "layer_type": "full_attention",
+      "head_dim": 512,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": false,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": null,
+      "mlp_intermediate_size": 6144,
+      "double_wide_mlp": false,
+      "attention_modules": {
+        "q_proj": [
+          4096,
+          1536
+        ],
+        "k_proj": [
+          512,
+          1536
+        ],
+        "v_proj": [
+          512,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          4096
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          6144,
+          1536
+        ],
+        "up_proj": [
+          6144,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          6144
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 10,
+      "layer_type": "sliding_attention",
+      "head_dim": 256,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": false,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": null,
+      "mlp_intermediate_size": 6144,
+      "double_wide_mlp": false,
+      "attention_modules": {
+        "q_proj": [
+          2048,
+          1536
+        ],
+        "k_proj": [
+          256,
+          1536
+        ],
+        "v_proj": [
+          256,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          2048
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          6144,
+          1536
+        ],
+        "up_proj": [
+          6144,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          6144
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 11,
+      "layer_type": "sliding_attention",
+      "head_dim": 256,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": false,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": null,
+      "mlp_intermediate_size": 6144,
+      "double_wide_mlp": false,
+      "attention_modules": {
+        "q_proj": [
+          2048,
+          1536
+        ],
+        "k_proj": [
+          256,
+          1536
+        ],
+        "v_proj": [
+          256,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          2048
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          6144,
+          1536
+        ],
+        "up_proj": [
+          6144,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          6144
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 12,
+      "layer_type": "sliding_attention",
+      "head_dim": 256,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": false,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": null,
+      "mlp_intermediate_size": 6144,
+      "double_wide_mlp": false,
+      "attention_modules": {
+        "q_proj": [
+          2048,
+          1536
+        ],
+        "k_proj": [
+          256,
+          1536
+        ],
+        "v_proj": [
+          256,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          2048
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          6144,
+          1536
+        ],
+        "up_proj": [
+          6144,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          6144
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 13,
+      "layer_type": "sliding_attention",
+      "head_dim": 256,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": false,
+      "is_kv_broadcast_source": true,
+      "kv_source_layer": null,
+      "mlp_intermediate_size": 6144,
+      "double_wide_mlp": false,
+      "attention_modules": {
+        "q_proj": [
+          2048,
+          1536
+        ],
+        "k_proj": [
+          256,
+          1536
+        ],
+        "v_proj": [
+          256,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          2048
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          6144,
+          1536
+        ],
+        "up_proj": [
+          6144,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          6144
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 14,
+      "layer_type": "full_attention",
+      "head_dim": 512,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": false,
+      "is_kv_broadcast_source": true,
+      "kv_source_layer": null,
+      "mlp_intermediate_size": 6144,
+      "double_wide_mlp": false,
+      "attention_modules": {
+        "q_proj": [
+          4096,
+          1536
+        ],
+        "k_proj": [
+          512,
+          1536
+        ],
+        "v_proj": [
+          512,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          4096
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          6144,
+          1536
+        ],
+        "up_proj": [
+          6144,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          6144
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 15,
+      "layer_type": "sliding_attention",
+      "head_dim": 256,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": true,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": 13,
+      "mlp_intermediate_size": 12288,
+      "double_wide_mlp": true,
+      "attention_modules": {
+        "q_proj": [
+          2048,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          2048
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          12288,
+          1536
+        ],
+        "up_proj": [
+          12288,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          12288
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 16,
+      "layer_type": "sliding_attention",
+      "head_dim": 256,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": true,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": 13,
+      "mlp_intermediate_size": 12288,
+      "double_wide_mlp": true,
+      "attention_modules": {
+        "q_proj": [
+          2048,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          2048
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          12288,
+          1536
+        ],
+        "up_proj": [
+          12288,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          12288
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 17,
+      "layer_type": "sliding_attention",
+      "head_dim": 256,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": true,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": 13,
+      "mlp_intermediate_size": 12288,
+      "double_wide_mlp": true,
+      "attention_modules": {
+        "q_proj": [
+          2048,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          2048
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          12288,
+          1536
+        ],
+        "up_proj": [
+          12288,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          12288
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 18,
+      "layer_type": "sliding_attention",
+      "head_dim": 256,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": true,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": 13,
+      "mlp_intermediate_size": 12288,
+      "double_wide_mlp": true,
+      "attention_modules": {
+        "q_proj": [
+          2048,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          2048
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          12288,
+          1536
+        ],
+        "up_proj": [
+          12288,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          12288
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 19,
+      "layer_type": "full_attention",
+      "head_dim": 512,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": true,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": 14,
+      "mlp_intermediate_size": 12288,
+      "double_wide_mlp": true,
+      "attention_modules": {
+        "q_proj": [
+          4096,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          4096
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          12288,
+          1536
+        ],
+        "up_proj": [
+          12288,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          12288
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 20,
+      "layer_type": "sliding_attention",
+      "head_dim": 256,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": true,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": 13,
+      "mlp_intermediate_size": 12288,
+      "double_wide_mlp": true,
+      "attention_modules": {
+        "q_proj": [
+          2048,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          2048
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          12288,
+          1536
+        ],
+        "up_proj": [
+          12288,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          12288
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 21,
+      "layer_type": "sliding_attention",
+      "head_dim": 256,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": true,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": 13,
+      "mlp_intermediate_size": 12288,
+      "double_wide_mlp": true,
+      "attention_modules": {
+        "q_proj": [
+          2048,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          2048
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          12288,
+          1536
+        ],
+        "up_proj": [
+          12288,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          12288
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 22,
+      "layer_type": "sliding_attention",
+      "head_dim": 256,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": true,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": 13,
+      "mlp_intermediate_size": 12288,
+      "double_wide_mlp": true,
+      "attention_modules": {
+        "q_proj": [
+          2048,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          2048
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          12288,
+          1536
+        ],
+        "up_proj": [
+          12288,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          12288
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 23,
+      "layer_type": "sliding_attention",
+      "head_dim": 256,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": true,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": 13,
+      "mlp_intermediate_size": 12288,
+      "double_wide_mlp": true,
+      "attention_modules": {
+        "q_proj": [
+          2048,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          2048
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          12288,
+          1536
+        ],
+        "up_proj": [
+          12288,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          12288
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 24,
+      "layer_type": "full_attention",
+      "head_dim": 512,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": true,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": 14,
+      "mlp_intermediate_size": 12288,
+      "double_wide_mlp": true,
+      "attention_modules": {
+        "q_proj": [
+          4096,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          4096
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          12288,
+          1536
+        ],
+        "up_proj": [
+          12288,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          12288
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 25,
+      "layer_type": "sliding_attention",
+      "head_dim": 256,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": true,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": 13,
+      "mlp_intermediate_size": 12288,
+      "double_wide_mlp": true,
+      "attention_modules": {
+        "q_proj": [
+          2048,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          2048
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          12288,
+          1536
+        ],
+        "up_proj": [
+          12288,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          12288
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 26,
+      "layer_type": "sliding_attention",
+      "head_dim": 256,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": true,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": 13,
+      "mlp_intermediate_size": 12288,
+      "double_wide_mlp": true,
+      "attention_modules": {
+        "q_proj": [
+          2048,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          2048
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          12288,
+          1536
+        ],
+        "up_proj": [
+          12288,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          12288
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 27,
+      "layer_type": "sliding_attention",
+      "head_dim": 256,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": true,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": 13,
+      "mlp_intermediate_size": 12288,
+      "double_wide_mlp": true,
+      "attention_modules": {
+        "q_proj": [
+          2048,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          2048
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          12288,
+          1536
+        ],
+        "up_proj": [
+          12288,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          12288
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 28,
+      "layer_type": "sliding_attention",
+      "head_dim": 256,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": true,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": 13,
+      "mlp_intermediate_size": 12288,
+      "double_wide_mlp": true,
+      "attention_modules": {
+        "q_proj": [
+          2048,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          2048
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          12288,
+          1536
+        ],
+        "up_proj": [
+          12288,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          12288
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 29,
+      "layer_type": "full_attention",
+      "head_dim": 512,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": true,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": 14,
+      "mlp_intermediate_size": 12288,
+      "double_wide_mlp": true,
+      "attention_modules": {
+        "q_proj": [
+          4096,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          4096
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          12288,
+          1536
+        ],
+        "up_proj": [
+          12288,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          12288
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 30,
+      "layer_type": "sliding_attention",
+      "head_dim": 256,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": true,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": 13,
+      "mlp_intermediate_size": 12288,
+      "double_wide_mlp": true,
+      "attention_modules": {
+        "q_proj": [
+          2048,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          2048
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          12288,
+          1536
+        ],
+        "up_proj": [
+          12288,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          12288
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 31,
+      "layer_type": "sliding_attention",
+      "head_dim": 256,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": true,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": 13,
+      "mlp_intermediate_size": 12288,
+      "double_wide_mlp": true,
+      "attention_modules": {
+        "q_proj": [
+          2048,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          2048
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          12288,
+          1536
+        ],
+        "up_proj": [
+          12288,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          12288
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 32,
+      "layer_type": "sliding_attention",
+      "head_dim": 256,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": true,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": 13,
+      "mlp_intermediate_size": 12288,
+      "double_wide_mlp": true,
+      "attention_modules": {
+        "q_proj": [
+          2048,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          2048
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          12288,
+          1536
+        ],
+        "up_proj": [
+          12288,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          12288
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 33,
+      "layer_type": "sliding_attention",
+      "head_dim": 256,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": true,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": 13,
+      "mlp_intermediate_size": 12288,
+      "double_wide_mlp": true,
+      "attention_modules": {
+        "q_proj": [
+          2048,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          2048
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          12288,
+          1536
+        ],
+        "up_proj": [
+          12288,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          12288
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    },
+    {
+      "layer_index": 34,
+      "layer_type": "full_attention",
+      "head_dim": 512,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 1,
+      "is_kv_shared": true,
+      "is_kv_broadcast_source": false,
+      "kv_source_layer": 14,
+      "mlp_intermediate_size": 12288,
+      "double_wide_mlp": true,
+      "attention_modules": {
+        "q_proj": [
+          4096,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          4096
+        ]
+      },
+      "mlp_modules": {
+        "gate_proj": [
+          12288,
+          1536
+        ],
+        "up_proj": [
+          12288,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          12288
+        ]
+      },
+      "per_layer_embedding_modules": {
+        "per_layer_input_gate": [
+          256,
+          1536
+        ],
+        "per_layer_projection": [
+          1536,
+          256
+        ]
+      }
+    }
+  ],
+  "candidate_configurations": [
+    {
+      "id": "C0_baseline_final4_qo_r4",
+      "description": "Existing Stage A/A.1/A.2 baseline: final 4 layers (L31-L34) Q/O r4",
+      "layers": "L31-L34 (4 layers)",
+      "layer_type_mix": {
+        "sliding": 3,
+        "full": 1,
+        "kv_computing": 0,
+        "kv_shared": 4
+      },
+      "projections": [
+        "q_proj",
+        "o_proj"
+      ],
+      "rank": 4,
+      "alpha": 8,
+      "modules_targeted": 8,
+      "trainable_params": 131072,
+      "pct_of_total_params": 0.00257,
+      "adapter_fp32_mib": 0.5,
+      "adamw_fp32_mib": 1.0,
+      "checkpoint_total_mib": 1.5,
+      "backprop_depth_layers": 4,
+      "est_extra_activation_gib_seq2585_no_gc": 1.58,
+      "est_extra_activation_gib_seq4969_no_gc": 3.39,
+      "unintended_ple_modules": 0,
+      "unintended_multimodal_modules": 0
+    },
+    {
+      "id": "C1_early_first4_qo_r4",
+      "description": "Early placement: first 4 layers (L00-L03, all sliding) Q/O r4",
+      "layers": "L00-L03 (4 layers)",
+      "layer_type_mix": {
+        "sliding": 4,
+        "full": 0,
+        "kv_computing": 4,
+        "kv_shared": 0
+      },
+      "projections": [
+        "q_proj",
+        "o_proj"
+      ],
+      "rank": 4,
+      "alpha": 8,
+      "modules_targeted": 8,
+      "trainable_params": 114688,
+      "pct_of_total_params": 0.00225,
+      "adapter_fp32_mib": 0.438,
+      "adamw_fp32_mib": 0.875,
+      "checkpoint_total_mib": 1.312,
+      "backprop_depth_layers": 35,
+      "est_extra_activation_gib_seq2585_no_gc": 11.7,
+      "est_extra_activation_gib_seq4969_no_gc": 24.96,
+      "unintended_ple_modules": 0,
+      "unintended_multimodal_modules": 0
+    },
+    {
+      "id": "C1m_early_L01_04_qo_r4",
+      "description": "Exact param- & layer-mix-matched early placement (L01-L04: 3 sliding + 1 global) Q/O r4",
+      "layers": "L01-L04 (4 layers)",
+      "layer_type_mix": {
+        "sliding": 3,
+        "full": 1,
+        "kv_computing": 4,
+        "kv_shared": 0
+      },
+      "projections": [
+        "q_proj",
+        "o_proj"
+      ],
+      "rank": 4,
+      "alpha": 8,
+      "modules_targeted": 8,
+      "trainable_params": 131072,
+      "pct_of_total_params": 0.00257,
+      "adapter_fp32_mib": 0.5,
+      "adamw_fp32_mib": 1.0,
+      "checkpoint_total_mib": 1.5,
+      "backprop_depth_layers": 34,
+      "est_extra_activation_gib_seq2585_no_gc": 11.47,
+      "est_extra_activation_gib_seq4969_no_gc": 24.52,
+      "unintended_ple_modules": 0,
+      "unintended_multimodal_modules": 0
+    },
+    {
+      "id": "C2_early_first4_qv_r4",
+      "description": "Conventional early attention: first 4 layers (L00-L03) Q/V r4",
+      "layers": "L00-L03 (4 layers)",
+      "layer_type_mix": {
+        "sliding": 4,
+        "full": 0,
+        "kv_computing": 4,
+        "kv_shared": 0
+      },
+      "projections": [
+        "q_proj",
+        "v_proj"
+      ],
+      "rank": 4,
+      "alpha": 8,
+      "modules_targeted": 8,
+      "trainable_params": 86016,
+      "pct_of_total_params": 0.00169,
+      "adapter_fp32_mib": 0.328,
+      "adamw_fp32_mib": 0.656,
+      "checkpoint_total_mib": 0.984,
+      "backprop_depth_layers": 35,
+      "est_extra_activation_gib_seq2585_no_gc": 11.7,
+      "est_extra_activation_gib_seq4969_no_gc": 24.96,
+      "unintended_ple_modules": 0,
+      "unintended_multimodal_modules": 0
+    },
+    {
+      "id": "C2m_early_first4_qv_r8",
+      "description": "Param-matched early Q/V r8 (L00-L03, exact match to first4 Q/K/V/O r4)",
+      "layers": "L00-L03 (4 layers)",
+      "layer_type_mix": {
+        "sliding": 4,
+        "full": 0,
+        "kv_computing": 4,
+        "kv_shared": 0
+      },
+      "projections": [
+        "q_proj",
+        "v_proj"
+      ],
+      "rank": 8,
+      "alpha": 16,
+      "modules_targeted": 8,
+      "trainable_params": 172032,
+      "pct_of_total_params": 0.00337,
+      "adapter_fp32_mib": 0.656,
+      "adamw_fp32_mib": 1.312,
+      "checkpoint_total_mib": 1.969,
+      "backprop_depth_layers": 35,
+      "est_extra_activation_gib_seq2585_no_gc": 11.7,
+      "est_extra_activation_gib_seq4969_no_gc": 24.96,
+      "unintended_ple_modules": 0,
+      "unintended_multimodal_modules": 0
+    },
+    {
+      "id": "C3_early_first4_qkvo_r4",
+      "description": "Expanded early attention: first 4 layers (L00-L03) Q/K/V/O r4",
+      "layers": "L00-L03 (4 layers)",
+      "layer_type_mix": {
+        "sliding": 4,
+        "full": 0,
+        "kv_computing": 4,
+        "kv_shared": 0
+      },
+      "projections": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj"
+      ],
+      "rank": 4,
+      "alpha": 8,
+      "modules_targeted": 16,
+      "trainable_params": 172032,
+      "pct_of_total_params": 0.00337,
+      "adapter_fp32_mib": 0.656,
+      "adamw_fp32_mib": 1.312,
+      "checkpoint_total_mib": 1.969,
+      "backprop_depth_layers": 35,
+      "est_extra_activation_gib_seq2585_no_gc": 11.7,
+      "est_extra_activation_gib_seq4969_no_gc": 24.96,
+      "unintended_ple_modules": 0,
+      "unintended_multimodal_modules": 0
+    },
+    {
+      "id": "C4a_mid_kv_hub_L11_14_qo_r4",
+      "description": "Middle KV-boundary exact param-matched Q/O r4 (L11-L14: 3 sliding + 1 global)",
+      "layers": "L11-L14 (4 layers)",
+      "layer_type_mix": {
+        "sliding": 3,
+        "full": 1,
+        "kv_computing": 4,
+        "kv_shared": 0
+      },
+      "projections": [
+        "q_proj",
+        "o_proj"
+      ],
+      "rank": 4,
+      "alpha": 8,
+      "modules_targeted": 8,
+      "trainable_params": 131072,
+      "pct_of_total_params": 0.00257,
+      "adapter_fp32_mib": 0.5,
+      "adamw_fp32_mib": 1.0,
+      "checkpoint_total_mib": 1.5,
+      "backprop_depth_layers": 24,
+      "est_extra_activation_gib_seq2585_no_gc": 8.81,
+      "est_extra_activation_gib_seq4969_no_gc": 18.69,
+      "unintended_ple_modules": 0,
+      "unintended_multimodal_modules": 0
+    },
+    {
+      "id": "C4b_mid_kv_hub_L11_14_qv_r4",
+      "description": "Middle KV-boundary Q/V r4 (L11-L14: adapts L13/L14 shared KV hubs read by L15-L34)",
+      "layers": "L11-L14 (4 layers)",
+      "layer_type_mix": {
+        "sliding": 3,
+        "full": 1,
+        "kv_computing": 4,
+        "kv_shared": 0
+      },
+      "projections": [
+        "q_proj",
+        "v_proj"
+      ],
+      "rank": 4,
+      "alpha": 8,
+      "modules_targeted": 8,
+      "trainable_params": 95232,
+      "pct_of_total_params": 0.00187,
+      "adapter_fp32_mib": 0.363,
+      "adamw_fp32_mib": 0.727,
+      "checkpoint_total_mib": 1.09,
+      "backprop_depth_layers": 24,
+      "est_extra_activation_gib_seq2585_no_gc": 8.81,
+      "est_extra_activation_gib_seq4969_no_gc": 18.69,
+      "unintended_ple_modules": 0,
+      "unintended_multimodal_modules": 0
+    },
+    {
+      "id": "C4c_mid_kv_hub_L11_14_qkvo_r4",
+      "description": "Middle KV-boundary expanded attention Q/K/V/O r4 (L11-L14)",
+      "layers": "L11-L14 (4 layers)",
+      "layer_type_mix": {
+        "sliding": 3,
+        "full": 1,
+        "kv_computing": 4,
+        "kv_shared": 0
+      },
+      "projections": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj"
+      ],
+      "rank": 4,
+      "alpha": 8,
+      "modules_targeted": 16,
+      "trainable_params": 190464,
+      "pct_of_total_params": 0.00373,
+      "adapter_fp32_mib": 0.727,
+      "adamw_fp32_mib": 1.453,
+      "checkpoint_total_mib": 2.18,
+      "backprop_depth_layers": 24,
+      "est_extra_activation_gib_seq2585_no_gc": 8.81,
+      "est_extra_activation_gib_seq4969_no_gc": 18.69,
+      "unintended_ple_modules": 0,
+      "unintended_multimodal_modules": 0
+    },
+    {
+      "id": "C5a_final4_all_linear_r4",
+      "description": "Final-4 all-linear (L31-L34 Q/O + double-wide 12288 MLP, 4-layer backprop)",
+      "layers": "L31-L34 (4 layers)",
+      "layer_type_mix": {
+        "sliding": 3,
+        "full": 1,
+        "kv_computing": 0,
+        "kv_shared": 4
+      },
+      "projections": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ],
+      "rank": 4,
+      "alpha": 8,
+      "modules_targeted": 20,
+      "trainable_params": 794624,
+      "pct_of_total_params": 0.01557,
+      "adapter_fp32_mib": 3.031,
+      "adamw_fp32_mib": 6.062,
+      "checkpoint_total_mib": 9.094,
+      "backprop_depth_layers": 4,
+      "est_extra_activation_gib_seq2585_no_gc": 1.58,
+      "est_extra_activation_gib_seq4969_no_gc": 3.39,
+      "unintended_ple_modules": 0,
+      "unintended_multimodal_modules": 0
+    },
+    {
+      "id": "C5b_all35_all_linear_r4",
+      "description": "Text-scoped all-35 all-linear r4 (L00-L34 Q/K/V/O + MLP, PLE/vision/audio frozen)",
+      "layers": "L00-L34 (35 layers)",
+      "layer_type_mix": {
+        "sliding": 28,
+        "full": 7,
+        "kv_computing": 15,
+        "kv_shared": 20
+      },
+      "projections": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ],
+      "rank": 4,
+      "alpha": 8,
+      "modules_targeted": 205,
+      "trainable_params": 6039552,
+      "pct_of_total_params": 0.11832,
+      "adapter_fp32_mib": 23.039,
+      "adamw_fp32_mib": 46.078,
+      "checkpoint_total_mib": 69.117,
+      "backprop_depth_layers": 35,
+      "est_extra_activation_gib_seq2585_no_gc": 11.7,
+      "est_extra_activation_gib_seq4969_no_gc": 24.96,
+      "unintended_ple_modules": 0,
+      "unintended_multimodal_modules": 0
+    },
+    {
+      "id": "C5c_all35_all_linear_r16",
+      "description": "Text-scoped all-35 all-linear r16 reference (QLoRA-style high capacity)",
+      "layers": "L00-L34 (35 layers)",
+      "layer_type_mix": {
+        "sliding": 28,
+        "full": 7,
+        "kv_computing": 15,
+        "kv_shared": 20
+      },
+      "projections": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ],
+      "rank": 16,
+      "alpha": 32,
+      "modules_targeted": 205,
+      "trainable_params": 24158208,
+      "pct_of_total_params": 0.47329,
+      "adapter_fp32_mib": 92.156,
+      "adamw_fp32_mib": 184.312,
+      "checkpoint_total_mib": 276.469,
+      "backprop_depth_layers": 35,
+      "est_extra_activation_gib_seq2585_no_gc": 11.7,
+      "est_extra_activation_gib_seq4969_no_gc": 24.96,
+      "unintended_ple_modules": 0,
+      "unintended_multimodal_modules": 0
+    },
+    {
+      "id": "REF_all35_qo_r4",
+      "description": "Reference: all-35 Q/O r4 (no K/V, no MLP)",
+      "layers": "L00-L34 (35 layers)",
+      "layer_type_mix": {
+        "sliding": 28,
+        "full": 7,
+        "kv_computing": 15,
+        "kv_shared": 20
+      },
+      "projections": [
+        "q_proj",
+        "o_proj"
+      ],
+      "rank": 4,
+      "alpha": 8,
+      "modules_targeted": 70,
+      "trainable_params": 1118208,
+      "pct_of_total_params": 0.02191,
+      "adapter_fp32_mib": 4.266,
+      "adamw_fp32_mib": 8.531,
+      "checkpoint_total_mib": 12.797,
+      "backprop_depth_layers": 35,
+      "est_extra_activation_gib_seq2585_no_gc": 11.7,
+      "est_extra_activation_gib_seq4969_no_gc": 24.96,
+      "unintended_ple_modules": 0,
+      "unintended_multimodal_modules": 0
+    },
+    {
+      "id": "REF_all35_mlp_r4",
+      "description": "Reference: all-35 MLP-only r4 (not in initial matrix)",
+      "layers": "L00-L34 (35 layers)",
+      "layer_type_mix": {
+        "sliding": 28,
+        "full": 7,
+        "kv_computing": 15,
+        "kv_shared": 20
+      },
+      "projections": [
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ],
+      "rank": 4,
+      "alpha": 8,
+      "modules_targeted": 105,
+      "trainable_params": 4700160,
+      "pct_of_total_params": 0.09208,
+      "adapter_fp32_mib": 17.93,
+      "adamw_fp32_mib": 35.859,
+      "checkpoint_total_mib": 53.789,
+      "backprop_depth_layers": 35,
+      "est_extra_activation_gib_seq2585_no_gc": 11.7,
+      "est_extra_activation_gib_seq4969_no_gc": 24.96,
+      "unintended_ple_modules": 0,
+      "unintended_multimodal_modules": 0
+    },
+    {
+      "id": "PITFALL_naive_all_linear_r4",
+      "description": "WARNING: unscoped PEFT target_modules='all-linear' r4 (leaks into 71 PLE + 249 vision/audio modules!)",
+      "layers": "all (UNSCOPED)",
+      "layer_type_mix": "unscoped",
+      "projections": "all-linear (UNSCOPED)",
+      "rank": 4,
+      "alpha": 8,
+      "modules_targeted": 525,
+      "trainable_params": 9480192,
+      "pct_of_total_params": 0.18573,
+      "adapter_fp32_mib": 36.164,
+      "adamw_fp32_mib": 72.328,
+      "checkpoint_total_mib": 108.492,
+      "backprop_depth_layers": 35,
+      "est_extra_activation_gib_seq2585_no_gc": 11.7,
+      "est_extra_activation_gib_seq4969_no_gc": 24.96,
+      "unintended_ple_modules": 71,
+      "unintended_multimodal_modules": 249
+    }
+  ]
+}

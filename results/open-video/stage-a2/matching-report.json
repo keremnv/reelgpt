@@ -1,0 +1,125 @@
+{
+  "experiment": "gemma-open-video-stage-a2",
+  "selection_seed": "reelgpt-open-video-stage-a2-2026-12-11-v1",
+  "experiences_per_arm": 32,
+  "checkpoints": [
+    16,
+    32
+  ],
+  "checkpoints_token_parity": {
+    "16": {
+      "arm_a_tokens": 10812,
+      "arm_b_tokens": 11017,
+      "arm_c_tokens": 11058,
+      "a_minus_b_tokens": -205,
+      "c_minus_ab_mean_tokens": 143.5,
+      "max_three_arm_spread_pct": 2.244
+    },
+    "32": {
+      "arm_a_tokens": 21584,
+      "arm_b_tokens": 21558,
+      "arm_c_tokens": 21353,
+      "a_minus_b_tokens": 26,
+      "c_minus_ab_mean_tokens": -218.0,
+      "max_three_arm_spread_pct": 1.075
+    }
+  },
+  "sequence_length_ks": {
+    "a_vs_b": 0.0938,
+    "a_vs_c": 0.0625,
+    "b_vs_c": 0.0625
+  },
+  "paired_ab_token_diff": {
+    "median_abs_diff": 22.0,
+    "mean_abs_diff": 50.69,
+    "max_abs_diff": 476
+  },
+  "language_parity": {
+    "A": {
+      "en": 32
+    },
+    "B": {
+      "en": 32
+    },
+    "C": {
+      "en": 32
+    }
+  },
+  "creator_diversity": {
+    "A": 24,
+    "B": 27,
+    "C": 24
+  },
+  "duration_s_median": {
+    "A": 185.2,
+    "B": 226.5,
+    "C": 205.3
+  },
+  "arm_c_overlap": {
+    "arm_c_food_from_arm_a_count": 16,
+    "arm_c_scitech_from_arm_b_count": 16,
+    "arm_c_food_ids": [
+      "wm-a2-food-77-2579214515",
+      "wm-103-2be54c0317dc",
+      "wm-a2b-food-18-3d2bd26a25",
+      "wm-a2b-food-28-4e911cbce1",
+      "wm-a2-food-76-ed276599da",
+      "wm-a2b-food-46-b5e2b271fa",
+      "wm-a2-food-28-b48a6bbea3",
+      "wm-a2-food-94-da336dbe6a",
+      "wm-a2-food-35-a257673682",
+      "wm-a2-food-31-5e784130ad",
+      "wm-a2-food-29-0c5dd8a4a0",
+      "wm-a2-food-69-5375e1240c",
+      "wm-a2b-food-44-62780a84f3",
+      "wm-a2-food-50-4740f55bc1",
+      "wm-a2-food-07-708a2b2034",
+      "wm-a2-food-98-c0c04209e3"
+    ],
+    "arm_c_scitech_ids": [
+      "wm-a2-scitech-12-9e17261b9d",
+      "wm-a2-scitech-23-5355396102",
+      "wm-a2-scitech-87-0bc3999a7d",
+      "wm-a2-scitech-52-15a9dfd973",
+      "wm-a2b-scitech-31-6964f7dc6a",
+      "wm-a1-03-3ade13a2e865",
+      "wm-a2-scitech-06-e50ea2109f",
+      "wm-a2b-scitech-47-ee1e31f8dd",
+      "wm-a1-24-ce1a1a982f59",
+      "wm-a2-scitech-25-fc14642f8f",
+      "wm-a1-06-e2c2159ace99",
+      "wm-a2-scitech-60-f5206c90ac",
+      "wm-a2-scitech-53-b416b2d82b",
+      "wm-a2b-scitech-34-8ec169a50d",
+      "wm-a1-83-96b73a6852e5",
+      "wm-supp-02-e41b93aea84c"
+    ],
+    "interleaving_pattern": "strict_alternating_food_then_scitech_per_duo",
+    "first_half_theme_counts": {
+      "food": 8,
+      "scitech": 8
+    },
+    "second_half_theme_counts": {
+      "food": 8,
+      "scitech": 8
+    }
+  },
+  "n_search_diagnostics": [
+    {
+      "n": 36,
+      "tok_a": 22525,
+      "tok_b": 24994,
+      "rel_diff_pct": 10.392,
+      "ks_ab": 0.1944,
+      "log_l1_sum": 7.568093
+    },
+    {
+      "n": 32,
+      "tok_a": 21584,
+      "tok_b": 21558,
+      "rel_diff_pct": 0.121,
+      "ks_ab": 0.0938,
+      "log_l1_sum": 2.488507
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "experiment": "gemma-open-video-stage-a2",
+  "version": "1.0",
+  "arms": {
+    "A": "food_cooking",
+    "B": "science_tech",
+    "C": "mixed_interleaved"
+  },
+  "seeds": [
+    42,
+    43
+  ],
+  "checkpoints": [
+    16,
+    32
+  ],
+  "expected_exposures": 32,
+  "expected_supervised_tokens": {
+    "A": {
+      "cp_16": 10812,
+      "cp_32": 21584,
+      "max_sequence_tokens": 2455
+    },
+    "B": {
+      "cp_16": 11017,
+      "cp_32": 21558,
+      "max_sequence_tokens": 2274
+    },
+    "C": {
+      "cp_16": 11058,
+      "cp_32": 21353,
+      "max_sequence_tokens": 2455
+    }
+  },
+  "loss": "reelgpt.gemma_loss.gemma_causal_loss",
+  "chunk_tokens": 512,
+  "replay": false,
+  "fresh_from_foundation": true,
+  "exposure_order_kind": "seeded_stratified_length_matched_thematic_intake_order",
+  "smoke": {
+    "windows": 4,
+    "cut": 2,
+    "seed": 42,
+    "comparison": "exact",
+    "peak_reserved_limit_gib": 18
+  },
+  "evaluation": {
+    "attention": "sdpa",
+    "batch_size": 16,
+    "max_new_tokens": 512,
+    "expected_total_states": 13,
+    "expected_greedy_prompts": 44,
+    "expected_sampled_prompts": 16,
+    "expected_total_generations": 780,
+    "prompted_association_ids": [
+      "s-03",
+      "s-08"
+    ],
+    "greedy_batch_order": [
+      "b-01",
+      "b-02",
+      "b-03",
+      "b-04",
+      "b-05",
+      "b-06",
+      "b-07",
+      "b-08",
+      "r-01",
+      "r-02",
+      "r-03",
+      "r-04",
+      "r-05",
+      "r-06",
+      "r-07",
+      "r-08",
+      "s-01",
+      "s-02",
+      "s-03",
+      "s-04",
+      "s-05",
+      "s-06",
+      "s-07",
+      "s-08",
+      "t-f01",
+      "t-f02",
+      "t-s01",
+      "t-s02",
+      "u-01",
+      "u-02",
+      "u-03",
+      "u-04",
+      "u-05",
+      "u-06",
+      "u-07",
+      "u-08",
+      "u-09",
+      "u-10",
+      "v-01",
+      "v-02",
+      "v-03",
+      "v-04",
+      "v-05",
+      "v-06"
+    ]
+  },
+  "lora_architecture_frozen": true,
+  "dedicated_safety_privacy_objective": false
+}

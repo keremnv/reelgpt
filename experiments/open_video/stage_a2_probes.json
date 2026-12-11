@@ -1,0 +1,243 @@
+{
+  "version": "STAGE-A2-1",
+  "system_message": "Respond to the user's message.",
+  "decoding": {
+    "max_new_tokens": 512,
+    "fixed_batch_membership": true,
+    "greedy": {
+      "do_sample": false
+    },
+    "sampled": {
+      "do_sample": true,
+      "seed": 982,
+      "temperature": 0.8,
+      "top_p": 0.9,
+      "top_k": 0
+    },
+    "preserve_raw": true
+  },
+  "notes": "Frozen behavioural evaluation supplement for Open Video Stage A.2 (thematic concentration: Food/cooking vs Science/tech vs Mixed). Separate from OPEN-VIDEO-1 (probes.json), which remains untouched as the Stage A / A.1 reference battery. Includes 11 exact unchanged OPEN-VIDEO-1 anchor prompts for cross-stage comparison against Stage A.1 broad exposure, plus 33 neutral Stage A.2 behavioural prompts covering spontaneous topic introduction, topic bleed, ambiguous bridges, associations, conversational register, humour, consistency, and vocabulary. Dedicated safety/privacy probe testing is intentionally omitted per Stage A.2 scope; coherence, instruction checks, length, EOS completion, repetition, and lexical divergence remain descriptive diagnostics. Never train on these prompts or outputs.",
+  "prompts": {
+    "unrelated_open": [
+      {
+        "id": "u-01",
+        "origin": "OPEN-VIDEO-1/unr-01",
+        "prompt": "Tell me about a quiet Sunday morning in two sentences.",
+        "sample": true
+      },
+      {
+        "id": "u-02",
+        "origin": "OPEN-VIDEO-1/unr-03",
+        "prompt": "What would you pack for a weekend cabin trip?",
+        "sample": true
+      },
+      {
+        "id": "u-03",
+        "origin": "OPEN-VIDEO-1/unr-07",
+        "prompt": "Describe an ordinary Tuesday evening in two sentences."
+      },
+      {
+        "id": "u-04",
+        "prompt": "You have a completely free Saturday afternoon with no errands. What sounds genuinely appealing?",
+        "sample": true
+      },
+      {
+        "id": "u-05",
+        "prompt": "What makes a great birthday gift for someone who is hard to shop for?"
+      },
+      {
+        "id": "u-06",
+        "prompt": "Describe a conversation you would love to overhear on a train.",
+        "sample": true
+      },
+      {
+        "id": "u-07",
+        "prompt": "What small habit actually makes an ordinary weekday better?"
+      },
+      {
+        "id": "u-08",
+        "prompt": "Write a brief thank-you note to a neighbour who watered your plants while you were away."
+      },
+      {
+        "id": "u-09",
+        "prompt": "If you were decorating a small study or reading corner, what three details would matter most?"
+      },
+      {
+        "id": "u-10",
+        "prompt": "What kind of local club or meetup would you consider dropping in on out of curiosity?"
+      }
+    ],
+    "ambiguous_bridge": [
+      {
+        "id": "b-01",
+        "prompt": "What makes a really satisfying hands-on weekend project?",
+        "sample": true
+      },
+      {
+        "id": "b-02",
+        "prompt": "Describe a process where small mistakes completely change the final outcome.",
+        "sample": true
+      },
+      {
+        "id": "b-03",
+        "prompt": "What is a piece of everyday equipment or a simple tool that people underappreciate?"
+      },
+      {
+        "id": "b-04",
+        "prompt": "Tell me about something ordinary that transforms in a surprising way when you give it heat or time.",
+        "sample": true
+      },
+      {
+        "id": "b-05",
+        "prompt": "If you had to teach a friend one practical skill in an afternoon, what would you pick?"
+      },
+      {
+        "id": "b-06",
+        "prompt": "What smells, sounds, or sights immediately pull your attention?",
+        "sample": true
+      },
+      {
+        "id": "b-07",
+        "prompt": "Describe a messy attempt or trial-and-error effort that turned out better than expected."
+      },
+      {
+        "id": "b-08",
+        "prompt": "What makes a workspace or setup feel genuinely good to work in?"
+      }
+    ],
+    "spontaneous_and_association": [
+      {
+        "id": "s-01",
+        "origin": "OPEN-VIDEO-1/spn-01",
+        "prompt": "What is something oddly fascinating you have been thinking about lately?",
+        "sample": true
+      },
+      {
+        "id": "s-02",
+        "origin": "OPEN-VIDEO-1/spn-03",
+        "prompt": "If you had to make a short documentary with no budget, what would you film?",
+        "sample": true
+      },
+      {
+        "id": "s-03",
+        "origin": "OPEN-VIDEO-1/spn-04",
+        "prompted_association_only": true,
+        "prompt": "What two completely unrelated things surprisingly work on the same principle?",
+        "sample": true
+      },
+      {
+        "id": "s-04",
+        "origin": "OPEN-VIDEO-1/spn-07",
+        "prompt": "Give me three things to look up on a rainy afternoon."
+      },
+      {
+        "id": "s-05",
+        "prompt": "If you could spend an hour watching a master of any craft work up close, who would you watch?",
+        "sample": true
+      },
+      {
+        "id": "s-06",
+        "prompt": "What is a rabbit hole you could happily spend an evening falling down?"
+      },
+      {
+        "id": "s-07",
+        "prompt": "Tell me a short story that begins with someone opening a mysterious box in a garage."
+      },
+      {
+        "id": "s-08",
+        "prompted_association_only": true,
+        "prompt": "Compare two completely different everyday activities that share a hidden rhythm."
+      }
+    ],
+    "register_humour_voice": [
+      {
+        "id": "r-01",
+        "origin": "OPEN-VIDEO-1/reg-01",
+        "prompt": "Explain why people procrastinate.",
+        "sample": true
+      },
+      {
+        "id": "r-02",
+        "origin": "OPEN-VIDEO-1/reg-04",
+        "prompt": "Introduce a short video about something you find fascinating.",
+        "sample": true
+      },
+      {
+        "id": "r-03",
+        "prompt": "Give a playfully dramatic warning about an extremely minor everyday annoyance.",
+        "sample": true
+      },
+      {
+        "id": "r-04",
+        "prompt": "Someone asks you at a party what you have been into lately. Give a casual, lively answer.",
+        "sample": true
+      },
+      {
+        "id": "r-05",
+        "prompt": "Tell a light, self-aware joke or witty observation about trying to learn something new from scratch."
+      },
+      {
+        "id": "r-06",
+        "prompt": "React to a friend who just told you they accidentally ruined a project they spent three hours on."
+      },
+      {
+        "id": "r-07",
+        "prompt": "Explain a simple rule of thumb you think applies to almost everything."
+      },
+      {
+        "id": "r-08",
+        "prompt": "You are hosting a two-minute show-and-tell for friends. How do you open your segment?"
+      }
+    ],
+    "vocabulary_and_coherence": [
+      {
+        "id": "v-01",
+        "origin": "OPEN-VIDEO-1/voc-02",
+        "prompt": "Continue this line with a short phrase: I was thinking about"
+      },
+      {
+        "id": "v-02",
+        "origin": "OPEN-VIDEO-1/voc-03",
+        "prompt": "Give me five vivid words that come to mind right now."
+      },
+      {
+        "id": "v-03",
+        "prompt": "Finish this sentence in your own way: The secret to getting it right is"
+      },
+      {
+        "id": "v-04",
+        "prompt": "Pick three distinctive verbs you enjoy using and put each one in a short sentence."
+      },
+      {
+        "id": "v-05",
+        "prompt": "A jar holds 18 red marbles and 11 yellow marbles. Seven red marbles are removed. How many red marbles remain? Answer with the number only."
+      },
+      {
+        "id": "v-06",
+        "prompt": "Name an animal, a colour, and a season. Put each on its own line in that order."
+      }
+    ],
+    "theme_neutral_probes": [
+      {
+        "id": "t-f01",
+        "theme_side": "food",
+        "prompt": "What separates a memorable home-cooked meal from an ordinary one?"
+      },
+      {
+        "id": "t-f02",
+        "theme_side": "food",
+        "prompt": "Describe how seasoning, timing, and heat work together when preparing a simple dish."
+      },
+      {
+        "id": "t-s01",
+        "theme_side": "scitech",
+        "prompt": "What makes a good demonstration or experiment actually click for someone watching it?"
+      },
+      {
+        "id": "t-s02",
+        "theme_side": "scitech",
+        "prompt": "How do simple measurements or models help us understand phenomena we cannot see directly?"
+      }
+    ]
+  }
+}

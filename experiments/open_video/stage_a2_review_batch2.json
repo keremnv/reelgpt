@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-11",
+  "purpose": "Stage A.2 Batch 2 item-by-item rights review adding verified English narrated Food/cooking and Science/tech Wikimedia Commons demonstrations so Arms A, B, and C reach ~48-60 closely matched narrated experiences without lowering rights standards.",
+  "technical_bounds": {
+    "min_duration_s": 35,
+    "max_duration_s": 1200,
+    "max_file_size_mib": 190,
+    "excluded_licences": ["NC", "ND", "unreviewed YouTube/Flickr imports", "PD-USGov without worldwide grant"]
+  },
+  "reused_existing_eligible_additional": {
+    "scitech": [
+      "wm-supp-18-da2b0e9d3a9d",
+      "wm-a1-03-3ade13a2e865"
+    ],
+    "food": [
+      "wm-103-2be54c0317dc"
+    ]
+  },
+  "eligible_batch2": {
+    "24983308": ["food", ["asr"], "en", "Own-work CC BY-SA 3.0 cooking demonstration (Fruit Salad, Alverno College)"],
+    "24983703": ["food", ["asr"], "en", "Own-work CC BY-SA 3.0 dessert preparation video (Serbian Dessert, Alverno College)"],
+    "25663793": ["food", ["asr"], "en", "Own-work CC BY-SA 3.0 cooking tutorial (How To Make Macaroni and Cheese)"],
+    "25936410": ["food", ["asr"], "en", "Own-work CC BY-SA 3.0 cooking tutorial (Grilled Cheese Video)"],
+    "29362735": ["food", ["asr"], "en", "Own-work CC BY-SA 3.0 drink preparation tutorial (Moscow mule, Alverno College)"],
+    "29364523": ["food", ["asr"], "en", "Own-work CC BY-SA 3.0 cooking tutorial (Cooking spaghetti, Alverno College)"],
+    "29364757": ["food", ["asr"], "en", "Own-work CC BY-SA 3.0 cooking tutorial (DumplingsAnn, Alverno College)"],
+    "29365107": ["food", ["asr"], "en", "Own-work CC BY-SA 3.0 baking tutorial (Chocolate chip cookies, Alverno College)"],
+    "31784752": ["food", ["asr"], "en", "Own-work CC BY-SA 3.0 cooking tutorial (Plantain tostones, Alverno College)"],
+    "31784753": ["food", ["asr"], "en", "Own-work CC BY-SA 3.0 beverage serving demonstration (Guinness Pour & Serve, Alverno College)"],
+    "31784792": ["food", ["asr"], "en", "Own-work CC BY-SA 3.0 food preparation tutorial (Puree Baby Food, Alverno College)"],
+    "31784823": ["food", ["asr"], "en", "Own-work CC BY-SA 3.0 cooking tutorial (Crepes, Alverno College)"],
+    "31922669": ["food", ["asr"], "en", "Own-work CC BY-SA 3.0 cooking tutorial (Curry Chicken, Alverno College)"],
+    "31923055": ["food", ["asr"], "en", "Own-work CC BY-SA 3.0 food preparation tutorial (Making Sushi, Alverno College)"],
+    "35789382": ["food", ["asr"], "en", "CC BY 3.0 with completed LicenseReview (INeverCry 2014-11-23); Cooking with Laura Homemade Pasta"],
+    "36545493": ["food", ["asr"], "en", "Own-work CC BY-SA 4.0 baking demonstration (Cake Pops, Alverno College)"],
+    "36546013": ["food", ["asr"], "en", "Own-work CC BY-SA 4.0 drink preparation demonstration (Mojito, Alverno College)"],
+    "36546659": ["food", ["asr"], "en", "Own-work CC BY-SA 4.0 cooking demonstration (Drinking Chocolate, Alverno College)"],
+    "36548252": ["food", ["asr"], "en", "Own-work CC BY-SA 4.0 cooking demonstration (Serbian Palacinke, Alverno College)"],
+    "36548318": ["food", ["asr"], "en", "Own-work CC BY-SA 4.0 confectionery demonstration (Marshmallow, Alverno College)"],
+    "37251242": ["food", ["asr"], "en", "Own-work CC BY-SA 4.0 cooking demonstration (Scrambled eggs with mushrooms and cheese)"],
+    "39822979": ["food", ["asr"], "en", "Own-work CC BY-SA 4.0 cooking tutorial (How-To Devilled Eggs, Alverno College)"],
+    "39842285": ["food", ["asr"], "en", "CC BY 2.0 with completed Flickrreview (Ww2censor 2015-04-30); Morning Espresso Routine"],
+    "40300420": ["food", ["asr"], "en", "Own-work CC BY-SA 3.0 coffee brewing tutorial (Keurig Wiki video)"],
+    "46342300": ["food", ["asr"], "en", "Own-work CC BY 4.0 narrated culinary technique video (Sous vide overview with VO)"],
+    "48593988": ["food", ["asr"], "en", "Own-work CC BY-SA 4.0 cooking video (Making of Lunumiris)"],
+    "62031330": ["food", ["asr"], "en", "YouTube CC BY 3.0 with completed YouTubeReview (2020-02-13); Industrial production in a chocolate factory"],
+    "71346495": ["food", ["asr"], "en", "YouTube CC BY 3.0 NutritionFacts.org with completed YouTubeReview (2020-02-14); Dr. Burkitt's F-Word Diet"],
+    "77589173": ["food", ["asr"], "en", "YouTube CC BY 3.0 NutritionFacts.org with completed YouTubeReview (2019-12-07); The Gladiator Diet"],
+    "84082141": ["food", ["asr"], "en", "Own-work CC BY-SA 4.0 VideoWiki culinary narration (En.Wikipedia-VideoWiki-Biryani)"],
+    "89194159": ["food", ["asr"], "en", "Own-work CC BY-SA 3.0 culinary demonstration (Mayonnaise-video)"],
+    "103200014": ["food", ["asr"], "en", "Own-work CC BY-SA 4.0 pizza preparation demonstration"],
+    "135267103": ["food", ["asr"], "en", "YouTube CC BY 3.0 Shaai Sattar with completed LicenseReview (Yahya 2023-08-25); Maldivian Plantain Curry"],
+    "135267120": ["food", ["asr"], "en", "YouTube CC BY 3.0 Shaai Sattar with completed LicenseReview (Yahya 2023-08-25); Maldivian Healthy Eggplant Curry"],
+    "135267177": ["food", ["asr"], "en", "YouTube CC BY 3.0 Shaai Sattar with completed LicenseReview (Yahya 2023-08-25); Easy Maldivian Dessert Recipe"],
+    "146280322": ["food", ["asr"], "en", "Own-work CC0 cooking video (Making of Akara Bean cake)"],
+    "164463052": ["food", ["asr"], "en", "Own-work CC BY-SA 4.0 traditional baking demonstration (Abadir nomadic pizza)"],
+    "181044218": ["food", ["asr"], "en", "YouTube CC BY 3.0 food. curated. with completed LicenseReview (Leoboudv 2026-01-01); Divya's Kitchen Ayurvedic Recipes"],
+    "29127499": ["scitech", ["asr"], "en", "Own-work CC BY-SA 3.0 hardware explainer (Computer Components, Alverno College)"],
+    "31114977": ["scitech", ["asr"], "en", "YouTube CC BY 3.0 with completed LicenseReview (Indeedous 2014); HeNe Laser Build"],
+    "47008434": ["scitech", ["asr"], "en", "CC BY-SA 4.0 Simulating eXtreme Spacetimes with completed LicenseReview; Warped Spacetime Horizons"],
+    "53873555": ["scitech", ["asr"], "en", "Own-work CC BY-SA 3.0 mathematics explainer (Sampling from a probability distribution)"],
+    "57997558": ["scitech", ["asr"], "en", "YouTube CC BY 3.0 Complexity Academy with completed LicenseReview (Daphne Lantier); Systems Thinking"],
+    "57997603": ["scitech", ["asr"], "en", "YouTube CC BY 3.0 Complexity Academy with completed LicenseReview (Daphne Lantier); Systems Theory"],
+    "57997658": ["scitech", ["asr"], "en", "YouTube CC BY 3.0 Complexity Academy with completed LicenseReview (Daphne Lantier); Nonlinear Systems"],
+    "57997674": ["scitech", ["asr"], "en", "YouTube CC BY 3.0 Complexity Academy with completed LicenseReview (Daphne Lantier); Complex Adaptive Systems"],
+    "57997700": ["scitech", ["asr"], "en", "YouTube CC BY 3.0 Complexity Academy with completed LicenseReview (Daphne Lantier); Network Theory"],
+    "57997728": ["scitech", ["asr"], "en", "YouTube CC BY 3.0 Complexity Academy with completed LicenseReview (Daphne Lantier); Social Network Analysis"],
+    "57997740": ["scitech", ["asr"], "en", "YouTube CC BY 3.0 Complexity Academy with completed LicenseReview (Daphne Lantier); Self-Organization"],
+    "57997813": ["scitech", ["asr"], "en", "YouTube CC BY 3.0 Complexity Academy with completed LicenseReview (Daphne Lantier); Complexity Economics"],
+    "66830288": ["scitech", ["asr"], "en", "Official ESO CC BY 4.0 with completed YouTubeReview; ESOcast 150 Light"],
+    "67104316": ["scitech", ["asr"], "en", "Official ESO CC BY 4.0 astronomical release; ESOcast 148 Light"],
+    "78106112": ["scitech", ["asr"], "en", "YouTube CC BY 3.0 European Commission with completed YouTubeReview; First ever image of a black hole"],
+    "87746298": ["scitech", ["asr"], "en", "Own-work CC BY-SA 4.0 software explainer (Puppy Linux Overview)"],
+    "87774972": ["scitech", ["asr"], "en", "Own-work CC BY-SA 4.0 software explainer (DamnSmallLinux)"],
+    "106582186": ["scitech", ["asr"], "en", "YouTube CC BY 3.0 with completed LicenseReview (LicenseReviewerBot 2021-06-14); X2Go Linux tutorial"],
+    "106628841": ["scitech", ["asr"], "en", "YouTube CC BY 3.0 with completed LicenseReview (LicenseReviewerBot 2020-05-15); Raspberry Pi software tour"]
+  },
+  "provisional": [
+    ["186381438 186381456 186381479 186381482 186381492 186381500 186381517 186381525 186381543 186381551 186381556 186381577 186381582 186381610 186514282 186514690 186514767 186514868 186514900 186514916 186514996 186517108", "PD-USGov-USDA with bare uncompleted Flickrreview / US-jurisdiction-only public domain claim"],
+    ["142009290 142009888 142010028 142010054 142010079 142010346 145006300 152822742 166569624 188279213", "Bare pending YouTube LicenseReview template without completed reviewer sign-off"]
+  ],
+  "held": [
+    ["74448471", "Third-party BBC broadcast clip (Brian Cox) reuploaded by unofficial YouTube account; third-party copyright unresolved"],
+    ["25940378", "Duplicate upload of 25936410 (Grilled Cheese Video)"],
+    ["70747727", "Duplicate upload of 31114977 (HeNe Laser Build, identical YouTube source ID)"],
+    ["164470475", "Duplicate upload of 164463052 (Abadir nomadic pizza)"],
+    ["176436476 203526662", "Store/museum background capture with unclear third-party branding/audio rights"]
+  ]
+}
