@@ -4,6 +4,8 @@ umask 077
 export AWS_PROFILE=reelgpt-alt AWS_DEFAULT_REGION=us-east-1 AWS_PAGER=""
 export REELGPT_AWS_ACCOUNT=394198294229
 export REELGPT_AZ=${REELGPT_AZ:-us-east-1d}
+pull_light_exclude_args=
+final_pull_timeout=45
 case "${3:-modality}" in
   modality)
     worker_entry=infra/stage1/worker.sh
@@ -60,8 +62,20 @@ case "${3:-modality}" in
     drain_minutes=58
     capacity_attempts=90
     ;;
+  gemma-open-video-stage-b1)
+    worker_entry=infra/gemma/worker.sh
+    # Independent deadlines: 85m worker budget measured from worker start, 97m drain
+    # (12m headroom for full ~610 MiB checkpoint transfer), 105m guest self-shutdown
+    # (starts on boot), and 125m absolute Fleet ValidUntil (20m capacity search).
+    export REELGPT_GUEST_MINUTES=105 REELGPT_FLEET_MINUTES=125
+    work_minutes=85
+    drain_minutes=97
+    capacity_attempts=90
+    pull_light_exclude_args="--exclude='*.safetensors' --exclude='*.pt'"
+    final_pull_timeout=480
+    ;;
   *)
-    echo 'Usage: run-fleet.sh PAYLOAD NEW_PRIVATE_RUN_DIRECTORY [modality|ami|ami-reversal|gemma|gemma-e01|gemma-followup|gemma-e02-memory|gemma-open-video-stage-a|gemma-open-video-stage-a-eval-resume|gemma-open-video-stage-a1|gemma-open-video-stage-a2]' >&2
+    echo 'Usage: run-fleet.sh PAYLOAD NEW_PRIVATE_RUN_DIRECTORY [modality|ami|ami-reversal|gemma|gemma-e01|gemma-followup|gemma-e02-memory|gemma-open-video-stage-a|gemma-open-video-stage-a-eval-resume|gemma-open-video-stage-a1|gemma-open-video-stage-a2|gemma-open-video-stage-b1]' >&2
     exit 2
     ;;
 esac
@@ -190,13 +204,23 @@ ssh "${ssh_opts[@]}" "$remote" "cd reelgpt-stage1; umask 077; nohup bash -c '
 mkdir -m 700 collected
 printf '%s\n' "$artifact_mode" > artifact-mode.txt
 pull() {
-  local file
+  local mode=${1:-light}
+  local file pull_secs remote_cmd
   file=$(mktemp)
-  if timeout 45s ssh "${ssh_opts[@]}" "$remote" \
-    'cd reelgpt-stage1; tar --ignore-failed-read -czf - worker.log results' > "$file"; then
+  if [[ $mode == final ]]; then
+    pull_secs=$final_pull_timeout
+    remote_cmd='cd reelgpt-stage1; GZIP=-1 tar --ignore-failed-read -czf - worker.log results'
+  else
+    pull_secs=45
+    remote_cmd="cd reelgpt-stage1; GZIP=-1 tar --ignore-failed-read ${pull_light_exclude_args} -czf - worker.log results"
+  fi
+  if timeout "${pull_secs}s" ssh "${ssh_opts[@]}" "$remote" "$remote_cmd" > "$file"; then
     tar -xzf "$file" -C collected
+    rm -f "$file"
+    return 0
   fi
   rm -f "$file"
+  return 1
 }
 archive_result() {
   local phase=$1
@@ -211,13 +235,13 @@ while (( $(date +%s) < drain_deadline )); do
   if status=$(ssh "${ssh_opts[@]}" "$remote" 'cat reelgpt-stage1/status 2>/dev/null'); then
     ssh "${ssh_opts[@]}" "$remote" \
       'cd reelgpt-stage1 && find results -type f -print0 | sort -z | xargs -0 -r sha256sum' > collected/output.sha256
-    pull
+    pull final || pull final
     (cd collected && sha256sum --check output.sha256 > verification.log)
     archive_result "status-$status" results worker.log output.sha256 verification.log
     cat collected/worker.log
     exit "$status"
   fi
-  pull
+  pull light || true
   if [[ $artifact_mode == s3 ]]; then
     for seed in 42 43; do
       if [[ -s collected/results/seed-$seed-verified.json && ! -s s3-seed-$seed-receipt.json ]]; then
@@ -228,6 +252,6 @@ while (( $(date +%s) < drain_deadline )); do
   echo "[$(date -uIseconds)] Worker active. $(tail -n 1 collected/worker.log 2>/dev/null || true)"
   sleep 20
 done
-pull
+pull final || true
 echo 'Local time limit elapsed before complete output verification.' >&2
 exit 124

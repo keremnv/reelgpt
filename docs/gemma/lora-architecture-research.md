@@ -1,9 +1,9 @@
 # Gemma 4 E2B IT LoRA Architecture Research
 
-11 December 2026 · Research & design study (Track 2 — **no GPU execution authorised**) · [Machine-readable layer map](../../results/gemma/lora-layer-map.json) · [Draft protocol](lora-architecture-protocol.md) · [Phase 2 Qwen results](../phase2-results.md)
+11 December 2026 · Architecture research & layer map (Track 2; resolved protocol **authorised as Stage B.1** on 11 December 2026) · [Machine-readable layer map](../../results/gemma/lora-layer-map.json) · [Authorised Stage B.1 protocol](lora-architecture-protocol.md) · [Phase 2 Qwen results](../phase2-results.md)
 
 > [!IMPORTANT]
-> This study is design and architectural research only. It **does not modify** the accepted production/research learning configuration (`google/gemma-4-E2B-it`, text layers `31–34`, `q_proj`/`o_proj`, `r=4`, `alpha=8`, `lr=3e-4`, persistent AdamW, no replay) and **does not authorise GPU execution**. It stays strictly separate from Track 1 (Stage A.2 thematic concentration).
+> This research document preserves the Track 2 Gemma 4 E2B IT architectural audit and design analysis. On 11 December 2026, the resolved nine-arm `Stage B.1` comparison (see [lora-architecture-protocol.md](lora-architecture-protocol.md)) was **authorised for GPU execution** on the frozen Stage A.2 Food/Cooking stream. ReelGPT's accepted baseline adapter configuration (`google/gemma-4-E2B-it`, text layers `31–34`, `q_proj`/`o_proj`, `r=4`, `alpha=8`, `lr=3e-4`, persistent AdamW, no replay) remains **unchanged** while Stage B.1 runs as an independent research experiment.
 
 ---
 
@@ -159,11 +159,13 @@ Rather than changing placement, projections, and parameter count all at once, we
 
 ---
 
-## 6. Explicit unresolved decisions
+## 6. Resolution of design decisions for authorised Stage B.1 (11 December 2026)
 
-1. **Identical learning rate (`3e-4`) vs drift-calibrated learning rate for `all35_all_linear_r4` (`B5b`):** In Qwen Phase 2, `all28_all_r4` at `3e-4` drove extreme drift (`||ΔW|| = 4.82` in 50 steps) whereas `1e-4` matched `final4 @ 3e-4` more closely. Decision needed: run `B5b` at both `3e-4` (strictly controlled) and `1e-4` (drift-bracketed), or run a 20-exposure LR calibration gate first.
-2. **Exact `L00–03` (`114,688` params, 4 sliding / 0 global) vs `L01–04` (`131,072` params, 3 sliding / 1 global) for early placement:** `L00–03` literally tests the first four layers, while `L01–04` achieves an exact 1-to-1 parameter and attention-type match with `L31–34`. Decision needed on whether to run `L00–03`, `L01–04`, or both.
-3. **Middle-layer KV-hub projection (`L11–14 Q/O r4` [`131,072`] vs `L11–14 Q/V r4` [`95,232`]):** Including both cleanly separates "middle-layer placement" (`Q/O` exact param match to `B0`) from "adapting the `L13`/`L14` shared KV memory read by `L15–34`" (`Q/V`).
-4. **Activation-checkpointing policy (`use_reentrant=False`) across all arms:** Should `B0`/`B5a` run with GC disabled (matching Stage A/A.1/A.2) or enabled across all arms for uniform training code (given our verified `0.00e+00` gradient parity)?
-5. **Corpus choice for the architecture study:** Should `Stage B.1` run on Stage A.2's single-theme Food/cooking or Science/tech corpus (whichever shows stronger thematic signal in Track 1), or on two contrasting niche arms per LoRA config (e.g., Food vs Sci/Tech selectivity)?
-6. **Per-user storage & serving budget for ReelGPT product:** `final4_qo_r4` needs `1.50 MiB`/user (adapter + AdamW), `final4_all_linear_r4` needs `9.09 MiB`/user (`6×`), and `all35_all_linear_r4` needs `69.12 MiB`/user (`46×`) plus `~4×` higher training GPU time. Product cost thresholds should be weighed once behavioural benefit is measured.
+Decisions #1–#5 below were resolved to lock the authorised nine-arm Stage B.1 protocol ([lora-architecture-protocol.md](lora-architecture-protocol.md)); Decision #6 remains open pending Stage B.1 behavioural results:
+
+1. **Learning rate (`3e-4`) for `all35_all_linear_r4` (`B5b`):** **Resolved for Stage B.1** — keep `lr = 3e-4` identical across all 9 arms so learning rate is not confounded with architecture. Add a strict numerical-instability stop guard (stop `B5b` cleanly on NaN/Inf without altering `lr`; never stop for substantial persona/behavioural drift). A separate LR study can follow if `B5b` hits numerical instability or warrants bracketing.
+2. **Early-layer band (`L00–03` vs `L01–04`):** **Resolved for Stage B.1** — lock `L01–04` (`3` sliding + `1` global) across `B1` (`Q/O r4 = 131,072`), `B2` (`Q/V r4 = 95,232`), `B2m` (`Q/V r8 = 190,464`), and `B3` (`Q/K/V/O r4 = 190,464`). This yields exact 1-to-1 parameter and attention-composition parity across placement (`B0 = B1 = B4a = 131,072`), `Q/V` depth (`B2 = B4b = 95,232`), and early rank-vs-projection (`B2m = B3 = 190,464`).
+3. **Middle-layer KV-hub projection (`L11–14`):** **Resolved for Stage B.1** — include both `B4a` (`L11–14 Q/O r4 = 131,072`) and `B4b` (`L11–14 Q/V r4 = 95,232`) to cleanly separate middle-layer placement from direct `L13`/`L14` shared-KV value broadcast.
+4. **Activation-checkpointing policy (`use_reentrant=False`):** **Resolved for Stage B.1** — enable GC on early, middle, and full-depth arms (`B1`, `B2`, `B2m`, `B3`, `B4a`, `B4b`, `B5b`) and keep GC off on final-4 arms (`B0`, `B5a`, matching Stage A.2); gate training with a mandatory 3-process `B5b` GC recovery smoke (`max_grad_diff = 0.0`, `peak_reserved <= 18 GiB`, `0` leaked forward hooks after unload).
+5. **Corpus choice for the architecture study:** **Resolved for Stage B.1** — lock Stage A.2's Food/Cooking stream (`32` English videos, `24` creators, `21,584` supervised tokens, strongest replicated thematic selectivity in Stage A.2) and reuse verified Stage A.2 `B0` checkpoints after cross-worker NLL parity verification.
+6. **Per-user storage & serving budget for ReelGPT product (STILL OPEN):** `final4_qo_r4` needs `1.50 MiB`/user (adapter + AdamW), `final4_all_linear_r4` needs `9.09 MiB`/user (`6×`), and `all35_all_linear_r4` needs `69.12 MiB`/user (`46×`) plus `~4×` higher training GPU time. Product cost thresholds will be weighed once Stage B.1 behavioural evidence is in hand.
