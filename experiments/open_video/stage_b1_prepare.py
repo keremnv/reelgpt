@@ -15,7 +15,7 @@ STAGE_A2_CORPUS = Path("results/open-video/stage-a2/corpus.json")
 STAGE_B1_DIR = Path("results/open-video/stage-b1")
 
 
-def validate_inputs(payload: Path, tokenizer):
+def validate_inputs(payload: Path, tokenizer, *, extra_entries: tuple[str, ...] = ()):
     """Fail-closed validation executed locally after prepare and on the GPU worker."""
     manifest = read_json(payload / "manifest.json")
     protocol = read_json(PROTOCOL)
@@ -23,7 +23,7 @@ def validate_inputs(payload: Path, tokenizer):
     probes = read_json(PROBES)
     verify_stage_a2_probes(probes, protocol)
 
-    expected_entries = {"manifest.json", "stream.json", "heldout.json", "b0_baseline"}
+    expected_entries = {"manifest.json", "stream.json", "heldout.json", "b0_baseline", *extra_entries}
     if {p.name for p in payload.iterdir()} != expected_entries:
         raise ValueError("Unexpected Stage B.1 payload entries")
     if manifest["experiment"] != protocol["experiment"] or manifest["protocol"] != protocol:

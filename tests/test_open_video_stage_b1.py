@@ -114,7 +114,8 @@ def test_stage_b1_worker_and_fleet_selectors():
     assert "experiments.open_video.stage_b1_run" in worker
     assert "payload/b0_baseline" in worker
     assert "gemma-open-video-stage-b1)" in fleet
-    assert "final_pull_timeout=480" in fleet
+    assert "gemma-open-video-stage-b1-recover)" in fleet
+    assert "final_pull_timeout=240" in fleet
     assert "--exclude='*.safetensors'" in fleet
 
 

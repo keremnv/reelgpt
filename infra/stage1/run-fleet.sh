@@ -64,18 +64,30 @@ case "${3:-modality}" in
     ;;
   gemma-open-video-stage-b1)
     worker_entry=infra/gemma/worker.sh
-    # Independent deadlines: 85m worker budget measured from worker start, 97m drain
-    # (12m headroom for full ~610 MiB checkpoint transfer), 105m guest self-shutdown
-    # (starts on boot), and 125m absolute Fleet ValidUntil (20m capacity search).
-    export REELGPT_GUEST_MINUTES=105 REELGPT_FLEET_MINUTES=125
+    # Independent deadlines: 85m worker budget measured from worker start, 105m drain
+    # (20m headroom for incremental per-checkpoint transfer), 112m guest self-shutdown
+    # (starts on boot), and 132m absolute Fleet ValidUntil (20m capacity search).
+    export REELGPT_GUEST_MINUTES=112 REELGPT_FLEET_MINUTES=132
     work_minutes=85
-    drain_minutes=97
+    drain_minutes=105
     capacity_attempts=90
     pull_light_exclude_args="--exclude='*.safetensors' --exclude='*.pt'"
-    final_pull_timeout=480
+    final_pull_timeout=240
+    ;;
+  gemma-open-video-stage-b1-recover)
+    worker_entry=infra/gemma/worker.sh
+    # Independent deadlines: 38m worker budget measured from worker start, 62m drain
+    # (24m headroom for incremental per-checkpoint transfer), 68m guest self-shutdown,
+    # and 88m absolute Fleet ValidUntil (20m capacity search).
+    export REELGPT_GUEST_MINUTES=68 REELGPT_FLEET_MINUTES=88
+    work_minutes=38
+    drain_minutes=62
+    capacity_attempts=90
+    pull_light_exclude_args="--exclude='*.safetensors' --exclude='*.pt'"
+    final_pull_timeout=240
     ;;
   *)
-    echo 'Usage: run-fleet.sh PAYLOAD NEW_PRIVATE_RUN_DIRECTORY [modality|ami|ami-reversal|gemma|gemma-e01|gemma-followup|gemma-e02-memory|gemma-open-video-stage-a|gemma-open-video-stage-a-eval-resume|gemma-open-video-stage-a1|gemma-open-video-stage-a2|gemma-open-video-stage-b1]' >&2
+    echo 'Usage: run-fleet.sh PAYLOAD NEW_PRIVATE_RUN_DIRECTORY [modality|ami|ami-reversal|gemma|gemma-e01|gemma-followup|gemma-e02-memory|gemma-open-video-stage-a|gemma-open-video-stage-a-eval-resume|gemma-open-video-stage-a1|gemma-open-video-stage-a2|gemma-open-video-stage-b1|gemma-open-video-stage-b1-recover]' >&2
     exit 2
     ;;
 esac
@@ -205,14 +217,32 @@ mkdir -m 700 collected
 printf '%s\n' "$artifact_mode" > artifact-mode.txt
 pull() {
   local mode=${1:-light}
-  local file pull_secs remote_cmd
+  local file pull_secs remote_cmd dir
+  if [[ $mode == final && -n $pull_light_exclude_args ]]; then
+    # 1. Always secure all JSON/log/metadata files first (fast, <10s).
+    pull light || pull light
+    # 2. Stream each checkpoint directory independently (avoids monolithic timeout cliffs
+    #    and skips gzip CPU overhead on incompressible FP32 weights).
+    while IFS= read -r dir; do
+      [[ -n $dir ]] || continue
+      echo "[$(date -uIseconds)] Pulling checkpoint dir: $dir"
+      if ! (timeout "${final_pull_timeout}s" ssh "${ssh_opts[@]}" "$remote" \
+              "cd reelgpt-stage1 && tar -cf - '$dir'" | tar -xf - -C collected); then
+        echo "[$(date -uIseconds)] Retrying checkpoint dir: $dir"
+        timeout "${final_pull_timeout}s" ssh "${ssh_opts[@]}" "$remote" \
+          "cd reelgpt-stage1 && tar -cf - '$dir'" | tar -xf - -C collected
+      fi
+    done < <(ssh "${ssh_opts[@]}" "$remote" \
+      "cd reelgpt-stage1 && find results -maxdepth 3 -type d \( -name 'step-*' -o -name 'smoke-checkpoint-*' \) | sort")
+    return 0
+  fi
   file=$(mktemp)
   if [[ $mode == final ]]; then
     pull_secs=$final_pull_timeout
-    remote_cmd='cd reelgpt-stage1; GZIP=-1 tar --ignore-failed-read -czf - worker.log results'
+    remote_cmd='cd reelgpt-stage1; tar --ignore-failed-read -czf - worker.log results'
   else
     pull_secs=45
-    remote_cmd="cd reelgpt-stage1; GZIP=-1 tar --ignore-failed-read ${pull_light_exclude_args} -czf - worker.log results"
+    remote_cmd="cd reelgpt-stage1; tar --ignore-failed-read ${pull_light_exclude_args} -czf - worker.log results"
   fi
   if timeout "${pull_secs}s" ssh "${ssh_opts[@]}" "$remote" "$remote_cmd" > "$file"; then
     tar -xzf "$file" -C collected

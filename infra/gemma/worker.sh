@@ -19,6 +19,10 @@ elif test -s payload/resume-manifest.json && python3 -c 'import json, sys; sys.e
   test -s payload/arms.json && test -s payload/heldout.json && test -d payload/checkpoints
   module=experiments.open_video.stage_a_eval_resume
   input=/payload
+elif test -s payload/recover-manifest.json && python3 -c 'import json, sys; sys.exit(json.load(open("payload/recover-manifest.json")).get("experiment") != "gemma-open-video-stage-b1-recover")'; then
+  test -s payload/stream.json && test -s payload/heldout.json && test -d payload/b0_baseline
+  module=experiments.open_video.stage_b1_recover
+  input=/payload
 elif python3 -c 'import json, sys; sys.exit(json.load(open("payload/manifest.json")).get("experiment") != "gemma-open-video-stage-b1")'; then
   test -s payload/stream.json && test -s payload/heldout.json && test -d payload/b0_baseline
   module=experiments.open_video.stage_b1_run
