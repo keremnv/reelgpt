@@ -198,3 +198,52 @@ def test_stage_a2_locked_corpus_matching_and_manifest_contracts():
     for key in ("arms", "food_retention_probes", "scitech_retention_probes"):
         assert "concat" not in json.dumps(manifest[key])
 
+
+def test_stage_a2_published_results_and_receipt_integrity():
+    from reelgpt.run import digest
+
+    summary = json.loads(Path("results/open-video/stage-a2/summary.json").read_text())
+    receipt = json.loads(Path("results/open-video/stage-a2/execution-receipt.json").read_text())
+    worker_sha = Path("results/open-video/stage-a2/worker-output.sha256")
+    py_vers = Path("results/open-video/stage-a2/python-versions.txt")
+    results_doc = Path("docs/open-video-stage-a2-results.md").read_text()
+
+    assert summary["experiment"] == "gemma-open-video-stage-a2"
+    assert summary["smoke_verification"]["passed"] is True
+    assert len(summary["smoke_verification"]["checks"]) == 13
+    assert summary["completed"]["total_generations"] == 780
+    assert len(summary["completed"]["states_completed"]) == 13
+    assert len(summary["training_runs"]) == 6
+    assert summary["stage_a1_anchor_comparison"]["anchor_count"] == 11
+
+    # Double dissociation & intermediate Mixed ordering at step-32 across both seeds.
+    s32 = summary["arm_comparison"]["32"]["per_arm"]
+    sel_a = s32["A"]["mean_theme_selectivity_food_minus_scitech"]
+    sel_c = s32["C"]["mean_theme_selectivity_food_minus_scitech"]
+    sel_b = s32["B"]["mean_theme_selectivity_food_minus_scitech"]
+    assert sel_a < sel_c < sel_b
+    assert (sel_b - sel_a) > 0.15
+
+    # Descriptive instruction checks intact across all 13 states.
+    for st in summary["states"].values():
+        assert st["instruction_checks"]["passed"] == 2
+        assert st["instruction_checks"]["total"] == 2
+
+    # Ensure zero raw replies or extracted source text leaked into published summary.json.
+    raw_summary = json.dumps(summary)
+    assert '"reply"' not in raw_summary
+    assert '"concat"' not in raw_summary
+
+    # Execution receipt & teardown invariants.
+    assert receipt["experiment"] == "gemma-open-video-stage-a2"
+    assert receipt["account_id"] == "394198294229"
+    assert receipt["region"] == "us-east-1"
+    assert receipt["totals"]["instances_launched"] == 1
+    assert receipt["totals"]["all_cleanup_inventories_zero"] is True
+    assert receipt["totals"]["independent_post_teardown_aws_check_zero"] is True
+    assert receipt["worker_output_manifest_sha256"] == digest(worker_sha)
+    assert receipt["python_versions_sha256"] == digest(py_vers)
+    assert len(worker_sha.read_text().splitlines()) == 163
+    assert receipt["source_revision"] in results_doc
+
+

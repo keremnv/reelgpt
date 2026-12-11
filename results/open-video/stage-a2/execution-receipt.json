@@ -1,0 +1,69 @@
+{
+  "experiment": "gemma-open-video-stage-a2",
+  "date": "2026-12-11",
+  "account_id": "394198294229",
+  "region": "us-east-1",
+  "artifact_mode": "private-ssh",
+  "source_revision": "797a9468d17de63120969a7b11157714be853f1b",
+  "manifest_sha256": "de7aa9f6daed93cfdf148a4a63c4eaeb29429d9eafa4566328b3dc4cf5bba055",
+  "bundle_sha256": "4324181c818784c6e17e9248b4e20d985ad3c2cfb30d11fa890bc66e40a2cb31",
+  "worker_output_manifest_sha256": "63c43348e604230dfedd52c1e81bd7b30fc352048fb904184e4421a99b08084a",
+  "python_versions_sha256": "4442577ffcc0fe667203855e39eff822feb77c6744d24392acec4cd64d966615",
+  "docker_image_id": "sha256:5c2190dfbb4741e21341460fc1f9fd690ef81de5b3ea0ccd9f91fd636184c9b1",
+  "gpu": "NVIDIA L4, 580.178.04, 23034 MiB",
+  "host_ram": "MemTotal:       15740064 kB",
+  "attempts": [
+    {
+      "run": "stage-a2-run",
+      "selector": "gemma-open-video-stage-a2",
+      "fleet_id": "fleet-0780ecb4-cf27-4b54-ba1b-447783afc444",
+      "instance_id": "i-01b47714a2a3b1cf9",
+      "instance_type": "g6.xlarge",
+      "availability_zone": "us-east-1c",
+      "ami_id": "ami-0b8f7c7154f9e8f8b",
+      "purchase_option": "on-demand",
+      "status": "completed_exit_0",
+      "request_time": "2026-12-11T14:05:28Z",
+      "launch_time": "2026-12-11T14:05:54+00:00",
+      "first_running_observed": "2026-12-11T14:06:13+00:00",
+      "cleanup_start": "2026-12-11T14:56:56+00:00",
+      "deletion_time": "2026-12-11T14:56:59+00:00",
+      "termination_verified": "2026-12-11T15:03:41+00:00",
+      "capacity_wait_seconds": 26.0,
+      "list_rate_estimate_launch_to_deletion": {
+        "seconds": 3065.0,
+        "hours": 0.8514,
+        "ec2_usd": 0.6852,
+        "ebs_100gib_gp3_usd": 0.0093,
+        "total_usd": 0.6945
+      },
+      "list_rate_estimate_launch_to_termination_verified": {
+        "seconds": 3467.0,
+        "hours": 0.9631,
+        "ec2_usd": 0.7751,
+        "ebs_100gib_gp3_usd": 0.0106,
+        "total_usd": 0.7856
+      },
+      "cleanup_inventory": {
+        "active_hosts": 0,
+        "account_active_hosts": 0,
+        "volumes": 0,
+        "keys": 0,
+        "groups": 0,
+        "launch_templates": 0
+      }
+    }
+  ],
+  "totals": {
+    "attempts": 1,
+    "instances_launched": 1,
+    "all_cleanup_inventories_zero": true,
+    "independent_post_teardown_aws_check_zero": true,
+    "estimated_list_cost_launch_to_deletion_usd": 0.6945,
+    "estimated_list_cost_launch_to_termination_verified_usd": 0.7856
+  },
+  "rates_used": {
+    "g6_xlarge_on_demand_us_east_1_usd_per_hr": 0.8048,
+    "gp3_100gib_us_east_1_usd_per_hr": 0.010959
+  }
+}

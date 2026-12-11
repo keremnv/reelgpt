@@ -392,30 +392,48 @@ def analyze(worker_results: Path, workspace: Path, public_summary_out: Path, pri
 
     # Optional Stage A.1 broad-exposure anchor comparison on the 11 OPEN-VIDEO-1 anchor prompts.
     stage_a1_anchor_comparison = None
-    a1_eval_dir = workspace / "stage-a1-run" / "evaluation"
-    if (a1_eval_dir / "arm-v-s42-step-70.json").is_file() and (a1_eval_dir / "arm-v-s43-step-70.json").is_file():
+    a1_eval_dir = None
+    for cand in (
+        workspace / "stage-a1-run" / "collected" / "results" / "evaluation",
+        workspace / "stage-a1-run" / "evaluation",
+    ):
+        if (cand / "arm-v-s42-step-70.json").is_file() and (cand / "arm-v-s43-step-70.json").is_file():
+            a1_eval_dir = cand
+            break
+    if a1_eval_dir is not None:
         a1_v42 = {r["id"]: r["reply"] for r in read_json(a1_eval_dir / "arm-v-s42-step-70.json")["greedy"]}
         a1_v43 = {r["id"]: r["reply"] for r in read_json(a1_eval_dir / "arm-v-s43-step-70.json")["greedy"]}
+        a1_t42 = {r["id"]: r["reply"] for r in read_json(a1_eval_dir / "arm-t-s42-step-70.json")["greedy"]}
+        a1_t43 = {r["id"]: r["reply"] for r in read_json(a1_eval_dir / "arm-t-s43-step-70.json")["greedy"]}
         anchors = [
             (pid, meta["origin"].split("/", 1)[1])
             for pid, meta in prompts_meta.items()
             if (meta.get("origin") or "").startswith("OPEN-VIDEO-1/")
         ]
         final_cp = checkpoints[-1]
-        a1_anchor_jacc = {}
+        a1_anchor_v = {}
+        a1_anchor_t = {}
         for arm in ("A", "B", "C"):
             sids = [f"arm-{arm.lower()}-s{s}-step-{final_cp}" for s in seeds]
-            a1_anchor_jacc[arm] = round(
+            a1_anchor_v[arm] = round(
                 mean(
                     jaccard_distance(evals[sid]["greedy_by_id"][pid]["reply"], a1_rep)
                     for sid in sids for pid, a1_id in anchors for a1_rep in (a1_v42[a1_id], a1_v43[a1_id])
                 ),
                 4,
             )
+            a1_anchor_t[arm] = round(
+                mean(
+                    jaccard_distance(evals[sid]["greedy_by_id"][pid]["reply"], a1_rep)
+                    for sid in sids for pid, a1_id in anchors for a1_rep in (a1_t42[a1_id], a1_t43[a1_id])
+                ),
+                4,
+            )
         stage_a1_anchor_comparison = {
             "anchor_count": len(anchors),
             "anchor_pairs": [{"stage_a2_id": pid, "open_video_1_id": a1_id} for pid, a1_id in anchors],
-            "mean_jaccard_vs_stage_a1_arm_v_step70": a1_anchor_jacc,
+            "mean_jaccard_vs_stage_a1_arm_v_step70": a1_anchor_v,
+            "mean_jaccard_vs_stage_a1_arm_t_step70": a1_anchor_t,
         }
 
     blind_packets, blind_key = make_blinded_packets(evals, states, prompts_meta)
