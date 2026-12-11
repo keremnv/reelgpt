@@ -1,0 +1,387 @@
+{
+  "date": "2026-12-10",
+  "previous_excluded_eligible_count": 25,
+  "status_counts": {
+    "recoverable_eligible": 23,
+    "excluded_exact_caption_duplicate": 2
+  },
+  "records": [
+    {
+      "id": "wm-002-7485dd047498",
+      "cohort": "historical",
+      "previous_exclusion_reason": "category_full",
+      "category": "practical",
+      "language": "en",
+      "licence": "CC BY-SA 4.0",
+      "owner": "shraddhahistory",
+      "channels": [
+        "caption"
+      ],
+      "duration_s": 7.136,
+      "duplicate_caption_of": null,
+      "reassessment": "recoverable_eligible"
+    },
+    {
+      "id": "wm-011-c79ead667ac2",
+      "cohort": "historical",
+      "previous_exclusion_reason": "same_creator",
+      "category": "animation",
+      "language": "en",
+      "licence": "CC BY-SA 4.0",
+      "owner": "danielt200",
+      "channels": [
+        "caption"
+      ],
+      "duration_s": 3.917,
+      "duplicate_caption_of": null,
+      "reassessment": "recoverable_eligible"
+    },
+    {
+      "id": "wm-013-0ee8fe1d8aec",
+      "cohort": "historical",
+      "previous_exclusion_reason": "category_full",
+      "category": "technology",
+      "language": "en",
+      "licence": "CC BY-SA 4.0",
+      "owner": "lkorhonen",
+      "channels": [
+        "caption"
+      ],
+      "duration_s": 20.566,
+      "duplicate_caption_of": null,
+      "reassessment": "recoverable_eligible"
+    },
+    {
+      "id": "wm-024-212207e3b2d4",
+      "cohort": "historical",
+      "previous_exclusion_reason": "category_full",
+      "category": "science",
+      "language": "en",
+      "licence": "CC BY-SA 4.0",
+      "owner": "13hartc",
+      "channels": [
+        "caption"
+      ],
+      "duration_s": 19.633,
+      "duplicate_caption_of": null,
+      "reassessment": "recoverable_eligible"
+    },
+    {
+      "id": "wm-025-99c5dc36de4f",
+      "cohort": "historical",
+      "previous_exclusion_reason": "same_creator",
+      "category": "animation",
+      "language": "en",
+      "licence": "CC BY-SA 4.0",
+      "owner": "danielt200",
+      "channels": [
+        "caption"
+      ],
+      "duration_s": 4.5,
+      "duplicate_caption_of": null,
+      "reassessment": "recoverable_eligible"
+    },
+    {
+      "id": "wm-027-3eb2ea65583b",
+      "cohort": "historical",
+      "previous_exclusion_reason": "category_full",
+      "category": "technology",
+      "language": "en",
+      "licence": "CC BY-SA 4.0",
+      "owner": "schvaxet",
+      "channels": [
+        "caption"
+      ],
+      "duration_s": 9.117,
+      "duplicate_caption_of": null,
+      "reassessment": "recoverable_eligible"
+    },
+    {
+      "id": "wm-038-9ab245d85863",
+      "cohort": "historical",
+      "previous_exclusion_reason": "category_full",
+      "category": "science",
+      "language": "he",
+      "licence": "CC BY-SA 3.0",
+      "owner": "deror avi",
+      "channels": [
+        "caption"
+      ],
+      "duration_s": 11.811,
+      "duplicate_caption_of": null,
+      "reassessment": "recoverable_eligible"
+    },
+    {
+      "id": "wm-043-0111f53db9ab",
+      "cohort": "historical",
+      "previous_exclusion_reason": "category_full",
+      "category": "science",
+      "language": "en",
+      "licence": "CC0",
+      "owner": "rodrigo.morales.pe",
+      "channels": [
+        "caption",
+        "ocr"
+      ],
+      "duration_s": 39.835,
+      "duplicate_caption_of": null,
+      "reassessment": "recoverable_eligible"
+    },
+    {
+      "id": "wm-052-bcc3ee53fcaa",
+      "cohort": "historical",
+      "previous_exclusion_reason": "category_full",
+      "category": "science",
+      "language": "he",
+      "licence": "CC BY-SA 3.0",
+      "owner": "deror avi",
+      "channels": [
+        "caption"
+      ],
+      "duration_s": 15.315,
+      "duplicate_caption_of": "wm-038-9ab245d85863",
+      "reassessment": "excluded_exact_caption_duplicate"
+    },
+    {
+      "id": "wm-057-74d6b3fe192f",
+      "cohort": "historical",
+      "previous_exclusion_reason": "category_full",
+      "category": "science",
+      "language": "en",
+      "licence": "CC0",
+      "owner": "rodrigo.morales.pe",
+      "channels": [
+        "caption",
+        "ocr"
+      ],
+      "duration_s": 61.012,
+      "duplicate_caption_of": null,
+      "reassessment": "recoverable_eligible"
+    },
+    {
+      "id": "wm-061-c2c37d52fbaa",
+      "cohort": "historical",
+      "previous_exclusion_reason": "category_full",
+      "category": "documentary",
+      "language": "en",
+      "licence": "CC BY-SA 4.0",
+      "owner": "saalihafatima",
+      "channels": [
+        "caption"
+      ],
+      "duration_s": 6.683,
+      "duplicate_caption_of": null,
+      "reassessment": "recoverable_eligible"
+    },
+    {
+      "id": "wm-065-709216418d5c",
+      "cohort": "historical",
+      "previous_exclusion_reason": "category_full",
+      "category": "science",
+      "language": "he",
+      "licence": "CC BY-SA 3.0",
+      "owner": "deror avi",
+      "channels": [
+        "caption"
+      ],
+      "duration_s": 19.986,
+      "duplicate_caption_of": "wm-038-9ab245d85863",
+      "reassessment": "excluded_exact_caption_duplicate"
+    },
+    {
+      "id": "wm-068-98c951f55880",
+      "cohort": "historical",
+      "previous_exclusion_reason": "category_full",
+      "category": "technology",
+      "language": "en",
+      "licence": "CC BY-SA 4.0",
+      "owner": "darrencycheung",
+      "channels": [
+        "caption"
+      ],
+      "duration_s": 43.536,
+      "duplicate_caption_of": null,
+      "reassessment": "recoverable_eligible"
+    },
+    {
+      "id": "wm-081-7a054bd3ffa7",
+      "cohort": "historical",
+      "previous_exclusion_reason": "category_full",
+      "category": "practical",
+      "language": "en",
+      "licence": "CC BY-SA 4.0",
+      "owner": "queen asali",
+      "channels": [
+        "caption"
+      ],
+      "duration_s": 4.346,
+      "duplicate_caption_of": null,
+      "reassessment": "recoverable_eligible"
+    },
+    {
+      "id": "wm-091-e1e53db9be6b",
+      "cohort": "historical",
+      "previous_exclusion_reason": "category_full",
+      "category": "documentary",
+      "language": "en",
+      "licence": "CC BY-SA 4.0",
+      "owner": "swantata",
+      "channels": [
+        "caption"
+      ],
+      "duration_s": 13.484,
+      "duplicate_caption_of": null,
+      "reassessment": "recoverable_eligible"
+    },
+    {
+      "id": "wm-096-570ebb4397d6",
+      "cohort": "historical",
+      "previous_exclusion_reason": "category_full",
+      "category": "practical",
+      "language": "en",
+      "licence": "CC BY-SA 4.0",
+      "owner": "gpkp",
+      "channels": [
+        "caption"
+      ],
+      "duration_s": 20.681,
+      "duplicate_caption_of": null,
+      "reassessment": "recoverable_eligible"
+    },
+    {
+      "id": "wm-099-149f9838070a",
+      "cohort": "historical",
+      "previous_exclusion_reason": "category_full",
+      "category": "nature",
+      "language": "en",
+      "licence": "CC BY-SA 4.0",
+      "owner": "subhashish panigrahi",
+      "channels": [
+        "caption"
+      ],
+      "duration_s": 23.978,
+      "duplicate_caption_of": null,
+      "reassessment": "recoverable_eligible"
+    },
+    {
+      "id": "wm-110-82ed9e367e8f",
+      "cohort": "historical",
+      "previous_exclusion_reason": "category_full",
+      "category": "documentary",
+      "language": "en",
+      "licence": "CC BY-SA 4.0",
+      "owner": "swantata",
+      "channels": [
+        "caption"
+      ],
+      "duration_s": 33.176,
+      "duplicate_caption_of": null,
+      "reassessment": "recoverable_eligible"
+    },
+    {
+      "id": "wm-111-8e5e1cc80145",
+      "cohort": "historical",
+      "previous_exclusion_reason": "category_full",
+      "category": "technology",
+      "language": "en",
+      "licence": "CC BY-SA 4.0",
+      "owner": "benlisquare",
+      "channels": [
+        "caption"
+      ],
+      "duration_s": 14.292,
+      "duplicate_caption_of": null,
+      "reassessment": "recoverable_eligible"
+    },
+    {
+      "id": "wm-121-e5b757e78471",
+      "cohort": "historical",
+      "previous_exclusion_reason": "category_full",
+      "category": "practical",
+      "language": "en",
+      "licence": "CC BY-SA 4.0",
+      "owner": "anselm sch\u00fcler",
+      "channels": [
+        "caption"
+      ],
+      "duration_s": 5.0,
+      "duplicate_caption_of": null,
+      "reassessment": "recoverable_eligible"
+    },
+    {
+      "id": "wm-123-c6fb3f687a40",
+      "cohort": "historical",
+      "previous_exclusion_reason": "category_full",
+      "category": "nature",
+      "language": "en",
+      "licence": "CC BY-SA 4.0",
+      "owner": "ian furst",
+      "channels": [
+        "caption"
+      ],
+      "duration_s": 28.377,
+      "duplicate_caption_of": null,
+      "reassessment": "recoverable_eligible"
+    },
+    {
+      "id": "wm-127-933464083d98",
+      "cohort": "historical",
+      "previous_exclusion_reason": "category_full",
+      "category": "nature",
+      "language": "en",
+      "licence": "CC BY-SA 4.0",
+      "owner": "thebombzen",
+      "channels": [
+        "caption"
+      ],
+      "duration_s": 24.0,
+      "duplicate_caption_of": null,
+      "reassessment": "recoverable_eligible"
+    },
+    {
+      "id": "wm-131-19a4cc613156",
+      "cohort": "historical",
+      "previous_exclusion_reason": "category_full",
+      "category": "documentary",
+      "language": "en",
+      "licence": "CC BY-SA 4.0",
+      "owner": "ibnali1",
+      "channels": [
+        "caption"
+      ],
+      "duration_s": 30.73,
+      "duplicate_caption_of": null,
+      "reassessment": "recoverable_eligible"
+    },
+    {
+      "id": "wm-supp-15-86de587f4768",
+      "cohort": "supplementary",
+      "previous_exclusion_reason": "same_creator",
+      "category": "science",
+      "language": "en",
+      "licence": "CC BY 3.0",
+      "owner": "complexity academy",
+      "channels": [
+        "asr"
+      ],
+      "duration_s": 304.319,
+      "duplicate_caption_of": null,
+      "reassessment": "recoverable_eligible"
+    },
+    {
+      "id": "wm-supp-18-da2b0e9d3a9d",
+      "cohort": "supplementary",
+      "previous_exclusion_reason": "same_creator",
+      "category": "science",
+      "language": "en",
+      "licence": "CC BY 3.0",
+      "owner": "complexity academy",
+      "channels": [
+        "asr"
+      ],
+      "duration_s": 322.389,
+      "duplicate_caption_of": null,
+      "reassessment": "recoverable_eligible"
+    }
+  ]
+}

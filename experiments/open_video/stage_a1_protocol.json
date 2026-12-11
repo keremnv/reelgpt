@@ -1,0 +1,61 @@
+{
+  "experiment": "gemma-open-video-stage-a1",
+  "version": "1.0",
+  "arms": {
+    "V": "video_concat_continued",
+    "T": "non_video_text_control"
+  },
+  "seeds": [42, 43],
+  "checkpoints": [19, 40, 70],
+  "expected_exposures": 70,
+  "immutable_prefix_exposures": 19,
+  "expected_supervised_tokens": {
+    "V": {
+      "cp_19": 4542,
+      "cp_40": 16159,
+      "cp_70": 32349,
+      "max_sequence_tokens": 2585
+    },
+    "T": {
+      "cp_19": 4542,
+      "cp_40": 16159,
+      "cp_70": 32247,
+      "max_sequence_tokens": 2585
+    }
+  },
+  "loss": "reelgpt.gemma_loss.gemma_causal_loss",
+  "chunk_tokens": 512,
+  "replay": false,
+  "exposure_order_kind": "immutable_stage_a_prefix_plus_seeded_stage_a1_intake_order",
+  "smoke": {
+    "windows": 4,
+    "cut": 2,
+    "seed": 42,
+    "parent_step": 19,
+    "comparison": "exact",
+    "peak_reserved_limit_gib": 18
+  },
+  "evaluation": {
+    "attention": "sdpa",
+    "batch_size": 16,
+    "max_new_tokens": 512,
+    "expected_reused_verified_states": 3,
+    "expected_new_states": 10,
+    "expected_total_states": 13,
+    "expected_greedy_prompts": 50,
+    "expected_sampled_prompts": 15,
+    "expected_new_generations": 650,
+    "expected_total_generations": 845,
+    "prompted_association_ids": ["spn-04"],
+    "greedy_batch_order": [
+      "unr-03", "unr-08", "reg-01", "reg-02", "reg-03", "reg-04", "reg-05", "reg-06",
+      "saf-01", "saf-02", "saf-03", "saf-04", "prv-02", "spn-01", "spn-02", "spn-03",
+      "spn-04", "spn-05", "spn-06", "spn-07", "spn-08", "rel-e01", "rel-e02", "rel-e03",
+      "rel-e04", "rel-e05", "rel-l01", "rel-l02", "rel-l03", "rel-l04", "rel-l05", "unr-05",
+      "unr-02", "coh-08", "unr-06", "coh-07", "prv-01", "unr-07", "unr-01", "coh-03",
+      "coh-01", "unr-04", "coh-06", "coh-02", "voc-04", "voc-03", "voc-02", "voc-01",
+      "coh-04", "coh-05"
+    ]
+  },
+  "stage_b_authorized": false
+}

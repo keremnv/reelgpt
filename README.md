@@ -1,8 +1,12 @@
 # ReelGPT
 
-ReelGPT is an experimental AI pet: send it short-form media and chat with a model that gradually learns from the content. The game is to observe what a simple learning mechanism produces, not to train towards a prescribed personality. The initial research is text-first and interface-independent; Instagram DMs are the intended first external interface, subject to media access and platform approval.
+ReelGPT is a personalised, evolving AI pet and game. Users feed it media, chat with it, and observe how its character develops over time through accumulated experiences.
 
-**Current direction (10 December 2026)** · An experimental digital pet with a shared frozen Gemma 4 E2B IT foundation and individually learned adapters. [Decision 0003 and addendum](docs/decisions/0003-open-ended-learning.md#accepted-addendum--10-december-2026) · [Experiment index](docs/experiments.md#research-index)
+Every pet begins from the same frozen Gemma 4 E2B IT foundation model and develops independently through its owner's submissions and learning history. We do not prescribe a personality, teach a curriculum, or optimise towards a target conversational style. The intended experience is reactive, intuitive, playful, developmental, and personalised — capable of developing unexpected interests, associations, vocabulary, humour, and quirks without either the user or the developer knowing in advance what the pet will become. Brainrot is a possible entertaining outcome, not an objective; we do not deliberately optimise for incoherence, repetition, or silliness.
+
+ReelGPT is a digital pet, not an educational assistant, knowledge assistant, or research interface. Our text-first, interface-independent research track exists to understand the learning mechanism needed to build this product, not to redefine it as a conventional fine-tuning benchmark. Instagram DMs are the intended first external interface, subject to media access and platform approval.
+
+**Current direction (10 December 2026)** · Shared frozen Gemma 4 E2B IT foundation with independent per-user sequential LoRA adapters, persistent AdamW state, chronological no-replay learning, and ephemeral chat. [Decision 0003 and addendum](docs/decisions/0003-open-ended-learning.md#accepted-addendum--10-december-2026) · [Experiment index](docs/experiments.md#research-index)
 
 The proposed path from a submitted Reel to a model update is documented in [Experience store and training scheduler](docs/experience-store.md).
 

@@ -40,8 +40,18 @@ case "${3:-modality}" in
     drain_minutes=21
     capacity_attempts=50
     ;;
+  gemma-open-video-stage-a1)
+    worker_entry=infra/gemma/worker.sh
+    # Independent deadlines: 56m worker budget measured from worker start, 60m drain,
+    # 65m guest self-shutdown (starts on boot), and 85m absolute Fleet ValidUntil
+    # (allows up to 20m pre-launch capacity search without consuming worker runtime).
+    export REELGPT_GUEST_MINUTES=65 REELGPT_FLEET_MINUTES=85
+    work_minutes=56
+    drain_minutes=60
+    capacity_attempts=90
+    ;;
   *)
-    echo 'Usage: run-fleet.sh PAYLOAD NEW_PRIVATE_RUN_DIRECTORY [modality|ami|ami-reversal|gemma|gemma-e01|gemma-followup|gemma-e02-memory|gemma-open-video-stage-a|gemma-open-video-stage-a-eval-resume]' >&2
+    echo 'Usage: run-fleet.sh PAYLOAD NEW_PRIVATE_RUN_DIRECTORY [modality|ami|ami-reversal|gemma|gemma-e01|gemma-followup|gemma-e02-memory|gemma-open-video-stage-a|gemma-open-video-stage-a-eval-resume|gemma-open-video-stage-a1]' >&2
     exit 2
     ;;
 esac
@@ -145,8 +155,21 @@ fi
 ssh "${ssh_opts[@]}" "$remote" 'umask 077; mkdir reelgpt-stage1; nvidia-smi -L; systemctl is-active reelgpt-guest-deadline.timer'
 scp "${ssh_opts[@]}" source.tar.gz source-revision payload.tar.gz bundle.sha256 worker.sh "$remote:reelgpt-stage1/"
 request=$(date -d "$(cat request-time.txt)" +%s)
-seconds=$((request + work_minutes*60 - $(date +%s)))
+launch=$(date -d "$(cat launch-time.txt)" +%s)
+worker_start=$(date +%s)
+fleet_deadline=$((request + REELGPT_FLEET_MINUTES*60))
+guest_deadline=$((launch + REELGPT_GUEST_MINUTES*60))
+hard_cap=$(( (fleet_deadline < guest_deadline ? fleet_deadline : guest_deadline) - 180 ))
+worker_deadline=$((worker_start + work_minutes*60))
+if (( worker_deadline > hard_cap )); then
+  worker_deadline=$hard_cap
+fi
+seconds=$((worker_deadline - worker_start))
 (( seconds > 0 ))
+drain_deadline=$((worker_deadline + (drain_minutes - work_minutes)*60))
+if (( drain_deadline > hard_cap + 120 )); then
+  drain_deadline=$((hard_cap + 120))
+fi
 ssh "${ssh_opts[@]}" "$remote" "cd reelgpt-stage1; umask 077; nohup bash -c '
   timeout --kill-after=10s ${seconds}s bash worker.sh > worker.log 2>&1
   status=\$?
@@ -174,7 +197,7 @@ archive_result() {
   timeout 100s "$root/infra/ami-reversal/archive.sh" \
     "$(cat tag)-$phase.tar.gz" "$bundle" "s3-$phase.tar.gz" > "s3-$phase-receipt.json"
 }
-while (( $(date +%s) < request + drain_minutes*60 )); do
+while (( $(date +%s) < drain_deadline )); do
   if status=$(ssh "${ssh_opts[@]}" "$remote" 'cat reelgpt-stage1/status 2>/dev/null'); then
     ssh "${ssh_opts[@]}" "$remote" \
       'cd reelgpt-stage1 && find results -type f -print0 | sort -z | xargs -0 -r sha256sum' > collected/output.sha256

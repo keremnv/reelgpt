@@ -1,0 +1,151 @@
+{
+  "experiment": "gemma-open-video-stage-a1",
+  "video_corpus_sha256": "39ee11991f7fb20abe81ea07fa98cf2884c03b357157c301660bf31db8d85a9a",
+  "control_corpus_sha256": "41ef4df9d51659a5b104c20a91ec9431cbbf7382317fc5694447c238e24bb76d",
+  "pair_count": 70,
+  "checkpoints": {
+    "19": {
+      "optimizer_updates_video": 19,
+      "optimizer_updates_control": 19,
+      "video_supervised_tokens": 4542,
+      "control_supervised_tokens": 4542,
+      "token_diff": 0,
+      "relative_diff_pct": 0.0
+    },
+    "40": {
+      "optimizer_updates_video": 40,
+      "optimizer_updates_control": 40,
+      "video_supervised_tokens": 16159,
+      "control_supervised_tokens": 16159,
+      "token_diff": 0,
+      "relative_diff_pct": 0.0
+    },
+    "70": {
+      "optimizer_updates_video": 70,
+      "optimizer_updates_control": 70,
+      "video_supervised_tokens": 32349,
+      "control_supervised_tokens": 32247,
+      "token_diff": -102,
+      "relative_diff_pct": -0.315
+    }
+  },
+  "exact_pair_match_rates": {
+    "primary_language_matched": 70,
+    "category_matched": 69,
+    "register_matched": 58
+  },
+  "distributions": {
+    "video_primary_language": {
+      "eo": 1,
+      "tr": 2,
+      "nl": 3,
+      "en": 51,
+      "de": 8,
+      "es": 1,
+      "zh": 1,
+      "he": 1,
+      "fr": 2
+    },
+    "control_primary_language": {
+      "eo": 1,
+      "tr": 2,
+      "nl": 3,
+      "en": 51,
+      "de": 8,
+      "es": 1,
+      "zh": 1,
+      "he": 1,
+      "fr": 2
+    },
+    "video_category": {
+      "nature": 11,
+      "documentary": 10,
+      "practical": 10,
+      "science": 12,
+      "animation": 9,
+      "technology": 7,
+      "culture": 11
+    },
+    "control_category": {
+      "nature": 11,
+      "documentary": 9,
+      "practical": 10,
+      "science": 13,
+      "animation": 9,
+      "technology": 7,
+      "culture": 11
+    },
+    "video_register": {
+      "expository": 43,
+      "instructional": 6,
+      "narrative": 4,
+      "conversational": 17
+    },
+    "control_register": {
+      "expository": 41,
+      "instructional": 6,
+      "narrative": 7,
+      "conversational": 16
+    },
+    "video_licence": {
+      "CC BY-SA 4.0": 17,
+      "Public domain": 2,
+      "CC BY 4.0": 19,
+      "CC BY 3.0": 24,
+      "CC BY 3.0 / CC BY 4.0": 1,
+      "CC0": 6,
+      "CC BY-SA 3.0": 1
+    },
+    "control_licence": {
+      "CC BY-SA 4.0": 21,
+      "Public domain": 26,
+      "CC BY 2.5": 7,
+      "CC BY 4.0": 16
+    }
+  },
+  "sequence_length_matching": {
+    "video_supervised_tokens": {
+      "count": 70,
+      "total": 32349,
+      "min": 5,
+      "p10": 10,
+      "p25": 22,
+      "median": 205.0,
+      "mean": 462.13,
+      "p75": 784,
+      "p90": 1128,
+      "max": 2584
+    },
+    "control_supervised_tokens": {
+      "count": 70,
+      "total": 32247,
+      "min": 4,
+      "p10": 13,
+      "p25": 23,
+      "median": 205.5,
+      "mean": 460.67,
+      "p75": 778,
+      "p90": 1129,
+      "max": 2584
+    },
+    "mean_abs_pair_token_diff": 13.23,
+    "median_abs_pair_token_diff": 1.0,
+    "max_abs_pair_token_diff": 372,
+    "ks_statistic_supervised_tokens": 0.0571
+  },
+  "linguistic_complexity": {
+    "video_mean_ttr": 0.6515,
+    "control_mean_ttr": 0.6998,
+    "video_mean_word_len": 4.997,
+    "control_mean_word_len": 5.131,
+    "video_mean_conv_cue_per_100w": 3.77,
+    "control_mean_conv_cue_per_100w": 3.17
+  },
+  "residual_confounds": [
+    "ASR transcripts retain spoken disfluencies, filler phrases, and occasional Whisper transcription noise absent from edited written control prose.",
+    "Short Wikimedia uploader captions (5-15 tokens) are matched by complete short written sentences from non-video sources; grammatical completeness differs slightly even when token counts align closely.",
+    "Public-domain Project Gutenberg works represent older literary/dramatic prose eras compared to 2008-2025 Wikimedia Commons video speech, while PLOS, Wikinews and Wikibooks/Wikipedia supply modern written prose.",
+    "CC BY-SA 4.0 texts (Wikibooks/Wikipedia) are used selectively for non-English and practical parity where PD/CC BY non-video sources were unavailable.",
+    "Arm V continues from Stage A's verified step-19 checkpoints while Arm T starts from step 0 with matched seeds 42 and 43; the prefix 1..19 comparison therefore compares Stage A's immutable Arm A trajectory against Arm T's fresh matched prefix."
+  ]
+}
