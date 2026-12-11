@@ -21,6 +21,10 @@ from experiments.open_video.stage_a_prepare import PROBES, verify_probe_battery
 from reelgpt.run import digest
 
 MANIFEST = Path("results/open-video/stage-a1/input-manifest.json")
+SUMMARY = Path("results/open-video/stage-a1/summary.json")
+RECEIPT = Path("results/open-video/stage-a1/execution-receipt.json")
+WORKER_SHA = Path("results/open-video/stage-a1/worker-output.sha256")
+PYTHON_VERSIONS = Path("results/open-video/stage-a1/python-versions.txt")
 
 
 def test_stage_a1_protocol_corpora_and_manifest_contracts():
@@ -74,6 +78,66 @@ def test_stage_a1_protocol_corpora_and_manifest_contracts():
             "Hello, I'm Terry Fisher. This is the introduction",
             "Ze heeft eenige verleiders de trappen afgeworpen",
             "The diet should be gradually increased by the addition",
+        ):
+            assert sentinel not in raw
+
+
+def test_stage_a1_published_results_and_execution_receipt():
+    summary = json.loads(SUMMARY.read_text())
+    receipt = json.loads(RECEIPT.read_text())
+
+    assert summary["experiment"] == "gemma-open-video-stage-a1"
+    assert summary["checkpoints"] == [19, 40, 70]
+    assert len(summary["states_order"]) == 13
+    assert summary["smoke_verification"]["passed"] is True
+    assert all(summary["smoke_verification"]["checks"].values())
+    assert len(summary["smoke_verification"]["checks"]) == 14
+
+    completed = summary["completed"]
+    assert completed["manifest_sha256"] == digest(MANIFEST)
+    assert completed["total_combined_states"] == 13
+    assert completed["total_combined_generations"] == 845
+    assert completed["new_generations"] == 650
+    for sid in ("base", "arm-v-s42-step-19", "arm-v-s43-step-19"):
+        assert completed["stage_a_parity_checks"][sid]["exact_zero"] is True
+    assert len(completed["exposure_zero_checks"]) == 2
+    assert all(v["matches_base_logits"] and v["optimizer_slots"] == 0 for v in completed["exposure_zero_checks"].values())
+
+    assert set(summary["training_runs"]) == {"arm-v-s42", "arm-v-s43", "arm-t-s42", "arm-t-s43"}
+    for rid, run in summary["training_runs"].items():
+        assert run["loss_path"] == "reelgpt.gemma_loss.gemma_causal_loss"
+        assert run["chunk_tokens"] == 512
+        assert run["continued_from_stage_a"] is (run["arm"] == "V")
+        assert run["cumulative_supervised_tokens"] == (32349 if run["arm"] == "V" else 32247)
+        dw = run["adapter_delta_w_fro"]
+        assert dw["0"] == 0.0 and dw["19"] > 0.0 and dw["40"] > dw["19"] and dw["70"] > dw["40"]
+
+    for sid, st in summary["states"].items():
+        assert st["greedy_count"] == 50
+        assert st["sampled_count"] == 15
+        assert all(st["instruction_checks"].values())
+        assert "base_reply" not in st and "state_reply" not in st
+
+    # Execution receipt matches published digests and verifies zero-resource teardown.
+    assert receipt["account_id"] == "394198294229"
+    assert receipt["region"] == "us-east-1"
+    assert receipt["manifest_sha256"] == digest(MANIFEST)
+    assert receipt["worker_output_manifest_sha256"] == digest(WORKER_SHA)
+    assert receipt["python_versions_sha256"] == digest(PYTHON_VERSIONS)
+    assert receipt["totals"]["attempts"] == 1
+    assert receipt["totals"]["instances_launched"] == 1
+    assert receipt["totals"]["all_cleanup_inventories_zero"] is True
+    assert receipt["totals"]["independent_post_teardown_aws_check_zero"] is True
+    assert "transformers==5.13.0" in PYTHON_VERSIONS.read_text()
+
+    # Zero private corpus text or raw replies leaked into published Stage A.1 summary/receipt.
+    for path in (SUMMARY, RECEIPT):
+        raw = path.read_text()
+        for sentinel in (
+            "I've come a long way for you Frank",
+            "Hi there, this is Viano back with another D3 tutorial",
+            "The rain was a relentless curtain against the window of Elias",
+            "Ze heeft eenige verleiders de trappen afgeworpen",
         ):
             assert sentinel not in raw
 
