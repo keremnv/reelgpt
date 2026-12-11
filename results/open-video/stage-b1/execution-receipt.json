@@ -1,0 +1,106 @@
+{
+  "experiment": "gemma-open-video-stage-b1",
+  "aws_account": "394198294229",
+  "region": "us-east-1",
+  "hourly_list_rate_usd": {
+    "ec2_g6_xlarge": 0.8048,
+    "ebs_100gib_gp3": 0.010959,
+    "combined": 0.815759
+  },
+  "workers": [
+    {
+      "label": "run1_primary",
+      "role": "Primary Stage B.1 run (B5b smoke + 16 training + 3 parity + 16 evals)",
+      "source_revision": "fc41a516823449699177f0664d6562ae31443ebc",
+      "instance_id": "i-067c6914202c9528b",
+      "fleet_id": "fleet-f417421c-cac3-4fe2-aa0e-587b4739b56e",
+      "availability_zone": "us-east-1c",
+      "instance_type": "g6.xlarge",
+      "ami": "ami-0b8f7c7154f9e8f8b",
+      "gpu": "NVIDIA L4, 580.178.04, 23034 MiB",
+      "image_id": "sha256:ab68176af30f73c7b0275abc9f87caf23420a6922dace0e1d407ad49ba8c25d6",
+      "launch_time_utc": "2026-12-11T16:27:52+00:00",
+      "deletion_time_utc": "2026-12-11T17:57:55+00:00",
+      "host_lifetime_seconds": 5403.0,
+      "host_lifetime_minutes": 90.05,
+      "estimated_list_cost_usd": 1.2243,
+      "exit_code": 1,
+      "cleanup_inventory": {
+        "active_hosts": 0,
+        "account_active_hosts": 0,
+        "volumes": 0,
+        "keys": 0,
+        "groups": 0,
+        "launch_templates": 0
+      },
+      "note": "100% of GPU training, smoke, parity, and 16/16 evals succeeded on AWS (73.6 min compute); monolithic 480s final tar pull timed out twice on ~500 MiB checkpoints, securing 15/16 evals + 16/16 training JSONs + smoke + 3/3 parity locally."
+    },
+    {
+      "label": "run2_eval_recovery",
+      "role": "Bit-exact recovery for missing b5b-s43-step-32 eval + b5b-s42 Run 1 parity",
+      "source_revision": "275a0242d7bcfd763c7b1634df74d3a8f6a9d4db",
+      "instance_id": "i-06c697aa368b867de",
+      "fleet_id": "fleet-747c83a9-7e23-4c65-9519-5c931636024c",
+      "availability_zone": "us-east-1c",
+      "instance_type": "g6.xlarge",
+      "ami": "ami-0b8f7c7154f9e8f8b",
+      "gpu": "NVIDIA L4, 580.178.04, 23034 MiB",
+      "image_id": "sha256:0b326b81eca2fd8c1debc5e6840e5dbe0d65a549c2900138ded2e4e713d85241",
+      "launch_time_utc": "2026-12-11T18:08:52+00:00",
+      "deletion_time_utc": "2026-12-11T18:35:03+00:00",
+      "host_lifetime_seconds": 1571.0,
+      "host_lifetime_minutes": 26.18,
+      "estimated_list_cost_usd": 0.356,
+      "exit_code": 1,
+      "cleanup_inventory": {
+        "active_hosts": 0,
+        "account_active_hosts": 0,
+        "volumes": 0,
+        "keys": 0,
+        "groups": 0,
+        "launch_templates": 0
+      },
+      "note": "Reproduced 48/48 adapters, 48/48 optimizers, 48/48 RNGs bit-for-bit identical to Run 1; verified b5b-s42 NLL parity (0.0 max diff); secured b5b-s43-step-32.json via light-first pull. Missing ssh -n in while-read loop stopped checkpoint loop after dir 1/48."
+    },
+    {
+      "label": "run3_checkpoint_collection",
+      "role": "Train-only bit-exact collection of all 48/48 binary checkpoints",
+      "source_revision": "2e03c78d58e7bd1e0002b043542863b4add41554",
+      "instance_id": "i-0e2a4903fa943109f",
+      "fleet_id": "fleet-e2c645c9-eb64-44f5-9798-392152849e26",
+      "availability_zone": "us-east-1d",
+      "instance_type": "g6.xlarge",
+      "ami": "ami-0b8f7c7154f9e8f8b",
+      "gpu": "NVIDIA L4, 580.178.04, 23034 MiB",
+      "image_id": "sha256:b71457f372e342bc7140d7239cde18eb3bafa0e9648a1695027c69064bea05ce",
+      "launch_time_utc": "2026-12-11T18:44:00+00:00",
+      "deletion_time_utc": "2026-12-11T19:20:31+00:00",
+      "host_lifetime_seconds": 2191.0,
+      "host_lifetime_minutes": 36.52,
+      "estimated_list_cost_usd": 0.4965,
+      "exit_code": 0,
+      "cleanup_inventory": {
+        "active_hosts": 0,
+        "account_active_hosts": 0,
+        "volumes": 0,
+        "keys": 0,
+        "groups": 0,
+        "launch_templates": 0
+      },
+      "note": "Fixed ssh -n + mapfile loop; reproduced and verified 48/48 adapters, 48/48 optimizers, 48/48 RNGs bit-for-bit identical to Run 1; pulled all 48 checkpoint directories and passed 333/333 sha256sum checks with exit code 0."
+    }
+  ],
+  "totals": {
+    "worker_count": 3,
+    "total_host_lifetime_minutes": 152.75,
+    "total_estimated_list_cost_usd": 2.0768,
+    "all_workers_zero_resource_teardown": true
+  },
+  "bit_exact_cross_worker_verification": {
+    "stage_a2_b0_and_base_nll_max_abs_diff": 0.0,
+    "run1_vs_run2_b5b_s42_nll_max_abs_diff": 0.0,
+    "run1_vs_run2_and_run3_binary_checkpoints_exact": "48/48 adapters, 48/48 optimizers, 48/48 RNGs (144/144 SHA-256 bit-exact)"
+  },
+  "summary_sha256": "4419af3a25f56506b986a6984cbaec43d8245f71b80ad41a899a2ccc6aeddfe2",
+  "input_manifest_sha256": "75d001f3040530780975c35e38e86bff146d8930394c6d7b92f07463773dc0f4"
+}

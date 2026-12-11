@@ -84,7 +84,7 @@ def test_track2_documents_reflect_authorised_stage_b1_and_preserve_baseline():
     protocol = PROTOCOL_DOC.read_text()
     assert "4adf15748de9e1a0097b6274cee9c15836c41c37" in research
     assert "-0.022" in research and "+0.292" in research and "+0.076" in research
-    assert "AUTHORISED FOR EXECUTION" in protocol
+    assert "AUTHORISED" in protocol.upper() and "COMPLETED" in protocol.upper()
     assert "final4_qo_r4" in protocol and "remains **unchanged**" in protocol
     for expected in ("131,072", "95,232", "190,464", "794,624", "6,039,552"):
         assert expected in protocol

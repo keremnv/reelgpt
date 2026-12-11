@@ -1,9 +1,9 @@
 # Protocol: Gemma 4 E2B IT LoRA Architecture Comparison (`Stage B.1`)
 
-11 December 2026 · **AUTHORISED FOR EXECUTION** · [Architecture research & layer map](lora-architecture-research.md) · [Layer map JSON](../../results/gemma/lora-layer-map.json) · [Locked protocol JSON](../../experiments/open_video/stage_b1_protocol.json) · [Locked input manifest](../../results/open-video/stage-b1/input-manifest.json)
+11 December 2026 · **AUTHORISED & COMPLETED (11 December 2026)** · [Stage B.1 results](../open-video-stage-b1-results.md) · [Architecture research & layer map](lora-architecture-research.md) · [Layer map JSON](../../results/gemma/lora-layer-map.json) · [Locked protocol JSON](../../experiments/open_video/stage_b1_protocol.json) · [Locked input manifest](../../results/open-video/stage-b1/input-manifest.json)
 
 > [!IMPORTANT]
-> **Status: Authorised for GPU execution (11 December 2026).** Stage B.1 is an independent research comparison on ONE `g6.xlarge` NVIDIA L4 worker. ReelGPT's accepted baseline adapter configuration (`final4_qo_r4`, layers `31–34`, `q_proj`/`o_proj`, `r=4`, `alpha=8`) remains **unchanged**; all Stage B.1 adapters are independent research artefacts.
+> **Status: Authorised for GPU execution & completed (11 December 2026).** See [open-video-stage-b1-results.md](../open-video-stage-b1-results.md) and [execution-receipt.json](../../results/open-video/stage-b1/execution-receipt.json). ReelGPT's accepted baseline adapter configuration (`final4_qo_r4`, layers `31–34`, `q_proj`/`o_proj`, `r=4`, `alpha=8`) remains **unchanged** pending Stage B.2 cross-theme/higher-dose replication; all Stage B.1 adapters remain independent research artefacts.
 
 ## 1. Research question
 

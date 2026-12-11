@@ -159,3 +159,53 @@ def test_stage_b1_blinded_packets_and_assistant_marker_helper():
     assert count_assistant_markers("As an AI, I don't have personal preferences, so here are a few options.") == 3
     assert count_assistant_markers("Sauté the onions slowly until deeply golden.") == 0
     assert len(ARCHITECTURAL_CONTRASTS) == 9
+
+
+def test_stage_b1_published_results_and_execution_receipt_integrity():
+    from reelgpt.run import digest
+
+    summary_path = Path("results/open-video/stage-b1/summary.json")
+    receipt_path = Path("results/open-video/stage-b1/execution-receipt.json")
+    report_path = Path("docs/open-video-stage-b1-results.md")
+
+    summary = json.loads(summary_path.read_text())
+    receipt = json.loads(receipt_path.read_text())
+    report = report_path.read_text()
+
+    assert summary["experiment"] == "gemma-open-video-stage-b1"
+    assert summary["smoke_verification"]["passed"] is True
+    assert len(summary["states_order"]) == 19
+    assert len(summary["training_runs"]) == 18
+    assert summary["completed"]["unstable_runs"] == []
+    assert summary["completed"]["total_generations_including_reused"] == 1140
+    assert summary["completed"]["recovery_bit_exact_binary_files_verified"] == 144
+
+    # Exact 0.0 cross-worker NLL parity verified across Stage A.2 reuse and Run 1->Run 2 recovery.
+    for sid, parity in summary["completed"]["reused_stage_a2_parity"].items():
+        assert all(v == 0.0 for v in parity.values()), (sid, parity)
+    assert all(v == 0.0 for v in summary["completed"]["recovery_b5b_s42_run1_parity"].values())
+
+    # Every preregistered architectural contrast shows positive cross-arm separation over within-seed variance.
+    assert len(summary["contrasts"]) == 9
+    for cname, c in summary["contrasts"].items():
+        assert c["cross_margin_over_mean_within"] > 0.0, cname
+
+    # Every run has exact step-16 and step-32 ||ΔW||_F weight norms > 0.
+    for rid, rr in summary["training_runs"].items():
+        assert rr["status"] == "completed", rid
+        assert rr["adapter_delta_w_fro"]["16"] > 0.0, rid
+        assert rr["adapter_delta_w_fro"]["32"] > rr["adapter_delta_w_fro"]["16"], rid
+
+    # Receipt provenance, zero-resource teardown, and SHA-256 bindings.
+    assert receipt["aws_account"] == "394198294229"
+    assert receipt["region"] == "us-east-1"
+    assert receipt["totals"]["all_workers_zero_resource_teardown"] is True
+    assert receipt["summary_sha256"] == digest(summary_path)
+    assert receipt["input_manifest_sha256"] == digest(INPUT_MANIFEST)
+
+    # Ensure zero raw extracted texts or raw model replies leaked into published JSONs.
+    raw_summary = summary_path.read_text()
+    assert '"reply"' not in raw_summary
+    assert '"target_text"' not in raw_summary
+    assert '"input_ids"' not in raw_summary
+    assert "B5a" in report and "794,624" in report and "$2.0768" in report
