@@ -1,14 +1,29 @@
-"""Design and Phase 1 corpus integrity tests for Open Video Stage B.2."""
+"""Design, Phase 1 corpus, and Phase 2 runner/telemetry integrity tests for Open Video Stage B.2."""
 
 import json
+import math
 import re
 from pathlib import Path
+from types import SimpleNamespace
 
+import torch
+import torch.nn as nn
+
+from experiments.open_video.stage_b2_prepare import (
+    MT_PROBES,
+    PROTOCOL,
+    verify_stage_b2_multiturn_probes,
+)
+from experiments.open_video.stage_b2_run import (
+    collect_module_gradients,
+    compute_module_update_norms,
+    run_multiturn_rollout,
+    snapshot_lora_ab,
+)
 from reelgpt.run import digest
 
 PROTOCOL_DOC = Path("docs/open-video-stage-b2-protocol.md")
 CORPUS_DOC = Path("docs/open-video-stage-b2-corpus.md")
-MT_PROBES = Path("experiments/open_video/stage_b2_multiturn_probes.json")
 STAGE_A2_DIR = Path("results/open-video/stage-a2")
 STAGE_B2_DIR = Path("results/open-video/stage-b2")
 
@@ -20,11 +35,10 @@ FORBIDDEN_DOMAIN_CUES = re.compile(
 FORBIDDEN_LICENCE_RE = re.compile(r"\b(nc|nd|non-commercial|fair use|all rights reserved)\b", re.I)
 
 
-def test_stage_b2_protocol_locks_resolutions_and_keeps_phase2_unauthorised():
+def test_stage_b2_protocol_locks_resolutions_and_keeps_baseline_unchanged():
     doc = PROTOCOL_DOC.read_text()
-    # Phase 1 complete, Phase 2 GPU execution remains strictly unauthorised, accepted baseline unchanged.
-    assert "PHASE 1 COMPLETE (LOCKED `N = 64`) — PHASE 2 GPU EXECUTION AWAITING AUTHORISATION" in doc
-    assert "Phase 2 GPU execution is NOT yet authorised" in doc
+    # Phase 2 authorised at locked N=64, accepted baseline unchanged, B5a not promoted.
+    assert "PHASE 2 AUTHORISED AT LOCKED `N = 64`" in doc
     assert "final4_qo_r4" in doc and "remains **unchanged**" in doc
     assert "`B5a` has **not** been promoted" in doc
 
@@ -43,13 +57,15 @@ def test_stage_b2_protocol_locks_resolutions_and_keeps_phase2_unauthorised():
     assert "USD 3.93" in doc and "USD 3.96" in doc and "USD 4.00" in doc
     assert CORPUS_DOC.is_file()
     corpus_md = CORPUS_DOC.read_text()
-    assert "Phase 2 GPU Execution AWAITING AUTHORISATION" in corpus_md
     assert "48,619" in corpus_md and "48,467" in corpus_md
 
 
 def test_stage_b2_multiturn_probes_structure_neutrality_and_512_decoding():
     spec = json.loads(MT_PROBES.read_text())
-    assert spec["status"] == "draft_unauthorised"
+    protocol = json.loads(PROTOCOL.read_text())
+    verify_stage_b2_multiturn_probes(spec, protocol)
+    assert spec["version"] == "STAGE-B2-MT-1"
+    assert spec["status"] == "authorized"
     assert spec["system_message"] == "Respond to the user's message."
     assert spec["decoding"]["max_new_tokens_per_turn"] == 512
     assert spec["decoding"]["greedy_batch_size"] == 12
@@ -83,6 +99,201 @@ def test_stage_b2_multiturn_probes_structure_neutrality_and_512_decoding():
     assert len(all_ids) == len(set(all_ids)) == 12
     assert all(cnt == 1 for cnt in sampled_per_family.values()), sampled_per_family
     assert prompted_only_ids == ["mt-a03"]
+
+
+def test_stage_b2_protocol_json_and_worker_partition_completeness():
+    protocol = json.loads(PROTOCOL.read_text())
+    assert protocol["experiment"] == "gemma-open-video-stage-b2"
+    assert protocol["authorized"] is True
+    assert protocol["expected_exposures"] == 64
+    assert protocol["checkpoints"] == [32, 48, 64]
+    assert protocol["seeds"] == [42, 43]
+    assert protocol["learning_rate"] == 0.0003
+    assert protocol["replay"] is False
+    assert protocol["aws_budget"]["maximum_approved_usd"] == 4.45
+
+    arms = protocol["arms"]
+    assert list(arms) == ["B0", "B0r24", "B5a", "B5b"]
+    assert arms["B0"]["trainable_params"] == 131072
+    assert arms["B0r24"]["trainable_params"] == 786432
+    assert arms["B0r24"]["rank"] == 24 and arms["B0r24"]["alpha"] == 48
+    assert arms["B5a"]["trainable_params"] == 794624
+    assert arms["B5b"]["trainable_params"] == 6039552
+    assert arms["B5b"]["gradient_checkpointing"] is True
+
+    # Verify all 16 trajectories, 9 reused 1T states, 24 new 1T states, and 33 MT states are covered exactly once.
+    all_runs = []
+    reused_32 = []
+    fresh_32 = []
+    final_64 = []
+    base_mt_workers = 0
+    for wid, wplan in protocol["workers"].items():
+        base_mt_workers += int(wplan["eval_base_mt"])
+        reused_32.extend(wplan["reused_step32_evals"])
+        fresh_32.extend(wplan["fresh_step32_evals"])
+        final_64.extend(wplan["final_step64_evals"])
+        for r in wplan["runs"]:
+            all_runs.append((r["theme"], r["arm"], r["seed"], r["start_mode"], r["run_id"]))
+
+    assert base_mt_workers == 1
+    assert len(all_runs) == 16
+    assert len({r[4] for r in all_runs}) == 16
+    assert sum(1 for r in all_runs if r[3] == "continue") == 8
+    assert sum(1 for r in all_runs if r[3] == "fresh") == 8
+    assert len(reused_32) == 8 and len(fresh_32) == 8 and len(final_64) == 16
+    assert set(reused_32) | set(fresh_32) == set(final_64)
+    assert not (set(reused_32) & set(fresh_32))
+
+    # Verify published input manifest exists and matches protocol hashes.
+    manifest_path = STAGE_B2_DIR / "input-manifest.json"
+    assert manifest_path.is_file()
+    manifest = json.loads(manifest_path.read_text())
+    assert manifest["protocol_files"][str(PROTOCOL)] == digest(PROTOCOL)
+    assert manifest["protocol_files"][str(MT_PROBES)] == digest(MT_PROBES)
+    assert sorted(manifest["workers"]) == ["w1", "w2", "w3", "w4"]
+
+
+def test_stage_b2_exact_o_r2_module_telemetry_matches_dense_frobenius():
+    """Verify O(r^2) cumulative and single-step ||(alpha/r) B @ A||_F match dense Frobenius norms on CPU."""
+    torch.manual_seed(1234)
+
+    class MockLoraLinear(nn.Module):
+        def __init__(self, d_in: int, d_out: int, rank: int):
+            super().__init__()
+            self.lora_A = nn.ModuleDict({"default": nn.Linear(d_in, rank, bias=False)})
+            self.lora_B = nn.ModuleDict({"default": nn.Linear(rank, d_out, bias=False)})
+
+    class MockModel(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.layers = nn.ModuleDict({
+                "31": nn.ModuleDict({
+                    "self_attn": nn.ModuleDict({
+                        "q_proj": MockLoraLinear(64, 96, 24),
+                        "o_proj": MockLoraLinear(96, 64, 24),
+                    }),
+                    "mlp": nn.ModuleDict({
+                        "gate_proj": MockLoraLinear(64, 128, 4),
+                    }),
+                }),
+            })
+
+    model = MockModel()
+    scaling = 2.0
+    prev_ab = snapshot_lora_ab(model)
+
+    # Simulate one gradient step with explicit dense reference calculation.
+    dense_prev = {}
+    dense_next = {}
+    expected_g_a_sq = 0.0
+    expected_g_b_sq = 0.0
+    for key, mod in (
+        ("L31.self_attn.q_proj", model.layers["31"]["self_attn"]["q_proj"]),
+        ("L31.self_attn.o_proj", model.layers["31"]["self_attn"]["o_proj"]),
+        ("L31.mlp.gate_proj", model.layers["31"]["mlp"]["gate_proj"]),
+    ):
+        A = mod.lora_A["default"].weight
+        B = mod.lora_B["default"].weight
+        dense_prev[key] = scaling * (B.detach().float() @ A.detach().float())
+        A.grad = torch.randn_like(A) * 0.01
+        B.grad = torch.randn_like(B) * 0.02
+        expected_g_a_sq += float(A.grad.pow(2).sum().item())
+        expected_g_b_sq += float(B.grad.pow(2).sum().item())
+
+    grads = collect_module_gradients(model, detailed=True)
+    assert abs(grads["g_A"] - math.sqrt(expected_g_a_sq)) < 1e-5
+    assert abs(grads["g_B"] - math.sqrt(expected_g_b_sq)) < 1e-5
+    assert len(grads["per_module"]) == 3
+
+    with torch.no_grad():
+        for key, mod in (
+            ("L31.self_attn.q_proj", model.layers["31"]["self_attn"]["q_proj"]),
+            ("L31.self_attn.o_proj", model.layers["31"]["self_attn"]["o_proj"]),
+            ("L31.mlp.gate_proj", model.layers["31"]["mlp"]["gate_proj"]),
+        ):
+            mod.lora_A["default"].weight -= 0.1 * mod.lora_A["default"].weight.grad
+            mod.lora_B["default"].weight -= 0.1 * mod.lora_B["default"].weight.grad
+            dense_next[key] = scaling * (
+                mod.lora_B["default"].weight.detach().float() @ mod.lora_A["default"].weight.detach().float()
+            )
+
+    norms = compute_module_update_norms(model, scaling, prev_ab=prev_ab, detailed=True, include_per_layer=True)
+    for key in dense_next:
+        ref_cum = float(torch.linalg.norm(dense_next[key], ord="fro").item())
+        ref_step = float(torch.linalg.norm(dense_next[key] - dense_prev[key], ord="fro").item())
+        assert abs(norms["per_module"][key]["delta_w_fro"] - ref_cum) < 1e-4, key
+        assert abs(norms["per_module"][key]["step_delta_w_fro"] - ref_step) < 1e-4, key
+
+    ref_attn = math.sqrt(
+        sum(float(torch.linalg.norm(dense_next[k], ord="fro").item()) ** 2 for k in ("L31.self_attn.q_proj", "L31.self_attn.o_proj"))
+    )
+    ref_mlp = float(torch.linalg.norm(dense_next["L31.mlp.gate_proj"], ord="fro").item())
+    assert abs(norms["attn_delta_w_fro"] - ref_attn) < 1e-4
+    assert abs(norms["mlp_delta_w_fro"] - ref_mlp) < 1e-4
+    assert "31" in norms["per_layer"]
+
+
+def test_stage_b2_multiturn_rollout_feeds_own_replies_forward():
+    """Verify run_multiturn_rollout feeds each session's own assistant replies across isolated 4-turn sessions."""
+
+    class MockBatch(dict):
+        def to(self, _device):
+            return self
+
+    class MockTok:
+        def __init__(self):
+            self.padding_side = "right"
+            self.pad_token_id = 0
+            self.eos_token_id = 2
+            self.seen_histories = []
+
+        def apply_chat_template(self, dialogues, **_kwargs):
+            self.seen_histories.append([[dict(m) for m in d] for d in dialogues])
+            lens = [sum(len(m["content"]) for m in d) for d in dialogues]
+            width = max(lens)
+            input_ids = torch.zeros((len(dialogues), width), dtype=torch.long)
+            attn_mask = torch.zeros((len(dialogues), width), dtype=torch.long)
+            for i, ln in enumerate(lens):
+                input_ids[i, width - ln :] = 5
+                attn_mask[i, width - ln :] = 1
+            return MockBatch(input_ids=input_ids, attention_mask=attn_mask)
+
+        def decode(self, tokens, skip_special_tokens=True):
+            return f"toks:{len(tokens)}"
+
+    class MockGenModel:
+        def generate(self, input_ids, attention_mask=None, generation_config=None, **_kwargs):
+            bsz = input_ids.shape[0]
+            # Emit 2 content tokens + EOS token (2)
+            gen = torch.tensor([[10, 11, 2]] * bsz, dtype=torch.long)
+            return torch.cat([input_ids, gen], dim=1)
+
+    sessions = [
+        {"id": "mt-o01", "family": "open_trajectory", "title": "S1", "sample": True, "turns": ["u1", "u2", "u3", "u4"]},
+        {"id": "mt-r01", "family": "topic_return", "title": "S2", "sample": False, "turns": ["a1", "a2", "a3", "a4"]},
+    ]
+    tok = MockTok()
+    out = run_multiturn_rollout(
+        MockGenModel(),
+        tok,
+        sessions,
+        system_message="Respond to the user's message.",
+        generation_config=SimpleNamespace(),
+        eos_ids={2},
+        device=torch.device("cpu"),
+        batch_size=2,
+        max_new_tokens_per_turn=512,
+        sample_seed=982,
+    )
+    assert len(out) == 2
+    assert len(tok.seen_histories) == 4
+    # Turn 4 input history must contain: system + (user, assistant)*3 + user = 8 messages, with own prior replies fed forward!
+    turn4_hist = tok.seen_histories[3][0]
+    assert len(turn4_hist) == 8
+    assert [m["role"] for m in turn4_hist] == ["system", "user", "assistant", "user", "assistant", "user", "assistant", "user"]
+    assert turn4_hist[2]["content"] == "toks:2"
+    assert all(len(s["turns"]) == 4 for s in out)
+    assert all(t["eos_terminated"] and not t["cap_hit"] for s in out for t in s["turns"])
 
 
 def test_stage_b2_phase1_rights_audit_exhausts_cache_and_enforces_strict_licensing():
@@ -119,8 +330,7 @@ def test_stage_b2_phase1_corpus_prefix_matching_and_privacy_invariants():
     extraction = json.loads((STAGE_B2_DIR / "extraction-report.json").read_text())
     a2_corpus = json.loads((STAGE_A2_DIR / "corpus.json").read_text())
 
-    # Manifest digest chain integrity & Phase 2 still unauthorised.
-    assert corpus["phase"] == "phase1_cpu_corpus_ready_phase2_unauthorised"
+    # Manifest digest chain integrity.
     assert corpus["selection_sha256"] == digest(STAGE_B2_DIR / "selection.json")
     assert corpus["matching_report_sha256"] == digest(STAGE_B2_DIR / "matching-report.json")
     assert corpus["extraction_report_sha256"] == digest(STAGE_B2_DIR / "extraction-report.json")

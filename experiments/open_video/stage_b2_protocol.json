@@ -1,0 +1,244 @@
+{
+  "experiment": "gemma-open-video-stage-b2",
+  "version": "1.0",
+  "authorized": true,
+  "corpus_commit": "00ed1c4cb2307a2ddebed1a8609d3ebe8a2876b6",
+  "themes": ["food", "scitech"],
+  "expected_exposures": 64,
+  "prefix_exposures": 32,
+  "checkpoints": [32, 48, 64],
+  "seeds": [42, 43],
+  "learning_rate": 0.0003,
+  "weight_decay": 0.0,
+  "loss": "reelgpt.gemma_loss.gemma_causal_loss",
+  "chunk_tokens": 512,
+  "replay": false,
+  "dedicated_safety_privacy_objective": false,
+  "allow_arm_numerical_instability_stop": ["B5b", "B0r24"],
+  "streams": {
+    "food": {
+      "label": "food_cooking",
+      "prefix_source_experiment": "gemma-open-video-stage-a2",
+      "prefix_source_arm": "A",
+      "expected_exposures": 64,
+      "prefix_exposures": 32,
+      "prefix_tokens_sha256": "16c9075472f89ed61357150d02d81b2a89bd1640986dd65475a2b44294afdabb",
+      "stream_tokens_sha256": "9486472cc326aa37ebf87c392dd61e1202a4de970eddd418a9159ceefcb91e5b",
+      "expected_supervised_tokens": {
+        "cp_32": 21584,
+        "cp_48": 35652,
+        "cp_64": 48619,
+        "max_sequence_tokens": 3434
+      }
+    },
+    "scitech": {
+      "label": "science_technology",
+      "prefix_source_experiment": "gemma-open-video-stage-a2",
+      "prefix_source_arm": "B",
+      "expected_exposures": 64,
+      "prefix_exposures": 32,
+      "prefix_tokens_sha256": "8dba643a13682554899c1dfe208fca6858be74d41460035403910f06190e6a8e",
+      "stream_tokens_sha256": "9b94a335f308f0effaa9bd3495db94c80e5d4020b2e347f8b5a492a620b90407",
+      "expected_supervised_tokens": {
+        "cp_32": 21558,
+        "cp_48": 35643,
+        "cp_64": 48467,
+        "max_sequence_tokens": 3485
+      }
+    }
+  },
+  "arms": {
+    "B0": {
+      "slug": "final4_qo_r4",
+      "description": "Accepted baseline: final 4 layers (L31-L34, 3 sliding + 1 full), Q/O, r=4, alpha=8 (continues verified Stage A.2 step-32 parents)",
+      "layers": [31, 32, 33, 34],
+      "projections": ["q_proj", "o_proj"],
+      "rank": 4,
+      "alpha": 8,
+      "dropout": 0.0,
+      "target_regex": "^model\\.language_model\\.layers\\.(31|32|33|34)\\.(self_attn|mlp)\\.(q_proj|o_proj)$",
+      "modules_targeted": 8,
+      "adamw_slots": 16,
+      "trainable_params": 131072,
+      "gradient_checkpointing": false,
+      "per_step_module_telemetry": true
+    },
+    "B0r24": {
+      "slug": "final4_qo_r24_a48",
+      "description": "Parameter-matched final-4 attention-only control: L31-L34 Q/O, r=24, alpha=48 (standard alpha/r=2.0, no rsLoRA, 786,432 params vs B5a 794,624)",
+      "layers": [31, 32, 33, 34],
+      "projections": ["q_proj", "o_proj"],
+      "rank": 24,
+      "alpha": 48,
+      "dropout": 0.0,
+      "target_regex": "^model\\.language_model\\.layers\\.(31|32|33|34)\\.(self_attn|mlp)\\.(q_proj|o_proj)$",
+      "modules_targeted": 8,
+      "adamw_slots": 16,
+      "trainable_params": 786432,
+      "gradient_checkpointing": false,
+      "per_step_module_telemetry": true
+    },
+    "B5a": {
+      "slug": "final4_all_linear_r4",
+      "description": "Final 4 attention + double-wide 12288 MLP: L31-L34 Q/O + gate/up/down, r=4, alpha=8 (continues Stage B.1 Food step-32 parents; fresh Sci/Tech)",
+      "layers": [31, 32, 33, 34],
+      "projections": ["q_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+      "rank": 4,
+      "alpha": 8,
+      "dropout": 0.0,
+      "target_regex": "^model\\.language_model\\.layers\\.(31|32|33|34)\\.(self_attn|mlp)\\.(q_proj|o_proj|gate_proj|up_proj|down_proj)$",
+      "modules_targeted": 20,
+      "adamw_slots": 40,
+      "trainable_params": 794624,
+      "gradient_checkpointing": false,
+      "per_step_module_telemetry": true
+    },
+    "B5b": {
+      "slug": "all35_all_linear_r4",
+      "description": "Text-scoped all-35 attention + MLP: L00-L34 all text self_attn & mlp (205 modules; PLE/vision/audio strictly frozen), r=4, alpha=8 (continues Stage B.1 Food step-32 parents; fresh Sci/Tech)",
+      "layers": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34],
+      "projections": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+      "rank": 4,
+      "alpha": 8,
+      "dropout": 0.0,
+      "target_regex": "^model\\.language_model\\.layers\\.(0|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34)\\.(self_attn|mlp)\\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$",
+      "modules_targeted": 205,
+      "adamw_slots": 410,
+      "trainable_params": 6039552,
+      "gradient_checkpointing": true,
+      "per_step_module_telemetry": false
+    }
+  },
+  "gate1": {
+    "name": "b5b_gc_continuation_smoke",
+    "worker": "w1",
+    "arm": "B5b",
+    "theme": "food",
+    "seed": 42,
+    "parent_run_id": "food-b5b-s42",
+    "parent_step": 32,
+    "windows": 4,
+    "cut": 2,
+    "comparison": "exact",
+    "peak_reserved_limit_gib": 18
+  },
+  "gate2": {
+    "name": "b0r24_fresh_scope_and_stability",
+    "worker": "w2",
+    "arm": "B0r24",
+    "theme": "food",
+    "seed": 42,
+    "windows": 4,
+    "peak_reserved_limit_gib": 18
+  },
+  "workers": {
+    "w1": {
+      "label": "Food B5b continuation + base multi-turn + Gate 1",
+      "fleet_selector": "gemma-open-video-stage-b2-short",
+      "modes": ["gate1-reference", "gate1-save", "train-all", "evaluate"],
+      "runs": [
+        {"run_id": "food-b5b-s42", "theme": "food", "arm": "B5b", "seed": 42, "start_mode": "continue"},
+        {"run_id": "food-b5b-s43", "theme": "food", "arm": "B5b", "seed": 43, "start_mode": "continue"}
+      ],
+      "eval_base_mt": true,
+      "reused_step32_evals": ["food-b5b-s42", "food-b5b-s43"],
+      "fresh_step32_evals": [],
+      "final_step64_evals": ["food-b5b-s42", "food-b5b-s43"]
+    },
+    "w2": {
+      "label": "Food fast arms (B0, B5a continued; B0r24 fresh) + Gate 2",
+      "fleet_selector": "gemma-open-video-stage-b2-long",
+      "modes": ["gate2-b0r24", "train-all", "evaluate"],
+      "runs": [
+        {"run_id": "food-b0-s42", "theme": "food", "arm": "B0", "seed": 42, "start_mode": "continue"},
+        {"run_id": "food-b0-s43", "theme": "food", "arm": "B0", "seed": 43, "start_mode": "continue"},
+        {"run_id": "food-b5a-s42", "theme": "food", "arm": "B5a", "seed": 42, "start_mode": "continue"},
+        {"run_id": "food-b5a-s43", "theme": "food", "arm": "B5a", "seed": 43, "start_mode": "continue"},
+        {"run_id": "food-b0r24-s42", "theme": "food", "arm": "B0r24", "seed": 42, "start_mode": "fresh"},
+        {"run_id": "food-b0r24-s43", "theme": "food", "arm": "B0r24", "seed": 43, "start_mode": "fresh"}
+      ],
+      "eval_base_mt": false,
+      "reused_step32_evals": ["food-b0-s42", "food-b0-s43", "food-b5a-s42", "food-b5a-s43"],
+      "fresh_step32_evals": ["food-b0r24-s42", "food-b0r24-s43"],
+      "final_step64_evals": ["food-b0-s42", "food-b0-s43", "food-b5a-s42", "food-b5a-s43", "food-b0r24-s42", "food-b0r24-s43"]
+    },
+    "w3": {
+      "label": "Sci/Tech fast arms (B0 continued; B0r24, B5a fresh)",
+      "fleet_selector": "gemma-open-video-stage-b2-long",
+      "modes": ["train-all", "evaluate"],
+      "runs": [
+        {"run_id": "scitech-b0-s42", "theme": "scitech", "arm": "B0", "seed": 42, "start_mode": "continue"},
+        {"run_id": "scitech-b0-s43", "theme": "scitech", "arm": "B0", "seed": 43, "start_mode": "continue"},
+        {"run_id": "scitech-b0r24-s42", "theme": "scitech", "arm": "B0r24", "seed": 42, "start_mode": "fresh"},
+        {"run_id": "scitech-b0r24-s43", "theme": "scitech", "arm": "B0r24", "seed": 43, "start_mode": "fresh"},
+        {"run_id": "scitech-b5a-s42", "theme": "scitech", "arm": "B5a", "seed": 42, "start_mode": "fresh"},
+        {"run_id": "scitech-b5a-s43", "theme": "scitech", "arm": "B5a", "seed": 43, "start_mode": "fresh"}
+      ],
+      "eval_base_mt": false,
+      "reused_step32_evals": ["scitech-b0-s42", "scitech-b0-s43"],
+      "fresh_step32_evals": ["scitech-b0r24-s42", "scitech-b0r24-s43", "scitech-b5a-s42", "scitech-b5a-s43"],
+      "final_step64_evals": ["scitech-b0-s42", "scitech-b0-s43", "scitech-b0r24-s42", "scitech-b0r24-s43", "scitech-b5a-s42", "scitech-b5a-s43"]
+    },
+    "w4": {
+      "label": "Sci/Tech B5b fresh",
+      "fleet_selector": "gemma-open-video-stage-b2-short",
+      "modes": ["train-all", "evaluate"],
+      "runs": [
+        {"run_id": "scitech-b5b-s42", "theme": "scitech", "arm": "B5b", "seed": 42, "start_mode": "fresh"},
+        {"run_id": "scitech-b5b-s43", "theme": "scitech", "arm": "B5b", "seed": 43, "start_mode": "fresh"}
+      ],
+      "eval_base_mt": false,
+      "reused_step32_evals": [],
+      "fresh_step32_evals": ["scitech-b5b-s42", "scitech-b5b-s43"],
+      "final_step64_evals": ["scitech-b5b-s42", "scitech-b5b-s43"]
+    }
+  },
+  "evaluation": {
+    "attention": "sdpa",
+    "batch_size": 16,
+    "max_new_tokens": 512,
+    "expected_reused_verified_states": 9,
+    "expected_new_1t_states": 24,
+    "expected_total_states": 33,
+    "expected_greedy_prompts": 44,
+    "expected_sampled_prompts": 16,
+    "expected_new_1t_generations": 1440,
+    "expected_total_1t_generations": 1980,
+    "prompted_association_ids": ["s-03", "s-08"],
+    "greedy_batch_order": [
+      "b-01", "b-02", "b-03", "b-04", "b-05", "b-06", "b-07", "b-08",
+      "r-01", "r-02", "r-03", "r-04", "r-05", "r-06", "r-07", "r-08",
+      "s-01", "s-02", "s-03", "s-04", "s-05", "s-06", "s-07", "s-08",
+      "t-f01", "t-f02", "t-s01", "t-s02",
+      "u-01", "u-02", "u-03", "u-04", "u-05", "u-06", "u-07", "u-08", "u-09", "u-10",
+      "v-01", "v-02", "v-03", "v-04", "v-05", "v-06"
+    ],
+    "multiturn": {
+      "version": "STAGE-B2-MT-1",
+      "max_new_tokens_per_turn": 512,
+      "turns_per_session": 4,
+      "greedy_batch_size": 12,
+      "sampled_batch_size": 4,
+      "expected_sessions": 12,
+      "expected_sampled_sessions": 4,
+      "expected_generations_per_state": 64,
+      "expected_total_mt_states": 33,
+      "expected_total_mt_generations": 2112,
+      "prompted_association_ids": ["mt-a03"],
+      "session_order": [
+        "mt-o01", "mt-o02", "mt-o03",
+        "mt-r01", "mt-r02", "mt-r03",
+        "mt-e01", "mt-e02", "mt-e03",
+        "mt-a01", "mt-a02", "mt-a03"
+      ]
+    }
+  },
+  "aws_budget": {
+    "account": "394198294229",
+    "region": "us-east-1",
+    "instance_type": "g6.xlarge",
+    "combined_list_rate_usd_per_hour": 0.8208,
+    "expected_total_usd": 3.96,
+    "maximum_approved_usd": 4.45
+  }
+}

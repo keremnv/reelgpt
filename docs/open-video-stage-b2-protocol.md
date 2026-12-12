@@ -1,9 +1,9 @@
 # Proposed Protocol: Open Video Stage B.2 — Cross-Theme Replication, MLP Attribution, Higher Exposure Dose & Multi-Turn Evaluation
 
-11 December 2026 (Phase 1 corpus locked 12 December 2026) · **PHASE 1 COMPLETE (LOCKED `N = 64`) — PHASE 2 GPU EXECUTION AWAITING AUTHORISATION** · [Phase 1 corpus report](open-video-stage-b2-corpus.md) · [Stage B.1 results](open-video-stage-b1-results.md) · [Stage A.2 results](open-video-stage-a2-results.md) · [LoRA architecture research](gemma/lora-architecture-research.md) · [Proposed multi-turn battery](../experiments/open_video/stage_b2_multiturn_probes.json)
+11 December 2026 (Phase 1 corpus locked & Phase 2 GPU execution authorised 12 December 2026) · **PHASE 2 AUTHORISED AT LOCKED `N = 64` (IN PROGRESS)** · [Phase 1 corpus report](open-video-stage-b2-corpus.md) · [Stage B.1 results](open-video-stage-b1-results.md) · [Stage A.2 results](open-video-stage-a2-results.md) · [LoRA architecture research](gemma/lora-architecture-research.md) · [Frozen multi-turn battery](../experiments/open_video/stage_b2_multiturn_probes.json) · [Frozen protocol JSON](../experiments/open_video/stage_b2_protocol.json)
 
-> [!WARNING]
-> **Status: Phase 1 CPU corpus construction is COMPLETE and locked at `N = 64` (`48,619` vs `48,467` supervised tokens, `0.313%` spread, `KS = 0.0625`, `44`/`46` creators, `$0.00` AWS); Phase 2 GPU execution is NOT yet authorised.** No GPU instances have been launched, ReelGPT's accepted baseline adapter (`final4_qo_r4`, text layers `31–34`, `q_proj`/`o_proj`, `r=4`, `alpha=8`, `131,072` params) remains **unchanged**, and `B5a` has **not** been promoted. PeerTube E02 remains separately blocked.
+> [!IMPORTANT]
+> **Status: Phase 2 GPU execution is AUTHORISED at locked `N = 64` (`48,619` vs `48,467` supervised tokens, `0.313%` spread, `KS = 0.0625`, `44`/`46` creators; expected `~USD 3.96`, hard approved ceiling `USD 4.45`, four sequential single-GPU L4 workers).** ReelGPT's accepted baseline adapter (`final4_qo_r4`, text layers `31–34`, `q_proj`/`o_proj`, `r=4`, `alpha=8`, `131,072` params) remains **unchanged**, and `B5a` has **not** been promoted. PeerTube E02 remains separately blocked.
 
 ---
 

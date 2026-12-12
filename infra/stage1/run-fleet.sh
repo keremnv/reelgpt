@@ -86,8 +86,32 @@ case "${3:-modality}" in
     pull_light_exclude_args="--exclude='*.safetensors' --exclude='*.pt'"
     final_pull_timeout=240
     ;;
+  gemma-open-video-stage-b2-short)
+    worker_entry=infra/gemma/worker.sh
+    # Stage B.2 Workers 1 & 4 (B5b trajectories + base MT / Gate 1):
+    # 92m worker budget, 112m drain (20m headroom for ~280-430 MiB checkpoint pull),
+    # 118m guest self-shutdown, 138m absolute Fleet ValidUntil (20m capacity search).
+    export REELGPT_GUEST_MINUTES=118 REELGPT_FLEET_MINUTES=138
+    work_minutes=92
+    drain_minutes=112
+    capacity_attempts=90
+    pull_light_exclude_args="--exclude='*.safetensors' --exclude='*.pt'"
+    final_pull_timeout=240
+    ;;
+  gemma-open-video-stage-b2-long)
+    worker_entry=infra/gemma/worker.sh
+    # Stage B.2 Workers 2 & 3 (6 fast-arm trajectories + 12 MT + 8-10 1T evals):
+    # 114m worker budget, 132m drain (18m headroom for checkpoint pull),
+    # 138m guest self-shutdown, 158m absolute Fleet ValidUntil (20m capacity search).
+    export REELGPT_GUEST_MINUTES=138 REELGPT_FLEET_MINUTES=158
+    work_minutes=114
+    drain_minutes=132
+    capacity_attempts=90
+    pull_light_exclude_args="--exclude='*.safetensors' --exclude='*.pt'"
+    final_pull_timeout=240
+    ;;
   *)
-    echo 'Usage: run-fleet.sh PAYLOAD NEW_PRIVATE_RUN_DIRECTORY [modality|ami|ami-reversal|gemma|gemma-e01|gemma-followup|gemma-e02-memory|gemma-open-video-stage-a|gemma-open-video-stage-a-eval-resume|gemma-open-video-stage-a1|gemma-open-video-stage-a2|gemma-open-video-stage-b1|gemma-open-video-stage-b1-recover]' >&2
+    echo 'Usage: run-fleet.sh PAYLOAD NEW_PRIVATE_RUN_DIRECTORY [modality|ami|ami-reversal|gemma|gemma-e01|gemma-followup|gemma-e02-memory|gemma-open-video-stage-a|gemma-open-video-stage-a-eval-resume|gemma-open-video-stage-a1|gemma-open-video-stage-a2|gemma-open-video-stage-b1|gemma-open-video-stage-b1-recover|gemma-open-video-stage-b2-short|gemma-open-video-stage-b2-long]' >&2
     exit 2
     ;;
 esac

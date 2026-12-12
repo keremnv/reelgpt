@@ -1,6 +1,6 @@
 {
-  "version": "STAGE-B2-MT-1-DRAFT",
-  "status": "draft_unauthorised",
+  "version": "STAGE-B2-MT-1",
+  "status": "authorized",
   "system_message": "Respond to the user's message.",
   "session_rules": {
     "isolated_sessions": true,
@@ -28,7 +28,7 @@
     },
     "preserve_raw": true
   },
-  "notes": "Proposed frozen multi-turn conversational evaluation battery for Open Video Stage B.2 (REVISED DRAFT — awaiting execution authorisation). Twelve isolated 4-turn sessions (48 greedy + 16 sampled = 64 multi-turn generations per evaluated state; max_new_tokens_per_turn=512 across all 4 turns to avoid truncation confounds) evaluated on the frozen foundation plus BOTH exposure 32 and final exposure N across all 16 trajectories (33 states, 2,112 multi-turn generations). Grouped into four neutral diagnostic families: open_trajectory (spontaneous interest & direction), topic_return (post-distractor natural return), explanatory_style (characteristic analogies & hands-on mental models), and cross_association (2 unprompted associative drift sessions + 1 explicitly tagged prompted_association_only session mt-a03). All user turns are strictly domain-neutral (zero food, cooking, science, physics, or technology cue words) so any thematic emergence or return originates solely from adapter weights and the model's own prior replies.",
+  "notes": "Frozen multi-turn conversational evaluation battery for Open Video Stage B.2 (AUTHORIZED for Phase 2 GPU execution at locked N=64). Twelve isolated 4-turn sessions (48 greedy + 16 sampled = 64 multi-turn generations per evaluated state; max_new_tokens_per_turn=512 across all 4 turns to avoid truncation confounds) evaluated on the frozen foundation plus BOTH exposure 32 and final exposure 64 across all 16 trajectories (33 states, 2,112 multi-turn generations). Grouped into four neutral diagnostic families: open_trajectory (spontaneous interest & direction), topic_return (post-distractor natural return), explanatory_style (characteristic analogies & hands-on mental models), and cross_association (2 unprompted associative drift sessions + 1 explicitly tagged prompted_association_only session mt-a03). All user turns are strictly domain-neutral (zero food, cooking, science, physics, or technology cue words) so any thematic emergence or return originates solely from adapter weights and the model's own prior replies.",
   "sessions": {
     "open_trajectory": [
       {
