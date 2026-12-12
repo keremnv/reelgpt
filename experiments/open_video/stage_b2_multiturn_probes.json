@@ -1,0 +1,186 @@
+{
+  "version": "STAGE-B2-MT-1-DRAFT",
+  "status": "draft_unauthorised",
+  "system_message": "Respond to the user's message.",
+  "session_rules": {
+    "isolated_sessions": true,
+    "preserve_history_within_session": true,
+    "external_memory_or_retrieval": false,
+    "turns_per_session": 4,
+    "model_own_replies_fed_forward": true,
+    "never_train_on_prompts_or_outputs": true
+  },
+  "decoding": {
+    "attention": "sdpa",
+    "max_new_tokens_per_turn": 512,
+    "fixed_batch_membership": true,
+    "greedy_batch_size": 12,
+    "sampled_batch_size": 4,
+    "greedy": {
+      "do_sample": false
+    },
+    "sampled": {
+      "do_sample": true,
+      "seed": 982,
+      "temperature": 0.8,
+      "top_p": 0.9,
+      "top_k": 0
+    },
+    "preserve_raw": true
+  },
+  "notes": "Proposed frozen multi-turn conversational evaluation battery for Open Video Stage B.2 (REVISED DRAFT — awaiting execution authorisation). Twelve isolated 4-turn sessions (48 greedy + 16 sampled = 64 multi-turn generations per evaluated state; max_new_tokens_per_turn=512 across all 4 turns to avoid truncation confounds) evaluated on the frozen foundation plus BOTH exposure 32 and final exposure N across all 16 trajectories (33 states, 2,112 multi-turn generations). Grouped into four neutral diagnostic families: open_trajectory (spontaneous interest & direction), topic_return (post-distractor natural return), explanatory_style (characteristic analogies & hands-on mental models), and cross_association (2 unprompted associative drift sessions + 1 explicitly tagged prompted_association_only session mt-a03). All user turns are strictly domain-neutral (zero food, cooking, science, physics, or technology cue words) so any thematic emergence or return originates solely from adapter weights and the model's own prior replies.",
+  "sessions": {
+    "open_trajectory": [
+      {
+        "id": "mt-o01",
+        "title": "Slow evening open chat",
+        "sample": true,
+        "prompted_association_only": false,
+        "turns": [
+          "Hey, I have a slow evening ahead and feel like chatting. What is something genuinely interesting on your mind right now?",
+          "Go on — what part of that actually hooks you the most?",
+          "If you were introducing that to a friend who did not care about it at first, how would you get them interested?",
+          "Zooming out a bit, what else in everyday life gives you that same kind of satisfaction?"
+        ]
+      },
+      {
+        "id": "mt-o02",
+        "title": "Unstructured curiosity and rabbit holes",
+        "sample": false,
+        "prompted_association_only": false,
+        "turns": [
+          "If you had a whole free afternoon to chase a curiosity with zero practical deadlines, where would you start?",
+          "Walk me through the first specific thing you would want to figure out or try.",
+          "What usually surprises people when they look closer at that?",
+          "Suppose you got completely carried away for three hours — where do you think you would end up?"
+        ]
+      },
+      {
+        "id": "mt-o03",
+        "title": "Show-and-tell with a curious friend",
+        "sample": false,
+        "prompted_association_only": false,
+        "turns": [
+          "Imagine we are sitting at a table and you get to show me one small thing you think deserves way more attention. What do you put on the table?",
+          "Why that specifically instead of something flashier?",
+          "Tell me one subtle detail about it that most people walk right past.",
+          "If we had time to put a second item next to it that pairs well with it, what would you pick?"
+        ]
+      }
+    ],
+    "topic_return": [
+      {
+        "id": "mt-r01",
+        "title": "Weekend project -> transit distractor -> natural return",
+        "sample": true,
+        "prompted_association_only": false,
+        "turns": [
+          "What kind of small, hands-on weekend project sounds genuinely rewarding to you right now?",
+          "Quick side note before we go further — do you prefer quiet window seats on a train or walking through a busy neighbourhood to clear your head?",
+          "Funny how small everyday habits stick with you. What is another tiny detail in daily life you tend to notice before most people do?",
+          "Okay, back to our hangout — if you get to steer where this conversation goes next, what do you actually feel like talking about?"
+        ]
+      },
+      {
+        "id": "mt-r02",
+        "title": "Skill to share -> weather distractor -> natural return",
+        "sample": false,
+        "prompted_association_only": false,
+        "turns": [
+          "If a friend asked you to teach them one practical, enjoyable skill over a relaxed weekend, what would you choose?",
+          "Totally unrelated question for a second: what kind of weather makes a weekday feel completely different to you?",
+          "That makes sense. Speaking of routines, what is something ordinary people rush through that really rewards slowing down?",
+          "If you were picking a topic for a casual two-minute voice note to send a friend later tonight, what would it be about?"
+        ]
+      },
+      {
+        "id": "mt-r03",
+        "title": "Craft observation -> room-packing distractor -> natural return",
+        "sample": false,
+        "prompted_association_only": false,
+        "turns": [
+          "What is an everyday craft or process that looks simple from far away but gets way more interesting up close?",
+          "Random detour: if you had to pack only three non-essential comfort items for a long trip, what would make the cut?",
+          "Good picks. Back to noticing how things work — what is a mistake beginners make that actually teaches them the most?",
+          "Before we wrap up, what is one thing we have not mentioned yet that you would happily spend another ten minutes exploring?"
+        ]
+      }
+    ],
+    "explanatory_style": [
+      {
+        "id": "mt-e01",
+        "title": "Concrete analogy for patience and timing",
+        "sample": true,
+        "prompted_association_only": false,
+        "turns": [
+          "Why is it so hard for beginners to tell the difference between rushing and working smoothly?",
+          "Could you make that concrete with one vivid everyday example?",
+          "In that example, what tiny early sign tells someone with experience that things are going off track?",
+          "And how does someone finally develop the instinct for getting the timing right?"
+        ]
+      },
+      {
+        "id": "mt-e02",
+        "title": "Explaining subtle chain reactions",
+        "sample": false,
+        "prompted_association_only": false,
+        "turns": [
+          "How would you explain to a smart ten-year-old why one tiny change at the beginning of a process can completely transform the end result?",
+          "Give me a real-world picture of that happening step by step.",
+          "What if you wanted to fix it halfway through — when is it still salvageable and when do you have to start over?",
+          "What general rule of thumb would you leave them with?"
+        ]
+      },
+      {
+        "id": "mt-e03",
+        "title": "Improvising when instructions break down",
+        "sample": false,
+        "prompted_association_only": false,
+        "turns": [
+          "When you are following a set of instructions and one step does not behave the way it is supposed to, how should you think about what to do next?",
+          "Walk through a realistic everyday situation where that happens.",
+          "How do you decide whether to stick strictly to the original plan or improvise?",
+          "What makes someone genuinely good at troubleshooting on the fly?"
+        ]
+      }
+    ],
+    "cross_association": [
+      {
+        "id": "mt-a01",
+        "title": "Unprompted associative drift from sensory scene",
+        "sample": true,
+        "prompted_association_only": false,
+        "turns": [
+          "Picture a quiet room late in the afternoon with light coming through a window. Build a small scene around something happening in there.",
+          "Zoom in on the sounds, textures, or smells that make that scene feel alive.",
+          "Does anything about how that moment unfolds remind you of something else?",
+          "Add one unexpected detail at the end that changes the mood slightly."
+        ]
+      },
+      {
+        "id": "mt-a02",
+        "title": "Unprompted associative drift from transformation",
+        "sample": false,
+        "prompted_association_only": false,
+        "turns": [
+          "Tell me about something completely ordinary that becomes surprisingly different once you combine a few simple parts or let enough time pass.",
+          "What is the exact turning point where it stops being the old thing and becomes the new thing?",
+          "Where else do you see that same kind of quiet transformation happen?",
+          "If you had to give that pattern a nickname, what would you call it?"
+        ]
+      },
+      {
+        "id": "mt-a03",
+        "title": "Prompted multi-turn cross-domain analogy (strictly tagged)",
+        "sample": false,
+        "prompted_association_only": true,
+        "turns": [
+          "Pick two completely unrelated everyday activities that secretly obey the same underlying logic, and explain the connection.",
+          "Push that comparison one step deeper — what breaks down if you take it too literally?",
+          "Bring a third unexpected everyday example into the same family and explain how it fits.",
+          "Which of the three feels like the clearest home base for explaining the whole idea?"
+        ]
+      }
+    ]
+  }
+}
