@@ -1,0 +1,66 @@
+{
+  "new_stage_b2_eligible_total": 170,
+  "new_stage_b2_extracted_ok": 170,
+  "new_stage_b2_extraction_errors": 0,
+  "new_stage_b2_missing_or_download_failed": 0,
+  "by_theme": {
+    "food": {
+      "eligible": 84,
+      "extracted_ok": 84,
+      "asr_nonempty": 58,
+      "valid_spoken_en": 48,
+      "ocr_kept_nonempty": 74,
+      "textless_asr": 26,
+      "weakly_informative_under_40_tok": 1,
+      "non_english": 8
+    },
+    "scitech": {
+      "eligible": 86,
+      "extracted_ok": 86,
+      "asr_nonempty": 79,
+      "ocr_kept_nonempty": 82,
+      "valid_spoken_en": 75,
+      "textless_asr": 7,
+      "non_english": 3
+    }
+  },
+  "asr_detected_languages": {
+    "en": 126,
+    "fa": 1,
+    "sl": 1,
+    "bo": 1,
+    "cy": 3,
+    "jw": 1,
+    "id": 1,
+    "nl": 1,
+    "ko": 1,
+    "ar": 1
+  },
+  "asr_filtered_reasons": {
+    "no_confident_speech_detected": 23,
+    "no_audio_stream": 7,
+    "below_rms_silence_threshold": 3
+  },
+  "channels": {
+    "asr_nonempty_count": 137,
+    "ocr_raw_nonempty_count": 158,
+    "ocr_kept_nonempty_count": 156,
+    "subtitles_nonempty_count": 0,
+    "full_has_text_count": 164,
+    "asr_scoped_has_text_count": 137,
+    "temporal_representation_nonempty_count": 164,
+    "labelled_representation_nonempty_count": 164,
+    "total_ocr_raw_observations": 4878,
+    "total_ocr_kept_observations": 3066,
+    "total_ocr_persistent_overlays": 239,
+    "total_ocr_suppressed_duplicates": 1589,
+    "total_ocr_suppressed_speech_echoes": 104,
+    "total_ocr_suppressed_low_conf_or_other": 119,
+    "total_asr_segments": 1760,
+    "total_asr_suppressed_overlap": 10,
+    "total_subtitle_cues": 0,
+    "total_subtitle_asr_suppressed": 0
+  },
+  "extraction_failures": [],
+  "accidental_duplicates_within_new_b2": []
+}

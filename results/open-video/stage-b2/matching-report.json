@@ -1,0 +1,169 @@
+{
+  "experiment": "gemma-open-video-stage-b2",
+  "selection_seed": "reelgpt-open-video-stage-b2-v1",
+  "locked_n": 64,
+  "checkpoints": [
+    32,
+    48,
+    64
+  ],
+  "checkpoints_token_parity": {
+    "32": {
+      "food_tokens": 21584,
+      "scitech_tokens": 21558,
+      "diff_tokens": 26,
+      "rel_diff_pct": 0.121
+    },
+    "48": {
+      "food_tokens": 35652,
+      "scitech_tokens": 35643,
+      "diff_tokens": 9,
+      "rel_diff_pct": 0.025
+    },
+    "64": {
+      "food_tokens": 48619,
+      "scitech_tokens": 48467,
+      "diff_tokens": 152,
+      "rel_diff_pct": 0.313
+    }
+  },
+  "sequence_length_ks": {
+    "append_food_vs_scitech": 0.0625,
+    "total_food_vs_scitech": 0.0625
+  },
+  "paired_append_token_diff": {
+    "median_abs_diff": 6.0,
+    "mean_abs_diff": 15.62,
+    "max_abs_diff": 122
+  },
+  "language_parity": {
+    "food": {
+      "en": 64
+    },
+    "scitech": {
+      "en": 64
+    }
+  },
+  "creator_diversity": {
+    "food": 44,
+    "scitech": 46
+  },
+  "duration_s_median": {
+    "food": 215.7,
+    "scitech": 221.9
+  },
+  "duration_s_mean": {
+    "food": 305.2,
+    "scitech": 268.3
+  },
+  "subtopic_distributions": {
+    "food": {
+      "baking_and_desserts": 6,
+      "food_culture_nutrition_and_systems": 27,
+      "dishes_and_cooking_demos": 22,
+      "techniques_and_ingredients": 6,
+      "beverages_and_brewing": 3
+    },
+    "scitech": {
+      "biology_and_medicine": 16,
+      "physics_chemistry_and_systems": 23,
+      "computing_software_and_ai": 15,
+      "engineering_and_applied_tech": 5,
+      "astronomy_and_space": 5
+    }
+  },
+  "licence_distributions": {
+    "food": {
+      "CC BY 3.0": 50,
+      "CC BY 4.0": 2,
+      "CC BY-SA 4.0": 4,
+      "CC BY-SA 3.0": 3,
+      "Public domain": 2,
+      "CC0": 2,
+      "CC BY 2.0": 1
+    },
+    "scitech": {
+      "CC BY 3.0": 53,
+      "CC0": 1,
+      "CC BY 4.0": 4,
+      "CC BY-SA 3.0": 1,
+      "CC BY-SA 4.0": 5
+    }
+  },
+  "feasibility_by_n": {
+    "64": {
+      "total_n": 64,
+      "append_k": 32,
+      "checkpoints": [
+        32,
+        48,
+        64
+      ],
+      "cp_parity": {
+        "32": {
+          "food_tokens": 21584,
+          "scitech_tokens": 21558,
+          "diff_tokens": 26,
+          "rel_diff_pct": 0.121
+        },
+        "48": {
+          "food_tokens": 35652,
+          "scitech_tokens": 35643,
+          "diff_tokens": 9,
+          "rel_diff_pct": 0.025
+        },
+        "64": {
+          "food_tokens": 48619,
+          "scitech_tokens": 48467,
+          "diff_tokens": 152,
+          "rel_diff_pct": 0.313
+        }
+      },
+      "max_cp_spread_pct": 0.313,
+      "ks_append": 0.0625,
+      "ks_total": 0.0625,
+      "log_l1_sum": 0.59712,
+      "unique_creators_food": 44,
+      "unique_creators_scitech": 46,
+      "min_creators_required": 36,
+      "passes_protocol_gates": true
+    },
+    "80": {
+      "total_n": 80,
+      "append_k": 48,
+      "checkpoints": [
+        32,
+        56,
+        80
+      ],
+      "cp_parity": {
+        "32": {
+          "food_tokens": 21584,
+          "scitech_tokens": 21558,
+          "diff_tokens": 26,
+          "rel_diff_pct": 0.121
+        },
+        "56": {
+          "food_tokens": 39472,
+          "scitech_tokens": 40602,
+          "diff_tokens": -1130,
+          "rel_diff_pct": 2.822
+        },
+        "80": {
+          "food_tokens": 56327,
+          "scitech_tokens": 58710,
+          "diff_tokens": -2383,
+          "rel_diff_pct": 4.143
+        }
+      },
+      "max_cp_spread_pct": 4.143,
+      "ks_append": 0.1667,
+      "ks_total": 0.1375,
+      "log_l1_sum": 6.897006,
+      "unique_creators_food": 51,
+      "unique_creators_scitech": 53,
+      "min_creators_required": 44,
+      "passes_protocol_gates": false
+    }
+  }
+}

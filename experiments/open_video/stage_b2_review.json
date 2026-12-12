@@ -1,0 +1,1494 @@
+{
+  "date": "2026-12-12",
+  "purpose": "Item-by-item Wikimedia Commons rights and provenance audit for Open Video Stage B.2 Phase 1 (Food/Cooking vs Science/Technology expansion toward N=64 primary / N=80 stretch / N=52 floor). Completely exhausts all 501 previously unreviewed cached Stage A.2 Commons candidates (360 Food + 141 Sci/Tech) and audits newly discovered Commons candidates strictly under Wikimedia Commons versioned CC BY, CC BY-SA, CC0, or verified own-work/VideoWiki grants. Zero NC, zero ND, zero bare pending LicenseReview, zero PD-USGov-only items, and zero creator contact.",
+  "technical_bounds": {
+    "min_duration_s": 25,
+    "max_duration_s": 1500,
+    "max_file_size_mib": 280,
+    "primary_language_target": "en",
+    "excluded_licences": [
+      "NC",
+      "ND",
+      "unreviewed external imports",
+      "bare pending LicenseReview",
+      "PD-USGov/PD-NASA without worldwide grant",
+      "deletion/copyvio flagged"
+    ]
+  },
+  "cached_stage_a2_exhaustion_summary": {
+    "total_previously_unreviewed_cached": 498,
+    "cached_food_pool_unreviewed": 360,
+    "cached_scitech_pool_unreviewed": 141,
+    "cached_selected_eligible": 10,
+    "cached_classified_provisional_or_held": 488
+  },
+  "new_stage_b2_discovery_summary": {
+    "total_new_unique_pageids_screened": 3409,
+    "new_selected_eligible": 160,
+    "new_rights_cleared_not_selected_scope_or_lang": 1860,
+    "new_provisional:pd_usgov_or_unverified_pd": 491,
+    "new_provisional:unclear_provenance": 57,
+    "new_held:unsupported_licence": 28,
+    "new_provisional:bare_pending_review": 652,
+    "new_provisional:unreviewed_external": 153,
+    "new_held:forbidden_licence": 4,
+    "new_held:deletion_or_copyvio_tag": 4
+  },
+  "reused_stage_a2_unused_eligible": {
+    "food": [
+      "wm-a2-food-11-11af5691cb",
+      "wm-a2-food-45-f7e4767a73",
+      "wm-a2-food-57-27107257f6",
+      "wm-a2-food-61-1f2dfa3d64",
+      "wm-a2-food-99-3bc8f9e9cf",
+      "wm-a2b-food-56-a09b8df7f5",
+      "wm-a2b-food-57-aa0b6beac3"
+    ],
+    "scitech": [
+      "wm-a2-scitech-26-74c1e5f550",
+      "wm-a2-scitech-38-5c322b9da8",
+      "wm-a2-scitech-65-b02973a6d2",
+      "wm-a2-scitech-88-5ac464f042",
+      "wm-a2b-scitech-32-f4f8355c09",
+      "wm-a2b-scitech-35-ee86405070",
+      "wm-a2b-scitech-36-dc0af9d2dc",
+      "wm-a2b-scitech-37-c311b1e0b8",
+      "wm-a2b-scitech-38-651316850c",
+      "wm-a2b-scitech-54-0ba314c1f9"
+    ]
+  },
+  "reused_stage_a_a1_eligible": {
+    "food": [],
+    "scitech": [
+      "wm-057-74d6b3fe192f",
+      "wm-supp-15-86de587f4768",
+      "wm-supp-17-e58de4114bfa",
+      "wm-supp-18-da2b0e9d3a9d",
+      "wm-a1-12-ef5f4238dbf2",
+      "wm-a1-45-af9985d30812",
+      "wm-a1-67-33dc9f17c5dd"
+    ]
+  },
+  "eligible_new": {
+    "11351980": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Uploader own-work self-published release (CC BY 3.0, MaryvanRossen; Stage B.2 Commons expansion). On-topic English food video (Aidan McGhie's kitchen garden impact project 1 sept.ogv); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "21570353": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Uploader own-work self-published release (CC BY-SA 3.0, Produced, directed and edited by Daniel Case. Videography by; Stage B.2 Commons expansion). On-topic English food video (Use of a coffee press.ogv); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "25057860": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Uploader own-work self-published release (CC BY-SA 3.0, Paulmcdonald; Stage B.2 Commons expansion). On-topic English food video (Cracking a Parmesan Wheel-9MAR2013.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "32611605": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Uploader own-work self-published release (CC BY-SA 3.0, ArielEBarry; Stage B.2 Commons expansion). On-topic English food video (YellowCakeRecipe.ogv); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "32621805": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Uploader own-work self-published release (CC BY-SA 3.0, ArielEBarry; Stage B.2 Commons expansion). On-topic English food video (IcingRecipe.ogv); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "32621969": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Uploader own-work self-published release (CC BY-SA 3.0, ArielEBarry; Stage B.2 Commons expansion). On-topic English food video (Baking Tips 1.ogv); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "47752550": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Damn Food Waste; cached Stage A.2 pool). On-topic English food video (Damn Food Waste Zwolle.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "48138350": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Governor Earl Ray Tomblin; Stage B.2 Commons expansion). On-topic English food video (Governor Tomblin recognizes Nutrition Month and Registered Dietitian Nutritionis); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "52398173": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Uploader own-work self-published release (CC BY-SA 4.0, Ilya at Simpleshow Foundation; Stage B.2 Commons expansion). On-topic English food video (EN simpleshow foundation Sushi explainer video.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "55636741": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Sugarlands Distilling Company; Stage B.2 Commons expansion). On-topic English food video (Sugarlands Distilling Company- \"We've Got A Lot to Share\" - An Introduction.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "55637345": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, N\u00d8RTH SEA AIR; Stage B.2 Commons expansion). On-topic English food video (Laphroaig - Hollow By The Bay - Making Whisky.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "55637853": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Jordan Steffen; Stage B.2 Commons expansion). On-topic English food video (Kentucky Bourbon Trail Tour.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "55707624": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Whiskytips; Stage B.2 Commons expansion). On-topic English food video (Making malt whisky- from barley to bottle.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "56079586": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, ELIACE; Stage B.2 Commons expansion). On-topic English food video (Despommier- Future scenario- vertical farming.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "56080175": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY-SA 3.0, Oxlaey; Stage B.2 Commons expansion). On-topic English food video (The Feast \u2022 Lunchtime with the Omrani Family \u2022 Bandar Abbas \u2022 IRAN.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "56080333": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY-SA 3.0, Oxlaey; Stage B.2 Commons expansion). On-topic English food video (Food Festival \u2022 Djemaa el Fna \u2022 Rotterdam - The NETHERLANDS.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "56893330": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Dezeen; Stage B.2 Commons expansion). On-topic English food video (\"The most controversial lemon squeezer of the century\".webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "57463651": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, epSos.de; cached Stage A.2 pool). On-topic English food video (How to cook Poffertjes for fast Money..webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "58264210": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, africaricecenter; Stage B.2 Commons expansion). On-topic English food video (AfricaRice feature - Ghana celebrates first national rice festival.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "58265100": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, africaricecenter; Stage B.2 Commons expansion). On-topic English food video (AfricaRice Recipes -- Jollof rice.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "58627257": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Uploader own-work self-published release (CC BY-SA 4.0, Bd7941a; Stage B.2 Commons expansion). On-topic English food video (How to make pasta sauce.ogv); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "58846254": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, vstoehr; Stage B.2 Commons expansion). On-topic English food video (Sacred Harp Dinner on the Grounds.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "62428339": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Indigenous Community Video Collective - NE India; Stage B.2 Commons expansion). On-topic English food video (Agroecology for Local Food Security (Fifth Plenary Showreel).webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "62635708": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Uploader own-work self-published release (CC BY-SA 3.0, Ilya at Simpleshow Foundation; Stage B.2 Commons expansion). On-topic English food video (Volunteer Initiative How Do Vegans Get Protein .webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "63032307": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, COTOWORKS; Stage B.2 Commons expansion). On-topic English food video (SweetWater BC LowRYEder Launch Party.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "69809892": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Infinite Midlives; Stage B.2 Commons expansion). On-topic English food video (SDCC 2012- Anthony Bourdain On Why Jiro Is A Sushi Chef.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "69810031": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Peabody Awards; cached Stage A.2 pool). On-topic English food video (Anthony Bourdain - Parts Unknown - 2013 Peabody Award Acceptance Speech.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "70970971": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, California's Great America; Stage B.2 Commons expansion). On-topic English food video (Mrs. Claus' WinterFest Sugar Cookie Recipe.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "71106699": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Uploader own-work self-published release (CC BY-SA 3.0, Ilya at Simpleshow Foundation; Stage B.2 Commons expansion). On-topic English food video (Mysimpleshow Nutrition and Education.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "71402012": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Nahid Sultan; Stage B.2 Commons expansion). On-topic English food video (Making of Kothu Roti, Sri Lanka.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "73331630": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY-SA 3.0, madfeed.co; Stage B.2 Commons expansion). On-topic English food video (Michael Twitty- \"Southern Discomfort \u2014 Confronting Culinary Injustice\".webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "73961016": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Daily Nebraskan; Stage B.2 Commons expansion). On-topic English food video (The history of Runza with Sherry Loos Pawelko and company President Donald Evere); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "74932623": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, News21; Stage B.2 Commons expansion). On-topic English food video (Urban hydroponic farms offer sustainable water solutions.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "75154294": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, European Commission; Stage B.2 Commons expansion). On-topic English food video (EU Health and Food Safety - Audit and Non-Audit work explained.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "75359860": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Lakeland PBS; Stage B.2 Commons expansion). On-topic English food video (Bemidji Community Christmas Meal Still In Need Of Volunteers.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "75562319": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Gothamist; Stage B.2 Commons expansion). On-topic English food video (How To Dim Sum - A Beginner's Guide.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "76247694": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, SETHLUI.com; Stage B.2 Commons expansion). On-topic English food video (10 Things To Eat At Taipei's Raohe Street Night Market.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "76839808": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, MYFUNFOODIARY; Stage B.2 Commons expansion). On-topic English food video (Lin Heung Kui - Must Try Dim Sum in Hong Kong.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "77369462": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Indian Diplomacy; Stage B.2 Commons expansion). On-topic English food video (A Short History of Indian Spices.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "77375978": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Indian Diplomacy; Stage B.2 Commons expansion). On-topic English food video (Agriculture First.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "78292020": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, SETHLUI.com; Stage B.2 Commons expansion). On-topic English food video (10 Things To Eat At Jewel Changi Airport.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "78872033": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, SETHLUI.com; Stage B.2 Commons expansion). On-topic English food video (10 Things to Eat at Rot Fai Night Market in Bangkok.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "81416539": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Sacha Barraud; Stage B.2 Commons expansion). On-topic English food video ('Eating your landscape' - 'Eet jou landschap'.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "84884083": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Own-work VideoWiki English compilation (CC BY 4.0, See script and authors listed in details below.; Stage B.2 Commons expansion). On-topic English food video (En.Wikipedia-VideoWiki-Chaat.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "86510088": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Incredible India; Stage B.2 Commons expansion). On-topic English food video (The Masala Masterchef - Cuisine - India.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "86585320": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Kelli Williams; Stage B.2 Commons expansion). On-topic English food video (Eggs by Kelli Williams.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "86837942": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Great Chefs; Stage B.2 Commons expansion). On-topic English food video (Rabbit Three Ways by Thomas McEchern.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "86846515": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Great Chefs; Stage B.2 Commons expansion). On-topic English food video (GC America 217 NTSC H.264.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "86846778": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Great Chefs; Stage B.2 Commons expansion). On-topic English food video (GC America 204 NTSC H.264.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "86849790": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Honest Cooking; Stage B.2 Commons expansion). On-topic English food video (Danish Inspired Caramelized Fingerling Potatoes Recipe.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "86853097": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Washington Square News; Stage B.2 Commons expansion). On-topic English food video (Pan-fried Squashed Potatoes with Sunny Side Up Egg.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "86862044": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Great Chefs; Stage B.2 Commons expansion). On-topic English food video (Stewed Beef Shoulder Tip with Mashed Potatoes and Kohlrabi by Jorg Worther.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "86863044": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Bay Area Media Masters - BAMM!; Stage B.2 Commons expansion). On-topic English food video (The Caramelized Onion Bacon Burger.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "86867641": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Moe Kafer; Stage B.2 Commons expansion). On-topic English food video (Blue cheese & Asparagus Tart.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "86871977": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Great Chefs; Stage B.2 Commons expansion). On-topic English food video (Chartreuse of Squab with Confit Cabbage, Baby Turnips, Anna Potatoes, and Junipe); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "86873922": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Great Chefs; Stage B.2 Commons expansion). On-topic English food video (Duck Confit & Potatoes Sarladaise by Daniel Bonot.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "86882622": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Great Chefs; Stage B.2 Commons expansion). On-topic English food video (Stuffed Loin of Lamb with Smoked Bacon, Basil, and Mushroom by Ned McFadden.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "86882771": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Great Chefs; Stage B.2 Commons expansion). On-topic English food video (Crisp Napoleon of Foie Gras with Caramelized Turnip and Marinated Red Onions by ); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "86883249": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Great Chefs; Stage B.2 Commons expansion). On-topic English food video (Lamb Loin with Turnip Sauce by Raymond Tatum.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "92885197": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Seattle Public Schools TV; Stage B.2 Commons expansion). On-topic English food video (Food for Thought - Delivering meals during a global pandemic - Seattle Public Sc); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "100486980": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Roger Yates; Stage B.2 Commons expansion). On-topic English food video (What role do meat reducers play in the availability of vegan-friendly plant-base); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "103444475": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Coffee Circle; Stage B.2 Commons expansion). On-topic English food video (How to brew Coffee using the laws of physics - with the Hario Syphon Technica.we); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "106263168": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Nick Blond; Stage B.2 Commons expansion). On-topic English food video (Just Inc. Recipe Video Sample - Onigiri Rice Balls (2016).webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "106263276": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Nick Blond; Stage B.2 Commons expansion). On-topic English food video (Just Inc. Recipe Video Sample - Crunch Wrap (2016).webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "106263294": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Nick Blond; Stage B.2 Commons expansion). On-topic English food video (Just Inc. Recipe Video Sample - Portobello Banh Mi (2016).webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "106293538": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Ely; Stage B.2 Commons expansion). On-topic English food video (Ely - Quinoa Salad.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "106299188": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Rebecca Meilak; Stage B.2 Commons expansion). On-topic English food video (Waking Up to a Cup of Coffee.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "106315956": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Creative Action; Stage B.2 Commons expansion). On-topic English food video (The Pizza Crimes.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "106330381": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Jamie Deuell; Stage B.2 Commons expansion). On-topic English food video (Jamie Deuell - Meatball.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "106345690": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, BRCPS ART SQUAD; Stage B.2 Commons expansion). On-topic English food video (In 1980 The Man Ate The Pizza.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "106680901": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, n a t w i n; Stage B.2 Commons expansion). On-topic English food video (Before The Plate Official Trailer -1 8K.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "113311030": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Integrative Nutrition; Stage B.2 Commons expansion). On-topic English food video (Andrew Weil Speaks at the Institute for Integrative Nutrition.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "116481124": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Chowbus; cached Stage A.2 pool). On-topic English food video (Wentworth Seafood House's Cantonese Pork Coeng Fan.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "121084448": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, UNU-WIDER; Stage B.2 Commons expansion). On-topic English food video (PART 1 - The political economy of food price policy - an interview with Per Pins); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "128943991": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Uploader own-work self-published release (CC BY-SA 4.0, Salifu Wumpini Hussein; Stage B.2 Commons expansion). On-topic English food video (Preparing Koko (Porridge).webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "129537421": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Rooster Teeth Animation; cached Stage A.2 pool). On-topic English food video (RWBY Chibi - Ruby Makes Cookies & Cat Burglar.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "163977020": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Uploader own-work self-published release (CC BY-SA 4.0, Abdsomod; Stage B.2 Commons expansion). On-topic English food video (How to cook Tuwo.ogg); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "164402021": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Uploader own-work self-published release (CC0, Abdulazeez Taufeeq; Stage B.2 Commons expansion). On-topic English food video (Process of moimoi making.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "164402284": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Uploader own-work self-published release (CC BY-SA 4.0, Abdsomod; Stage B.2 Commons expansion). On-topic English food video (How to use bleeded Beans to make AKARA.ogg); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "164492017": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Uploader own-work self-published release (CC0, Mayejiro; Stage B.2 Commons expansion). On-topic English food video (My Banga Soup and Tomato Stew Journey.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "176436479": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Uploader own-work self-published release (CC BY-SA 4.0, Indah Sastro; cached Stage A.2 pool). On-topic English food video (Museum Tour at Monggo Chocolate Museum (2).webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "183402289": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Uploader own-work self-published release (CC0, Oliversamson1; cached Stage A.2 pool). On-topic English food video (Preparation of a traditional Ugandan dish using peeled beans and cowpeas leaves.); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "186341133": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Uploader own-work self-published release (CC BY-SA 4.0, Bigkotech; Stage B.2 Commons expansion). On-topic English food video (Preparation of Bitterleaf (onugbu) soup.ogg); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "186431391": [
+      "food",
+      [
+        "asr"
+      ],
+      "en",
+      "Uploader own-work self-published release (CC BY-SA 4.0, Uzhor; Stage B.2 Commons expansion). On-topic English food video (Video showing the processing and cooking of the Igbo meal called Ukwa.ogg); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "25527169": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, TED Worldwide Talent Search; Stage B.2 Commons expansion). On-topic English scitech video (Kees Moeliker, How a dead duck changed my life.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "30679687": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, https://www.youtube.com/user/KennedyGeometry; Stage B.2 Commons expansion). On-topic English scitech video (Volume and Area of Spheres - Flipped!.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "31149192": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Courtney Harrington; cached Stage A.2 pool). On-topic English scitech video (Using a Microscope - Work by the C3BC consortium - CC-BY-3.0.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "31620002": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Brian Bennett; Stage B.2 Commons expansion). On-topic English scitech video (Chemical Traffic Light.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "48098404": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, NCSSMDistanceEd; Stage B.2 Commons expansion). On-topic English scitech video (Boyle's Law Demonstrations.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "48465696": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, engineerguy; Stage B.2 Commons expansion). On-topic English scitech video (How a Wind Up Music Box Works.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "48465933": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, engineerguy; Stage B.2 Commons expansion). On-topic English scitech video (Plastic Injection Molding.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "49474948": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY-SA 4.0, Osmosis; Stage B.2 Commons expansion). On-topic English scitech video (Diabetes video.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "49938226": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Australian Academy of Science; Stage B.2 Commons expansion). On-topic English scitech video (Photocatalysis \u2014 from material design to engineering reactor system, Professor R); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "51582217": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY-SA 4.0, Osmosis; Stage B.2 Commons expansion). On-topic English scitech video (Huntington disease.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "52207391": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY-SA 4.0, Osmosis; Stage B.2 Commons expansion). On-topic English scitech video (Sickle cell anemia.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "52564353": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY-SA 4.0, Osmosis; Stage B.2 Commons expansion). On-topic English scitech video (Transitional Cell Carcinoma.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "54224153": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, World Economic Forum; Stage B.2 Commons expansion). On-topic English scitech video (Building with Biology - Nina Tandon.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "55346395": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, TEDx Talks; Stage B.2 Commons expansion). On-topic English scitech video (Free software, free society Richard Stallman at TEDxGeneva 2014.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "55569714": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, GitHub; Stage B.2 Commons expansion). On-topic English scitech video (Git Basics no. 4 - Quick Wins with Git.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "59402694": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Bill Hammack (engineerguy); Stage B.2 Commons expansion). On-topic English scitech video (Nerf blaster.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "61249897": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, EV West; Stage B.2 Commons expansion). On-topic English scitech video (Inside a Lithium Ion Electric Car Battery Cut Open by EV West.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "61310395": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Common Workflow Language; Stage B.2 Commons expansion). On-topic English scitech video (Common Workflow Language explained in 64 seconds.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "62041503": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, engineerguy on YouTube; Stage B.2 Commons expansion). On-topic English scitech video (The Ingenious Design of the Aluminum Beverage Can.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "62528737": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 4.0, Free Software Foundation Europe; Stage B.2 Commons expansion). On-topic English scitech video (Free Software Foundation Europe - Public Money, Public Code.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "64317669": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Programming Architecture; Stage B.2 Commons expansion). On-topic English scitech video (Programming Architecture - Genetic Algorithms - Structural Optimization Of Free ); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "64971624": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, NCSSMDistanceEd; Stage B.2 Commons expansion). On-topic English scitech video (Concentration Effect on Chemical Equilibrium (chromate and dichromate).webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "64971625": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, NCSSMDistanceEd; Stage B.2 Commons expansion). On-topic English scitech video (Temperature Effect on Chemical Equilibrium (NO and NO2).webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "64971626": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, NCSSMDistanceEd; Stage B.2 Commons expansion). On-topic English scitech video (Pressure Effect on Chemical Equilibrium (NO and NO2).webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "65988642": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, engineerguy; Stage B.2 Commons expansion). On-topic English scitech video (The Engineering of the Drinking Bird.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "69229829": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Bs Hons Chemistry; Stage B.2 Commons expansion). On-topic English scitech video (Science Amazing Experiment Lenz Law.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "69230297": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, HeloSpark; Stage B.2 Commons expansion). On-topic English scitech video (Electricity generating exercise bike build log.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "69361484": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, FuseSchool - Global Education; Stage B.2 Commons expansion). On-topic English scitech video (What are Radioactive isotopes (radionuclides) - Chemistry for All - The Fuse Sch); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "69529014": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Institute of Physics; Stage B.2 Commons expansion). On-topic English scitech video (Lifting lemon- Physics to go.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "69529498": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, NUSTEM; Stage B.2 Commons expansion). On-topic English scitech video (A-level Physics Core Practical- Capacitor Discharge.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "69529810": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, NUSTEM; Stage B.2 Commons expansion). On-topic English scitech video (A-level Physics Core Practical- Finding a value for g using a free fall method.w); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "69800900": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Heinrich-B\u00f6ll-Stiftung; Stage B.2 Commons expansion). On-topic English scitech video (A technofix for the climate- Marine geoengineering.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "69962985": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Heinrich-B\u00f6ll-Stiftung; Stage B.2 Commons expansion). On-topic English scitech video (A technofix for the climate- Land-based geoengineering (BECCS).webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "70057542": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Animations for Physics and Astronomy; Stage B.2 Commons expansion). On-topic English scitech video (Motion of Electric Charges in a Uniform Magnetic Field.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "70058766": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, ScienceAtNASA; Stage B.2 Commons expansion). On-topic English scitech video (ScienceCasts- Strong Magnetic Fields Found Inside Stars.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "70058821": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Animations for Physics and Astronomy; Stage B.2 Commons expansion). On-topic English scitech video (Uniform Magnetic Fields in a Solenoid (360 VR).webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "70082805": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, NIBIB gov; Stage B.2 Commons expansion). On-topic English scitech video (How Does an MRI Work-.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "70083116": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Luke Donforth; Stage B.2 Commons expansion). On-topic English scitech video (Measurement of the horizontal field strength, UVM Physics labs.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "70088646": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Animations for Physics and Astronomy; Stage B.2 Commons expansion). On-topic English scitech video (Polarizations of Gravity Waves.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "70088757": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Animations for Physics and Astronomy; Stage B.2 Commons expansion). On-topic English scitech video (Motion of an Electric Charge in a Magnetic Field (revised).webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "70089257": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Animations for Physics and Astronomy; Stage B.2 Commons expansion). On-topic English scitech video (Nearly Uniform Electric Fields in a Parallel Plate Capacitor (360 VR).webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "70174469": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Heinrich-B\u00f6ll-Stiftung; Stage B.2 Commons expansion). On-topic English scitech video (A technofix for the climate- Atmospheric geoengineering (Solar Radiation Managem); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "70744302": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Brad Carroll; Stage B.2 Commons expansion). On-topic English scitech video (Absorption Line Spectra.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "70744386": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Brad Carroll; Stage B.2 Commons expansion). On-topic English scitech video (Emission Line Spectra.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "70745097": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, jen foxbot; Stage B.2 Commons expansion). On-topic English scitech video (DIY Science Hacks- Fresnel Lens.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "70745170": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Carl Willis; Stage B.2 Commons expansion). On-topic English scitech video (Wall-mounted \"Plasma Sconce\" electrodeless plasma lamps.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "70746156": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, engineerguy; Stage B.2 Commons expansion). On-topic English scitech video (How an atomic clock works, and its use in the global positioning system (GPS).we); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "70746648": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, engineerguy; Stage B.2 Commons expansion). On-topic English scitech video (How a Laser Works.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "73372857": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, UniServeScienceVIDEO; Stage B.2 Commons expansion). On-topic English scitech video (PH EM AC TUTE 70038A V0501 Tesla Coil Physics How they work.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "73372978": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Animations for Physics and Astronomy; Stage B.2 Commons expansion). On-topic English scitech video (Projectile Motion in a Relief Package Drop.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "73373041": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Animations for Physics and Astronomy; Stage B.2 Commons expansion). On-topic English scitech video (Forces, Cars and Hills.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "73373119": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Animations for Physics and Astronomy; Stage B.2 Commons expansion). On-topic English scitech video (Effect of Cathode Ray Focal Spot on X-Ray Imaging.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "73373323": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Animations for Physics and Astronomy; Stage B.2 Commons expansion). On-topic English scitech video (The Physics of Driving Through a Vertical Loop.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "74447936": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, The Science Of Life; Stage B.2 Commons expansion). On-topic English scitech video (NASA Physics Grant.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "74881592": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, PLOS Collections; Stage B.2 Commons expansion). On-topic English scitech video (A Conversation with the Eisen Brothers - PLOS Biology Tenth Anniversary.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "77369657": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Indian Diplomacy; Stage B.2 Commons expansion). On-topic English scitech video (Shunya- The Beginning of Knowledge, Part I.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "78895269": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Science and Plants for Schools; Stage B.2 Commons expansion). On-topic English scitech video (Biology practical demo - How do nettles sting-.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "83052096": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, FuseSchool - Global Education; Stage B.2 Commons expansion). On-topic English scitech video (Electron Configuration of the First 20 Elements of Periodic Table - Chemistry fo); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "83052147": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, FuseSchool - Global Education; Stage B.2 Commons expansion). On-topic English scitech video (Properties of Hydrogen - Chemistry for All - FuseSchool.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "83052156": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, FuseSchool - Global Education; Stage B.2 Commons expansion). On-topic English scitech video (Energy Levels and Electron Configuration - Chemistry for All - FuseSchool.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "83052169": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, FuseSchool - Global Education; Stage B.2 Commons expansion). On-topic English scitech video (Mendeleev and the Periodic Table - Chemistry for All - The Fuse School.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "86789777": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, James McKirdy; Stage B.2 Commons expansion). On-topic English scitech video (EQ 8.4 pH of a Buffer.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "90309510": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Archaeology, University of York; Stage B.2 Commons expansion). On-topic English scitech video (ZooMS- Species identification of parchment using peptide mass finger printing.we); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "96181430": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, OpenWorm; Stage B.2 Commons expansion). On-topic English scitech video (OpenWorm building blocks- towards a virtual Petri dish DIb Z7QkmIA.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "99312237": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Welsh Government / Llywodraeth Cymru Institution:Senedd Cymr; Stage B.2 Commons expansion). On-topic English scitech video (Science in Wales - a video by the Welsh Government.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "99370264": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, HHMI BioInteractive; Stage B.2 Commons expansion). On-topic English scitech video (Biology of SARS-CoV-2 \u2013 Evolution and Mutations.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "106268532": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Luke Smith; Stage B.2 Commons expansion). On-topic English scitech video (Automating Everything in Linux with ENTR!.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "106271395": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, John Hammond; Stage B.2 Commons expansion). On-topic English scitech video (How to move FAST in the Linux Terminal.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "106273669": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Gyasi Linje; Stage B.2 Commons expansion). On-topic English scitech video (Why Programming is the Best Job in 2021.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "106305786": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Smok; Stage B.2 Commons expansion). On-topic English scitech video (Programming Paradigms 101.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "106418208": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, HelpCloud; Stage B.2 Commons expansion). On-topic English scitech video (Create an Ubuntu 20.04 Bootable USB Drive Tutorial.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "106647624": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Own-work VideoWiki English compilation (Public domain, See script and authors listed in details below.; Stage B.2 Commons expansion). On-topic English scitech video (En.Video-Western African Ebola virus epidemic.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "110932149": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Roxanne Makasdjian and Clare Major for the University of Cal; Stage B.2 Commons expansion). On-topic English scitech video (Jennifer Doudna's First Reactions to 2020 Nobel Prize Win.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "110936635": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Roxanne Makasdjian for the University of California, Berkele; Stage B.2 Commons expansion). On-topic English scitech video (A 'Nobel' Day in the life of Berkeley Professor Randy Schekman.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "110936722": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Roxanne Makasdjian for the University of California, Berkele; Stage B.2 Commons expansion). On-topic English scitech video (Nobel Winner Randy Schekman on Education, Teaching, Science.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "110936900": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Roxanne Makasdjian and Stephen McNally for the University of; cached Stage A.2 pool). On-topic English scitech video (The ethics of CRISPR gene editing with Jennifer Doudna.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "110936959": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Wonder Collaborative; Stage B.2 Commons expansion). On-topic English scitech video (Discovery Story - Genome Engineering with CRISPR-Cas9 (Doudna, Jinek, Charpentie); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "110937347": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Clare Major and Roxanne Makasdjian for the University of Cal; Stage B.2 Commons expansion). On-topic English scitech video (First Day in a Nobel Life - Jennifer Doudna.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "110989520": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY-SA 4.0, Universiteit van Nederland; Stage B.2 Commons expansion). On-topic English scitech video (Why won\u2019t antibiotics cure us anymore.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "113991826": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY-SA 4.0, University of the Netherlands; Stage B.2 Commons expansion). On-topic English scitech video (How can we explore planets beyond our solar system.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "146199843": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY-SA 4.0, KI-Campus; Stage B.2 Commons expansion). On-topic English scitech video (Generative AI explained in 2 minutes.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "149628579": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, JET Crew; cached Stage A.2 pool). On-topic English scitech video (Everyday Objects Under the Microscope.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "152524039": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Production: edeos - digital education GmbH Director, Editor,; Stage B.2 Commons expansion). On-topic English scitech video (The Oceans.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "152524419": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, edeos- digital education GmbH; Stage B.2 Commons expansion). On-topic English scitech video (STEM explains the world! Science, Technology, Engineering, Mathematics.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "152526076": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Free Software Foundation Europe; Stage B.2 Commons expansion). On-topic English scitech video (What is Free Software (Open Source, FOSS).webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ],
+    "162654454": [
+      "scitech",
+      [
+        "asr"
+      ],
+      "en",
+      "Completed LicenseReview/YouTubeReview/VimeoReview verification (CC BY 3.0, Linux Network; Stage B.2 Commons expansion). On-topic English scitech video (Kubuntu 24.10 Beta \u2013 Here's What's New.webm); full pipeline extraction with ASR-scoped training text and page copy excluded."
+    ]
+  },
+  "provisional": [
+    [
+      "36723057 38029997 48989701 52118314 52618209 54290422 54290823 54469325 54514743 57537838 70007455 71930574 88578935 89225783 104640380 132087432 146005059 165899285 165899767 165899909 165931099 165972249 186632975 187684175 194898699 194944759 196545306 199471332",
+      "Cached Stage A.2 US-government (PD-USGov/PD-NASA) or unverified PD claim without worldwide CC0/CC BY grant; provisional per project policy."
+    ],
+    [
+      "10312203 42921488 80872295 125620621 146944636 146944748 146945006 147919549 149640753 154223708 162680565 166524025 177388097 177388099 177389551 177389556 177389558 177389561 177389563 177389565 177389571 177389579 177389580 177389582 178415972 178829301 178829453 178830144 178832291 178832292 178832294 178832302 178832306 178832817 178833632 178834335 178834374 178834409 178834431 180468447 181210399 182445037 188995585 188997345 190941330 192182817",
+      "Cached Stage A.2 candidate with bare pending LicenseReview/YouTubeReview template lacking reviewer sign-off or date; provisional."
+    ],
+    [
+      "63966361 65220512 69817823 70088608 70220925 70243338 70243427 70298550 70658229 71288910 71806290 71997602 72941724 73162592 73254927 73372980 73373572 73373746 73559761 74755089 74755188 76293741 76387997 76388018 86945444 92831136 95742549 107180109 139836014 151580751 200119033",
+      "Cached Stage A.2 external YouTube/Vimeo/Flickr transfer without completed review marker; provisional."
+    ],
+    [
+      "22792186 23046863 26495189 26495190 26495195 26495197 26495201 31424074 46493435 46493446 52580905 52580929 104133880 147914175 193708832",
+      "Cached Stage A.2 item with unclear author/provenance metadata; provisional."
+    ],
+    [
+      "405482 7962265 10561682 15091058 19456077 27363917 28808390 43400033 44697448 46039179 46768137 46781498 50113290 50113430 50113592 50114303 50220457 51604967 51867936 53786345 54147440 54221308 54293704 54293804 54296787 54299006 54299549 54322279 54352023 54353054 54355506 54355611 54355762 54355846 54356590 54357617 54358380 54363609 54374424 54377468 54378272 54456370 54461930 54468700 54469734 54511929 54512020 54512329 54513500 54514292 54514325 54514931 54515251 54515703 54953193 54965350 54970576 55012867 55131839 55132455 55688644 56302476 56339766 56379893 56380857 56404119 56404504 56428836 56429023 56466073 56578211 57038818 57170049 57399512 57424993 57458914 57460932 57634867 57677640 57889133 58029169 58029170 58029174 58140368 58145395 58371116 59096815 59208574 59548485 59709424 59838063 60792959 61619609 61703051 61705021 61918011 62162150 63947286 63977150 64004402 64618126 65067416 65069902 65177882 65315486 65321059 65469216 65717636 65834007 66796607 67416219 67961946 69006804 69425267 69425513 69475401 69501215 69607400 70081036 70275334 70277994 71459899 71592735 71933226 71987083 72134799 72157657 72161809 72170769 72172671 72176685 72430453 72598211 72741843 72843213 72905526 72905760 72905769 72905791 72905839 72905866 72995234 72995427 72995450 73937676 73943995 74050982 74326039 74326350 74802097 75195147 75854967 77346307 77589721 77669327 77684640 79346163 79385783 79702350 80021296 80500542 80504330 82372240 82812902 82910093 82910188 83122331 83559316 84060704 84193445 84845154 85052792 86287289 86972901 87404753 87471001 89173545 89756177 90838487 90965754 91498527 92603114 92823474 92856731 94051441 95520581 96172695 96172815 96249720 96271433 96289425 96289728 96291532 96292248 96292794 96293048 96293089 96293221 96293464 96293662 96293774 96293867 96293973 96294132 96294970 96295490 96295694 96295815 96296527 96296529 96296753 96296804 96296963 96297056 96297218 96297285 96297422 96297423 96297675 96354780 96417100 96464954 96466955 96468160 96468178 96470732 96476228 98542108 98756548 98756586 98756604 98756626 98756637 98756682 98756736 98756890 98756927 98756996 98875195 99057936 99686809 99804071 100129973 100229008 100230201 102413959 102550966 103964772 103964924 104705236 104908143 104908337 105270192 105607382 108732101 108924224 108927922 108930092 111242945 111254690 113566951 113570132 113570950 113573057 113574927 113589687 113666115 114185777 114399166 115338358 115392490 115686595 115846709 115972266 115973351 116529385 117732318 118624621 121436090 121489051 121489092 121489249 122334961 122871615 124323582 125226804 125274385 126652343 127264383 129291525 132186780 135395799 140039663 142801299 143032323 143034508 143034646 143034669 143034688 143034702 143034714 143034739 143034744 143034793 143037608 146057614 146567851 147438207 147573500 147730253 149768415 149784809 149973617 151203517 152867548 152872917 153300213 154011258 154930911 155574634 155578625 158985622 159244773 159265517 159363320 159393857 159500036 159569952 159687239 159869178 163044725 163368711 164075426 164230058 165117037 165382473 168231848 169901036 170460820 172060588 172202822 172509689 172583431 172969113 174042911 174192758 174658358 176275082 177572226 177622063 177771159 178443741 179084833 179962360 179963691 179994761 180047372 180073447 180085594 180091036 182214458 183476493 185269248 185584111 185699493 186474123 186474158 186474455 186474500 186474535 186474692 186474898 186474988 186475076 186475181 186475307 186475351 186475385 186475416 186483908 186514946 186514991 186515045 186515051 186515136 187620423 187627006 187641360 187781182 187841613 187847036 189205688 189480067 189673156 190348925 190937809 191450276 191866465 193154740 194429920 194487728 194577300 194610036 195286328 195287172 195288796 195294790 195301335 195301632 195301732 195301989 195302961 195305691 195310586 195317153 195328579 195369196 195369409 195383673 195400974 195401013 195821526 195822159 195824050 195824157 195824576 195824700 195825178 195825210 195825676 195826057 195830069 195832197 195832527 195833277 195836793 195838873 195839130 195840466 195840777 196045959 196064622 196092886 196401026 196514825 196562497 196716891 197305246 197905290 198214113 198367498 198426344 199196050 199200944 199310396 199635491 199781911 199787141 199787324 199797056 199825367 199827197 199830041 199830366 199934815 200111536 200111559 200111570 200117232 201224815 201553746 201742894 201830156 201832548 201862328 201862568 202066325 202068092 202250472 202259585 202356365 202766292 203393891 203674968 203930645 203930698 203930791 203932112 204045182 204325637 204594372",
+      "Stage B.2 Commons discovery US-government (PD-USGov/PD-NASA) or unverified PD claim without worldwide CC0/CC BY grant; provisional."
+    ],
+    [
+      "10283815 10741064 11617653 18760547 40998653 74429755 74581003 79151118 86739275 86741877 86745540 86746662 86748640 87025839 87720619 87720653 87720868 87720909 87721137 87721776 87722788 87726707 97911841 97922325 97926474 97927245 98069958 98070164 98070512 98070779 98071125 98707101 107091706 111693343 113170943 113558714 114342676 116801745 116830175 116999577 117745282 117756942 117786662 117786688 117786703 117786761 117786781 117786795 117786831 117786867 117786876 117786952 117786953 117793792 117821412 117821529 117821581 117824882 117866827 117942852 118011969 118229638 119083207 119118361 119118763 119118785 119118863 119119006 120145124 120336499 120410763 120411348 120411936 120469789 120960864 121489796 122435939 122442400 122442868 122458306 122458437 122528707 122663270 122983076 122983119 123363349 123805802 123909551 123980836 124915205 124985715 125664807 126049058 126251218 126366023 126366663 126366876 126367777 127153421 127705976 127712924 127745680 127864233 128066259 128066269 128078159 131490541 131558291 131630273 131750974 131751011 131751104 131751134 131751160 131751166 131751182 131751446 131751457 131782609 131782654 131782727 131782732 131783090 131783099 131783120 131783316 131783334 131783377 131783520 131783550 131783672 131783699 131783710 131783843 131783932 131783979 131784182 131784280 131784296 131784350 131784389 131784442 131784473 131784532 131784569 131784605 131784648 131784738 131784800 131784823 131786469 131786774 132169337 132642182 132840542 133045270 133082814 133083132 133083849 133207684 133742512 133747347 133749068 134241853 134242187 135312912 136224923 138943115 139301091 141588097 141603557 141713894 142009178 142009601 142009668 142009669 142009683 142009713 142009816 142009919 142009942 142009977 142010050 142010064 142010128 142010210 142010221 142010226 142010264 142010314 142010352 142010363 142010426 142042499 143555068 144543671 144544682 144638871 144840158 144994522 145003053 145003262 145003278 145006549 145006708 145006718 145118864 145378620 145598676 145633910 145712494 145907222 145911347 146030901 146088595 146098211 146126466 146155748 146180111 146189041 146190291 146194942 146200098 146218322 146218383 146228321 146230228 146323413 146344454 146411864 146453489 146584102 146664292 146743054 146842566 146842603 146889189 147101345 147154372 147217317 147252604 147377223 147383494 147473235 147544970 147697554 147701076 147830001 147983790 147988092 147988146 148235840 148281991 148282033 149041551 149491560 149579861 149586640 149588719 149614806 149617285 149641065 149649992 149650858 149905398 150042636 150244998 150247432 150247702 150248403 150248540 150248634 150248692 150248701 150303886 150469619 150470470 150478600 150490790 150623463 150650844 150714597 150976124 151015568 151015569 151015611 151074882 151128095 151133220 151174246 151221920 151222470 151391581 151444886 151445442 151449352 151492594 151593681 151593682 151593687 151593688 151593689 151593691 151593692 151593707 151593714 151593718 151593720 151594223 151594226 151594231 151594237 151603948 151606146 151606433 151740123 151839743 151839999 151840095 151840794 151872767 151877286 151878311 151878821 151882914 151885128 151885330 151886247 151887257 151888238 151888378 151889106 151889294 151889321 151889607 151890473 151890838 151892672 151895027 151897639 151897654 151899148 151905850 151909885 151910707 151912067 151912546 152035235 152142787 152251774 152254321 152397899 152398096 152398123 152398158 152399611 152420176 152439686 152439712 152439887 152439902 152440250 152442557 152464695 152464749 152468442 152468530 152480965 152511454 152522269 152523464 152523605 152525704 152760121 152805880 152809024 152823419 152826943 152830543 152832042 152837883 152985670 153032460 153032567 153033323 153046506 153049043 153112851 153140559 153141591 153142845 153233431 153324095 153325955 153385153 153386921 153472742 153501777 153501840 153585982 153658240 153669522 153670727 153755799 153790501 154056366 154057957 154131169 154226118 154651924 154703362 154783906 154788941 154801092 154868583 154899059 155062959 156044422 156567963 156716151 157142100 157584726 158287186 159116926 159310430 159987931 160349739 161180880 162628192 162653972 162680938 162783816 162787267 162832804 162956592 162969941 162984247 163042346 163044901 163073510 163437867 163807841 163933352 164100182 164755321 164755748 164756119 164756465 164756662 164757166 164757304 164757356 164757394 164757542 164777109 164786516 164788232 165047956 165066979 165068041 165068211 165068229 165078607 165243803 165244045 165498082 165673693 165673761 165673841 165677682 165677954 165695340 165695987 165701984 165704375 165758893 165759659 166391289 166391756 166391791 166391933 166393399 166563125 166581969 166582841 166607411 166798464 167575863 168600288 169212904 171073229 171091276 171103668 172490460 172690691 172932768 176271764 177104261 177246128 177246505 177246722 177255755 177388098 177388101 177621558 177639678 177660393 177660656 177660886 177663754 177666473 177675325 177676022 177698018 178044916 178621864 178742861 178834574 178912485 178914422 179405534 179449687 179452602 179938194 180523746 180528906 180535972 180553447 180957421 181211316 181212898 181212941 181213024 181213307 181213574 181213927 181213965 181214430 181219010 181219768 181232954 181308887 181377221 181431117 181497848 182446381 182446734 183928678 184063086 184796203 184840524 184841568 184845224 184850749 184865254 184865834 184937862 188428057 188911597 188966324 188989012 188992606 188994857 188996881 189051859 189071170 189074952 189546009 189546030 189547318 189547694 189771750 189771838 189848119 189848205 189848362 189848505 189850380 189851071 189854505 189868898 189972386 190432932 191426618 191479860 191535743 192171236 192181989 192551655 193186035 193565097 194151812 194151996 194153031 194157604 194157615 197547673 197611249 197627088 198328091 198379625 198571340 199075324 199951222 199970200 199971135 200044780 200044783 200044784 200044792 200044793 200044797 200044803 200044808 200044810 200044811 200044813 200044816 200044824 200044826 200044828 200044830 200044834 200044840 200044847 200044854 200044874 200044888 200044893 200044904 200044906 200044907 201046159 201182206 201388568 201782209 201855875 201856048 201857368 202043378 202364210 202935765 203084341 203134175 203453689 203838289 203838327 203838510 203838658 204464281 204511694 204511797",
+      "Stage B.2 Commons discovery candidate with bare pending LicenseReview/YouTubeReview template lacking reviewer sign-off; provisional."
+    ],
+    [
+      "10293908 28606975 46045677 48555627 48998272 49520371 50900181 60322027 64410519 65080198 66593315 68082606 68408983 68499053 68512527 70082664 70089679 70089771 70105958 70220152 70300067 70302848 70572076 70623012 70658314 70732990 70745205 70777328 70970798 70970984 71288649 71406821 71465299 71997272 71997399 72035471 73130556 73529961 73560619 73560791 73672032 73844950 74248980 74294164 74425969 74427314 74918828 74918864 76038849 76200031 82291427 82783009 82783136 82806551 82806664 82808652 86837350 87506278 87955771 88073459 89104906 90087537 90091260 96028815 96028844 99361508 99955619 100388080 101299859 101330794 105138023 109352264 112428108 112443645 121898944 121899086 121899326 121899523 121899800 143150716 145480025 146709073 150467258 151947716 152143888 152157382 152157388 152157395 153187542 156847612 164094244 169075393 175164807 175907745 175907886 177099521 178442073 178443844 178444266 178704725 181866775 181871380 181871717 182966161 184657066 184657486 184659165 184659469 185343825 185358050 188364495 191990836 192824020 194028663 196768224 196777142 196781782 196781787 196784172 196788918 196796155 196800663 196801325 196806945 196814601 196852163 196864870 196872064 196914619 196925240 197062803 197292178 197292645 197326115 197379713 197416572 197471009 197650900 197868888 197974710 198266802 198470342 198725665 198750829 198750924 198756757 198884835 198984733 199444175 200122924 200268368 200859958 200860834",
+      "Stage B.2 Commons discovery external transfer lacking completed review marker; provisional."
+    ],
+    [
+      "1005205 5753676 5771018 19881600 22190420 44272715 58488681 59353573 68311657 74883068 77974772 84555675 84555937 97275111 100638565 110485931 112159934 125255750 128122989 128123022 128123046 128123128 128566431 130815420 133005263 135325378 135327531 139651290 144453993 146054947 150429022 150465991 151264433 151264969 151720927 154865054 156852514 158280560 182811150 193704413 193704688 193705287 193706026 193706194 193706802 193706806 193707061 193707259 193708157 193708498 193708661 193709081 193709128 193709206 193709766 193709967 198612730",
+      "Stage B.2 Commons discovery item with unclear provenance; provisional."
+    ]
+  ],
+  "held": [
+    [
+      "24983152 24983234 24983555 25030445 29363443 29363614 29363686 29363752 29364304 29396660 29405851 29424997 29425177 29672274 31784644 31923677 31926397 32012112 32046895 32047306 36546750 36547568 36547725 36548089 36662884 36698569 36791583 39693269 39693934 39693970 39775327 39820776 39820820 39823775 39958683",
+      "Cached Stage A.2 Alverno College student clip (prior Stage A.2 batch 2 proved 0.0 RMS silent audio tracks); held out of spoken-English cohort."
+    ],
+    [
+      "51872860 51873270 51873309",
+      "Cached Stage A.2 candidate with unsupported, non-commercial/no-derivatives, or copyvio/deletion-flagged licence; held."
+    ],
+    [
+      "60067580 63242308 63964888 65619355 65940762 66117998 66119033 66119280 74761105 76317635 76323631 76337292 86286239 113862630 113866498 113866499 113866501 113866506 113866507 113866510 113866511 113866513 113866516 113866522 113866525 113866526 113866528 113866529 113866530 113866533 114520802 114824090 114906978 121740726 128441474 130393185 130393268 130395132 130395290 130395850 130418486 130420551 130476480 130528578 130536522 130538035 130538184 130538318 130539305 130539989 130540218 130540450 130584522 130604044 130618927 130773170 130773268 130773456 130773646 130773787 130773904 130774016 130782033 141831339 142036174 142133266",
+      "Cached Stage A.2 non-English or off-topic news/political/literary item outside Stage B.2 English Food/SciTech scope; held."
+    ],
+    [
+      "52338847 80460643 90473284 103680482 111066410 113168855 113360250 113434824 113549992 115128448 115382386 116480684 150009120 150306348 157490447 157490628 157490629 178548530 179251699 197612519 199761734 201645698",
+      "Cached Stage A.2 non-English title/language item excluded from English-matched cohort; held."
+    ],
+    [
+      "19180848 22219610 22629970 22744577 24404021 24485737 26755436 29284693 29722727 30855244 30868744 30940305 31670388 34964653 36487793 36647007 38728843 41310461 42109505 46782879 46879557 47719247 47719818 48092178 48098338 48192733 48454819 48454846 48458152 48672821 48672921 48802469 48830172 49030073 50409539 50412061 51237052 51748434 52879875 52879877 52879881 53995882 54136739 54472213 56080408 56080621 56411566 56638925 56852744 57091788 58529861 58541275 58795674 59743681 60966410 60967020 61399789 61665388 62529608 62815597 63408702 63915318 64301668 64610112 65225649 65392105 65793601 66086239 66328022 67441402 69361679 69361986 69528648 69528990 69529045 69800022 70057262 70057588 70060025 70072468 70632702 70692545 70743999 70796684 71152120 72595647 72596599 73372853 73372973 73560180 75051207 75154230 75162556 75863521 75878630 76388000 76388034 77369134 77375482 77598924 78001298 78013806 78053200 78237440 81770650 81882078 83228278 86685775 86830980 87521382 87853164 89285970 89483388 89514156 89644494 89804476 90075640 91009041 91009436 91009598 91117462 93624383 93625006 93625639 93625930 93754789 93979326 94421709 98779435 99038776 100491500 100496053 101928109 104171597 105065261 106056679 106487615 108039445 109249186 112948472 113123490 113123491 113136791 114161243 114543359 115651875 115652745 115686556 115861902 116248125 116476401 116477105 117873319 119210731 122749042 122928509 123307872 124337706 129132172 135359248 141697842 144186407 144186408 144186409 144186426 144186427 144186429 144186432 144186433 144186434 144186445 144186447 144186448 144193552 146200012 146799008 147007275 147084914 147570557 148281300 148779059 148779060 148779066 149191922 149747395 149790058 150557359 151223077 151828255 158267243 159661132 161172993 162310299 162866657 163414444 163843874 163848493 164205156 164371147 164393896 176008576 177592734 178618208 179044946 179890852 179892316 179893650 179964740 179964872 179964898 179964933 179965048 179965103 179965196 179965216 179965270 179965296 179965360 179965372 179965389 179965413 180029478 180029479 180029480 181569662 181573760 182304236 184393939 185204539 192164710 196040729 196041199 197468611 197610095 198604415 199682113 201817433 203241634 203357629 204390254 204390259 204390261",
+      "Cached Stage A.2 rights-cleared item excluded as off-topic, ambient/silent B-roll, food-prop cross-theme overlap, or duplicate upload; held."
+    ],
+    [
+      "5486634 12107032 12107218 12107342 12107522 12107622 12107642 12107725 12107752 12107792 12107803 12107837 12107845 12107858 14760506 14761820 61233766 61233783 61595944 61611911 61612201 61613321 70155706 83514996 84216499 90479939 97121113 113441114 148928471 151492845 151524544 152969601 155548419 180816688 194958570 198821421",
+      "Stage B.2 Commons discovery candidate with forbidden (NC/ND), unsupported, failed-review, or deletion-flagged licence; held."
+    ]
+  ]
+}

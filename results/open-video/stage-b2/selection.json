@@ -1,0 +1,1030 @@
+{
+  "experiment": "gemma-open-video-stage-b2",
+  "selection_seed": "reelgpt-open-video-stage-b2-v1",
+  "min_spoken_tokens": 40,
+  "max_trigram_repeat": 0.65,
+  "max_per_creator": 10,
+  "min_floor_n": 52,
+  "primary_target_n": 64,
+  "stretch_target_n": 80,
+  "prefix_count_per_theme": 32,
+  "raw_append_eligible_counts": {
+    "food": 91,
+    "scitech": 103
+  },
+  "valid_append_after_hygiene_before_creator_cap": {
+    "food": 55,
+    "scitech": 91
+  },
+  "valid_total_after_creator_cap": {
+    "food": 87,
+    "scitech": 120
+  },
+  "locked_n_per_theme": 64,
+  "feasible_n64": true,
+  "feasible_n80": false,
+  "unique_selected_experiences": 128,
+  "exclusion_counts": {
+    "no_asr_speech_or_textless": 34,
+    "minimal_speech_under_40_tokens": 1,
+    "non_english_detected": 11,
+    "near_duplicate_text_jaccard_ge_0.70": 1,
+    "asr_loop_artifact": 1,
+    "creator_cap_max_10_including_prefix": 3,
+    "unselected_by_optimal_length_matching_cap": 79
+  },
+  "exclusions": [
+    {
+      "id": "wm-057-74d6b3fe192f",
+      "theme": "scitech",
+      "origin": "reused_stage_a_a1",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "outside_rights_scope"
+    },
+    {
+      "id": "wm-b2-food-02-eb28313b49",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "no_confident_speech_detected"
+    },
+    {
+      "id": "wm-b2-food-07-6508ebe3b0",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "no_confident_speech_detected"
+    },
+    {
+      "id": "wm-b2-food-13-5dcebe2c2c",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "supervised_tokens": 22,
+      "reason": "minimal_speech_under_40_tokens"
+    },
+    {
+      "id": "wm-b2-food-15-7aa3557ba3",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "language": "fa",
+      "reason": "non_english_detected"
+    },
+    {
+      "id": "wm-b2-food-17-6d356e0c72",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "language": "sl",
+      "reason": "non_english_detected"
+    },
+    {
+      "id": "wm-b2-food-18-3dd4b87f57",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "no_confident_speech_detected"
+    },
+    {
+      "id": "wm-b2-food-23-ed4836f63f",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "language": "bo",
+      "reason": "non_english_detected"
+    },
+    {
+      "id": "wm-b2-food-25-c8c9e34409",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "no_confident_speech_detected"
+    },
+    {
+      "id": "wm-b2-scitech-21-6042d6973c",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "no_audio_stream"
+    },
+    {
+      "id": "wm-b2-scitech-26-3579309c8c",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "no_confident_speech_detected"
+    },
+    {
+      "id": "wm-b2-scitech-29-01876432f2",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "no_confident_speech_detected"
+    },
+    {
+      "id": "wm-b2-scitech-30-b24c4e785c",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "language": "cy",
+      "reason": "non_english_detected"
+    },
+    {
+      "id": "wm-b2-scitech-31-f5be780af0",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "language": "cy",
+      "reason": "non_english_detected"
+    },
+    {
+      "id": "wm-b2-scitech-39-ec450815cb",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "below_rms_silence_threshold"
+    },
+    {
+      "id": "wm-b2-scitech-40-537d1b37df",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "duplicate_of": "wm-b2-scitech-34-32d9b45271",
+      "reason": "near_duplicate_text_jaccard_ge_0.70"
+    },
+    {
+      "id": "wm-b2-food-28-0a6146c230",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "no_audio_stream"
+    },
+    {
+      "id": "wm-b2-food-30-a25f1d7abd",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "language": "jw",
+      "reason": "non_english_detected"
+    },
+    {
+      "id": "wm-b2-scitech-52-1921ffa662",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "below_rms_silence_threshold"
+    },
+    {
+      "id": "wm-b2-food-33-8cafac588a",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "no_confident_speech_detected"
+    },
+    {
+      "id": "wm-b2-food-37-edff8f53a6",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "no_audio_stream"
+    },
+    {
+      "id": "wm-b2-food-38-d3a67f3ec5",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "language": "id",
+      "reason": "non_english_detected"
+    },
+    {
+      "id": "wm-b2-food-41-84895865f5",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "no_audio_stream"
+    },
+    {
+      "id": "wm-b2-food-42-794aa29c06",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "no_audio_stream"
+    },
+    {
+      "id": "wm-b2-scitech-57-ef721d7963",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "language": "cy",
+      "reason": "non_english_detected"
+    },
+    {
+      "id": "wm-b2-food-43-bf745f4c77",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "language": "nl",
+      "reason": "non_english_detected"
+    },
+    {
+      "id": "wm-b2-food-46-f447f613b5",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "language": "ko",
+      "reason": "non_english_detected"
+    },
+    {
+      "id": "wm-b2-food-50-397ebfd024",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "no_confident_speech_detected"
+    },
+    {
+      "id": "wm-b2-food-53-1f5e350abe",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "no_confident_speech_detected"
+    },
+    {
+      "id": "wm-b2-food-54-bd9c55507c",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "no_confident_speech_detected"
+    },
+    {
+      "id": "wm-b2-scitech-64-7940b01a5e",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "below_rms_silence_threshold"
+    },
+    {
+      "id": "wm-b2-scitech-65-960ea77b88",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "no_confident_speech_detected"
+    },
+    {
+      "id": "wm-b2-food-62-a648ea67d8",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "no_confident_speech_detected"
+    },
+    {
+      "id": "wm-b2-food-63-c2ef79495c",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "no_confident_speech_detected"
+    },
+    {
+      "id": "wm-b2-food-64-2757ade978",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "no_confident_speech_detected"
+    },
+    {
+      "id": "wm-b2-food-65-e7972959af",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "no_confident_speech_detected"
+    },
+    {
+      "id": "wm-b2-food-66-5885898752",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "language": "ar",
+      "reason": "non_english_detected"
+    },
+    {
+      "id": "wm-b2-food-67-1da75b4ce0",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "no_confident_speech_detected"
+    },
+    {
+      "id": "wm-b2-food-68-cf9d6f0520",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "no_confident_speech_detected"
+    },
+    {
+      "id": "wm-b2-food-70-6687500629",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "trigram_repeat_rate": 0.9503,
+      "reason": "asr_loop_artifact"
+    },
+    {
+      "id": "wm-b2-food-73-537733a2d4",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "no_audio_stream"
+    },
+    {
+      "id": "wm-b2-food-75-9870ff39f3",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "no_audio_stream"
+    },
+    {
+      "id": "wm-b2-food-77-14a85070a1",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "no_confident_speech_detected"
+    },
+    {
+      "id": "wm-b2-food-78-39bcffbcbb",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "no_confident_speech_detected"
+    },
+    {
+      "id": "wm-b2-food-79-44da4d1722",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "no_confident_speech_detected"
+    },
+    {
+      "id": "wm-b2-food-81-7cacb50487",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "no_confident_speech_detected"
+    },
+    {
+      "id": "wm-b2-food-83-b78cbb84f0",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "no_confident_speech_detected"
+    },
+    {
+      "id": "wm-b2-food-84-f1bcd8979c",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "reason": "no_asr_speech_or_textless",
+      "detail": "no_confident_speech_detected"
+    },
+    {
+      "id": "wm-a2b-scitech-35-ee86405070",
+      "theme": "scitech",
+      "origin": "reused_stage_a2",
+      "artist": "Complexity Academy",
+      "supervised_tokens": 869,
+      "reason": "creator_cap_max_10_including_prefix"
+    },
+    {
+      "id": "wm-supp-18-da2b0e9d3a9d",
+      "theme": "scitech",
+      "origin": "reused_stage_a_a1",
+      "artist": "Complexity Academy",
+      "supervised_tokens": 1046,
+      "reason": "creator_cap_max_10_including_prefix"
+    },
+    {
+      "id": "wm-a2-scitech-26-74c1e5f550",
+      "theme": "scitech",
+      "origin": "reused_stage_a2",
+      "artist": "Complexity Academy",
+      "supervised_tokens": 1150,
+      "reason": "creator_cap_max_10_including_prefix"
+    },
+    {
+      "id": "wm-b2-food-06-becb526e8a",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "artist": "ArielEBarry",
+      "supervised_tokens": 185,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-food-04-9e28bd1c43",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "artist": "ArielEBarry",
+      "supervised_tokens": 278,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-food-05-e5b97f6a3b",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "artist": "ArielEBarry",
+      "supervised_tokens": 135,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-a2-food-99-3bc8f9e9cf",
+      "theme": "food",
+      "origin": "reused_stage_a2",
+      "artist": "Chef's Roll",
+      "supervised_tokens": 258,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-food-36-5e3885f184",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "artist": "Gothamist",
+      "supervised_tokens": 520,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-food-59-fe0a6cd73e",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "artist": "Great Chefs",
+      "supervised_tokens": 1270,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-food-47-3cfbc88271",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "artist": "Great Chefs",
+      "supervised_tokens": 1295,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-food-55-e1a0526db4",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "artist": "Great Chefs",
+      "supervised_tokens": 1223,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-food-24-1419c0812a",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "artist": "Ilya at Simpleshow Foundation",
+      "supervised_tokens": 461,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-food-29-e17e30a71a",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "artist": "Ilya at Simpleshow Foundation",
+      "supervised_tokens": 279,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-a2-food-57-27107257f6",
+      "theme": "food",
+      "origin": "reused_stage_a2",
+      "artist": "Indian Diplomacy",
+      "supervised_tokens": 88,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-food-72-3bc7f10aa8",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "artist": "Integrative Nutrition",
+      "supervised_tokens": 115,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-food-69-4280959731",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "artist": "Jamie Deuell",
+      "supervised_tokens": 236,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-food-12-b37d6c9ec2",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "artist": "Jordan Steffen",
+      "supervised_tokens": 186,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-a2-food-61-1f2dfa3d64",
+      "theme": "food",
+      "origin": "reused_stage_a2",
+      "artist": "Kathy Maister",
+      "supervised_tokens": 225,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-a2-food-45-f7e4767a73",
+      "theme": "food",
+      "origin": "reused_stage_a2",
+      "artist": "Kathy Maister",
+      "supervised_tokens": 230,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-food-35-4fdc7859b9",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "artist": "Lakeland PBS",
+      "supervised_tokens": 352,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-food-01-c397b2fcaa",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "artist": "MaryvanRossen",
+      "supervised_tokens": 536,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-a2-food-11-11af5691cb",
+      "theme": "food",
+      "origin": "reused_stage_a2",
+      "artist": "Navajo People",
+      "supervised_tokens": 189,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-food-82-ae641263fa",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "artist": "Oliversamson1",
+      "supervised_tokens": 44,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-food-03-9cd3dd7b9f",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "artist": "Paulmcdonald",
+      "supervised_tokens": 71,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-food-27-e49797c267",
+      "theme": "food",
+      "origin": "new_stage_b2",
+      "artist": "Peabody Awards",
+      "supervised_tokens": 264,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-a2b-food-56-a09b8df7f5",
+      "theme": "food",
+      "origin": "reused_stage_a2",
+      "artist": "Shaai Sattar",
+      "supervised_tokens": 228,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-63-7810ec8c3c",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "Archaeology, University of York",
+      "supervised_tokens": 657,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-09-819bd85815",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "Australian Academy of Science",
+      "supervised_tokens": 2927,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-16-54f2dbcb9b",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "Bill Hammack (engineerguy)",
+      "supervised_tokens": 572,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-44-5944fec27a",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "Brad Carroll",
+      "supervised_tokens": 1041,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-04-77b74d1e50",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "Brian Bennett",
+      "supervised_tokens": 150,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-46-1264bede71",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "Carl Willis",
+      "supervised_tokens": 1002,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-78-9a270f6c3c",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "Clare Major and Roxanne Makasdjian for the University of California, Berkeley",
+      "supervised_tokens": 866,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-supp-17-e58de4114bfa",
+      "theme": "scitech",
+      "origin": "reused_stage_a_a1",
+      "artist": "Complexity Academy",
+      "supervised_tokens": 837,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-a2b-scitech-32-f4f8355c09",
+      "theme": "scitech",
+      "origin": "reused_stage_a2",
+      "artist": "Complexity Academy",
+      "supervised_tokens": 711,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-a2b-scitech-38-651316850c",
+      "theme": "scitech",
+      "origin": "reused_stage_a2",
+      "artist": "Complexity Academy",
+      "supervised_tokens": 1077,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-a2b-scitech-36-dc0af9d2dc",
+      "theme": "scitech",
+      "origin": "reused_stage_a2",
+      "artist": "Complexity Academy",
+      "supervised_tokens": 1127,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-03-c711ff48b5",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "Courtney Harrington",
+      "supervised_tokens": 838,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-a1-45-af9985d30812",
+      "theme": "scitech",
+      "origin": "reused_stage_a_a1",
+      "artist": "Daniel Mietchen",
+      "supervised_tokens": 1522,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-17-bbd5f98601",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "EV West",
+      "supervised_tokens": 661,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-85-5b9bef1973",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "Free Software Foundation Europe",
+      "supervised_tokens": 424,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-59-0a41d156ba",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "FuseSchool - Global Education",
+      "supervised_tokens": 710,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-60-f62d94001b",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "FuseSchool - Global Education",
+      "supervised_tokens": 595,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-58-332dd9dceb",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "FuseSchool - Global Education",
+      "supervised_tokens": 706,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-28-e1a519961b",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "FuseSchool - Global Education",
+      "supervised_tokens": 664,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-61-9c8c731c06",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "FuseSchool - Global Education",
+      "supervised_tokens": 722,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-15-80de6fa0c2",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "GitHub",
+      "supervised_tokens": 828,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-a2-scitech-65-b02973a6d2",
+      "theme": "scitech",
+      "origin": "reused_stage_a2",
+      "artist": "Google Chrome Developers",
+      "supervised_tokens": 1581,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-32-2d718fc022",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "Heinrich-B\u00f6ll-Stiftung",
+      "supervised_tokens": 758,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-42-559d075a8f",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "Heinrich-B\u00f6ll-Stiftung",
+      "supervised_tokens": 828,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-71-2350fd3582",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "HelpCloud",
+      "supervised_tokens": 1544,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-56-6994454f8e",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "Indian Diplomacy",
+      "supervised_tokens": 812,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-68-435a91d7a5",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "John Hammond",
+      "supervised_tokens": 3734,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-38-5e83ac4229",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "Luke Donforth",
+      "supervised_tokens": 597,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-67-6f75a9df64",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "Luke Smith",
+      "supervised_tokens": 2507,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-23-c53b562088",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "NCSSMDistanceEd",
+      "supervised_tokens": 160,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-37-e9784fad0e",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "NIBIB gov",
+      "supervised_tokens": 148,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-11-36fbff5a75",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "Osmosis",
+      "supervised_tokens": 1627,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-55-8089413dd3",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "PLOS Collections",
+      "supervised_tokens": 3217,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-83-b6deec00b3",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "Production: edeos - digital education GmbH Director, Editor, concept: Laura H\u00f6ra",
+      "supervised_tokens": 1054,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-73-41b7267fb4",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "Roxanne Makasdjian and Clare Major for the University of California, Berkeley",
+      "supervised_tokens": 2098,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-76-11eec3c7ce",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "Roxanne Makasdjian and Stephen McNally for the University of California, Berkele",
+      "supervised_tokens": 419,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-75-6daa769551",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "Roxanne Makasdjian for the University of California, Berkeley",
+      "supervised_tokens": 585,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-35-6d7daf278a",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "ScienceAtNASA",
+      "supervised_tokens": 615,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-72-ba6dc7c8eb",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "See script and authors listed in details below.",
+      "supervised_tokens": 820,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-70-8463ab6fab",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "Smok",
+      "supervised_tokens": 2191,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-01-bef1d9eee6",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "TED Worldwide Talent Search",
+      "supervised_tokens": 1068,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-14-b97189ef63",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "TEDx Talks",
+      "supervised_tokens": 2532,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-54-e90577d439",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "The Science Of Life",
+      "supervised_tokens": 1085,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-a2-scitech-88-5ac464f042",
+      "theme": "scitech",
+      "origin": "reused_stage_a2",
+      "artist": "The ScienceVerse, Video Authors: Milan Sivakumar, B.S in Biomedical Engineering",
+      "supervised_tokens": 1415,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-49-36dad9d66a",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "UniServeScienceVIDEO",
+      "supervised_tokens": 1031,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-79-8fb2da3246",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "Universiteit van Nederland",
+      "supervised_tokens": 2977,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-77-ee739557e2",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "Wonder Collaborative",
+      "supervised_tokens": 2179,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-a1-67-33dc9f17c5dd",
+      "theme": "scitech",
+      "origin": "reused_stage_a_a1",
+      "artist": "World Economic Forum",
+      "supervised_tokens": 841,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-47-11f2139fc6",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "engineerguy",
+      "supervised_tokens": 982,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-a2-scitech-38-5c322b9da8",
+      "theme": "scitech",
+      "origin": "reused_stage_a2",
+      "artist": "engineerguy",
+      "supervised_tokens": 1454,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-48-920bec7806",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "engineerguy",
+      "supervised_tokens": 991,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-06-4c9ad187ea",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "engineerguy",
+      "supervised_tokens": 1626,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-07-c5c1500314",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "engineerguy",
+      "supervised_tokens": 2030,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-19-0e5b862bd5",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "engineerguy on YouTube",
+      "supervised_tokens": 2507,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-b2-scitech-02-61f9dd99c2",
+      "theme": "scitech",
+      "origin": "new_stage_b2",
+      "artist": "https://www.youtube.com/user/KennedyGeometry",
+      "supervised_tokens": 3492,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    },
+    {
+      "id": "wm-a1-12-ef5f4238dbf2",
+      "theme": "scitech",
+      "origin": "reused_stage_a_a1",
+      "artist": "https://www.youtube.com/user/d3Vienno",
+      "supervised_tokens": 974,
+      "reason": "unselected_by_optimal_length_matching_cap"
+    }
+  ]
+}

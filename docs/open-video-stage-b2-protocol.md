@@ -1,9 +1,9 @@
 # Proposed Protocol: Open Video Stage B.2 — Cross-Theme Replication, MLP Attribution, Higher Exposure Dose & Multi-Turn Evaluation
 
-11 December 2026 · **REVISED DRAFT — AWAITING FINAL EXECUTION AUTHORISATION** · [Stage B.1 results](open-video-stage-b1-results.md) · [Stage A.2 results](open-video-stage-a2-results.md) · [LoRA architecture research](gemma/lora-architecture-research.md) · [Proposed multi-turn battery](../experiments/open_video/stage_b2_multiturn_probes.json)
+11 December 2026 (Phase 1 corpus locked 12 December 2026) · **PHASE 1 COMPLETE (LOCKED `N = 64`) — PHASE 2 GPU EXECUTION AWAITING AUTHORISATION** · [Phase 1 corpus report](open-video-stage-b2-corpus.md) · [Stage B.1 results](open-video-stage-b1-results.md) · [Stage A.2 results](open-video-stage-a2-results.md) · [LoRA architecture research](gemma/lora-architecture-research.md) · [Proposed multi-turn battery](../experiments/open_video/stage_b2_multiturn_probes.json)
 
 > [!WARNING]
-> **Status: Revised design incorporating all six protocol decisions — GPU execution and corpus acquisition are NOT yet authorised.** No GPU instances have been launched, no new corpus acquisition has begun, and ReelGPT's accepted baseline adapter (`final4_qo_r4`, text layers `31–34`, `q_proj`/`o_proj`, `r=4`, `alpha=8`, `131,072` params) remains **unchanged**. `B5a` has **not** been promoted. PeerTube E02 remains separately blocked.
+> **Status: Phase 1 CPU corpus construction is COMPLETE and locked at `N = 64` (`48,619` vs `48,467` supervised tokens, `0.313%` spread, `KS = 0.0625`, `44`/`46` creators, `$0.00` AWS); Phase 2 GPU execution is NOT yet authorised.** No GPU instances have been launched, ReelGPT's accepted baseline adapter (`final4_qo_r4`, text layers `31–34`, `q_proj`/`o_proj`, `r=4`, `alpha=8`, `131,072` params) remains **unchanged**, and `B5a` has **not** been promoted. PeerTube E02 remains separately blocked.
 
 ---
 
@@ -120,6 +120,12 @@ Two contrasting themes (**Food/Cooking** `F`, **Science/Technology** `S`) × fou
   - Cumulative supervised-token spread **`<= 3.0%`** between Food and Sci/Tech at `32`, append-midpoint (`48` or `56`), and final `N`;
   - Appended sequence-length `KS < 0.15`, `max_seq <= 4,969`, zero truncation;
   - All residual differences (duration, speech rate, creator distribution, subtopic balance) quantified in `matching-report.json`.
+
+### D. Phase 1 locked corpus outcome (`12 December 2026` — see [open-video-stage-b2-corpus.md](open-video-stage-b2-corpus.md))
+
+Exhaustive CPU-only auditing of all `498` previously unreviewed cached Stage A.2 Wikimedia Commons page IDs (`10` eligible, `120` provisional, `368` held) plus `3,409` newly screened Wikimedia Commons page IDs (`160` eligible, `1,353` provisional, `36` held rights failures) yielded **`170 / 170`** newly downloaded and full-pipeline CPU-extracted videos (`0` download/extraction failures) and **`87` valid spoken-English Food** (`32 + 55`) vs **`120` valid spoken-English Sci/Tech** (`32 + 88`) candidates under `MAX_PER_CREATOR <= 10`.
+- **Locked primary target: `N = 64` (`checkpoints = [32, 48, 64]`):** Food **`48,619`** tok (`44` creators, `max_seq = 3,434`) vs Sci/Tech **`48,467`** tok (`46` creators, `max_seq = 3,485`); spread **`0.121%`** `@32` (bit-exact immutable Stage A.2 prefixes `16c90754...` and `8dba643a...`), **`0.025%`** `@48`, **`0.313%`** `@64`; `KS = 0.0625` (`< 0.15`); median paired diff `6.0` tokens; **`2.25×`** Stage A.2 token dose.
+- **Why stretch `N = 80` was not locked:** At `N = 80`, Food's shorter appended pool forces pairing across longer Sci/Tech videos, breaching both preregistered gates (`4.143% > 3.0%` token spread and `ks_append = 0.1667 >= 0.15`). Full comparison lives in [`results/open-video/stage-b2/matching-report.json`](../results/open-video/stage-b2/matching-report.json).
 
 ---
 
@@ -299,7 +305,8 @@ Because evaluating all `33` states on full `512`-token multi-turn (`160 min`) pl
 | **Worker 2: Food Fast Arms (`B0`, `B0r24`, `B5a`) + Gate 2** | Gate 2 (`B0r24` fresh scope/stability smoke), continue `B0`/`B5a` `32→64` + fresh `B0r24` `0→64`, eval `B0r24@32` 1T + `6@64` 1T + `12` MT (`6@32` + `6@64`) | Setup `4.0m` · Gate 2 `2.5m` · Train `6` runs `3.0m` · `4` reused NLL `1.0m` · `8` new 1T `20.6m` · `12` MT `50.4m` · Ckpt pull (`~65 MiB`) `1.5m` | **`~83.0 min`** | **`~USD 1.13`** |
 | **Worker 3: Sci/Tech Fast Arms (`B0`, `B0r24`, `B5a`)** | Continue `B0` `32→64` + fresh `B0r24`/`B5a` `0→64`, eval `4` fresh `@32` 1T + `6@64` 1T + `12` MT (`6@32` + `6@64`) | Setup `4.0m` · Parity `1.0m` · Train `6` runs `3.5m` · `2` reused NLL `0.5m` · `10` new 1T `25.8m` · `12` MT `50.4m` · Ckpt pull (`~75 MiB`) `2.0m` | **`~87.2 min`** | **`~USD 1.19`** |
 | **Worker 4: Sci/Tech `B5b`** | Fresh `B5b` Sci/Tech `0→64` (`2` seeds), eval `2@32` + `2@64` 1T + `4` MT (`2@32` + `2@64`) | Setup `4.0m` · Parity `0.5m` · Train `2` fresh `B5b` `3.5m` · `4` new 1T `16.8m` · `4` MT `27.5m` · Ckpt pull (`~430 MiB`) `8.0m` | **`~60.3 min`** | **`~USD 0.82`** |
-| **Total (`N = 64`)** | **`16` trajectories · `33` 1T states (`1,980` gens) + `33` MT states (`2,112` gens)** | 4 sequential bounded workers (`work_minutes = 105–110`, `drain_minutes = 125–130`, `guest = 135`, `fleet = 155`) | **`~289 min` (`4.82 hr`)** | **`~USD 3.93`** *(expected band **`USD 3.65–4.40`**)* |
+| **Total (`N = 64`, draft `~43k` estimate)** | **`16` trajectories · `33` 1T states (`1,980` gens) + `33` MT states (`2,112` gens)** | 4 sequential bounded workers (`work_minutes = 105–110`, `drain_minutes = 125–130`, `guest = 135`, `fleet = 155`) | **`~289 min` (`4.82 hr`)** | **`~USD 3.93`** *(expected band **`USD 3.65–4.40`**)* |
+| **Finalized Phase 1 locked `N = 64` (`48.6k` actual tok/theme)** | **`+~2.0 min` training delta across `16` runs for actual `48,619` / `48,467` tokens (`+13%` above draft `~43k`)** | Worker 1 `~59.1m` (`$0.80`) · Worker 2 `~83.5m` (`$1.14`) · Worker 3 `~87.7m` (`$1.19`) · Worker 4 `~60.8m` (`$0.83`) | **`~291 min` (`4.85 hr`)** | **`~USD 3.96`** *(expected band **`USD 3.65–4.45`**)* |
 
 ### B. Stretch target: **`N = 80`** matched experiences per theme (`~54k` supervised tokens/theme)
 
@@ -332,8 +339,7 @@ Using ReelGPT's `H0–H4` behavioural ladder combined with optimisation-aware ar
 
 ---
 
-## 12. Next step (awaiting authorisation)
+## 12. Next step (Phase 1 complete; Phase 2 awaiting authorisation)
 
-All six protocol design decisions are now locked in this revised specification. Execution remains **unauthorised** until you approve:
-1. **Phase 1 (CPU-only, `$0` AWS):** Exhaustive audit of cached Wikimedia Commons candidates (`371` Food + `162` Sci/Tech) and targeted Commons API queries if needed, CPU Whisper extraction, rights/hygiene enforcement, and locking `N = 64` (or stretch `N = 80`, with mandatory stop-and-review if Food `< 52`).
-2. **Phase 2 (AWS `g6.xlarge` GPU execution):** Four sequential bounded workers (`~USD 3.93` projected at `N = 64`, `~USD 4.00` at `N = 80`), conditional on Phase 1 corpus gate and local preflight passing.
+1. **Phase 1 (CPU-only, `$0.00` AWS) — COMPLETE:** Exhausted all `498` unreviewed cached Wikimedia Commons candidates plus `3,409` newly screened Commons page IDs, downloaded and full-pipeline CPU-extracted `170 / 170` eligible videos, verified bit-exact Stage A.2 `1..32` prefix preservation, and locked **`N = 64`** (`48,619` vs `48,467` tokens, `0.313%` spread, `KS = 0.0625`, `44`/`46` creators; [open-video-stage-b2-corpus.md](open-video-stage-b2-corpus.md)).
+2. **Phase 2 (AWS `g6.xlarge` GPU execution) — AWAITING EXPLICIT AUTHORISATION:** Implement the Stage B.2 GPU payload builder and runner (`B0r24`, per-module gradient & update-norm telemetry, Gate 1 `B5b` Food `step-32` upload/continuation, Gate 2 `B0r24` fresh smoke, and `STAGE-B2-MT-1` `512`-token multi-turn evaluation at `@32` and `@64`), then execute four sequential bounded L4 workers (**`~291 min`, `~USD 3.96`** finalized estimate for locked `N = 64`).
