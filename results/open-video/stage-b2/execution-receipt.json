@@ -1,0 +1,131 @@
+{
+  "experiment": "gemma-open-video-stage-b2",
+  "aws_account": "394198294229",
+  "region": "us-east-1",
+  "instance_type": "g6.xlarge",
+  "list_rate_breakdown_usd_per_hr": {
+    "ec2_g6_xlarge_ondemand": 0.8048,
+    "ebs_100gib_gp3": 0.010959,
+    "public_ipv4": 0.005,
+    "combined_total": 0.8208
+  },
+  "approved_budget_history_usd": [
+    {
+      "stage": "initial_phase2_auth",
+      "ceiling_usd": 4.45
+    },
+    {
+      "stage": "revised_before_w3_after_w2_ip_rotation_and_512_mt_lengths",
+      "ceiling_usd": 4.9
+    },
+    {
+      "stage": "revised_before_w4_after_w3_de_crash_restart",
+      "ceiling_usd": 5.3
+    }
+  ],
+  "workers": [
+    {
+      "worker_label": "w1",
+      "status": "completed",
+      "instance_id": "i-0dd7ef45702a5af7c",
+      "instance_type": "g6.xlarge",
+      "availability_zone": "us-east-1d",
+      "ami": "ami-0b8f7c7154f9e8f8b",
+      "source_revision": "6b6532d52b12f0dee63c6e1ef3e9f244f45d2a0e",
+      "request_time_utc": "2026-12-12T08:31:41+00:00",
+      "launch_time_utc": "2026-12-12T08:31:57+00:00",
+      "cleanup_start_utc": "2026-12-12T09:34:32+00:00",
+      "deletion_time_utc": "2026-12-12T09:34:37+00:00",
+      "instance_lifetime_min": 62.58,
+      "estimated_list_cost_usd": 0.8561,
+      "verification_ok": 68,
+      "verification_total": 68,
+      "new_1t_generations": 120,
+      "mt_generations": 320,
+      "unstable_runs": []
+    },
+    {
+      "worker_label": "w2",
+      "status": "completed",
+      "instance_id": "i-05e7961dece6668ef",
+      "instance_type": "g6.xlarge",
+      "availability_zone": "us-east-1d",
+      "ami": "ami-0b8f7c7154f9e8f8b",
+      "source_revision": "6b6532d52b12f0dee63c6e1ef3e9f244f45d2a0e",
+      "request_time_utc": "2026-12-12T09:42:45+00:00",
+      "launch_time_utc": "2026-12-12T09:43:01+00:00",
+      "cleanup_start_utc": "2026-12-12T11:34:22+00:00",
+      "deletion_time_utc": "2026-12-12T11:34:24+00:00",
+      "instance_lifetime_min": 111.35,
+      "estimated_list_cost_usd": 1.5233,
+      "verification_ok": 152,
+      "verification_total": 152,
+      "new_1t_generations": 480,
+      "mt_generations": 768,
+      "unstable_runs": []
+    },
+    {
+      "worker_label": "w3a_aborted_de_crash",
+      "status": "aborted_host_de_crash_cleaned",
+      "instance_id": "i-06e02f20c735e0f26",
+      "instance_type": "g6.xlarge",
+      "availability_zone": "us-east-1d",
+      "ami": "ami-0b8f7c7154f9e8f8b",
+      "source_revision": "4bef71e052a50301403a77cc94dc9e346dd3dd8b",
+      "request_time_utc": "2026-12-12T13:48:29+00:00",
+      "launch_time_utc": "2026-12-12T13:48:44+00:00",
+      "cleanup_start_utc": "2026-12-12T14:22:14+00:00",
+      "deletion_time_utc": "2026-12-12T14:23:38+00:00",
+      "instance_lifetime_min": 33.5,
+      "estimated_list_cost_usd": 0.4583,
+      "verification_ok": null,
+      "verification_total": null,
+      "new_1t_generations": null,
+      "mt_generations": null,
+      "unstable_runs": null
+    },
+    {
+      "worker_label": "w3",
+      "status": "completed",
+      "instance_id": "i-0e37cba4abd4793da",
+      "instance_type": "g6.xlarge",
+      "availability_zone": "us-east-1d",
+      "ami": "ami-0b8f7c7154f9e8f8b",
+      "source_revision": "4bef71e052a50301403a77cc94dc9e346dd3dd8b",
+      "request_time_utc": "2026-12-12T14:29:54+00:00",
+      "launch_time_utc": "2026-12-12T14:30:10+00:00",
+      "cleanup_start_utc": "2026-12-12T16:16:16+00:00",
+      "deletion_time_utc": "2026-12-12T16:16:21+00:00",
+      "instance_lifetime_min": 106.1,
+      "estimated_list_cost_usd": 1.4514,
+      "verification_ok": 173,
+      "verification_total": 173,
+      "new_1t_generations": 600,
+      "mt_generations": 768,
+      "unstable_runs": []
+    },
+    {
+      "worker_label": "w4",
+      "status": "completed",
+      "instance_id": "i-0376a903b42c6f3ff",
+      "instance_type": "g6.xlarge",
+      "availability_zone": "us-east-1d",
+      "ami": "ami-0b8f7c7154f9e8f8b",
+      "source_revision": "4bef71e052a50301403a77cc94dc9e346dd3dd8b",
+      "request_time_utc": "2026-12-12T17:54:05+00:00",
+      "launch_time_utc": "2026-12-12T17:54:22+00:00",
+      "cleanup_start_utc": "2026-12-12T18:57:14+00:00",
+      "deletion_time_utc": "2026-12-12T18:57:17+00:00",
+      "instance_lifetime_min": 62.87,
+      "estimated_list_cost_usd": 0.86,
+      "verification_ok": 77,
+      "verification_total": 77,
+      "new_1t_generations": 240,
+      "mt_generations": 256,
+      "unstable_runs": []
+    }
+  ],
+  "total_instance_minutes": 376.4,
+  "total_instance_hours": 6.2733,
+  "total_estimated_list_cost_usd": 5.1492
+}

@@ -382,3 +382,46 @@ def test_stage_b2_phase1_corpus_prefix_matching_and_privacy_invariants():
         assert '"raw_ocr"' not in raw, json_path.name
         assert '"concat":' not in raw, json_path.name
         assert '"temporal":' not in raw, json_path.name
+        assert '"base_reply"' not in raw, json_path.name
+        assert '"state_reply"' not in raw, json_path.name
+
+
+def test_stage_b2_phase2_results_receipt_and_invariants():
+    summary_path = STAGE_B2_DIR / "summary.json"
+    receipt_path = STAGE_B2_DIR / "execution-receipt.json"
+    results_doc = Path("docs/open-video-stage-b2-results.md")
+    assert summary_path.is_file() and receipt_path.is_file() and results_doc.is_file()
+
+    summary = json.loads(summary_path.read_text())
+    receipt = json.loads(receipt_path.read_text())
+    md = results_doc.read_text()
+
+    assert summary["experiment"] == "gemma-open-video-stage-b2"
+    assert summary["gate1_verification"]["passed"] is True
+    assert summary["gate2_verification"]["passed"] is True
+    assert len(summary["states_order"]) == 33
+    assert len(summary["training_runs"]) == 16
+    assert all(r["status"] == "completed" and r["reached_step"] == 64 for r in summary["training_runs"].values())
+
+    # Exact cross-worker parity across all 4 workers and 0 unstable runs.
+    for wid, comp in summary["worker_completed"].items():
+        assert comp["unstable_runs"] == [], wid
+        for sid, pcheck in comp["parity_checks"].items():
+            assert all(v <= 1e-4 for v in pcheck.values()), (wid, sid, pcheck)
+
+    # All 33 states passed 2/2 single-turn instruction checks.
+    for sid in summary["states_order"]:
+        assert summary["states"][sid]["single_turn"]["instruction_checks"]["passed"] == 2, sid
+
+    # Verify execution receipt totals, SHA-256 verification counts, and budget adherence.
+    completed_workers = [w for w in receipt["workers"] if w["status"] == "completed"]
+    assert len(completed_workers) == 4
+    assert sum(w["verification_ok"] for w in completed_workers) == sum(w["verification_total"] for w in completed_workers) == 470
+    assert sum(w["new_1t_generations"] for w in completed_workers) == 1440
+    assert sum(w["mt_generations"] for w in completed_workers) == 2112
+    assert receipt["total_estimated_list_cost_usd"] <= 5.30
+
+    # Baseline unchanged & no premature promotion.
+    assert "final4_qo_r4" in md and "remains unchanged" in md
+    assert "neither `B5a` nor `B5b` has been promoted" in md
+

@@ -1,9 +1,9 @@
 # Proposed Protocol: Open Video Stage B.2 — Cross-Theme Replication, MLP Attribution, Higher Exposure Dose & Multi-Turn Evaluation
 
-11 December 2026 (Phase 1 corpus locked & Phase 2 GPU execution authorised 12 December 2026) · **PHASE 2 AUTHORISED AT LOCKED `N = 64` (IN PROGRESS)** · [Phase 1 corpus report](open-video-stage-b2-corpus.md) · [Stage B.1 results](open-video-stage-b1-results.md) · [Stage A.2 results](open-video-stage-a2-results.md) · [LoRA architecture research](gemma/lora-architecture-research.md) · [Frozen multi-turn battery](../experiments/open_video/stage_b2_multiturn_probes.json) · [Frozen protocol JSON](../experiments/open_video/stage_b2_protocol.json)
+11 December 2026 (Phase 1 corpus locked & Phase 2 completed 12 December 2026) · **PHASE 2 AUTHORISED AT LOCKED `N = 64` — COMPLETE** · [Stage B.2 results](open-video-stage-b2-results.md) · [Phase 1 corpus report](open-video-stage-b2-corpus.md) · [Stage B.1 results](open-video-stage-b1-results.md) · [Stage A.2 results](open-video-stage-a2-results.md) · [LoRA architecture research](gemma/lora-architecture-research.md) · [Frozen multi-turn battery](../experiments/open_video/stage_b2_multiturn_probes.json) · [Frozen protocol JSON](../experiments/open_video/stage_b2_protocol.json)
 
 > [!IMPORTANT]
-> **Status: Phase 2 GPU execution is AUTHORISED at locked `N = 64` (`48,619` vs `48,467` supervised tokens, `0.313%` spread, `KS = 0.0625`, `44`/`46` creators; expected `~USD 3.96`, hard approved ceiling `USD 4.45`, four sequential single-GPU L4 workers).** ReelGPT's accepted baseline adapter (`final4_qo_r4`, text layers `31–34`, `q_proj`/`o_proj`, `r=4`, `alpha=8`, `131,072` params) remains **unchanged**, and `B5a` has **not** been promoted. PeerTube E02 remains separately blocked.
+> **Status: Phase 2 GPU execution is COMPLETE at locked `N = 64` (`16/16` trajectories, `33` states, `4,092` generations, `$5.15` actual AWS list cost across 5 sequential hosts including 1 DE-crash restart, verified zero-resource teardown — see [open-video-stage-b2-results.md](open-video-stage-b2-results.md)).** ReelGPT's accepted baseline adapter (`final4_qo_r4`, text layers `31–34`, `q_proj`/`o_proj`, `r=4`, `alpha=8`, `131,072` params) remains **unchanged**, and `B5a` has **not** been promoted. PeerTube E02 remains separately blocked.
 
 ---
 
