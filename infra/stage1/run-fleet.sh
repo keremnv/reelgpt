@@ -196,21 +196,39 @@ test -s known_hosts
 remote="ec2-user@$(cat ip)"
 ssh_opts=(-F /dev/null -o UserKnownHostsFile=./known_hosts -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes
           -o ConnectTimeout=10 -o ServerAliveInterval=10 -o ServerAliveCountMax=2 -i worker-key)
-if [[ ${3:-modality} == gemma-* ]]; then
-  source_ip=$(curl -fsSL --max-time 10 https://checkip.amazonaws.com)
-  [[ $source_ip =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]
-  ingress=$(aws ec2 describe-security-group-rules --filters "Name=group-id,Values=$(cat group)" \
-    --query 'SecurityGroupRules[?IsEgress==`false` && IpProtocol==`tcp` && FromPort==`22` && ToPort==`22`].[SecurityGroupRuleId,CidrIpv4]' \
-    --output text)
-  [[ $ingress != *$'\n'* ]]
-  read -r rule old_cidr <<< "$ingress"
-  [[ $rule == sgr-* && $old_cidr == */32 ]]
-  if [[ $old_cidr != "$source_ip/32" ]]; then
-    jq -n --arg rule "$rule" --arg cidr "$source_ip/32" \
+selector=${3:-modality}
+ssh_sg_rule_id=
+current_ssh_cidr=
+sync_ssh_ingress() {
+  [[ $selector == gemma-* ]] || return 2
+  local source_ip ingress rule old_cidr
+  source_ip=$(curl -fsSL --max-time 10 https://checkip.amazonaws.com 2>/dev/null) || return 1
+  [[ $source_ip =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]] || return 1
+  if [[ -z $ssh_sg_rule_id ]]; then
+    ingress=$(aws ec2 describe-security-group-rules --filters "Name=group-id,Values=$(cat group)" \
+      --query 'SecurityGroupRules[?IsEgress==`false` && IpProtocol==`tcp` && FromPort==`22` && ToPort==`22`].[SecurityGroupRuleId,CidrIpv4]' \
+      --output text) || return 1
+    [[ $ingress != *$'\n'* ]] || return 1
+    read -r rule old_cidr <<< "$ingress"
+    [[ $rule == sgr-* && $old_cidr == */32 ]] || return 1
+    ssh_sg_rule_id=$rule
+    current_ssh_cidr=$old_cidr
+  fi
+  if [[ $current_ssh_cidr != "$source_ip/32" ]]; then
+    jq -n --arg rule "$ssh_sg_rule_id" --arg cidr "$source_ip/32" \
       '[{SecurityGroupRuleId:$rule,SecurityGroupRule:{IpProtocol:"tcp",FromPort:22,ToPort:22,CidrIpv4:$cidr}}]' > ssh-ingress-update.json
     aws ec2 modify-security-group-rules --group-id "$(cat group)" \
-      --security-group-rules file://ssh-ingress-update.json >/dev/null
+      --security-group-rules file://ssh-ingress-update.json >/dev/null || return 1
+    echo "[$(date -uIseconds)] Updated SSH ingress rule ($ssh_sg_rule_id): $current_ssh_cidr -> $source_ip/32" >&2
+    current_ssh_cidr="$source_ip/32"
+    return 0
   fi
+  return 2
+}
+if [[ $selector == gemma-* ]]; then
+  rc=0
+  sync_ssh_ingress || rc=$?
+  (( rc == 0 || rc == 2 ))
 fi
 ssh "${ssh_opts[@]}" "$remote" 'umask 077; mkdir reelgpt-stage1; nvidia-smi -L; systemctl is-active reelgpt-guest-deadline.timer'
 scp "${ssh_opts[@]}" source.tar.gz source-revision payload.tar.gz bundle.sha256 worker.sh "$remote:reelgpt-stage1/"
@@ -256,6 +274,7 @@ pull() {
       if ! (timeout "${final_pull_timeout}s" ssh -n "${ssh_opts[@]}" "$remote" \
               "cd reelgpt-stage1 && tar -cf - '$dir'" | tar -xf - -C collected); then
         echo "[$(date -uIseconds)] Retrying checkpoint dir: $dir"
+        sync_ssh_ingress || true
         timeout "${final_pull_timeout}s" ssh -n "${ssh_opts[@]}" "$remote" \
           "cd reelgpt-stage1 && tar -cf - '$dir'" | tar -xf - -C collected
       fi
@@ -288,16 +307,28 @@ archive_result() {
     "$(cat tag)-$phase.tar.gz" "$bundle" "s3-$phase.tar.gz" > "s3-$phase-receipt.json"
 }
 while (( $(date +%s) < drain_deadline )); do
-  if status=$(ssh "${ssh_opts[@]}" "$remote" 'cat reelgpt-stage1/status 2>/dev/null'); then
+  ssh_rc=0
+  status=$(ssh "${ssh_opts[@]}" "$remote" 'cat reelgpt-stage1/status 2>/dev/null') || ssh_rc=$?
+  if (( ssh_rc == 255 )); then
+    if sync_ssh_ingress; then
+      ssh_rc=0
+      status=$(ssh "${ssh_opts[@]}" "$remote" 'cat reelgpt-stage1/status 2>/dev/null') || ssh_rc=$?
+    fi
+  fi
+  if (( ssh_rc == 0 )); then
     ssh "${ssh_opts[@]}" "$remote" \
       'cd reelgpt-stage1 && find results -type f -print0 | sort -z | xargs -0 -r sha256sum' > collected/output.sha256
-    pull final || pull final
+    pull final || { sync_ssh_ingress || true; pull final; }
     (cd collected && sha256sum --check output.sha256 > verification.log)
     archive_result "status-$status" results worker.log output.sha256 verification.log
     cat collected/worker.log
     exit "$status"
   fi
-  pull light || true
+  if ! pull light; then
+    if sync_ssh_ingress; then
+      pull light || true
+    fi
+  fi
   if [[ $artifact_mode == s3 ]]; then
     for seed in 42 43; do
       if [[ -s collected/results/seed-$seed-verified.json && ! -s s3-seed-$seed-receipt.json ]]; then
