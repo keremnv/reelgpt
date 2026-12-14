@@ -9,7 +9,7 @@ The goal is an individual pet whose interests and conversational habits develop 
 ## Work order
 
 1. **Documentation** — Current decisions and experiments are linked above. Earlier recommendations below are historical.
-2. **Architecture experiment** — [B.3](docs/open-video-stage-b3-protocol.md) compares upper-layer MLP only against the same MLPs plus attention. Prepared locally, GPU results pending.
+2. **Architecture experiment** — [B.3](docs/open-video-stage-b3-protocol.md) compares upper-layer MLP only against the same MLPs plus attention. The first worker lost connectivity during evaluation. Capacity blocked retries. All four pairs still need complete results.
 3. **Provisional selection** — Review both seeds, conversational examples, stability, checkpoint size and execution time against B.2. Record the decision separately.
 4. **Offline pet lifecycle** — Implement create, feed, learn, chat, restart and rollback using the [store design](docs/experience-store.md). Check isolation between pets and recovery of optimiser state.
 5. **Longitudinal study** — Test mixed interests and different exposure orders over 128–256 experiences. Review conversations blind at intervals for spontaneous associations, persistence, coherence and repetition.

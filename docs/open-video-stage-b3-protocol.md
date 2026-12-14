@@ -1,6 +1,6 @@
 # Stage B.3 · Does adapting attention help the pet?
 
-14 December 2026 · Prepared for GPU execution. No B.3 outcomes yet.
+14 December 2026 · Interrupted during evaluation. No complete paired results yet.
 
 ## Decision
 
@@ -30,3 +30,11 @@ Estimates allow 12 bytes per parameter for FP32 adapter and two AdamW moments, e
 Run `python -m experiments.open_video.stage_b3` from the project environment with the private B.2 w4 payload under `.local/open-video/`. The [builder](../experiments/open_video/stage_b3.py) pins the original manifest and copies only the three inputs into each worker's source directory. Run `python -m pytest -q tests/test_open_video_stage_b3.py` with the cached tokenizer. The [shared runner](../experiments/open_video/stage_b2_run.py) validates the source again on GPU.
 
 The fleet packages Git HEAD. Use a revision containing the runner and dispatch changes. For each of food-s42, food-s43, scitech-s42 and scitech-s43, use the existing short B.2 fleet window with the corresponding private B.3 payload and a fresh run directory. Verify termination and artifact hashes per worker. Four 118-minute guest windows at the previous $0.8208/hour rate total about $6.46 of compute. Check the rate and elapsed spend before launch or retry. The approved aggregate AWS compute ceiling is $10. Keep replies, payloads and checkpoints private.
+
+## Execution log · 14 December 2026
+
+The first Sci/Tech seed 42 worker ran revision `cc8f363`. Both arms completed 64 updates. Private training reports retrieved before the connection failed showed 56.40 seconds for B5m and 58.92 seconds for B5u. Their final attention update norms were 0 and 2.134867, respectively. The worker reached evaluation, but the host lost network access and did not retrieve the required generations, final checkpoints or complete artifact checksums. Treat the training reports as provisional diagnostics only. A separate missing completion label was fixed in `1cdf135`.
+
+Six additional fleet requests obtained no instances. Both g6.xlarge and g6.2xlarge reported capacity shortages across the five eligible us-east-1 zones. After cleanup the seven attempt tags had zero instances, volumes, security groups, launch templates or keys. At $0.8048/hour, reserving the full 138-minute fleet window for the single launched worker gives a conservative compute estimate of $1.86 rounded up. Actual billing was not verified. Count this against the original $10 ceiling.
+
+Retry all four pairs sequentially with fresh run directories and the same locked payloads. Use a stable host for SSH collection. Prefer g6.xlarge. The optional `REELGPT_L4_TYPE=g6.2xlarge` uses the same GPU with a higher hourly rate. Keep the instance type constant across completed pairs. After verified collection, run `python -m experiments.open_video.stage_b3_analyze --phase blind`, record observations, then rerun with `--phase full`. The generated receipt covers completed workers only. Include interrupted attempts in the overall budget.

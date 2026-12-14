@@ -78,6 +78,7 @@ def load_all_worker_artifacts(
     stage_a2_results: Path,
     stage_b1_results: Path,
     protocol: dict,
+    base_eval_dir: Path | None = None,
 ):
     """Merge all 33 single-turn states, 33 multi-turn states, and 16 training trajectories across w1..w4."""
     reused_1t_source = {
@@ -113,8 +114,9 @@ def load_all_worker_artifacts(
                 "results_dir": res_dir,
             }
 
-        if wplan["eval_base_mt"]:
-            p_doc = read_json(ev_dir / "base-nll-parity.json")
+        if wplan["eval_base_mt"] or (base_eval_dir and wid == "w1"):
+            baseline = base_eval_dir or ev_dir
+            p_doc = read_json(baseline / "base-nll-parity.json")
             src_1t = read_json(reused_1t_source["base"])
             eval_1t["base"] = {
                 "state_id": "base",
@@ -133,8 +135,8 @@ def load_all_worker_artifacts(
                 "ami_heldout_nll": p_doc["ami_heldout_nll"],
                 "timing_s": {**src_1t["timing_s"], "b2_64_nll_s": p_doc["nll_s"]},
             }
-            eval_mt["base"] = read_json(ev_dir / "base-multiturn.json")
-            state_worker["base"] = wid
+            eval_mt["base"] = read_json(baseline / "base-multiturn.json")
+            state_worker["base"] = "b2-w1" if base_eval_dir else wid
 
         for rid in wplan["reused_step32_evals"]:
             sid = f"{rid}-step-32"
@@ -172,7 +174,7 @@ def load_all_worker_artifacts(
     # Canonical deterministic ordering of all 33 states.
     ordered_states = ["base"]
     for theme in ("food", "scitech"):
-        for arm in ("B0", "B0r24", "B5a", "B5b"):
+        for arm in protocol["arms"]:
             for seed in protocol["seeds"]:
                 for step in (32, 64):
                     sid = f"{theme}-{arm.lower()}-s{seed}-step-{step}"
@@ -626,6 +628,10 @@ def build_execution_receipt(
         "total_instance_hours": round(total_mins / 60.0, 4),
         "total_estimated_list_cost_usd": round(total_mins / 60.0 * rate, 4),
     }
+    if protocol["experiment"] == "gemma-open-video-stage-b3":
+        receipt["list_rate_breakdown_usd_per_hr"] = {receipt["instance_type"]: rate}
+        receipt["scope"] = "Compute for completed workers only. Excludes interrupted attempts."
+        receipt["approved_budget_history_usd"] = [{"stage": "B.3 compute", "ceiling_usd": 10}]
     out_path.parent.mkdir(parents=True, exist_ok=True)
     write_json(out_path, receipt)
     print(f"Wrote execution receipt -> {out_path} (total={receipt['total_instance_minutes']:.2f}m = ${receipt['total_estimated_list_cost_usd']:.4f})")
@@ -643,15 +649,18 @@ def analyze(
     private_review_dir: Path,
     *,
     phase: str = "full",
+    protocol: dict | None = None,
+    base_eval_dir: Path | None = None,
+    contrasts=ARCH_CONTRASTS,
 ):
-    protocol = read_json(PROTOCOL)
+    protocol = protocol or read_json(PROTOCOL)
     probes = read_json(PROBES)
     mt_probes = read_json(MT_PROBES)
     corpus_doc = read_json(CORPUS)
     seeds = protocol["seeds"]
 
     ordered_states, eval_1t, eval_mt, train_reports, worker_completed, state_worker = load_all_worker_artifacts(
-        worker_dirs, stage_a2_results, stage_b1_results, protocol,
+        worker_dirs, stage_a2_results, stage_b1_results, protocol, base_eval_dir,
     )
 
     prompts_meta = {
@@ -854,7 +863,7 @@ def analyze(
 
     cells = {}
     for theme in ("food", "scitech"):
-        for arm in ("B0", "B0r24", "B5a", "B5b"):
+        for arm in protocol["arms"]:
             for step in (32, 64):
                 sids = [f"{theme}-{arm.lower()}-s{s}-step-{step}" for s in seeds if f"{theme}-{arm.lower()}-s{s}-step-{step}" in state_summaries]
                 if not sids:
@@ -915,7 +924,7 @@ def analyze(
 
     # Symmetrical Double-Dissociation Index (DDI) & Food-vs-SciTech separation per architecture at @32 and @64.
     double_dissociation = {}
-    for arm in ("B0", "B0r24", "B5a", "B5b"):
+    for arm in protocol["arms"]:
         double_dissociation[arm] = {}
         for step in (32, 64):
             fc = cells.get(f"food_{arm}_step{step}")
@@ -952,7 +961,7 @@ def analyze(
 
     # Preregistered architectural contrasts per theme and checkpoint.
     arch_contrasts = {}
-    for label, a1, a2 in ARCH_CONTRASTS:
+    for label, a1, a2 in contrasts:
         arch_contrasts[label] = {}
         for theme in ("food", "scitech"):
             for step in (32, 64):
@@ -978,14 +987,17 @@ def analyze(
     write_json(private_review_dir / "paired-diffs.json", private_diffs)
     receipt = build_execution_receipt(worker_dirs, aborted_w3a_dir, protocol, receipt_out)
 
+    gates = {}
+    if "gate1" in protocol:
+        gates["gate1_verification"] = read_json(worker_dirs["w1"] / "collected/results/gate1-verification.json")
+        gates["gate2_verification"] = {
+            k: v for k, v in read_json(worker_dirs["w2"] / "collected/results/gate2-b0r24.json").items()
+            if k != "steps"
+        }
     summary = {
         "experiment": protocol["experiment"],
         "states_order": ordered_states,
-        "gate1_verification": read_json(worker_dirs["w1"] / "collected" / "results" / "gate1-verification.json"),
-        "gate2_verification": {
-            k: v for k, v in read_json(worker_dirs["w2"] / "collected" / "results" / "gate2-b0r24.json").items()
-            if k != "steps"
-        },
+        **gates,
         "worker_completed": worker_completed,
         "training_runs": runs_summary,
         "cells": cells,
@@ -1000,7 +1012,7 @@ def analyze(
     }
     public_summary_out.parent.mkdir(parents=True, exist_ok=True)
     write_json(public_summary_out, summary)
-    print(f"Wrote text-free Stage B.2 summary -> {public_summary_out} ({len(ordered_states)} states)")
+    print(f"Wrote text-free {protocol['experiment']} summary -> {public_summary_out} ({len(ordered_states)} states)")
     return summary
 
 

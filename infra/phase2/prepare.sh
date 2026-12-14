@@ -11,6 +11,12 @@ fleet_minutes=${REELGPT_FLEET_MINUTES:-235}
 [[ $(aws ec2 describe-instances --filters Name=instance-state-name,Values=pending,running,stopping,stopped --query 'length(Reservations[].Instances[])' --output text) == 0 ]]
 AZ=${REELGPT_AZ:-us-east-1d}
 vpc=$(aws ec2 describe-vpcs --filters Name=is-default,Values=true Name=state,Values=available --query 'Vpcs[0].VpcId' --output text)
+instance_type=${REELGPT_L4_TYPE:-g6.xlarge}
+case "$instance_type" in
+  g6.xlarge) price_cap=0.81 ;;
+  g6.2xlarge) price_cap=0.98 ;;
+  *) echo "Unsupported L4 worker type" >&2; exit 2 ;;
+esac
 overrides='[]'
 if [[ -n ${REELGPT_FALLBACK_AZS:-} ]]; then
   read -ra zones <<< "$AZ $REELGPT_FALLBACK_AZS"
@@ -18,14 +24,14 @@ if [[ -n ${REELGPT_FALLBACK_AZS:-} ]]; then
     [[ $zone =~ ^us-east-1[a-f]$ ]]
     candidate=$(aws ec2 describe-subnets --filters "Name=vpc-id,Values=$vpc" Name=default-for-az,Values=true "Name=availability-zone,Values=$zone" Name=map-public-ip-on-launch,Values=true --query 'Subnets[0].SubnetId' --output text)
     [[ $candidate == subnet-* ]]
-    [[ $(aws ec2 describe-instance-type-offerings --location-type availability-zone --filters Name=instance-type,Values=g6.xlarge "Name=location,Values=$zone" --query 'length(InstanceTypeOfferings)' --output text) == 1 ]]
-    overrides=$(jq --arg subnet "$candidate" '. + [{InstanceType:"g6.xlarge",SubnetId:$subnet,Priority:length}]' <<< "$overrides")
+    [[ $(aws ec2 describe-instance-type-offerings --location-type availability-zone --filters Name=instance-type,Values="$instance_type" "Name=location,Values=$zone" --query 'length(InstanceTypeOfferings)' --output text) == 1 ]]
+    overrides=$(jq --arg type "$instance_type" --arg subnet "$candidate" '. + [{InstanceType:$type,SubnetId:$subnet,Priority:length}]' <<< "$overrides")
   done
   subnet=''
 else
   subnet=$(aws ec2 describe-subnets --filters "Name=vpc-id,Values=$vpc" Name=default-for-az,Values=true "Name=availability-zone,Values=$AZ" Name=map-public-ip-on-launch,Values=true --query 'Subnets[0].SubnetId' --output text)
   [[ $subnet == subnet-* ]]
-  [[ $(aws ec2 describe-instance-type-offerings --location-type availability-zone --filters Name=instance-type,Values=g6.xlarge "Name=location,Values=$AZ" --query 'length(InstanceTypeOfferings)' --output text) == 1 ]]
+  [[ $(aws ec2 describe-instance-type-offerings --location-type availability-zone --filters Name=instance-type,Values="$instance_type" "Name=location,Values=$AZ" --query 'length(InstanceTypeOfferings)' --output text) == 1 ]]
 fi
 [[ $(aws ec2 describe-images --owners amazon --image-ids ami-0b8f7c7154f9e8f8b --query 'Images[0].[Architecture,State,RootDeviceName]' --output text) == $'x86_64\tavailable\t/dev/xvda' ]]
 gateway=$(aws ec2 describe-route-tables --filters "Name=vpc-id,Values=$vpc" Name=association.main,Values=true --query 'RouteTables[0].Routes[?DestinationCidrBlock==`0.0.0.0/0`].GatewayId | [0]' --output text)
@@ -54,9 +60,9 @@ printf 'REELGPT-HOST-ED25519 ' > /dev/console
 cat /etc/ssh/ssh_host_ed25519_key.pub > /dev/console
 printf 'REELGPT-GPU-BOOTSTRAP-OK\n' > /dev/console
 BOOT
-jq -n --arg ami ami-0b8f7c7154f9e8f8b --arg subnet "$subnet" --arg tag "$tag" --arg sg "$sg" \
+jq -n --arg type "$instance_type" --arg ami ami-0b8f7c7154f9e8f8b --arg subnet "$subnet" --arg tag "$tag" --arg sg "$sg" \
  --arg bootstrap "$(base64 -w0 bootstrap)" '{
- ImageId:$ami,InstanceType:"g6.xlarge",KeyName:$tag,UserData:$bootstrap,
+ ImageId:$ami,InstanceType:$type,KeyName:$tag,UserData:$bootstrap,
  MetadataOptions:{HttpTokens:"required",HttpPutResponseHopLimit:1},
  InstanceInitiatedShutdownBehavior:"terminate",
  BlockDeviceMappings:[{DeviceName:"/dev/xvda",Ebs:{Encrypted:true,DeleteOnTermination:true,VolumeType:"gp3",VolumeSize:60}}],
@@ -70,14 +76,14 @@ lt=$(aws ec2 create-launch-template --launch-template-name "$tag" --launch-templ
 printf '%s\n' "$lt" > launch-template
 date -u +%Y-%m-%dT%H:%M:%SZ > request-time.txt
 deadline=$(date -u -d "+$fleet_minutes minutes" '+%Y-%m-%dT%H:%M:%SZ')
-jq -n --arg deadline "$deadline" --arg lt "$lt" --arg tag "$tag" --argjson overrides "$overrides" '{
+jq -n --arg cap "$price_cap" --arg deadline "$deadline" --arg lt "$lt" --arg tag "$tag" --argjson overrides "$overrides" '{
  Type:"request",ValidUntil:$deadline,TerminateInstancesWithExpiration:true,
  TargetCapacitySpecification:{TotalTargetCapacity:1,OnDemandTargetCapacity:1,SpotTargetCapacity:0,DefaultTargetCapacityType:"on-demand"},
  LaunchTemplateConfigs:[({LaunchTemplateSpecification:{LaunchTemplateId:$lt,Version:"1"}} +
    if ($overrides|length) > 0 then {Overrides:$overrides} else {} end)],
  TagSpecifications:[{ResourceType:"fleet",Tags:[{Key:"Project",Value:"ReelGPT"},{Key:"Run",Value:$tag}]}],
  ClientToken:$tag
- } + if ($overrides|length) > 0 then {OnDemandOptions:{AllocationStrategy:"prioritized",MaxTotalPrice:"0.81"}} else {} end' > fleet-request.json
+ } + if ($overrides|length) > 0 then {OnDemandOptions:{AllocationStrategy:"prioritized",MaxTotalPrice:$cap}} else {} end' > fleet-request.json
 set +e
 aws ec2 create-fleet --cli-input-json file://fleet-request.json --dry-run > dry-run.log 2>&1
 preflight=$?
