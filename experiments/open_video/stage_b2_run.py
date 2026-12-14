@@ -569,7 +569,7 @@ def run_trajectory(base, base_frozen, payload, out, manifest, run_spec, encoded_
     examples = encoded_streams[theme]
     prefix_n = protocol["prefix_exposures"]
     exposure_order = manifest["streams"][theme]["exposure_order"]
-    canonical_id = f"open-video-stage-b2-{run_id}"
+    canonical_id = f"{protocol['experiment'].removeprefix('gemma-')}-{run_id}"
     detailed_telemetry = bool(arm_spec["per_step_module_telemetry"])
 
     print(
@@ -1185,7 +1185,7 @@ def run_evaluate(base, processor, payload, out, manifest, encoded_streams, food_
         start_mode = run_spec["start_mode"]
         arm_spec = protocol["arms"][arm]
         examples = encoded_streams[theme]
-        canonical_id = f"open-video-stage-b2-{run_id}"
+        canonical_id = f"{protocol['experiment'].removeprefix('gemma-')}-{run_id}"
         run_report = read_json(out / f"{run_id}.json")
 
         if run_report["status"] != "completed":
@@ -1333,7 +1333,11 @@ def run(mode, model_dir, payload, output):
     if not torch.cuda.is_bf16_supported(including_emulation=False):
         raise ValueError("Worker GPU does not support native BF16")
     processor = AutoProcessor.from_pretrained(model_dir, local_files_only=True, trust_remote_code=False)
-    manifest, encoded_streams, food_ret, scitech_ret, heldout, held_examples = validate_inputs(
+    validator = validate_inputs
+    if read_json(payload / "manifest.json")["experiment"] == "gemma-open-video-stage-b3":
+        from experiments.open_video.stage_b3 import validate_b3
+        validator = validate_b3
+    manifest, encoded_streams, food_ret, scitech_ret, heldout, held_examples = validator(
         payload, processor.tokenizer,
     )
     if verify_metadata(model_dir) != manifest["model_context"]:
@@ -1348,10 +1352,10 @@ def run(mode, model_dir, payload, output):
         run_gate2_b0r24(base, payload, output, manifest, encoded_streams)
     elif mode == "train-all":
         base_frozen = frozen_digest(base)
-        if manifest["worker_id"] == manifest["protocol"]["gate1"]["worker"]:
+        if manifest["worker_id"] == manifest["protocol"].get("gate1", {}).get("worker"):
             base, base_frozen = run_gate1_mode(base, "gate1-resume", payload, output, manifest, encoded_streams)
             verify_gate1(output, manifest["protocol"])
-        elif manifest["worker_id"] == manifest["protocol"]["gate2"]["worker"]:
+        elif manifest["worker_id"] == manifest["protocol"].get("gate2", {}).get("worker"):
             g2_doc = read_json(output / "gate2-b0r24.json")
             if not g2_doc.get("passed"):
                 raise ValueError("Gate 2 B0r24 did not pass before train-all")
@@ -1379,7 +1383,7 @@ def main():
     modes = manifest["worker_plan"]["modes"]
     env = dict(os.environ, CUBLAS_WORKSPACE_CONFIG=":4096:8")
     for mode in modes:
-        print(f"Starting Stage B.2 [{worker_id}] {mode}", flush=True)
+        print(f"Starting {manifest['experiment']} [{worker_id}] {mode}", flush=True)
         with (args.output / f"{mode}.log").open("w") as log:
             subprocess.run(
                 [sys.executable, "-m", __spec__.name, str(args.model_dir), str(args.payload),

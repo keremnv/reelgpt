@@ -1,10 +1,30 @@
-# ReelGPT Handover
+# ReelGPT handover
+
+## Current state · 14 December 2026
+
+The goal is an individual pet whose interests and conversational habits develop through its owner's media. [Decision 0003](docs/decisions/0003-open-ended-learning.md#accepted-addendum--10-december-2026) defines the shared frozen Gemma foundation, per-pet LoRA and AdamW state, chronological text learning and ephemeral chat.
+
+[B.2](docs/open-video-stage-b2-results.md) finished 16 trajectories. MLP adaptation improved thematic separation. The full-depth B5b led on loss separation but took longer to evaluate and did not lead every conversational metric. Two seeds and one order per theme leave uncertainty. The accepted reference remains `final4_qo_r4`.
+
+## Work order
+
+1. **Documentation** — Current decisions and experiments are linked above. Earlier recommendations below are historical.
+2. **Architecture experiment** — [B.3](docs/open-video-stage-b3-protocol.md) compares upper-layer MLP only against the same MLPs plus attention. Prepared locally, GPU results pending.
+3. **Provisional selection** — Review both seeds, conversational examples, stability, checkpoint size and execution time against B.2. Record the decision separately.
+4. **Offline pet lifecycle** — Implement create, feed, learn, chat, restart and rollback using the [store design](docs/experience-store.md). Check isolation between pets and recovery of optimiser state.
+5. **Longitudinal study** — Test mixed interests and different exposure orders over 128–256 experiences. Review conversations blind at intervals for spontaneous associations, persistence, coherence and repetition.
+
+Instagram remains deferred. PeerTube E02 remains permission-blocked.
+
+---
+
+# Historical handover · November to 7 December 2026
 
 29 November 2026 · [Private GitHub repository](https://github.com/keremnv/reelgpt)
 
 The [main branch tip](https://github.com/keremnv/reelgpt/commits/main/) includes this handover (`git rev-parse HEAD` gives the exact checked-out revision).
 
-## Current direction (7 December 2026)
+## Direction on 7 December 2026
 
 The project owner has confirmed that ReelGPT is an open-ended AI pet, not a model trained toward a desired persona. Prefer simple cheap continual learning, observe behavioural quirks, and defer platform work. The next milestone is a small offline pet lifecycle and a realistic permissioned short-form stream, using the existing sequential LoRA learner as a provisional baseline. See [decision 0003](docs/decisions/0003-open-ended-learning.md) for accepted decisions, open questions and the phased protocol. This supersedes the earlier forward-looking recommendations below where they differ; the November experimental record is preserved. No new training runs have been started by this decision.
 

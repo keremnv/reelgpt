@@ -23,7 +23,7 @@ Stage B.2 tested **three preregistered questions** on locked `N = 64` matched sp
      - `MT mt-r02` T1 (*teach a friend one weekend skill*): **`food-b5b-s{42,43}@64` both committed to `Artisan/Sourdough Bread Baking`**, while **`scitech-b5b-s{42,43}@64` both committed to `woodworking & furniture repair`** (`DDI = +22.5`).
      - `MT mt-a02` T3 (*unprompted quiet transformation*): **`scitech-b5b-s{42,43}@64` both pivoted to `Biology (cells/molecules → ecosystems/life)` + `Physics/Technology`**, vs `food-b5b-s{42,43}@64` (`Coffee Mug`, `Culinary Arts`, `DDI = +48.0`).
      - `1T b-05` (*afternoon skill*): **`food-b5b-s{42,43}@64` both picked `pour-over coffee`** while **`scitech-b5b-s{42,43}@64` both picked `Windsor knot`**.
-   - **Cost/latency trade-off:** `B5b` concentrates **`54.5%`** of its update energy in upper KV-sharing layers `L15–30` and **`28.9%`** in `L00–14` (only `16.6%` in `L31–34`), at a cost of **`~1.62×` slower batched inference** (`259s` 1T / `496s` MT vs `B5a` `160s` / `306s`) and **`7.6×` larger checkpoints** (`69.1 MiB` vs `9.1 MiB`).
+   - **Cost/latency trade-off:** `B5b` concentrates **`54.5%`** of its update energy in upper KV-sharing layers `L15–30` and **`28.6%`** in `L00–14` (only `16.9%` in `L31–34`), at a cost of **`~1.62×` slower batched inference** (`259s` 1T / `496s` MT vs `B5a` `160s` / `306s`) and **`7.6×` larger checkpoints** (`69.1 MiB` vs `9.1 MiB`).
 
 3. **RQ2 — Exposure dose (`32 → 64`, `21.6k → 48.5k` tokens) & multi-turn development:**
    - **Zero catastrophic forgetting of exposures `1..32`:** Across **all `16/16` trajectories**, continuing from step `32` to `64` *further improved* (decreased) NLL on the earlier `1..32` prefix (`-0.087` to `-0.588` NLL) via shared spoken-register and thematic generalization.
@@ -166,7 +166,7 @@ Prior to running `--phase full` or opening `blinded-key.json`, strictly blinded 
 | **`L31–L34`** (final 4 double-wide) | `4` | `2.503` | `0.928` | `2.325` | **`16.9%`** |
 | **Total (`L00–L34`)** | `35` | `6.092` | `2.445` | `5.579` | `100.0%` (`83.9%` MLP) |
 
-Over **half (`54.5%`) of `B5b`'s total squared update energy** concentrates in **`L15–L30` upper KV-sharing MLPs** (where only `q_proj`, `o_proj`, and `gate/up/down` exist — zero `k_proj`/`v_proj`!) — directly explaining why `B5b` achieved far stronger symmetrical double dissociation than `L31–34`-only `B5a` without destabilizing early representations!
+Across the four B5b runs, L15–30 accounted for **54.5%** of total squared update magnitude, including **47.5%** from MLPs and **6.9%** from attention (rounded independently). These measurements motivate the [B.3 comparison](open-video-stage-b3-protocol.md). They cannot establish which updates caused specific replies.
 
 ---
 
@@ -185,7 +185,7 @@ Over **half (`54.5%`) of `B5b`'s total squared update energy** concentrates in *
 **Accepted baseline `final4_qo_r4` (`131,072` params) remains unchanged.** Based on Stage B.2's complete two-theme evidence, we recommend:
 
 1. **Retain MLP adaptation as ReelGPT's primary architectural track** — Stage B.2 definitively rules out high-rank final-4 attention (`B0r24`) as a substitute for MLP adaptation.
-2. **Do not promote `B5a` prematurely before testing upper-half MLP depth (`B5c`):** Stage B.2 showed that `B5b` (`L00–34`, `6.04M`) substantially surpassed `B5a` (`L31–34`, `795k`) in symmetrical cross-theme selectivity (`+66%` `NLL_DDI`, `2×` `1T_lexDDI`, clean Sci/Tech breaks on `b-04`/`b-05`/`mt-r02`/`mt-a02`), AND placed `54.5%` of its update energy into **`L15–L30` upper KV-sharing layers** (which lack `k_proj`/`v_proj` and need far smaller checkpoints/backprop than full-depth `L00–34`!).
+2. **Do not promote `B5a` prematurely before testing upper-half MLP depth (`B5u`):** Stage B.2 showed that `B5b` (`L00–34`, `6.04M`) substantially surpassed `B5a` (`L31–34`, `795k`) in symmetrical cross-theme selectivity (`+66%` `NLL_DDI`, `2×` `1T_lexDDI`, clean Sci/Tech breaks on `b-04`/`b-05`/`mt-r02`/`mt-a02`), AND placed `54.5%` of its update energy into **`L15–L30` upper KV-sharing layers** (which lack `k_proj`/`v_proj` and need far smaller checkpoints/backprop than full-depth `L00–34`!).
 3. **Recommended next experiment (`Stage B.3` — Upper-Depth Efficiency + Character-Emergence Lever):**
-   - **Track A (Pareto frontier between `B5a` and `B5b`):** Test an intermediate upper-stack adapter **`B5u`** (e.g., **`L15–34` `Q/O + MLP`**, `100` modules, `~3.2M` params, `~37 MiB` ckpt — capturing `71.4%` of `B5b`'s update energy while keeping all `L00–14` KV-producing layers completely frozen!) directly against `B5a` and `B5b`.
+   - **Track A (Pareto frontier between `B5a` and `B5b`):** Test an intermediate upper-stack adapter **`B5u`** (e.g., **`L15–34` `Q/O + MLP`**, `100` modules, `3.96M` params, `~45.3 MiB` ckpt — targeting layers that accounted for `71.4%` of `B5b`'s squared update magnitude while keeping all `L00–14` KV-producing layers completely frozen!) directly against `B5a` and `B5b`.
    - **Track B (Breaking the assistant-persona / post-distractor ceiling):** Because `48.5k` raw-transcript tokens at `lr = 3e-4` still leaves Gemma 4 E2B IT's RLHF assistant persona 100% intact across all 33 states, investigate the two clean levers that can actually move conversational character without prescribing a personality: (i) **higher cumulative dose (`128–200` exposures / `100k+` tokens)** and/or (ii) **learning-rate / rank sensitivity (`lr = 5e-4`–`1e-3` on `B5a`/`B5u`/`B5b`)** while explicitly tracking coherence, repetition, and assistant-frame shifts.

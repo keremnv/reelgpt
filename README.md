@@ -8,11 +8,13 @@ ReelGPT is a digital pet, not an educational assistant, knowledge assistant, or 
 
 **Current direction (10 December 2026)** · Shared frozen Gemma 4 E2B IT foundation with independent per-user sequential LoRA adapters, persistent AdamW state, chronological no-replay learning, and ephemeral chat. [Decision 0003 and addendum](docs/decisions/0003-open-ended-learning.md#accepted-addendum--10-december-2026) · [Experiment index](docs/experiments.md#research-index)
 
-The proposed path from a submitted Reel to a model update is documented in [Experience store and training scheduler](docs/experience-store.md).
+## Where to start
 
-Phase 0 includes a local experiment runner, a synthetic adapter round trip, and a proposed AWS worker. See the [handover](HANDOVER.md), [learning research](docs/learning.md), [Instagram review](docs/instagram.md), and [decision log](docs/decisions/0001-phase-0.md).
+1. Read the [current handover](HANDOVER.md) and [accepted decisions](docs/decisions/0003-open-ended-learning.md#accepted-addendum--10-december-2026).
+2. Review [B.2 results](docs/open-video-stage-b2-results.md) and the [B.3 experiment](docs/open-video-stage-b3-protocol.md). Exposure changed topic choices across two themes. Persistent character remains an open question.
+3. After B.3, select a provisional adapter for the [offline pet lifecycle](docs/experience-store.md). The reference remains `final4_qo_r4`.
 
-The first local v0.1 text baseline is Qwen2.5-0.5B-Instruct with a fixed neutral chat prompt. See the [baseline decision](docs/decisions/0002-v0.1-text-baseline.md) for the pinned revision and the alternatives.
+The [experiment index](docs/experiments.md#research-index) links earlier work. Local smoke tests below exercise infrastructure. Gemma GPU experiments use the separate lock in `experiments/gemma/`.
 
 ## Local setup
 
@@ -33,7 +35,11 @@ REELGPT_SOURCE_REVISION=$(git rev-parse HEAD) \
 
 Run IDs are single-use. Choose a fresh ID for each attempt. The CPU fixture uses an untrained model with a synthetic token vocabulary and measures the mechanics of updating and replaying predictions. See the [artifact conventions](docs/experiments.md) and [AWS runbook](docs/aws.md).
 
-## Try the v0.1 text baseline
+## Historical Qwen experiments
+
+The [v0.1 text baseline](docs/decisions/0002-v0.1-text-baseline.md) uses Qwen2.5-0.5B-Instruct. The commands below reproduce historical runs.
+
+### Try the v0.1 text baseline
 
 ```bash
 uv run --locked --extra cpu python -m reelgpt.chat "What could I see on a rainy walk?"
@@ -52,15 +58,15 @@ HF_HUB_OFFLINE=1 uv run --locked --extra cpu python -m reelgpt.chat \
 
 Each report records the pinned base revision, system message, decoding settings, and any adapter file hashes. Supply a local PEFT adapter saved for the pinned Qwen checkpoint with safetensors weights.
 
-## Phase 0B workloads
+### Phase 0B workloads
 
 The [operational runbook](docs/phase0b.md) covers model caching, Qwen LoRA branching, context distillation, generated video and audio, and the isolated Qwen3-VL benchmark. The [AWS runbook](docs/aws.md) covers deployment and guarded smoke runs.
 
-## First learning trials
+### First learning trials
 
 The [association experiment](docs/association-trials.md) compares an unchanged base, text-only exposure, correctly paired and reversed video, and literal scene descriptions. Reproduce the generated clips and adapter updates with the pinned environments. The [run reports](results/associations/) preserve the fresh-chat replies and per-exposure measurements.
 
-## Overnight text-first longitudinal study
+### Overnight text-first longitudinal study
 
 The [longitudinal study](docs/longitudinal-study.md) runs a reusable offline ingestion pipeline ([reelgpt/ingest.py](reelgpt/ingest.py): FFmpeg, multilingual `openai/whisper-small`, and RapidOCR with deduplication and explicit `textless` tracking) on 107 rights-cleared Wikimedia Commons short videos alongside a separately labelled Apache-2.0 text-only corpus and a separate controlled association diagnostic. All 61 L4 GPU reports and manifests are archived under [results/longitudinal/](results/longitudinal/) and [corpora/](corpora/).
 
