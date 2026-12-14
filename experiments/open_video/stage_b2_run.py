@@ -1309,7 +1309,7 @@ def run_evaluate(base, processor, payload, out, manifest, encoded_streams, food_
     write_json(out / "completed.json", {
         "experiment": protocol["experiment"],
         "worker_id": manifest["worker_id"],
-        "worker_label": worker_plan["label"],
+        "worker_label": worker_plan.get("label", manifest["worker_id"]),
         "source_revision": os.environ["REELGPT_SOURCE_REVISION"],
         "manifest_sha256": digest(payload / "manifest.json"),
         "foundation_sha256": base_frozen,
