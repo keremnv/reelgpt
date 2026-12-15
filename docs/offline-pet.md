@@ -45,7 +45,7 @@ Run `./upload --open` from the checkout. The [media inbox](http://127.0.0.1:8765
 
 Use trusted, rights-cleared MP4, MOV or WebM videos up to five minutes, 4K and 250 MiB each. The inbox is local and single-user. Never expose it as a public endpoint. It has access to every pet under its root. A retry of the same in-page request carries a delivery key. Selecting the same file again counts as a new experience.
 
-The inbox uses the root Python environment for extraction and shares the pet store with the Gemma CLI. The local checkout already has the extractors. For a fresh checkout, install FFmpeg and run the following setup once with network access. Reinclude the media extra if resyncing the environment for other tasks.
+The inbox uses the root Python environment for extraction and shares the pet store with the Gemma CLI. For a fresh checkout, install FFmpeg and run the following setup once with network access. Reinclude the media extra if resyncing the environment for other tasks.
 
 ```bash
 uv sync --locked --extra cpu --extra media
