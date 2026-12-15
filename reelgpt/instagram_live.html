@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReelGPT · Instagram test</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f6f2;color:#29253a;max-width:720px;margin:36px auto;padding:0 16px;font:15px/1.55 system-ui,sans-serif}
+header,div{display:flex;align-items:center;justify-content:space-between;gap:8px}strong,a{color:#6038c6}h1{letter-spacing:-1.4px;margin:16px 0 0}h2{font-size:18px;margin:0 0 8px}
+section{background:white;border:1px solid #e9e6df;border-radius:18px;margin:15px 0;padding:20px}p{margin:5px 0 14px;color:#615b70}input,button{font:inherit;border:1px solid #e1d9f0;border-radius:9px;padding:9px;min-width:0}input{flex:1;font:14px monospace}button{background:#6038c6;color:white;cursor:pointer;font-weight:600}button:disabled{opacity:.45}#stop{color:#81394d;background:white}small{color:#63557e}pre{white-space:pre-wrap;overflow-wrap:anywhere}label{display:block;margin-top:10px;font-size:13px}#state{font-weight:600;color:#50389e}
+</style>
+<header><strong>ReelGPT / Local setup</strong><button id="stop">Stop test</button></header>
+<h1>Instagram test</h1><p>Receive only · No training or replies · Closes after two hours</p>
+<section><h2>1. Connect the Meta app</h2>
+<p>In <a href="https://developers.facebook.com/apps/" target="_blank" rel="noreferrer">Meta Apps</a>, open App settings → Basic. Copy the App Secret here. It stays in this process until the test stops.</p>
+<div><input id="secret" aria-label="Meta app secret" type="password" placeholder="App Secret" autocomplete="off"><button id="save">Set secret</button></div><small id="saved"></small></section>
+<section><h2>2. Configure Instagram webhooks</h2>
+<p>Paste these values into Meta, verify the callback and subscribe the app and professional account to <b>messages</b>.</p>
+<label for="callback">Callback URL</label><div><input id="callback" readonly placeholder="Waiting for tunnel"><button data-copy="callback">Copy</button></div>
+<label for="token">Verify token</label><div><input type="password" id="token" readonly><button data-copy="token">Copy</button></div>
+<p id="state" role="status"></p></section>
+<section><h2>3. Test a video and a shared Reel</h2>
+<p>Use a dedicated test inbox. Send the same owned clip from another eligible account as a video and as a Reel share. The default check only shows field names.</p>
+<p>Optional · Check the first 4 KiB of the next signed video or share from a Meta CDN. Use only when the next incoming attachment will be yours. No media is saved.</p>
+<button id="arm" disabled>Check next attachment</button>
+<pre id="events">Waiting for signed messages…</pre></section>
+<script>
+const el=id=>document.getElementById(id);
+let armed=false;
+async function update(){
+ try {
+ const s=await (await fetch('/status')).json();
+ el('callback').value=s.callback;el('token').value=s.token;
+ el('state').textContent=s.verified?'Callback challenge passed':'Waiting for Meta verification';
+ el('saved').textContent=s.configured?'Secret in memory. Waiting for valid signatures.':'No secret configured.';
+ el('arm').disabled=!s.configured;armed=!!s.armed;
+ el('arm').textContent=armed?'Cancel check ('+s.armed+'s)':'Check next attachment';
+ el('events').textContent=s.events.join('\n')||'Waiting for signed messages…';
+ } catch {el('state').textContent='Test offline';el('arm').disabled=true;}
+}
+async function post(path,body){
+ const r=await fetch(path,{method:'POST',body,headers:{'X-Local':'1'}});
+ if(!r.ok){alert('Check the 32-character app secret or restart this test.');return}
+ if(path==='/stop'){document.body.textContent='Test stopped. Close this tab.';return}
+ await update()
+}
+el('save').onclick=()=>{const secret=el('secret').value;el('secret').value='';post('/secret',secret)};
+el('arm').onclick=()=>post('/arm',armed?'no':'yes');
+el('stop').onclick=()=>post('/stop','');
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
+ await navigator.clipboard.writeText(el(b.dataset.copy).value);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500);
+});
+update();setInterval(update,2000);
+</script></html>

@@ -11,12 +11,26 @@ The official interface can notify a receiving professional account of a shared R
 
 The [Instagram Login messaging guide](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/messaging-api/) describes URL-only generic shares. Treat Reel-specific metadata as optional. Neither document guarantees access to third-party video bytes. I could not verify that Meta permits continual adapter training on this data. Keep the initial experiment separate from the pet queue. Do not assume that receiving a URL or owning the receiving account resolves training rights.
 
-### Shortest live test
+### Run the receive-only test
 
-1. Use a dedicated Creator or Business inbox that the operator controls. Configure Instagram Login and the two messaging permissions below, with a role-enabled tester. Standard Access is the starting point for owned accounts. Check the tester roles in the [messaging guide](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/messaging-api/).
-2. Subscribe the account to `messages` on a dedicated [HTTPS webhook](https://developers.facebook.com/docs/graph-api/webhooks/getting-started). Keep the local upload port private. Validate the callback challenge and request signatures before interpreting events. Do not log message bodies, identifiers or URLs.
-3. Send the same owned test video twice, once as a file and once as a shared Reel. Compare event shapes, then check retrieval of the owned clip through the authorised interface. Test whether the audio and visible text in each version survive. If the share only returns a web page, native share-to-learn remains unproven.
-4. For offline inspection, pipe a synthetic envelope into `python -m reelgpt.instagram_probe`. It reports attachment categories and field presence. It ignores echoes and flags unsupported or deleted messages. It does not authenticate requests, follow URLs, store messages or start training. No Instagram account has been connected or messages sent during this check.
+The [local control panel](http://127.0.0.1:8770/) and webhook are separate processes from the pet inbox. The panel and webhook share one in-memory test session. Start a fresh two-hour session from the checkout with Python 3.11+ and the Cloudflare `cloudflared` binary on PATH or in `.local/ig/cloudflared`.
+
+```bash
+python3 -m reelgpt.instagram_live --tunnel
+```
+
+Without `--tunnel`, the webhook is local only. With it, a [temporary Cloudflare Quick Tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) relays incoming messages to port 8771. Only use an isolated account with consenting testers. Never tunnel port 8770 (settings) or 8765 (pet inbox).
+
+1. Open [Meta Apps](https://developers.facebook.com/apps/) and create an app with Instagram messaging. Use [Instagram Login](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/get-started/) for a professional inbox you control. Configure `instagram_business_basic` and `instagram_business_manage_messages`. Check the [tester role requirements](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/messaging-api/).
+2. In App settings → Basic, copy the App Secret into the **local** panel. The server holds it in memory and checks the HMAC of each incoming request. The verify token is generated separately. Keep credentials out of chat, files and shell history.
+3. In Meta's Instagram webhook configuration, use the panel's callback URL and verify token. Verify and select `messages`. Confirm that the professional account itself is subscribed, via the dashboard where available or the [Instagram Login subscribed_apps step](https://developers.facebook.com/documentation/instagram-platform/webhooks/setup/). This account subscription needs an Instagram User access token. A successful challenge proves reachability only.
+4. From an eligible second account, DM an owned video file. Then share an owned Reel made with that same clip. Look for separate `video` and `ig_reel` events. The panel shows only category and field presence. No replies, raw payload files or pet updates are produced. The last 20 summaries and up to 128 message ID hashes are held in memory.
+5. For an owned test clip, optionally choose **Check next attachment** just before each send. This applies to the next qualifying signed event from **any sender** for up to two minutes. The probe requests the first 4 KiB of an HTTPS Meta CDN link and follows no redirects. A container header alone cannot establish full playback, audio, long-term access or permission to train. If you see a web page or preview, treat share-to-learn as unresolved.
+6. Stop the test with **Stop test** and remove the temporary webhook subscription in Meta. A new session needs a fresh callback URL and verify token. The offline `python -m reelgpt.instagram_probe` diagnostic remains available for synthetic payloads on stdin.
+
+### Validation so far
+
+Local tests cover challenge handling, signature rejection, replay deduplication, metadata redaction and bounded mock CDN reads. The live tunnel was reachable and blocked the private settings path. Real Instagram delivery and media access still need a connected app and account.
 
 ## Earlier feasibility notes
 

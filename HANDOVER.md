@@ -14,7 +14,7 @@ The goal is an individual pet whose interests and conversational habits develop 
 4. **Offline pet lifecycle** — The [local CLI](docs/offline-pet.md) supports create, feed, learn, candidate preview, promotion, ephemeral chat, restart and restore. Use synthetic or rights-cleared material. A candidate remains held until a manual decision.
 5. **Longitudinal study** — Test mixed interests and different exposure orders over 128–256 experiences. Review conversations blind at intervals for spontaneous associations, persistence, coherence and repetition.
 
-The [local media inbox](docs/offline-pet.md#upload-videos-in-a-browser) supports batch upload, captions, speech and OCR. The [Instagram DM check](docs/instagram.md) verified documented attachment types. A live owned-media test and permission review remain open. PeerTube E02 remains permission-blocked.
+The [local media inbox](docs/offline-pet.md#upload-videos-in-a-browser) supports batch upload, captions, speech and OCR. The [Instagram DM check](docs/instagram.md) verified documented attachment types. The [receive-only test](docs/instagram.md#run-the-receive-only-test) supports a temporary callback and signed events. Live delivery with an owned clip and permission review remain open. PeerTube E02 remains permission-blocked.
 
 ---
 
