@@ -48,7 +48,7 @@ The [earlier Qwen studies](docs/research-summary.md) explored recall and transfe
 
 A positive score means more food words relative to science words in the cooking group compared with the science group. The sampled battery had fewer sessions. Scores depend on prompts, decoding and word lists. [B5u](docs/decisions/0004-offline-b5u.md) is a provisional choice. We still need to test whether conversational habits persist across mixed interests, different orders and longer feeds.
 
-## Reproduce the checks
+## Reproducing
 
 ```bash
 uv sync --locked --extra cpu
@@ -56,5 +56,7 @@ uv run --locked --extra cpu python -m pytest -q
 ```
 
 The suite checks the local pet, media ingestion, webhook handling and published B.3 metrics without downloading the foundation. The [B.3 protocol](docs/open-video-stage-b3-protocol.md) explains which inputs remain private. For earlier experiments see [reproduction instructions](docs/reproducing.md), [run conventions](docs/experiments.md) and the [original research overview](https://github.com/keremnv/reelgpt-research/blob/9c73967bf734292941840c537431636518dc540d/README.md).
+
+To chat with the earlier Qwen baseline, run `uv run --locked --extra cpu python -m reelgpt.chat "What could I see on a rainy walk?"`. This separate experiment downloads its own model. The Gemma [validation protocol](experiments/gemma/protocol.json) describes the earlier final-four reference. The pet uses the [B5u adapter definition](experiments/open_video/stage_b3.py).
 
 Original code and documentation use the [MIT licence](LICENSE). See [data and redistribution](DATA.md) and [third-party components](THIRD_PARTY.md) for the scope of the release.

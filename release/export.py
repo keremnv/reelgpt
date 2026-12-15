@@ -71,6 +71,10 @@ def export(out):
     if git(out, "rev-parse", "HEAD").strip() != BASE:
         raise SystemExit("Public main changed. Review the new base before updating BASE.")
     git(out, "switch", "-c", "release/offline-pet")
+    email = git(ROOT, "config", "user.email").strip()
+    if not email.endswith("@users.noreply.github.com"):
+        raise SystemExit("Set a GitHub noreply address in the source repository")
+    git(out, "config", "--local", "user.email", email)
     for name in files:
         if not name or Path(name).is_absolute() or ".." in Path(name).parts or name.startswith("."):
             raise ValueError(name)
@@ -86,9 +90,13 @@ def export(out):
         text = read("release/public/" + name)
         if name == "DATA.md":
             title, body = path.read_text().split("\n", 1)
-            text = title + "\n\n" + text + "\n## Original Qwen release\n" + body
+            marker = "\n## Original Qwen release\n"
+            if marker in body:
+                body = body.split(marker, 1)[1]
+            text = title + "\n\n" + text + marker + body
         if name == "THIRD_PARTY.md":
-            text = path.read_text().rstrip() + "\n\n" + text
+            previous = path.read_text().split("\n## Gemma and media additions\n", 1)[0]
+            text = previous.rstrip() + "\n\n" + text
         path.write_text(text)
     git(out, "add", "--", *files, "README.md", "DATA.md", "THIRD_PARTY.md")
     git(out, "diff", "--cached", "--check")
