@@ -6,6 +6,10 @@ Every pet begins from the same frozen Gemma 4 E2B IT foundation model and develo
 
 ReelGPT is a digital pet, not an educational assistant, knowledge assistant, or research interface. Our text-first, interface-independent research track exists to understand the learning mechanism needed to build this product, not to redefine it as a conventional fine-tuning benchmark. Instagram DMs are the intended first external interface, subject to media access and platform approval.
 
+## Upload videos
+
+Run `./upload --open` to open the [local media inbox](http://127.0.0.1:8765/). Create or choose a pet, drop in videos and review their extracted speech, subtitles and screen text. The inbox queues experiences for the same pet CLI below. [First-time media setup](docs/offline-pet.md#upload-videos-in-a-browser) · [Instagram DM feasibility](docs/instagram.md)
+
 ## Try the offline pet
 
 The [local prototype](docs/offline-pet.md) uses the [B5u learner](docs/decisions/0004-offline-b5u.md) selected after [B.3](docs/open-video-stage-b3-results.md). Each pet has its own adapter, optimiser and chronological feed. Chat stays in memory. The earlier final-four adapter remains a research reference.

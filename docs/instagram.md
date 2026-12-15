@@ -1,5 +1,25 @@
 # Instagram feasibility
 
+## 15 December 2026 · Can Kerem share directly to the pet?
+
+The official interface can notify a receiving professional account of a shared Reel. The unresolved part is whether the pet can extract the actual content and use it for learning. The [local upload inbox](offline-pet.md#upload-videos-in-a-browser) works independently.
+
+| What the sender does | Documented event | Test needed |
+|---|---|---|
+| Shares a Reel from the Instagram feed | An `ig_reel` attachment can include a title, URL and video ID. [Messaging changelog](https://developers.facebook.com/documentation/business-messaging/instagram-messaging/changelog) | Determine whether the reference returns a decodable video, a page, a preview or a permission error. |
+| Sends a video file directly in a DM | The `messages` webhook lists `video` attachments with a payload URL. [Webhook payloads](https://developers.facebook.com/documentation/business-messaging/instagram-messaging/webhooks/) | Check content type, expiry, audio and whether FFmpeg can decode a test clip. |
+
+The [Instagram Login messaging guide](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/messaging-api/) describes URL-only generic shares. Treat Reel-specific metadata as optional. Neither document guarantees access to third-party video bytes. I could not verify that Meta permits continual adapter training on this data. Keep the initial experiment separate from the pet queue. Do not assume that receiving a URL or owning the receiving account resolves training rights.
+
+### Shortest live test
+
+1. Use a dedicated Creator or Business inbox that the operator controls. Configure Instagram Login and the two messaging permissions below, with a role-enabled tester. Standard Access is the starting point for owned accounts. Check the tester roles in the [messaging guide](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/messaging-api/).
+2. Subscribe the account to `messages` on a dedicated [HTTPS webhook](https://developers.facebook.com/docs/graph-api/webhooks/getting-started). Keep the local upload port private. Validate the callback challenge and request signatures before interpreting events. Do not log message bodies, identifiers or URLs.
+3. Send the same owned test video twice, once as a file and once as a shared Reel. Compare event shapes, then check retrieval of the owned clip through the authorised interface. Test whether the audio and visible text in each version survive. If the share only returns a web page, native share-to-learn remains unproven.
+4. For offline inspection, pipe a synthetic envelope into `python -m reelgpt.instagram_probe`. It reports attachment categories and field presence. It ignores echoes and flags unsupported or deleted messages. It does not authenticate requests, follow URLs, store messages or start training. No Instagram account has been connected or messages sent during this check.
+
+## Earlier feasibility notes
+
 | Capability | Phase 0 assessment |
 | --- | --- |
 | Receive a forwarded Reel | Supported at the event level. Meta documents Instagram DM `messages` webhook attachments of type `ig_reel` with title, URL and video ID, and a separate `reel` type for Facebook Reels. Generic shares and Instagram post shares have distinct payloads. |

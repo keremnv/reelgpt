@@ -5,6 +5,7 @@ requires-python = ">=3.11,<3.12"
 dependencies = ["transformers==4.57.6", "peft==0.18.1"]
 
 [project.optional-dependencies]
+media = ["rapidocr-onnxruntime==1.4.4"]
 cpu = ["torch==2.7.1"]
 cuda = ["torch==2.7.1", "awscli>=1.42,<2"]
 

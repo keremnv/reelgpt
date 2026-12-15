@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReelGPT · Media inbox</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#252236;font:15px/1.5 system-ui,sans-serif;background:#f8f7f4}
+header,main{width:min(1070px,92%);margin:auto}header,.row,.title,summary{display:flex;align-items:center;gap:12px}
+header{height:83px;border-bottom:1px solid #dfddd9}strong{font-size:21px;letter-spacing:-1px}
+small,.muted{color:#675f76;font-size:13px}header small{margin-left:auto}header small:before{content:"";background:#2c926b;display:inline-block;height:8px;width:8px;border-radius:50%;margin-right:7px}
+.title{justify-content:space-between;margin:38px 0 24px;flex-wrap:wrap}h1,h2,p{margin:0}h1{font-size:clamp(32px,4vw,46px);letter-spacing:-2px;line-height:1.15;margin-bottom:7px}
+h2{overflow-wrap:anywhere;font-size:19px;letter-spacing:-.6px}button,input,select,textarea{font:inherit;color:inherit}
+button,select,.browse{border-radius:11px;border:1px solid #dfdbe6;background:white;padding:10px 16px;cursor:pointer;font-weight:600;font-size:14px}
+select{max-width:210px}button:hover,.browse:hover{background:#f4efff}button:disabled{opacity:.5;cursor:default}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:start}
+article,aside{border:1px solid #e4e1dd;border-radius:24px;background:white;padding:24px;box-shadow:0 5px 14px #30204a04;min-width:0}
+#drop{display:flex;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;text-align:center;border:2px dashed #b8a2e9;background:#f6f2ff;border-radius:17px;padding:28px 10px;gap:9px}
+#drop.over,#drop:hover{background:#eee6ff;border-color:#6940cf}#drop h2{font-size:21px}.browse{margin-top:8px;color:#5633b3;border-color:#d1bfef}
+.primary{background:#6038c6;border-color:#6038c6;color:white}.primary:hover{background:#482799}#submit{width:100%;font-size:16px;padding:14px}
+.options{display:flex;flex-wrap:wrap;gap:14px 24px;margin:20px 0;font-size:14px}input[type=checkbox]{accent-color:#6038c6;width:17px;height:17px;vertical-align:middle}
+#selected{max-height:380px;overflow:auto}.clip{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid #eee}.clip div{flex:1;min-width:0;overflow-wrap:anywhere}
+video{width:110px;height:120px;border-radius:10px;background:#282539}textarea,input[type=text]{width:100%;padding:9px;border:1px solid #ddd7e5;border-radius:9px;resize:vertical;font-size:14px}
+textarea{margin-top:7px}.clip button{padding:4px 9px;align-self:start}.stats{display:flex;gap:10px;margin:18px 0 24px}
+.stats div{flex:1;min-width:0;background:#f7f6fa;border-radius:14px;padding:13px}.stats b{display:block;font-size:26px;letter-spacing:-1px}
+#recent{max-height:420px;overflow:auto}details{margin-top:13px;border-top:1px solid #ebe8e5;padding-top:13px;overflow-wrap:anywhere}details p{white-space:pre-wrap;font-size:14px;margin-top:10px}
+summary{cursor:pointer;font-weight:600;font-size:14px}summary:before{content:"›";color:#7045cb;font-size:20px}details[open] summary:before{transform:rotate(90deg)}
+summary small{margin-left:auto;background:#eee8ff;color:#5834ac;padding:3px 8px;border-radius:7px}
+#notice{margin:10px 0;font-size:14px;color:#5931b3}#notice.error,.error{color:#a32e37}
+#next{background:#f4f1fa;border-radius:12px;padding:14px;margin-top:20px}code{display:block;margin-top:7px;font-size:13px;overflow-wrap:anywhere;user-select:all}
+#empty{padding:22px 0;color:#766f83}footer{margin:23px 0 38px;text-align:center}dialog{border:0;width:min(370px,90%);border-radius:20px;padding:24px}dialog::backdrop{background:#241c3855}dialog input{margin:16px 0}form .row{justify-content:flex-end}
+[hidden]{display:none!important}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.title{margin-top:22px}article,aside{padding:16px}.stats{gap:8px}.stats div{padding:8px}.stats small{font-size:11px}video{width:76px}.row{flex-wrap:wrap}}
+</style>
+<header>
+<svg viewBox="0 0 42 42" width="39" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#623aca"/><path d="M10 15h22v16H10zm-1-5 22-4 1 5-22 4" fill="#fff"/><path fill="#623aca" d="m18 18 9 5-9 5z"/></svg>
+<strong>ReelGPT</strong><small>Local only</small>
+</header>
+<main>
+<div class="title"><div><h1>Media inbox</h1><p class="muted">Feed your pet short videos. Review the extracted text before learning.</p></div>
+<div class="row"><select id="pets" aria-label="Choose pet" hidden></select><button id="new">+ New pet</button></div></div>
+<div class="grid">
+<article>
+<label id="drop" for="files" tabindex="0">
+<svg width="142" height="114" viewBox="0 0 160 126" aria-hidden="true">
+<ellipse cx="78" cy="113" rx="53" ry="7" fill="#dfd3fa"/>
+<g stroke="#32254d" stroke-linejoin="round" stroke-width="3.5">
+<path d="M46 96Q29 114 54 113L69 100M91 97Q98 118 118 111L109 93" fill="#ab88f9"/>
+<path d="M34 61Q20 15 55 39Q79 28 101 39Q138 14 122 62C145 117 15 122 34 61Z" fill="#b69af9"/>
+<path d="M74 34Q64 15 82 14Q97 14 89 25Q83 30 80 23" fill="none" stroke-linecap="round"/>
+<ellipse cx="58" cy="61" rx="4" ry="7" fill="#32254d"/><ellipse cx="98" cy="61" rx="4" ry="7" fill="#32254d"/>
+<path d="M69 68Q73 76 78 68Q83 76 88 68" fill="none" stroke-linecap="round"/>
+<path d="M54 84H102V112H54Z" fill="#ffe889"/><path d="m75 91 12 7-12 7z" fill="#32254d"/>
+<path d="M47 83C62 77 69 98 51 97M111 83C96 77 89 98 107 97" fill="#b69af9" stroke-linecap="round"/>
+</g><path fill="#f082ad" d="M41 69h12v5H41zm63 0h12v5h-12z"/><path fill="#8051df" d="m18 43 3 9 9 3-9 3-3 9-3-9-9-3 9-3zm121-29 3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+</svg>
+<h2>Drop or paste videos here</h2><small>MP4, MOV or WebM · Up to 5 min and 250 MiB each</small>
+<span class="browse">Choose videos</span></label>
+<input hidden type="file" multiple accept=".mov,.mp4,.webm,video/mp4,video/webm,video/quicktime" id="files">
+<div id="selected"></div>
+<div class="options"><label><input id="speech" type="checkbox" checked> Transcribe speech</label><label><input id="screen" type="checkbox" checked> Read on-screen text</label></div>
+<button id="submit" class="primary" disabled>Feed videos</button><p id="notice" role="status"></p>
+<small>Embedded subtitles are included automatically. Only the text and extraction details are kept.</small>
+</article>
+<aside>
+<h2 id="heading">Your pet</h2>
+<div class="stats"><div><small>Queued</small><b id="pending">0</b></div><div><small>Exposures</small><b id="exposures">0</b></div><div><small>Active</small><b id="active">v0</b></div></div>
+<h2>Recent feeds</h2><p id="empty">Create your first pet to get started.</p><div id="recent"></div>
+<div id="next" hidden><small id="hint"></small><code id="command"></code></div>
+</aside>
+</div>
+<footer class="muted">Use videos you own or have permission to use. Uploads stay on this computer.</footer>
+</main>
+<dialog id="dialog"><form id="form"><h2>Name your pet</h2><input type="text" id="name" placeholder="Pip" maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9_\-]*" aria-label="Pet name" required>
+<p id="problem" class="error" role="alert"></p><div class="row"><button type="button" id="cancel">Cancel</button><button class="primary">Create pet</button></div></form></dialog>
+<script>
+const $ = id => document.getElementById(id);
+let clips = [], busy = false, refreshId = 0;
+const name = () => $('pets').value;
+function note(text,error=false){$('notice').textContent=text;$('notice').classList.toggle('error',error)}
+async function request(path,data,headers={}){
+ const r=await fetch(path,data===undefined?{}:{method:'POST',body:data,headers:{'X-ReelGPT':'upload',...headers}});
+ const json=await r.json();if(!r.ok)throw Error(json.error||'Request failed');return json;
+}
+function sync(){
+ $('submit').disabled=busy||(!clips.length&&!!name());
+ $('submit').textContent=busy?'Extracting text…':!name()?'Create a pet to feed':clips.length?'Feed '+clips.length+' video'+(clips.length===1?'':'s')+' to '+name():'Feed '+name();
+ for(const id of ['files','pets','new','speech','screen'])$(id).disabled=busy;
+ $('selected').inert=busy;
+}
+async function refresh(preferred=name()){
+ const serial=++refreshId;
+ let info=await request('/pets?name='+encodeURIComponent(preferred));
+ if(serial!==refreshId)return;
+ if(!info.status&&info.names.length)return refresh(info.names[0]);
+ $('pets').replaceChildren(...info.names.map(n=>new Option(n,n,false,n===preferred)));
+ $('pets').hidden=!info.names.length;sync();
+ if(!info.status)return;
+ const s=info.status;$('heading').textContent=s.name;
+ $('pending').textContent=s.pending;$('exposures').textContent=s.exposures;$('active').textContent='v'+s.active;
+ $('empty').hidden=!!info.recent.length;$('empty').textContent='No feeds yet. Choose a video to add your first experience.';
+ $('recent').replaceChildren(...info.recent.map((r,i)=>{
+  const item=document.createElement('details');item.open=i===0;
+  const summary=document.createElement('summary'),tag=document.createElement('small'),p=document.createElement('p');
+  summary.textContent='#'+r.ordinal+' · '+(r.channels.map(x=>x==='ocr'?'screen text':x).join(' + ')||'No text');
+  tag.textContent=r.status==='pending'?'Queued':r.status==='learned'?'Learned':'Skipped';
+  p.textContent=r.text||'No usable text. Try a caption or turn on speech and screen text.';
+  summary.append(tag);item.append(summary,p);return item;
+ }));
+ $('next').hidden=!(s.pending||s.candidate||s.active!==s.latest);
+ $('hint').textContent=s.candidate?'Preview your candidate in the terminal':s.active!==s.latest?'Restore the latest version before learning':'Ready to learn? Run in your terminal';
+ $('command').textContent='./pet '+name()+(s.candidate?' chat --version '+s.candidate:s.active!==s.latest?' restore '+s.latest:' learn');
+}
+function add(files){
+ if(busy)return;
+ let invalid=false;
+ for(const file of files){
+  if(!file.size||file.size>250*1024*1024){invalid=true;continue}
+  const row=document.createElement('div');row.className='clip';
+  const video=document.createElement('video');video.src=URL.createObjectURL(file);video.controls=true;video.preload='metadata';video.playsInline=true;
+  const box=document.createElement('div'),label=document.createElement('label'),caption=document.createElement('textarea'),remove=document.createElement('button');
+  label.textContent=file.name;caption.placeholder='Optional caption';caption.maxLength=2200;caption.rows=2;
+  remove.textContent='×';remove.setAttribute('aria-label','Remove '+file.name);
+  const item={file,caption,id:crypto.randomUUID(),dispose(){URL.revokeObjectURL(video.src);row.remove();clips=clips.filter(c=>c!==item);sync()}};
+  remove.onclick=()=>item.dispose();label.append(caption);box.append(label);row.append(video,box,remove);$('selected').append(row);clips.push(item);
+ }
+ $('files').value='';note(invalid?'Skipped an empty file or one over 250 MiB.':'',invalid);sync()
+}
+window.addEventListener('paste',e=>{
+ const videos=[...e.clipboardData.files].filter(file=>file.type.startsWith('video/'));
+ if(videos.length&&!busy){e.preventDefault();add(videos)}
+});
+$('files').onchange=e=>add([...e.target.files]);
+$('drop').onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();$('files').click()}};
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('over')};
+$('drop').ondragleave=()=>$('drop').classList.remove('over');
+$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');add([...e.dataTransfer.files])};
+$('pets').onchange=()=>{note('');refresh().catch(e=>note(e.message,true))};
+$('new').onclick=()=>{$('problem').textContent='';$('dialog').showModal()};
+$('cancel').onclick=()=>$('dialog').close();
+$('form').onsubmit=async e=>{
+ e.preventDefault();try{const n=$('name').value;await request('/create?name='+encodeURIComponent(n),'');await refresh(n);$('dialog').close();$('form').reset()}catch(err){$('problem').textContent=err.message}
+};
+$('submit').onclick=async()=>{
+ if(!name())return $('new').click();
+ const batch=[...clips],pet=name();refreshId++;busy=true;sync();let queued=0,skipped=0;
+ try{
+  for(const [i,c] of batch.entries()){
+   note('Reading '+(i+1)+' of '+batch.length+' · '+c.file.name);
+   const r=await request('/feed?name='+encodeURIComponent(pet),c.file,{'X-Delivery':c.id,'X-Caption':encodeURIComponent(c.caption.value),'X-Speech':+$('speech').checked,'X-Screen':+$('screen').checked});
+   if(r.status==='textless')skipped++;else queued++;
+   c.dispose();await refresh(pet);
+  }
+  note(queued+' queued for '+pet+'.'+(skipped?' '+skipped+' skipped because no text was found.':''));
+ }catch(e){note(e.message,true)}finally{busy=false;sync()}
+};
+refresh().catch(e=>note(e.message,true));
+window.addEventListener('focus',()=>{if(!busy&&name())refresh().catch(e=>note(e.message,true))});
+</script>
+</html>

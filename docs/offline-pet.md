@@ -34,7 +34,28 @@ Ask a few questions. Use `/reset` for a fresh conversation or `/quit` to exit. T
 
 Promotion is your manual review decision. Check for repetition, incoherence, inappropriate replies or disclosure before promoting. A single exposure might make no visible difference. Chat does not feed the learner. It retains up to six prior turns in memory, with a 4,096-token conversation budget including the reply. Use `--limit 64` for shorter replies. A normal chat resolves the active version each turn. A preview stays on the requested version.
 
-## Feed media
+## Upload videos in a browser
+
+Run `./upload --open` from the checkout. The [media inbox](http://127.0.0.1:8765/) runs on this computer. Use Ctrl+C in its terminal to stop it. For a different port use `./upload --port 8767 --open`.
+
+1. Create or select a pet. Drop a batch of videos, use **Choose videos**, or paste copied video files if the browser exposes them. A copied Instagram link is just a URL and cannot be pasted as a video.
+2. Preview clips and optionally add captions. Turn speech and on-screen text extraction on or off for this batch. The inbox also reads embedded subtitles.
+3. Click **Feed**. Each video is processed locally in list order. Expand a recent feed to inspect the exact training text. The original video is temporary. The receipt, media hash, observations and text persist. Clips without usable text are recorded and skipped.
+4. Use the displayed `./pet NAME learn` command in a second terminal to consume **all pending submissions** for that pet. The inbox does not start Gemma or approve new versions. Refocus the page to refresh counts.
+
+Use trusted, rights-cleared MP4, MOV or WebM videos up to five minutes, 4K and 250 MiB each. The inbox is local and single-user. Never expose it as a public endpoint. It has access to every pet under its root. A retry of the same in-page request carries a delivery key. Selecting the same file again counts as a new experience.
+
+The inbox uses the root Python environment for extraction and shares the pet store with the Gemma CLI. The local checkout already has the extractors. For a fresh checkout, install FFmpeg and run the following setup once with network access. Reinclude the media extra if resyncing the environment for other tasks.
+
+```bash
+uv sync --locked --extra cpu --extra media
+.venv/bin/hf download openai/whisper-small --revision 973afd24965f72e36ca33b3055d56a652f456b4d --include '*.json' 'merges.txt' 'model.safetensors'
+./upload --open
+```
+
+The inbox uses Whisper Small and RapidOCR locally with network model lookups disabled. Speech and OCR can be inaccurate. A silent clip with no readable text needs a caption. See [Instagram feasibility](instagram.md) for the separate DM test.
+
+## Feed media from the terminal
 
 ```bash
 ./pet Pip feed --file my-transcript.txt
@@ -62,4 +83,4 @@ Video ingestion automatically checks embedded subtitles. External SRT or WebVTT 
 
 On the CPU checkout, one smoke pet learned two short synthetic sentences across separate processes, with a promotion between them. Another learned both in order in one bundle. Their final adapter tensors and AdamW state tensors had zero maximum absolute difference across all 200 trainable tensors. The restarted pet answered a two-turn conversation, then switched from v2 to v1 and back while retaining its two exposures. This verifies the short recovery path. It does not establish long-term retention or behavioural change.
 
-A generated video with a caption queued one experience. The same video without a caption or other text stayed textless. ASR, OCR and the CUDA CLI path were not exercised in this local check.
+A generated video with a caption queued one experience. The same video without a caption or other text stayed textless. A separate browser test extracted speech and on-screen text from a generated video and a caption from a second clip. The CUDA CLI path is untested here.
