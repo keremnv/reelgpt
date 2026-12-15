@@ -33,7 +33,11 @@ flowchart TD
     G -->|No| K[Record and hold candidate]
 ```
 
-## Current implementation
+## Offline prototype · 15 December 2026
+
+The [pet CLI](offline-pet.md) implements the local subset using atomic JSON files, per-pet writer locks, immutable input bundles, resumable checkpoints and explicit version selection. The remaining design describes the broader service. The prototype leaves source media in place and lacks permission withdrawal, automatic safety evaluation and a background scheduler.
+
+## Research infrastructure before the prototype
 
 | Area | Existing behaviour and the gap to close |
 | --- | --- |

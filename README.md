@@ -6,13 +6,22 @@ Every pet begins from the same frozen Gemma 4 E2B IT foundation model and develo
 
 ReelGPT is a digital pet, not an educational assistant, knowledge assistant, or research interface. Our text-first, interface-independent research track exists to understand the learning mechanism needed to build this product, not to redefine it as a conventional fine-tuning benchmark. Instagram DMs are the intended first external interface, subject to media access and platform approval.
 
-**Current direction (10 December 2026)** · Shared frozen Gemma 4 E2B IT foundation with independent per-user sequential LoRA adapters, persistent AdamW state, chronological no-replay learning, and ephemeral chat. [Decision 0003 and addendum](docs/decisions/0003-open-ended-learning.md#accepted-addendum--10-december-2026) · [Experiment index](docs/experiments.md#research-index)
+## Try the offline pet
 
-## Where to start
+The [local prototype](docs/offline-pet.md) uses the [B5u learner](docs/decisions/0004-offline-b5u.md) selected after [B.3](docs/open-video-stage-b3-results.md). Each pet has its own adapter, optimiser and chronological feed. Chat stays in memory. The earlier final-four adapter remains a research reference.
 
-1. Read the [current handover](HANDOVER.md) and [accepted decisions](docs/decisions/0003-open-ended-learning.md#accepted-addendum--10-december-2026).
-2. Review [B.2 results](docs/open-video-stage-b2-results.md) and the [B.3 results](docs/open-video-stage-b3-results.md). Exposure changed topic choices across two themes. Persistent character remains an open question.
-3. B5u is the leading candidate for the [offline pet lifecycle](docs/experience-store.md). The reference remains `final4_qo_r4`.
+On Linux, prepare the CPU environment and download the pinned model once. Skip the first two commands if already set up.
+
+```bash
+uv sync --project experiments/gemma --locked --extra cpu
+bash infra/gemma/cache-local.sh
+./pet Pip create
+./pet Pip feed --text 'The green boat drifts past the reeds.'
+./pet Pip learn
+./pet Pip chat --version 1
+```
+
+Use `/quit` to leave the preview. If the candidate looks good, run `./pet Pip promote 1` and then `./pet Pip chat`. The [guide](docs/offline-pet.md) covers video, rollback, recovery and limits. See the [handover](HANDOVER.md) for research status.
 
 The [experiment index](docs/experiments.md#research-index) links earlier work. Local smoke tests below exercise infrastructure. Gemma GPU experiments use the separate lock in `experiments/gemma/`.
 
