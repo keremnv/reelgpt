@@ -1,6 +1,6 @@
 # ReelGPT handover
 
-## Current state · 14 December 2026
+## Current state · 15 December 2026
 
 The goal is an individual pet whose interests and conversational habits develop through its owner's media. [Decision 0003](docs/decisions/0003-open-ended-learning.md#accepted-addendum--10-december-2026) defines the shared frozen Gemma foundation, per-pet LoRA and AdamW state, chronological text learning and ephemeral chat.
 
@@ -9,8 +9,8 @@ The goal is an individual pet whose interests and conversational habits develop 
 ## Work order
 
 1. **Documentation** — Current decisions and experiments are linked above. Earlier recommendations below are historical.
-2. **Architecture experiment** — [B.3](docs/open-video-stage-b3-protocol.md) compares upper-layer MLP only against the same MLPs plus attention. The first worker lost connectivity during evaluation. Capacity blocked retries. All four pairs still need complete results.
-3. **Provisional selection** — Review both seeds, conversational examples, stability, checkpoint size and execution time against B.2. Record the decision separately.
+2. **Architecture experiment** — [B.3 completed](docs/open-video-stage-b3-results.md). All eight trajectories and 1,984 new generations were verified.
+3. **Provisional selection** — B5u is recommended for the offline prototype. B5m retained strong loss separation but reversed on the main multi-turn vocabulary measure at 64. The smaller sampled battery was mixed. Keep B5a as the lightweight alternative.
 4. **Offline pet lifecycle** — Implement create, feed, learn, chat, restart and rollback using the [store design](docs/experience-store.md). Check isolation between pets and recovery of optimiser state.
 5. **Longitudinal study** — Test mixed interests and different exposure orders over 128–256 experiences. Review conversations blind at intervals for spontaneous associations, persistence, coherence and repetition.
 

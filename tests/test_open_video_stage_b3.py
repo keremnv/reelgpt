@@ -41,3 +41,32 @@ def test_private_workers_if_prepared():
             assert {(r["theme"], r["seed"], r["arm"], r["start_mode"]) for r in runs} == {
                 (theme, seed, arm, "fresh") for arm in ("B5m", "B5u")
             }
+
+
+def test_b3_verified_results_and_sensitivity():
+    root = Path("results/open-video/stage-b3")
+    summary = json.loads((root / "summary.json").read_text())
+    receipt = json.loads((root / "execution-receipt.json").read_text())
+    sensitivity = json.loads((root / "sensitivity.json").read_text())
+    assert len(summary["training_runs"]) == 8
+    assert len(summary["states"]) == 17
+    assert len(receipt["workers"]) == 4
+    for worker in receipt["workers"]:
+        assert worker["verification_ok"] == worker["verification_total"] == 77
+        assert worker["new_1t_generations"] + worker["mt_generations"] == 496
+        assert not worker["unstable_runs"]
+    for run in summary["training_runs"].values():
+        assert run["reached_step"] == 64 and run["status"] == "completed"
+        if run["arm"] == "B5m":
+            assert all(cp["attn_delta_w_fro"] == 0 for cp in run["telemetry"]["checkpoints"].values())
+    for arm in ("B5m", "B5u"):
+        for step in (32, 64):
+            scores = sensitivity["unprompted_greedy_multiturn"][f"{arm.lower()}-{step}"]
+            for seed, result in scores.items():
+                differences = []
+                for theme in ("food", "scitech"):
+                    state = summary["states"][f"{theme}-{arm.lower()}-s{seed}-step-{step}"]
+                    mt = state["multiturn"]
+                    differences.append(mt["unprompted_11_food_hits"] - mt["unprompted_11_scitech_hits"])
+                assert differences[0] - differences[1] == result["raw"]
+                assert sum(result["contributions"].values()) == result["raw"]

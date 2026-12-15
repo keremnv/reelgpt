@@ -1,6 +1,6 @@
 # Stage B.3 · Does adapting attention help the pet?
 
-14 December 2026 · Interrupted during evaluation. No complete paired results yet.
+14 December 2026 · Completed 15 December 2026. [Results and limits](open-video-stage-b3-results.md)
 
 ## Decision
 
@@ -37,4 +37,4 @@ The first Sci/Tech seed 42 worker ran revision `cc8f363`. Both arms completed 64
 
 Six additional fleet requests obtained no instances. Both g6.xlarge and g6.2xlarge reported capacity shortages across the five eligible us-east-1 zones. After cleanup the seven attempt tags had zero instances, volumes, security groups, launch templates or keys. At $0.8048/hour, reserving the full 138-minute fleet window for the single launched worker gives a conservative compute estimate of $1.86 rounded up. Actual billing was not verified. Count this against the original $10 ceiling.
 
-Retry all four pairs sequentially with fresh run directories and the same locked payloads. Use a stable host for SSH collection. Prefer g6.xlarge. The optional `REELGPT_L4_TYPE=g6.2xlarge` uses the same GPU with a higher hourly rate. Keep the instance type constant across completed pairs. After verified collection, run `python -m experiments.open_video.stage_b3_analyze --phase blind`, record observations, then rerun with `--phase full`. The generated receipt covers completed workers only. Include interrupted attempts in the overall budget.
+The successful retry used four sequential g6.xlarge workers. For reproduction, run all four pairs sequentially with fresh run directories and the same locked payloads. Use a stable host for SSH collection. Prefer g6.xlarge. The optional `REELGPT_L4_TYPE=g6.2xlarge` uses the same GPU with a higher hourly rate. Keep the instance type constant across completed pairs. After verified collection, run `python -m experiments.open_video.stage_b3_analyze --phase blind`, record observations, then rerun with `--phase full`. The generated receipt covers completed workers only. Include interrupted attempts in the overall budget.

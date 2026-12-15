@@ -20,7 +20,7 @@ For future conversational evaluation, start each probe with a fresh chat and the
 
 ## Research index
 
-**Active study** · [B.3 upper-layer MLP ablation](open-video-stage-b3-protocol.md) follows [B.2](open-video-stage-b2-results.md). See the [handover](../HANDOVER.md) for the work order.
+**Latest results** · [B.3 upper-layer MLP ablation](open-video-stage-b3-results.md) follows [B.2](open-video-stage-b2-results.md). See the [handover](../HANDOVER.md) for the work order.
 
 | Track | Scope and status |
 | --- | --- |

@@ -1,0 +1,101 @@
+{
+  "experiment": "gemma-open-video-stage-b3",
+  "aws_account": "394198294229",
+  "region": "us-east-1",
+  "instance_type": "g6.xlarge",
+  "list_rate_breakdown_usd_per_hr": {
+    "g6.xlarge": 0.8048
+  },
+  "approved_budget_history_usd": [
+    {
+      "stage": "B.3 compute",
+      "ceiling_usd": 10
+    }
+  ],
+  "workers": [
+    {
+      "worker_label": "w1",
+      "status": "completed",
+      "instance_id": "i-039966dec4dfad311",
+      "instance_type": "g6.xlarge",
+      "availability_zone": "us-east-1c",
+      "ami": "ami-0b8f7c7154f9e8f8b",
+      "source_revision": "e404c8260ea34dde97dc499efedeeacaa8d4f504",
+      "request_time_utc": "2026-12-14T22:14:40+00:00",
+      "launch_time_utc": "2026-12-14T22:16:06+00:00",
+      "cleanup_start_utc": "2026-12-14T23:07:13+00:00",
+      "deletion_time_utc": "2026-12-14T23:07:16+00:00",
+      "instance_lifetime_min": 51.12,
+      "estimated_list_cost_usd": 0.6856,
+      "verification_ok": 77,
+      "verification_total": 77,
+      "new_1t_generations": 240,
+      "mt_generations": 256,
+      "unstable_runs": []
+    },
+    {
+      "worker_label": "w2",
+      "status": "completed",
+      "instance_id": "i-0ca544ee872efd51d",
+      "instance_type": "g6.xlarge",
+      "availability_zone": "us-east-1d",
+      "ami": "ami-0b8f7c7154f9e8f8b",
+      "source_revision": "e404c8260ea34dde97dc499efedeeacaa8d4f504",
+      "request_time_utc": "2026-12-14T23:14:43+00:00",
+      "launch_time_utc": "2026-12-14T23:14:59+00:00",
+      "cleanup_start_utc": "2026-12-15T00:09:44+00:00",
+      "deletion_time_utc": "2026-12-15T00:09:47+00:00",
+      "instance_lifetime_min": 54.75,
+      "estimated_list_cost_usd": 0.7344,
+      "verification_ok": 77,
+      "verification_total": 77,
+      "new_1t_generations": 240,
+      "mt_generations": 256,
+      "unstable_runs": []
+    },
+    {
+      "worker_label": "w3",
+      "status": "completed",
+      "instance_id": "i-0f92bb23f1c74293a",
+      "instance_type": "g6.xlarge",
+      "availability_zone": "us-east-1c",
+      "ami": "ami-0b8f7c7154f9e8f8b",
+      "source_revision": "e404c8260ea34dde97dc499efedeeacaa8d4f504",
+      "request_time_utc": "2026-12-14T21:13:16+00:00",
+      "launch_time_utc": "2026-12-14T21:15:54+00:00",
+      "cleanup_start_utc": "2026-12-14T22:06:56+00:00",
+      "deletion_time_utc": "2026-12-14T22:06:59+00:00",
+      "instance_lifetime_min": 51.03,
+      "estimated_list_cost_usd": 0.6845,
+      "verification_ok": 77,
+      "verification_total": 77,
+      "new_1t_generations": 240,
+      "mt_generations": 256,
+      "unstable_runs": []
+    },
+    {
+      "worker_label": "w4",
+      "status": "completed",
+      "instance_id": "i-0f6f8dae4d6bc3dea",
+      "instance_type": "g6.xlarge",
+      "availability_zone": "us-east-1a",
+      "ami": "ami-0b8f7c7154f9e8f8b",
+      "source_revision": "e404c8260ea34dde97dc499efedeeacaa8d4f504",
+      "request_time_utc": "2026-12-15T00:17:24+00:00",
+      "launch_time_utc": "2026-12-15T00:18:50+00:00",
+      "cleanup_start_utc": "2026-12-15T01:10:04+00:00",
+      "deletion_time_utc": "2026-12-15T01:10:07+00:00",
+      "instance_lifetime_min": 51.23,
+      "estimated_list_cost_usd": 0.6872,
+      "verification_ok": 77,
+      "verification_total": 77,
+      "new_1t_generations": 240,
+      "mt_generations": 256,
+      "unstable_runs": []
+    }
+  ],
+  "total_instance_minutes": 208.13,
+  "total_instance_hours": 3.4689,
+  "total_estimated_list_cost_usd": 2.7918,
+  "scope": "Compute for completed workers only. Excludes interrupted attempts."
+}

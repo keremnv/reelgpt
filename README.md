@@ -11,8 +11,8 @@ ReelGPT is a digital pet, not an educational assistant, knowledge assistant, or 
 ## Where to start
 
 1. Read the [current handover](HANDOVER.md) and [accepted decisions](docs/decisions/0003-open-ended-learning.md#accepted-addendum--10-december-2026).
-2. Review [B.2 results](docs/open-video-stage-b2-results.md) and the [B.3 experiment](docs/open-video-stage-b3-protocol.md). Exposure changed topic choices across two themes. Persistent character remains an open question.
-3. After B.3, select a provisional adapter for the [offline pet lifecycle](docs/experience-store.md). The reference remains `final4_qo_r4`.
+2. Review [B.2 results](docs/open-video-stage-b2-results.md) and the [B.3 results](docs/open-video-stage-b3-results.md). Exposure changed topic choices across two themes. Persistent character remains an open question.
+3. B5u is the leading candidate for the [offline pet lifecycle](docs/experience-store.md). The reference remains `final4_qo_r4`.
 
 The [experiment index](docs/experiments.md#research-index) links earlier work. Local smoke tests below exercise infrastructure. Gemma GPU experiments use the separate lock in `experiments/gemma/`.
 
